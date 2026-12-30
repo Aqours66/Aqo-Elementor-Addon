@@ -1,18 +1,18 @@
-/* Imagint Split Text Reveal */
+/* Addon Split Text Reveal */
 
 /* Hidden until the script has split the text (no flash of plain text).
    The animation is a safety net: if the script never runs, the text shows after 2 seconds. */
-.imagint-st-yes:not(.imagint-st-ready) {
+.eaddon-st-yes:not(.eaddon-st-ready) {
   visibility: hidden;
-  animation: imagint-st-failsafe 0s linear 2s forwards;
+  animation: eaddon-st-failsafe 0s linear 2s forwards;
 }
 
-@keyframes imagint-st-failsafe {
+@keyframes eaddon-st-failsafe {
   to { visibility: visible; }
 }
 
 /* Hidden copy for screen readers */
-.imagint-st-sr {
+.eaddon-st-sr {
   position: absolute !important;
   width: 1px;
   height: 1px;
@@ -26,16 +26,16 @@
 }
 
 /* Letters of one word stay together, so a word never breaks in the middle */
-.imagint-st-w {
+.eaddon-st-w {
   display: inline-block;
   white-space: nowrap;
 }
 
-.imagint-st-u {
+.eaddon-st-u {
   display: inline-block;
 }
 
-.imagint-st-ready .imagint-st-i {
+.eaddon-st-ready .eaddon-st-i {
   display: inline-block;
   white-space: pre;
   transition-property: transform, opacity, filter;
@@ -46,64 +46,64 @@
 
 /* ---- Starting positions (they animate to the normal look when "in") ---- */
 
-.imagint-st-ready[data-st-effect="fade"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="fade"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
 }
 
-.imagint-st-ready[data-st-effect="fade-up"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="fade-up"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
   transform: translateY(var(--st-dist, 0.6em));
 }
 
-.imagint-st-ready[data-st-effect="fade-down"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="fade-down"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
   transform: translateY(calc(var(--st-dist, 0.6em) * -1));
 }
 
-.imagint-st-ready[data-st-effect="blur"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="blur"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
   filter: blur(0.35em);
 }
 
-.imagint-st-ready[data-st-effect="zoom"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="zoom"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
   transform: scale(0.3);
 }
 
-.imagint-st-ready[data-st-effect="rotate"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="rotate"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
   transform: translateY(var(--st-dist, 0.6em)) rotate(10deg);
   transform-origin: 0 100%;
 }
 
 /* Typewriter: each piece simply appears, one after the other */
-.imagint-st-ready[data-st-effect="typewriter"] .imagint-st-i {
+.eaddon-st-ready[data-st-effect="typewriter"] .eaddon-st-i {
   transition-duration: 0.01s;
 }
 
-.imagint-st-ready[data-st-effect="typewriter"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="typewriter"]:not(.eaddon-st-in) .eaddon-st-i {
   opacity: 0;
 }
 
 /* Slide up / down: the piece slides out of an invisible slot (a mask) */
-.imagint-st-ready[data-st-effect="slide-up"] .imagint-st-u,
-.imagint-st-ready[data-st-effect="slide-down"] .imagint-st-u {
+.eaddon-st-ready[data-st-effect="slide-up"] .eaddon-st-u,
+.eaddon-st-ready[data-st-effect="slide-down"] .eaddon-st-u {
   overflow: hidden;
   vertical-align: top;
   padding: 0.12em 0 0.2em;
   margin: -0.12em 0 -0.2em;
 }
 
-.imagint-st-ready[data-st-effect="slide-up"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="slide-up"]:not(.eaddon-st-in) .eaddon-st-i {
   transform: translateY(115%);
 }
 
-.imagint-st-ready[data-st-effect="slide-down"]:not(.imagint-st-in) .imagint-st-i {
+.eaddon-st-ready[data-st-effect="slide-down"]:not(.eaddon-st-in) .eaddon-st-i {
   transform: translateY(-115%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .imagint-st-ready .imagint-st-i {
+  .eaddon-st-ready .eaddon-st-i {
     transition: none !important;
   }
 }

@@ -2,7 +2,7 @@
   "name": "elementor-addon",
   "version": "1.200.0",
   "description": "Collection of 107 custom Elementor widgets and 32 extensions (Theme Builder, Loop Grid, conditional visibility and more) for enhanced design capabilities",
-  "author": "Imagint",
+  "author": "Addon",
   "license": "Proprietary",
   "private": true,
   "scripts": {
@@ -13,7 +13,7 @@
     "test": "npm run test:js && npm run test:php",
     "test:js": "node --test \"tests/js/*.test.js\"",
     "test:php": "phpunit -c phpunit.xml.dist",
-    "i18n": "wp i18n make-pot . languages/elementor-addon.pot --slug=elementor-addon --domain=elementor-addon --exclude=node_modules,scripts,tests,vendor --skip-js --headers={\"Report-Msgid-Bugs-To\":\"https://imagint.my\"}",
+    "i18n": "wp i18n make-pot . languages/elementor-addon.pot --slug=elementor-addon --domain=elementor-addon --exclude=node_modules,scripts,tests,vendor --skip-js",
     "test:browser": "node tests/browser/widgets.mjs"
   },
   "devDependencies": {

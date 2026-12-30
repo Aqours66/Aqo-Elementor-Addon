@@ -2,16 +2,16 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * Imagint Custom CSS
+ * Addon Custom CSS
  *
  * Per-element custom CSS (widgets + containers) in the Advanced tab.
  * Use the keyword "selector" to target the element itself, e.g.
  *   selector { background: red; }
  *   selector:hover .elementor-heading-title { color: #fff; }
  */
-class Imagint_Extend_Custom_CSS
+class Eaddon_Extend_Custom_CSS
 {
-    const CONTROL = 'imagint_custom_css';
+    const CONTROL = 'eaddon_custom_css';
 
     public function __construct()
     {
@@ -41,8 +41,8 @@ class Imagint_Extend_Custom_CSS
         // Register only once per element
         if (!empty($element->get_controls(self::CONTROL))) return;
 
-        $element->start_controls_section('imagint_custom_css_section', [
-            'label' => __('Imagint Custom CSS', 'elementor-addon'),
+        $element->start_controls_section('eaddon_custom_css_section', [
+            'label' => __('Addon Custom CSS', 'elementor-addon'),
             'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
         ]);
 
@@ -55,7 +55,7 @@ class Imagint_Extend_Custom_CSS
             'separator'   => 'none',
         ]);
 
-        $element->add_control('imagint_custom_css_description', [
+        $element->add_control('eaddon_custom_css_description', [
             'raw'             => __('Use "selector" to target this element. Example:', 'elementor-addon')
                 . '<pre>selector { color: red; }' . "\n" . 'selector:hover { color: blue; }</pre>',
             'type'            => \Elementor\Controls_Manager::RAW_HTML,
@@ -78,7 +78,7 @@ class Imagint_Extend_Custom_CSS
         // A missing or extra { } would swallow (or break) every rule printed after it on the page.
         if (!self::braces_balanced($css)) {
             $post_css->get_stylesheet()->add_raw_css(
-                '/* Imagint custom CSS skipped for ' . esc_html($element->get_name()) . ': unbalanced { } */'
+                '/* Addon custom CSS skipped for ' . esc_html($element->get_name()) . ': unbalanced { } */'
             );
             return;
         }
@@ -86,7 +86,7 @@ class Imagint_Extend_Custom_CSS
         $css = str_replace('selector', $post_css->get_element_unique_selector($element), $css);
 
         $css = sprintf(
-            '/* Start Imagint custom CSS for %s */%s/* End Imagint custom CSS */',
+            '/* Start Addon custom CSS for %s */%s/* End Addon custom CSS */',
             esc_html($element->get_name()),
             $css
         );
@@ -174,7 +174,7 @@ class Imagint_Extend_Custom_CSS
     public function enqueue_editor_script()
     {
         wp_enqueue_script(
-            'imagint-custom-css-editor',
+            'eaddon-custom-css-editor',
             Assets_Loader::url('assets/custom-css/custom-css-editor.js'),
             ['elementor-editor'],
             Assets_Loader::version('assets/custom-css/custom-css-editor.js'),
@@ -183,4 +183,4 @@ class Imagint_Extend_Custom_CSS
     }
 }
 
-new Imagint_Extend_Custom_CSS();
+new Eaddon_Extend_Custom_CSS();

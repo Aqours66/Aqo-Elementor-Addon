@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
+class Elementor_Audio_Player_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_audio_player';
+		return 'eaddon_audio_player';
 	}
 
 	public function get_title() {
@@ -135,7 +135,7 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 					'stack'   => __( 'Cover on top', 'elementor-addon' ),
 					'minimal' => __( 'Minimal (no cover)', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-ap-layout-',
+				'prefix_class' => 'eaddon-ap-layout-',
 				'render_type'  => 'template',
 			)
 		);
@@ -159,7 +159,7 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Waveform Height', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 24, 'max' => 160 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-ap' => '--ap-wave: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-ap' => '--ap-wave: {{SIZE}}{{UNIT}};' ),
 				'condition' => array( 'progress_style' => 'wave' ),
 			)
 		);
@@ -208,7 +208,7 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => $info[0],
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-ap' => $info[1] . ': {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-ap' => $info[1] . ': {{VALUE}};' ),
 				)
 			);
 		}
@@ -218,32 +218,32 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-ap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-ap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
-		$this->add_group_control( Group_Control_Border::get_type(), array( 'name' => 'box_border', 'selector' => '{{WRAPPER}} .imagint-ap' ) );
+		$this->add_group_control( Group_Control_Border::get_type(), array( 'name' => 'box_border', 'selector' => '{{WRAPPER}} .eaddon-ap' ) );
 		$this->add_control(
 			'box_radius',
 			array(
 				'label'     => __( 'Corner Radius', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-ap' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-ap' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
-		$this->add_group_control( Group_Control_Box_Shadow::get_type(), array( 'name' => 'box_shadow', 'selector' => '{{WRAPPER}} .imagint-ap' ) );
+		$this->add_group_control( Group_Control_Box_Shadow::get_type(), array( 'name' => 'box_shadow', 'selector' => '{{WRAPPER}} .eaddon-ap' ) );
 		$this->add_responsive_control(
 			'cover_size',
 			array(
 				'label'     => __( 'Cover Size', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 48, 'max' => 320 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-ap' => '--ap-cover: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-ap' => '--ap-cover: {{SIZE}}{{UNIT}};' ),
 				'condition' => array( 'layout!' => 'minimal' ),
 			)
 		);
-		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'title_typo', 'label' => __( 'Title Typography', 'elementor-addon' ), 'selector' => '{{WRAPPER}} .imagint-ap__title' ) );
-		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'artist_typo', 'label' => __( 'Subtitle Typography', 'elementor-addon' ), 'selector' => '{{WRAPPER}} .imagint-ap__artist' ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'title_typo', 'label' => __( 'Title Typography', 'elementor-addon' ), 'selector' => '{{WRAPPER}} .eaddon-ap__title' ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'artist_typo', 'label' => __( 'Subtitle Typography', 'elementor-addon' ), 'selector' => '{{WRAPPER}} .eaddon-ap__artist' ) );
 		$this->end_controls_section();
 	}
 
@@ -255,7 +255,7 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 			'fwd'   => '<path d="M3 6v12l8.5-6zM13 6v12l8.5-6z"/>',
 			'vol'   => '<path d="M4 9v6h4l5 5V4L8 9zM15.5 8.5a5 5 0 010 7z"/>',
 		);
-		return '<svg class="imagint-ap__icon imagint-ap__icon--' . esc_attr( $name ) . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+		return '<svg class="eaddon-ap__icon eaddon-ap__icon--' . esc_attr( $name ) . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
 	}
 
 	protected function render() {
@@ -284,7 +284,7 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 
 		if ( empty( $tracks ) ) {
 			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-				echo '<div class="imagint-ap-empty">' . esc_html__( 'Audio Player: choose an audio file or paste a link.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-ap-empty">' . esc_html__( 'Audio Player: choose an audio file or paste a link.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -294,53 +294,53 @@ class Elementor_Audio_Player_Widget extends Imagint_Base_Widget {
 		$skip  = max( 5, min( 60, (int) $s['skip_seconds'] ? (int) $s['skip_seconds'] : 15 ) );
 		$many  = count( $tracks ) > 1;
 		?>
-		<div class="imagint-ap" data-skip="<?php echo esc_attr( $skip ); ?>"
+		<div class="eaddon-ap" data-skip="<?php echo esc_attr( $skip ); ?>"
 			data-loop="<?php echo 'yes' === $s['loop'] ? '1' : ''; ?>"
 			data-wave="<?php echo isset( $s['progress_style'] ) && 'wave' === $s['progress_style'] ? '1' : ''; ?>"
 			data-autonext="<?php echo 'yes' === $s['autonext'] ? '1' : ''; ?>">
-			<audio class="imagint-ap__audio" controls preload="metadata" src="<?php echo esc_url( $first['src'] ); ?>"></audio>
-			<div class="imagint-ap__main">
+			<audio class="eaddon-ap__audio" controls preload="metadata" src="<?php echo esc_url( $first['src'] ); ?>"></audio>
+			<div class="eaddon-ap__main">
 				<?php if ( $cover ) : ?>
-					<img class="imagint-ap__cover" src="<?php echo esc_url( $first['cover'] ); ?>" alt="" <?php echo '' === $first['cover'] ? 'hidden' : ''; ?>>
+					<img class="eaddon-ap__cover" src="<?php echo esc_url( $first['cover'] ); ?>" alt="" <?php echo '' === $first['cover'] ? 'hidden' : ''; ?>>
 				<?php endif; ?>
-				<div class="imagint-ap__body">
-					<div class="imagint-ap__title"><?php echo esc_html( $first['title'] ); ?></div>
-					<div class="imagint-ap__artist" <?php echo '' === $first['artist'] ? 'hidden' : ''; ?>><?php echo esc_html( $first['artist'] ); ?></div>
-					<div class="imagint-ap__ui" hidden>
-						<div class="imagint-ap__timeline">
-							<span class="imagint-ap__time imagint-ap__current">0:00</span>
-							<input class="imagint-ap__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="<?php esc_attr_e( 'Seek', 'elementor-addon' ); ?>">
-							<span class="imagint-ap__time imagint-ap__duration">--:--</span>
+				<div class="eaddon-ap__body">
+					<div class="eaddon-ap__title"><?php echo esc_html( $first['title'] ); ?></div>
+					<div class="eaddon-ap__artist" <?php echo '' === $first['artist'] ? 'hidden' : ''; ?>><?php echo esc_html( $first['artist'] ); ?></div>
+					<div class="eaddon-ap__ui" hidden>
+						<div class="eaddon-ap__timeline">
+							<span class="eaddon-ap__time eaddon-ap__current">0:00</span>
+							<input class="eaddon-ap__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="<?php esc_attr_e( 'Seek', 'elementor-addon' ); ?>">
+							<span class="eaddon-ap__time eaddon-ap__duration">--:--</span>
 						</div>
-						<div class="imagint-ap__controls">
+						<div class="eaddon-ap__controls">
 							<?php if ( 'yes' === $s['show_skip'] ) : ?>
-								<button type="button" class="imagint-ap__btn imagint-ap__back" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: seconds */ __( 'Back %d seconds', 'elementor-addon' ), $skip ) ); ?>"><?php echo $this->icon( 'back' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+								<button type="button" class="eaddon-ap__btn eaddon-ap__back" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: seconds */ __( 'Back %d seconds', 'elementor-addon' ), $skip ) ); ?>"><?php echo $this->icon( 'back' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 							<?php endif; ?>
-							<button type="button" class="imagint-ap__btn imagint-ap__play" aria-label="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-play="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-pause="<?php esc_attr_e( 'Pause', 'elementor-addon' ); ?>"><?php echo $this->icon( 'play' ) . $this->icon( 'pause' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+							<button type="button" class="eaddon-ap__btn eaddon-ap__play" aria-label="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-play="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-pause="<?php esc_attr_e( 'Pause', 'elementor-addon' ); ?>"><?php echo $this->icon( 'play' ) . $this->icon( 'pause' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 							<?php if ( 'yes' === $s['show_skip'] ) : ?>
-								<button type="button" class="imagint-ap__btn imagint-ap__fwd" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: seconds */ __( 'Forward %d seconds', 'elementor-addon' ), $skip ) ); ?>"><?php echo $this->icon( 'fwd' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+								<button type="button" class="eaddon-ap__btn eaddon-ap__fwd" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: seconds */ __( 'Forward %d seconds', 'elementor-addon' ), $skip ) ); ?>"><?php echo $this->icon( 'fwd' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 							<?php endif; ?>
 							<?php if ( 'yes' === $s['show_speed'] ) : ?>
-								<button type="button" class="imagint-ap__btn imagint-ap__speed" aria-label="<?php esc_attr_e( 'Playback speed', 'elementor-addon' ); ?>">1×</button>
+								<button type="button" class="eaddon-ap__btn eaddon-ap__speed" aria-label="<?php esc_attr_e( 'Playback speed', 'elementor-addon' ); ?>">1×</button>
 							<?php endif; ?>
 							<?php if ( 'yes' === $s['show_volume'] ) : ?>
-								<span class="imagint-ap__volume">
-									<button type="button" class="imagint-ap__btn imagint-ap__mute" aria-pressed="false" aria-label="<?php esc_attr_e( 'Mute', 'elementor-addon' ); ?>"><?php echo $this->icon( 'vol' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
-									<input class="imagint-ap__level" type="range" min="0" max="1" value="1" step="0.05" aria-label="<?php esc_attr_e( 'Volume', 'elementor-addon' ); ?>">
+								<span class="eaddon-ap__volume">
+									<button type="button" class="eaddon-ap__btn eaddon-ap__mute" aria-pressed="false" aria-label="<?php esc_attr_e( 'Mute', 'elementor-addon' ); ?>"><?php echo $this->icon( 'vol' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+									<input class="eaddon-ap__level" type="range" min="0" max="1" value="1" step="0.05" aria-label="<?php esc_attr_e( 'Volume', 'elementor-addon' ); ?>">
 								</span>
 							<?php endif; ?>
 							<?php if ( 'yes' === $s['show_download'] ) : ?>
-								<a class="imagint-ap__download" href="<?php echo esc_url( $first['src'] ); ?>" download><?php esc_html_e( 'Download', 'elementor-addon' ); ?></a>
+								<a class="eaddon-ap__download" href="<?php echo esc_url( $first['src'] ); ?>" download><?php esc_html_e( 'Download', 'elementor-addon' ); ?></a>
 							<?php endif; ?>
 						</div>
 					</div>
 				</div>
 			</div>
 			<?php if ( $many ) : ?>
-				<ol class="imagint-ap__list">
+				<ol class="eaddon-ap__list">
 					<?php foreach ( $tracks as $i => $t ) : ?>
 						<li>
-							<button type="button" class="imagint-ap__track<?php echo 0 === $i ? ' is-active' : ''; ?>" <?php echo 0 === $i ? 'aria-current="true"' : ''; ?>
+							<button type="button" class="eaddon-ap__track<?php echo 0 === $i ? ' is-active' : ''; ?>" <?php echo 0 === $i ? 'aria-current="true"' : ''; ?>
 								data-src="<?php echo esc_url( $t['src'] ); ?>" data-title="<?php echo esc_attr( $t['title'] ); ?>"
 								data-artist="<?php echo esc_attr( $t['artist'] ); ?>" data-cover="<?php echo esc_url( $t['cover'] ); ?>">
 								<span><?php echo esc_html( $t['title'] ); ?></span>

@@ -13,10 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Page_URL_Tag extends Data_Tag {
+class Eaddon_Page_URL_Tag extends Data_Tag {
 
 	public function get_name() {
-		return 'imagint-page-url';
+		return 'eaddon-page-url';
 	}
 
 	public function get_title() {
@@ -24,7 +24,7 @@ class Imagint_Page_URL_Tag extends Data_Tag {
 	}
 
 	public function get_group() {
-		return Imagint_Extend_ACF_Dynamic::GROUP;
+		return Eaddon_Extend_ACF_Dynamic::GROUP;
 	}
 
 	public function get_categories() {

@@ -24,10 +24,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
+class Elementor_Table_Of_Contents_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_toc';
+		return 'eaddon_toc';
 	}
 
 	public function get_title() {
@@ -123,7 +123,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'       => __( 'Skip headings matching', 'elementor-addon' ),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => '.no-toc, .related-posts h2',
-				'description' => __( 'CSS selector. Headings inside it, or matching it, are left out. You can also add the class "imagint-toc-skip" to any heading.', 'elementor-addon' ),
+				'description' => __( 'CSS selector. Headings inside it, or matching it, are left out. You can also add the class "eaddon-toc-skip" to any heading.', 'elementor-addon' ),
 				'label_block' => true,
 				'ai'          => array( 'active' => false ),
 			)
@@ -261,7 +261,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 400 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 100 ),
 				'selectors'  => array(
-					'{{WRAPPER}}' => '--imagint-toc-top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}' => '--eaddon-toc-top: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -343,7 +343,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'box_background',
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .imagint-toc',
+				'selector' => '{{WRAPPER}} .eaddon-toc',
 			)
 		);
 
@@ -351,7 +351,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'box_border',
-				'selector' => '{{WRAPPER}} .imagint-toc',
+				'selector' => '{{WRAPPER}} .eaddon-toc',
 			)
 		);
 
@@ -362,7 +362,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -371,7 +371,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'box_shadow',
-				'selector' => '{{WRAPPER}} .imagint-toc',
+				'selector' => '{{WRAPPER}} .eaddon-toc',
 			)
 		);
 
@@ -382,7 +382,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -404,7 +404,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc__title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -413,7 +413,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .imagint-toc__title',
+				'selector' => '{{WRAPPER}} .eaddon-toc__title',
 			)
 		);
 
@@ -425,7 +425,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc__list' => 'padding-top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc__list' => 'padding-top: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -445,7 +445,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'link_typography',
-				'selector' => '{{WRAPPER}} .imagint-toc__link',
+				'selector' => '{{WRAPPER}} .eaddon-toc__link',
 			)
 		);
 
@@ -462,7 +462,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc .imagint-toc__link' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc .eaddon-toc__link' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -480,7 +480,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc .imagint-toc__link:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc .eaddon-toc__link:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -491,7 +491,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc .imagint-toc__link:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc .eaddon-toc__link:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -509,7 +509,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc .imagint-toc__item.is-active > .imagint-toc__link' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc .eaddon-toc__item.is-active > .eaddon-toc__link' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -520,7 +520,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc .imagint-toc__item.is-active > .imagint-toc__link' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc .eaddon-toc__item.is-active > .eaddon-toc__link' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -531,7 +531,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Indicator line color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-accent: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-accent: {{VALUE}};',
 				),
 			)
 		);
@@ -544,7 +544,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 10 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-ind-w: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-ind-w: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -560,7 +560,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-marker: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-marker: {{VALUE}};',
 				),
 			)
 		);
@@ -573,7 +573,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -586,7 +586,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-indent: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-indent: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -599,7 +599,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc .imagint-toc__link' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc .eaddon-toc__link' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -622,7 +622,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-toggle: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-toggle: {{VALUE}};',
 				),
 			)
 		);
@@ -635,7 +635,7 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 6, 'max' => 30 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-toc' => '--toc-chev: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-toc' => '--toc-chev: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -689,11 +689,11 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 		$limit    = ! isset( $s['limit_height'] ) || 'yes' === $s['limit_height'];
 
 		$editing = $this->is_editing();
-		$body_id = 'imagint-toc-body-' . $this->get_id();
+		$body_id = 'eaddon-toc-body-' . $this->get_id();
 
-		$classes = array( 'imagint-toc', 'imagint-toc--list-' . $list_style, 'is-pending' );
+		$classes = array( 'eaddon-toc', 'eaddon-toc--list-' . $list_style, 'is-pending' );
 		if ( $limit ) {
-			$classes[] = 'imagint-toc--limit';
+			$classes[] = 'eaddon-toc--limit';
 		}
 		if ( $editing ) {
 			$classes[] = 'is-editor';
@@ -724,19 +724,19 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 			esc_attr( $yn( $close ) )
 		);
 
-		echo '<div class="imagint-toc__head">';
-		echo '<span class="imagint-toc__title">' . esc_html( $title ) . '</span>';
+		echo '<div class="eaddon-toc__head">';
+		echo '<span class="eaddon-toc__title">' . esc_html( $title ) . '</span>';
 		printf(
-			'<button type="button" class="imagint-toc__toggle" aria-expanded="true" aria-controls="%1$s" hidden><span class="imagint-toc__chevron" aria-hidden="true"></span><span class="imagint-toc__sr">%2$s</span></button>',
+			'<button type="button" class="eaddon-toc__toggle" aria-expanded="true" aria-controls="%1$s" hidden><span class="eaddon-toc__chevron" aria-hidden="true"></span><span class="eaddon-toc__sr">%2$s</span></button>',
 			esc_attr( $body_id ),
 			esc_html__( 'Show or hide the table of contents', 'elementor-addon' )
 		);
 		echo '</div>';
 
-		echo '<div class="imagint-toc__body" id="' . esc_attr( $body_id ) . '"><div class="imagint-toc__inner">';
+		echo '<div class="eaddon-toc__body" id="' . esc_attr( $body_id ) . '"><div class="eaddon-toc__inner">';
 
 		$tag = $ordered ? 'ol' : 'ul';
-		echo '<' . $tag . ' class="imagint-toc__list">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed tag name.
+		echo '<' . $tag . ' class="eaddon-toc__list">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed tag name.
 
 		if ( $editing ) {
 			// Sample entries so the widget can be styled before the page has headings.
@@ -747,11 +747,11 @@ class Elementor_Table_Of_Contents_Widget extends Imagint_Base_Widget {
 				array( __( 'Next steps', 'elementor-addon' ), false, array() ),
 			);
 			foreach ( $demo as $row ) {
-				echo '<li class="imagint-toc__item' . ( $row[1] ? ' is-active' : '' ) . '"><a class="imagint-toc__link" href="#">' . esc_html( $row[0] ) . '</a>';
+				echo '<li class="eaddon-toc__item' . ( $row[1] ? ' is-active' : '' ) . '"><a class="eaddon-toc__link" href="#">' . esc_html( $row[0] ) . '</a>';
 				if ( $nested && ! empty( $row[2] ) ) {
-					echo '<' . $tag . ' class="imagint-toc__list">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '<' . $tag . ' class="eaddon-toc__list">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					foreach ( $row[2] as $sub ) {
-						echo '<li class="imagint-toc__item"><a class="imagint-toc__link" href="#">' . esc_html( $sub ) . '</a></li>';
+						echo '<li class="eaddon-toc__item"><a class="eaddon-toc__link" href="#">' . esc_html( $sub ) . '</a></li>';
 					}
 					echo '</' . $tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}

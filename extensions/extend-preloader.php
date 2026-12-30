@@ -4,15 +4,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Page Preloader
+ * Addon Page Preloader
  *
  * A loading cover (spinner, dots, progress bar, pulse or percentage counter, with an optional logo
  * and text) that stays on screen while the first page of a visit loads, then leaves with a fade, a
- * slide up or a curtain. Switched on and tuned in Imagint Addons > Settings > Page preloader.
+ * slide up or a curtain. Switched on and tuned in Elementor Addon > Settings > Page preloader.
  *
  * How it works
  *  - The markup is printed once, right after <body> opens (wp_body_open), and is hidden by CSS.
- *  - A tiny script in <head> adds the class imagint-pl on <html> before the first paint, which is
+ *  - A tiny script in <head> adds the class eaddon-pl on <html> before the first paint, which is
  *    what shows the cover. It does that only when the visitor should see it: not with reduced
  *    motion, not when the visitor arrived by a Page Transitions click, and (when the setting says
  *    "once per session") not when it was already shown in this browser session. The same head
@@ -27,12 +27,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Never runs in the admin, the Elementor editor or preview, the Customizer, embeds or feeds.
  *
  * Filters:
- *   imagint_preloader_enabled ( bool ) return false to switch it off on a given page.
+ *   eaddon_preloader_enabled ( bool ) return false to switch it off on a given page.
  */
-class Imagint_Extend_Preloader {
+class Eaddon_Extend_Preloader {
 
-	const STYLE_HANDLE  = 'imagint-preloader-style';
-	const SCRIPT_HANDLE = 'imagint-preloader';
+	const STYLE_HANDLE  = 'eaddon-preloader-style';
+	const SCRIPT_HANDLE = 'eaddon-preloader';
 
 	/** Longest the exit animation takes (milliseconds), matching the CSS. */
 	const EXIT_MS = 650;
@@ -93,7 +93,7 @@ class Imagint_Extend_Preloader {
 		if ( 'home' === $o['scope'] && ! ( is_front_page() || is_home() ) ) {
 			return false;
 		}
-		return (bool) apply_filters( 'imagint_preloader_enabled', true );
+		return (bool) apply_filters( 'eaddon_preloader_enabled', true );
 	}
 
 	public function enqueue_assets() {
@@ -108,7 +108,7 @@ class Imagint_Extend_Preloader {
 		wp_enqueue_script( self::SCRIPT_HANDLE, Assets_Loader::url( 'assets/preloader/preloader.js' ), array(), Assets_Loader::version( 'assets/preloader/preloader.js' ), true );
 		wp_add_inline_script(
 			self::SCRIPT_HANDLE,
-			'window.imagintPreloader=' . wp_json_encode(
+			'window.eaddonPreloader=' . wp_json_encode(
 				array(
 					'min'    => $o['min'],
 					'max'    => $o['max'],
@@ -136,10 +136,10 @@ class Imagint_Extend_Preloader {
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<script>(function(){var d=document.documentElement;'
 			. 'try{if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){return;}}catch(e){}'
-			. 'try{if(' . $once . '&&sessionStorage.getItem("imagint_pl")){return;}'
-			. 'if(sessionStorage.getItem("imagint_pt")){return;}}catch(e){if(' . $once . '){return;}}'
-			. 'd.classList.add("imagint-pl");'
-			. 'setTimeout(function(){d.classList.remove("imagint-pl");},' . $fail . ');'
+			. 'try{if(' . $once . '&&sessionStorage.getItem("eaddon_pl")){return;}'
+			. 'if(sessionStorage.getItem("eaddon_pt")){return;}}catch(e){if(' . $once . '){return;}}'
+			. 'd.classList.add("eaddon-pl");'
+			. 'setTimeout(function(){d.classList.remove("eaddon-pl");},' . $fail . ');'
 			. '})();</script>' . "\n";
 		// phpcs:enable
 	}
@@ -153,45 +153,45 @@ class Imagint_Extend_Preloader {
 		$o = self::options();
 
 		$vars = sprintf(
-			'--imagint-pl-bg:%1$s;--imagint-pl-fg:%2$s;--imagint-pl-size:%3$dpx;--imagint-pl-p:0',
+			'--eaddon-pl-bg:%1$s;--eaddon-pl-fg:%2$s;--eaddon-pl-size:%3$dpx;--eaddon-pl-p:0',
 			$o['bg'],
 			$o['fg'],
 			$o['size']
 		);
 
-		$html  = '<div id="imagint-preloader" class="imagint-pl-box imagint-pl--' . esc_attr( $o['style'] ) . ' imagint-pl-exit--' . esc_attr( $o['exit'] ) . '" style="' . esc_attr( $vars ) . '" role="status" aria-live="polite">';
-		$html .= '<div class="imagint-pl-inner">';
+		$html  = '<div id="eaddon-preloader" class="eaddon-pl-box eaddon-pl--' . esc_attr( $o['style'] ) . ' eaddon-pl-exit--' . esc_attr( $o['exit'] ) . '" style="' . esc_attr( $vars ) . '" role="status" aria-live="polite">';
+		$html .= '<div class="eaddon-pl-inner">';
 
 		if ( '' !== $o['logo'] ) {
-			$html .= '<img class="imagint-pl-logo" src="' . esc_url( $o['logo'] ) . '" alt="" decoding="async" />';
+			$html .= '<img class="eaddon-pl-logo" src="' . esc_url( $o['logo'] ) . '" alt="" decoding="async" />';
 		}
 
 		switch ( $o['style'] ) {
 			case 'dots':
-				$html .= '<span class="imagint-pl-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+				$html .= '<span class="eaddon-pl-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
 				break;
 			case 'bar':
-				$html .= '<span class="imagint-pl-bar" aria-hidden="true"><i></i></span>';
+				$html .= '<span class="eaddon-pl-bar" aria-hidden="true"><i></i></span>';
 				break;
 			case 'pulse':
-				$html .= '<span class="imagint-pl-pulse" aria-hidden="true"></span>';
+				$html .= '<span class="eaddon-pl-pulse" aria-hidden="true"></span>';
 				break;
 			case 'counter':
-				$html .= '<span class="imagint-pl-count" aria-hidden="true"><span data-imagint-pl-count>0</span>%</span>';
+				$html .= '<span class="eaddon-pl-count" aria-hidden="true"><span data-eaddon-pl-count>0</span>%</span>';
 				break;
 			default:
-				$html .= '<span class="imagint-pl-ring" aria-hidden="true"></span>';
+				$html .= '<span class="eaddon-pl-ring" aria-hidden="true"></span>';
 		}
 
 		if ( '' !== $o['text'] ) {
-			$html .= '<span class="imagint-pl-text">' . esc_html( $o['text'] ) . '</span>';
+			$html .= '<span class="eaddon-pl-text">' . esc_html( $o['text'] ) . '</span>';
 		}
 
-		$html .= '<span class="imagint-pl-sr">' . esc_html__( 'Loading', 'elementor-addon' ) . '</span>';
+		$html .= '<span class="eaddon-pl-sr">' . esc_html__( 'Loading', 'elementor-addon' ) . '</span>';
 		$html .= '</div>';
 
 		if ( 'curtain' === $o['exit'] ) {
-			$html .= '<span class="imagint-pl-panel imagint-pl-panel--a" aria-hidden="true"></span><span class="imagint-pl-panel imagint-pl-panel--b" aria-hidden="true"></span>';
+			$html .= '<span class="eaddon-pl-panel eaddon-pl-panel--a" aria-hidden="true"></span><span class="eaddon-pl-panel eaddon-pl-panel--b" aria-hidden="true"></span>';
 		}
 
 		$html .= '</div>' . "\n";
@@ -200,4 +200,4 @@ class Imagint_Extend_Preloader {
 	}
 }
 
-new Imagint_Extend_Preloader();
+new Eaddon_Extend_Preloader();

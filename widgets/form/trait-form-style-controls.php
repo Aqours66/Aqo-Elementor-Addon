@@ -15,7 +15,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 
-trait Imagint_Form_Style_Controls {
+trait Eaddon_Form_Style_Controls {
 
 	private function register_style_controls() {
 		/* =====================================================
@@ -36,7 +36,7 @@ trait Imagint_Form_Style_Controls {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'   => array( 'size' => 16, 'unit' => 'px' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-form-col-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-form-col-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -47,7 +47,7 @@ trait Imagint_Form_Style_Controls {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'   => array( 'size' => 18, 'unit' => 'px' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-form-row-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-form-row-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -69,7 +69,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'label_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__label, {{WRAPPER}} .imagint-form__legend',
+				'selector' => '{{WRAPPER}} .eaddon-form__label, {{WRAPPER}} .eaddon-form__legend',
 			)
 		);
 
@@ -78,7 +78,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__label, {{WRAPPER}} .imagint-form__legend' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__label, {{WRAPPER}} .eaddon-form__legend' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -87,7 +87,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Required Mark Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__req' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__req' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -98,7 +98,7 @@ trait Imagint_Form_Style_Controls {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__label, {{WRAPPER}} .imagint-form__legend' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__label, {{WRAPPER}} .eaddon-form__legend' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -120,7 +120,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'input_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__option, {{WRAPPER}} .imagint-form__cc-btn',
+				'selector' => '{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__option, {{WRAPPER}} .eaddon-form__cc-btn',
 			)
 		);
 
@@ -130,7 +130,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__option, {{WRAPPER}} .imagint-form__cc-btn' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__option, {{WRAPPER}} .eaddon-form__cc-btn' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -141,7 +141,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Placeholder Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__input::placeholder' => 'color: {{VALUE}}; opacity: 1;',
+					'{{WRAPPER}} .eaddon-form__input::placeholder' => 'color: {{VALUE}}; opacity: 1;',
 				),
 			)
 		);
@@ -151,7 +151,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__cc-btn' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__cc-btn' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -159,7 +159,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'input_border',
-				'selector' => '{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__cc-btn',
+				'selector' => '{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__cc-btn',
 			)
 		);
 
@@ -170,7 +170,7 @@ trait Imagint_Form_Style_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__cc-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__cc-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -182,7 +182,7 @@ trait Imagint_Form_Style_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__cc-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__cc-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -191,7 +191,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'input_shadow',
-				'selector' => '{{WRAPPER}} .imagint-form__input, {{WRAPPER}} .imagint-form__cc-btn',
+				'selector' => '{{WRAPPER}} .eaddon-form__input, {{WRAPPER}} .eaddon-form__cc-btn',
 			)
 		);
 
@@ -201,7 +201,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Hover Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__input:hover, {{WRAPPER}} .imagint-form__cc-btn:hover' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__input:hover, {{WRAPPER}} .eaddon-form__cc-btn:hover' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -217,7 +217,7 @@ trait Imagint_Form_Style_Controls {
 					'em' => array( 'min' => 4, 'max' => 30 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} textarea.imagint-form__input' => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} textarea.eaddon-form__input' => 'min-height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -229,7 +229,7 @@ trait Imagint_Form_Style_Controls {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__options' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__options' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -249,7 +249,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__input:focus, {{WRAPPER}} .imagint-form__cc-btn:focus' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__input:focus, {{WRAPPER}} .eaddon-form__cc-btn:focus' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -258,7 +258,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'focus_shadow',
-				'selector' => '{{WRAPPER}} .imagint-form__input:focus, {{WRAPPER}} .imagint-form__cc-btn:focus',
+				'selector' => '{{WRAPPER}} .eaddon-form__input:focus, {{WRAPPER}} .eaddon-form__cc-btn:focus',
 			)
 		);
 
@@ -269,7 +269,7 @@ trait Imagint_Form_Style_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__option input' => 'accent-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__option input' => 'accent-color: {{VALUE}};',
 				),
 			)
 		);
@@ -293,7 +293,7 @@ trait Imagint_Form_Style_Controls {
 				'label'       => __( 'Accent Color', 'elementor-addon' ),
 				'type'        => Controls_Manager::COLOR,
 				'description' => __( 'Filled stars, slider handle, chosen picture and highlighted country.', 'elementor-addon' ),
-				'selectors'   => array( '{{WRAPPER}} .imagint-form' => '--imagint-form-accent: {{VALUE}};' ),
+				'selectors'   => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-form-accent: {{VALUE}};' ),
 			)
 		);
 
@@ -302,7 +302,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Empty Star Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-rating-off: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-rating-off: {{VALUE}};' ),
 			)
 		);
 
@@ -312,7 +312,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Star Size', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 14, 'max' => 64 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form__star svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__star svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -322,7 +322,7 @@ trait Imagint_Form_Style_Controls {
 				'label'       => __( 'Signature Ink', 'elementor-addon' ),
 				'type'        => Controls_Manager::COLOR,
 				'description' => __( 'Also the ink of the picture that is sent. It is drawn on white.', 'elementor-addon' ),
-				'selectors'   => array( '{{WRAPPER}} .imagint-form' => '--imagint-sign-ink: {{VALUE}};' ),
+				'selectors'   => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-sign-ink: {{VALUE}};' ),
 			)
 		);
 
@@ -330,7 +330,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'sign_border',
-				'selector' => '{{WRAPPER}} .imagint-form__sign',
+				'selector' => '{{WRAPPER}} .eaddon-form__sign',
 			)
 		);
 
@@ -340,7 +340,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Picture Corner Radius', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form__image-card' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__image-card' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -361,7 +361,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'dz_border',
-				'selector' => '{{WRAPPER}} .imagint-form__dropzone',
+				'selector' => '{{WRAPPER}} .eaddon-form__dropzone',
 			)
 		);
 
@@ -371,7 +371,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Hover / Drag Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__dropzone:hover, {{WRAPPER}} .imagint-form__dropzone:focus-within, {{WRAPPER}} .imagint-form__dropzone.is-dragover' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__dropzone:hover, {{WRAPPER}} .eaddon-form__dropzone:focus-within, {{WRAPPER}} .eaddon-form__dropzone.is-dragover' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -381,7 +381,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__dropzone' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__dropzone' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -391,7 +391,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Hover / Drag Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__dropzone:hover, {{WRAPPER}} .imagint-form__dropzone.is-dragover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__dropzone:hover, {{WRAPPER}} .eaddon-form__dropzone.is-dragover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -403,7 +403,7 @@ trait Imagint_Form_Style_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__dropzone' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__dropzone' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -415,7 +415,7 @@ trait Imagint_Form_Style_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__dropzone' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__dropzone' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -428,7 +428,7 @@ trait Imagint_Form_Style_Controls {
 				'range'     => array( 'px' => array( 'min' => 16, 'max' => 120 ) ),
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__dropzone-icon' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__dropzone-icon' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -438,7 +438,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__dropzone-icon' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__dropzone-icon' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -447,7 +447,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'name'      => 'dz_title_typo',
 				'label'     => __( 'Title Typography', 'elementor-addon' ),
-				'selector'  => '{{WRAPPER}} .imagint-form__dropzone-title',
+				'selector'  => '{{WRAPPER}} .eaddon-form__dropzone-title',
 				'separator' => 'before',
 			)
 		);
@@ -457,7 +457,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Title Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__dropzone-title' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__dropzone-title' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -466,7 +466,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'name'     => 'dz_hint_typo',
 				'label'    => __( 'File Types Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-form__dropzone-hint',
+				'selector' => '{{WRAPPER}} .eaddon-form__dropzone-hint',
 			)
 		);
 
@@ -475,7 +475,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'File Types Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__dropzone-hint' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__dropzone-hint' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -484,7 +484,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Chosen Files Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__filelist' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__filelist' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -505,7 +505,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'help_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__help',
+				'selector' => '{{WRAPPER}} .eaddon-form__help',
 			)
 		);
 
@@ -514,7 +514,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__help' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__help' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -524,7 +524,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Space Above', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form__help' => 'margin-top: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__help' => 'margin-top: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -548,7 +548,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Space Below Progress', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -557,7 +557,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Active / Fill Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-accent: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-accent: {{VALUE}};' ),
 			)
 		);
 
@@ -566,7 +566,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Text On Active Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-on-accent: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-on-accent: {{VALUE}};' ),
 			)
 		);
 
@@ -575,7 +575,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Completed Step Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-done: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-done: {{VALUE}};' ),
 			)
 		);
 
@@ -584,7 +584,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Track / Inactive Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-track: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-track: {{VALUE}};' ),
 			)
 		);
 
@@ -593,7 +593,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Inactive Number Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-idle-text: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-idle-text: {{VALUE}};' ),
 			)
 		);
 
@@ -612,7 +612,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Bar Height', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 2, 'max' => 40 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-bar-h: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-bar-h: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -622,7 +622,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Bar Corner Radius', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -641,7 +641,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Circle Size', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 20, 'max' => 80 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-dot: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-dot: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -650,7 +650,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Active Label Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form' => '--imagint-ms-label-active: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form' => '--eaddon-ms-label-active: {{VALUE}};' ),
 			)
 		);
 
@@ -658,7 +658,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'ms_label_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__stepper-label',
+				'selector' => '{{WRAPPER}} .eaddon-form__stepper-label',
 			)
 		);
 
@@ -667,7 +667,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Inactive Label Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__stepper-label' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__stepper-label' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -684,7 +684,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'ms_count_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__progress-meta',
+				'selector' => '{{WRAPPER}} .eaddon-form__progress-meta',
 			)
 		);
 
@@ -693,7 +693,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__progress-meta' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__progress-meta' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -710,7 +710,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'ms_title_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__step-title',
+				'selector' => '{{WRAPPER}} .eaddon-form__step-title',
 			)
 		);
 
@@ -719,7 +719,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Title Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__step-title' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__step-title' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -727,7 +727,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'ms_desc_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__step-desc',
+				'selector' => '{{WRAPPER}} .eaddon-form__step-desc',
 			)
 		);
 
@@ -736,7 +736,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Description Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__step-desc' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__step-desc' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -765,7 +765,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -774,7 +774,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -783,7 +783,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev' => 'border-color: {{VALUE}};' ),
 			)
 		);
 
@@ -795,7 +795,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev:hover, {{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev:hover, {{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -804,7 +804,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev:hover, {{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev:focus-visible' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev:hover, {{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev:focus-visible' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -813,7 +813,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev:hover, {{WRAPPER}} .imagint-form .imagint-form__actions button.imagint-form__prev:focus-visible' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev:hover, {{WRAPPER}} .eaddon-form .eaddon-form__actions button.eaddon-form__prev:focus-visible' => 'border-color: {{VALUE}};' ),
 			)
 		);
 
@@ -838,7 +838,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__submit',
+				'selector' => '{{WRAPPER}} .eaddon-form__submit',
 			)
 		);
 
@@ -850,7 +850,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -858,14 +858,14 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'button_shadow',
-				'selector' => '{{WRAPPER}} .imagint-form__submit',
+				'selector' => '{{WRAPPER}} .eaddon-form__submit',
 			)
 		);
 		$this->end_controls_tab();
@@ -876,7 +876,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit:hover, {{WRAPPER}} .imagint-form__submit:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit:hover, {{WRAPPER}} .eaddon-form__submit:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -884,7 +884,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit:hover, {{WRAPPER}} .imagint-form__submit:focus-visible' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit:hover, {{WRAPPER}} .eaddon-form__submit:focus-visible' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -892,14 +892,14 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit:hover, {{WRAPPER}} .imagint-form__submit:focus-visible' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit:hover, {{WRAPPER}} .eaddon-form__submit:focus-visible' => 'border-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'button_shadow_hover',
-				'selector' => '{{WRAPPER}} .imagint-form__submit:hover, {{WRAPPER}} .imagint-form__submit:focus-visible',
+				'selector' => '{{WRAPPER}} .eaddon-form__submit:hover, {{WRAPPER}} .eaddon-form__submit:focus-visible',
 			)
 		);
 		$this->end_controls_tab();
@@ -913,7 +913,7 @@ trait Imagint_Form_Style_Controls {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 8, 'max' => 48 ) ),
 				'separator' => 'before',
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit-icon' => 'font-size: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit-icon' => 'font-size: {{SIZE}}{{UNIT}};' ),
 				'condition' => array( 'button_icon[value]!' => '' ),
 			)
 		);
@@ -924,7 +924,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Icon Gap', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form__submit' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__submit' => 'gap: {{SIZE}}{{UNIT}};' ),
 				'condition' => array( 'button_icon[value]!' => '' ),
 			)
 		);
@@ -933,7 +933,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'button_border',
-				'selector'  => '{{WRAPPER}} .imagint-form__submit',
+				'selector'  => '{{WRAPPER}} .eaddon-form__submit',
 				'separator' => 'before',
 			)
 		);
@@ -945,7 +945,7 @@ trait Imagint_Form_Style_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__submit' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__submit' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -957,7 +957,7 @@ trait Imagint_Form_Style_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -979,7 +979,7 @@ trait Imagint_Form_Style_Controls {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'message_typo',
-				'selector' => '{{WRAPPER}} .imagint-form__message, {{WRAPPER}} .imagint-form__error',
+				'selector' => '{{WRAPPER}} .eaddon-form__message, {{WRAPPER}} .eaddon-form__error',
 			)
 		);
 
@@ -988,7 +988,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Success Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__message.is-success' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__message.is-success' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -997,7 +997,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Success Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__message.is-success' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__message.is-success' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1007,7 +1007,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Error Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__message.is-error, {{WRAPPER}} .imagint-form__error' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__message.is-error, {{WRAPPER}} .eaddon-form__error' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1017,7 +1017,7 @@ trait Imagint_Form_Style_Controls {
 			array(
 				'label'     => __( 'Error Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-form__message.is-error' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__message.is-error' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1027,7 +1027,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Invalid Field Border', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__field.has-error .imagint-form__input' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__field.has-error .eaddon-form__input' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1040,7 +1040,7 @@ trait Imagint_Form_Style_Controls {
 				'size_units' => array( 'px', 'em' ),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-form__message' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-form__message' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -1051,7 +1051,7 @@ trait Imagint_Form_Style_Controls {
 				'label'     => __( 'Message Border Radius', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-form__message' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-form__message' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 

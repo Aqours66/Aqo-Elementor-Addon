@@ -12,7 +12,7 @@
         done = true;
         class NestedCarousel extends types.NestedElementBase {
             getType() {
-                return 'imagint-nested-carousel';
+                return 'eaddon-nested-carousel';
             }
         }
         elementor.elementsManager.registerElementType(new NestedCarousel());

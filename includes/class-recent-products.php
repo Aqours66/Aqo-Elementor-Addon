@@ -16,8 +16,8 @@
  * widget is active, so it is not enough on its own.
  *
  * Filters:
- *   imagint_track_recently_viewed ( bool ) return false to stop tracking.
- *   imagint_recent_products_max   ( int )  how many IDs the cookie keeps (default 20).
+ *   eaddon_track_recently_viewed ( bool ) return false to stop tracking.
+ *   eaddon_recent_products_max   ( int )  how many IDs the cookie keeps (default 20).
  *
  * @package Elementor_Addon
  */
@@ -26,15 +26,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Recent_Products {
+class Eaddon_Recent_Products {
 
-	const COOKIE = 'imagint_recent';
+	const COOKIE = 'eaddon_recent';
 
 	const WC_COOKIE = 'woocommerce_recently_viewed';
 
 	public static function init() {
-		// Switched off on the Imagint Addons > WooCommerce screen.
-		if ( ! Imagint_Woo_Settings::is_enabled( 'recent' ) ) {
+		// Switched off on the Elementor Addon > WooCommerce screen.
+		if ( ! Eaddon_Woo_Settings::is_enabled( 'recent' ) ) {
 			return;
 		}
 
@@ -67,7 +67,7 @@ class Imagint_Recent_Products {
 
 	/** Load the (tiny) script on product pages so every product view is remembered. */
 	public static function enqueue_tracker() {
-		if ( ! function_exists( 'is_product' ) || ! is_product() || ! apply_filters( 'imagint_track_recently_viewed', true ) ) {
+		if ( ! function_exists( 'is_product' ) || ! is_product() || ! apply_filters( 'eaddon_track_recently_viewed', true ) ) {
 			return;
 		}
 		// Registered by Assets_Loader when Elementor registers its frontend scripts (priority 5).
@@ -77,10 +77,10 @@ class Imagint_Recent_Products {
 		wp_enqueue_script( 'loop-recent-script' );
 		wp_add_inline_script(
 			'loop-recent-script',
-			'window.imagintRecent=' . wp_json_encode(
+			'window.eaddonRecent=' . wp_json_encode(
 				array(
 					'id'  => (int) get_queried_object_id(),
-					'max' => (int) apply_filters( 'imagint_recent_products_max', Imagint_Woo_Settings::number( 'rv_max', 20, 4, 40 ) ),
+					'max' => (int) apply_filters( 'eaddon_recent_products_max', Eaddon_Woo_Settings::number( 'rv_max', 20, 4, 40 ) ),
 				)
 			) . ';',
 			'before'

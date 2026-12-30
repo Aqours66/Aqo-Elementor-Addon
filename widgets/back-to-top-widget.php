@@ -23,13 +23,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
+class Elementor_Back_To_Top_Widget extends Eaddon_Base_Widget {
 
 	/** Selector of the button. "button.class" keeps it above theme styles such as button:hover. */
-	const BTN = '{{WRAPPER}} button.imagint-bttw';
+	const BTN = '{{WRAPPER}} button.eaddon-bttw';
 
 	public function get_name() {
-		return 'imagint_back_to_top';
+		return 'eaddon_back_to_top';
 	}
 
 	public function get_title() {
@@ -218,7 +218,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 					'right'  => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bttw-holder' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bttw-holder' => 'text-align: {{VALUE}};',
 				),
 				'condition' => array( 'placement' => 'inline' ),
 			)
@@ -233,7 +233,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 28, 'max' => 120 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 44 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -247,7 +247,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 8, 'max' => 60 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 20 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bttw__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bttw__icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -261,7 +261,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 200 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 24 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-x: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-x: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'placement' => 'fixed', 'side!' => 'center' ),
 			)
@@ -276,7 +276,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 200 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 24 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-y: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-y: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'placement' => 'fixed' ),
 			)
@@ -289,7 +289,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'type'        => Controls_Manager::NUMBER,
 				'default'     => 99980,
 				'selectors'   => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-z: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-z: {{VALUE}};',
 				),
 				'condition'   => array( 'placement' => 'fixed' ),
 			)
@@ -445,7 +445,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'text_typography',
-				'selector' => '{{WRAPPER}} .imagint-bttw__text',
+				'selector' => '{{WRAPPER}} .eaddon-bttw__text',
 			)
 		);
 
@@ -458,7 +458,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 18 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bttw.has-text' => 'padding-left: {{SIZE}}{{UNIT}}; padding-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bttw.has-text' => 'padding-left: {{SIZE}}{{UNIT}}; padding-right: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -471,7 +471,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bttw' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bttw' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -495,7 +495,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-ring: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-ring: {{VALUE}};',
 				),
 			)
 		);
@@ -507,7 +507,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(255,255,255,0.3)',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-track: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-track: {{VALUE}};',
 				),
 			)
 		);
@@ -520,7 +520,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 1, 'max' => 6, 'step' => 0.5 ) ),
 				'default'   => array( 'unit' => 'px', 'size' => 3 ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bttw' => '--bttw-ring-w: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-bttw' => '--bttw-ring-w: {{SIZE}};',
 				),
 			)
 		);
@@ -548,9 +548,9 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 			$scroll_to = 'top';
 		}
 
-		$classes = array( 'imagint-bttw', $fixed ? 'imagint-bttw--fixed' : 'imagint-bttw--inline' );
+		$classes = array( 'eaddon-bttw', $fixed ? 'eaddon-bttw--fixed' : 'eaddon-bttw--inline' );
 		if ( $fixed ) {
-			$classes[] = 'imagint-bttw--' . $side;
+			$classes[] = 'eaddon-bttw--' . $side;
 		}
 		if ( '' !== $text ) {
 			$classes[] = 'has-text';
@@ -577,7 +577,7 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 		);
 
 		if ( $fixed && $editing ) {
-			echo '<div class="imagint-bttw-note"><i class="eicon-arrow-up" aria-hidden="true"></i> ';
+			echo '<div class="eaddon-bttw-note"><i class="eicon-arrow-up" aria-hidden="true"></i> ';
 			echo esc_html(
 				'left' === $side
 					? __( 'Back to Top — fixed to the bottom left of the page', 'elementor-addon' )
@@ -588,25 +588,25 @@ class Elementor_Back_To_Top_Widget extends Imagint_Base_Widget {
 			echo '</div>';
 		}
 		?>
-		<div class="imagint-bttw-holder">
+		<div class="eaddon-bttw-holder">
 			<button <?php $this->print_render_attribute_string( 'btn' ); ?>>
 				<?php if ( $ring ) : ?>
-					<svg class="imagint-bttw__ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-						<circle class="imagint-bttw__ring-track" cx="22" cy="22" r="21" pathLength="100"></circle>
-						<circle class="imagint-bttw__ring-bar" cx="22" cy="22" r="21" pathLength="100"></circle>
+					<svg class="eaddon-bttw__ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+						<circle class="eaddon-bttw__ring-track" cx="22" cy="22" r="21" pathLength="100"></circle>
+						<circle class="eaddon-bttw__ring-bar" cx="22" cy="22" r="21" pathLength="100"></circle>
 					</svg>
 				<?php endif; ?>
-				<span class="imagint-bttw__icon">
+				<span class="eaddon-bttw__icon">
 					<?php
 					if ( ! empty( $s['icon']['value'] ) ) {
 						Icons_Manager::render_icon( $s['icon'], array( 'aria-hidden' => 'true' ) );
 					} else {
-						echo '<svg class="imagint-bttw__fallback" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+						echo '<svg class="eaddon-bttw__fallback" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 					}
 					?>
 				</span>
 				<?php if ( '' !== $text ) : ?>
-					<span class="imagint-bttw__text"><?php echo esc_html( $text ); ?></span>
+					<span class="eaddon-bttw__text"><?php echo esc_html( $text ); ?></span>
 				<?php endif; ?>
 			</button>
 		</div>

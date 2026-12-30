@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Tooltip
+ * Addon Tooltip
  *
  * Adds an Advanced > Tooltip section to widgets and containers. Any element can
  * show a styled tooltip on hover/focus (or on click/tap), with position,
@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Style controls are written as CSS custom properties on the element wrapper;
  * the script copies them to the tooltip when it opens (responsive values work).
  */
-class Imagint_Extend_Tooltip {
+class Eaddon_Extend_Tooltip {
 
-	const STYLE_HANDLE  = 'imagint-tooltip-style';
-	const SCRIPT_HANDLE = 'imagint-tooltip-script';
+	const STYLE_HANDLE  = 'eaddon-tooltip-style';
+	const SCRIPT_HANDLE = 'eaddon-tooltip-script';
 
 	public function __construct() {
 		// Widgets.
@@ -76,16 +76,16 @@ class Imagint_Extend_Tooltip {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_tt_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_tt_enable' ) ) ) {
 			return;
 		}
 
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_tt_enable' => 'yes' );
-		$wrap    = '{{WRAPPER}}.imagint-tooltip-yes';
+		$on      = array( 'eaddon_tt_enable' => 'yes' );
+		$wrap    = '{{WRAPPER}}.eaddon-tooltip-yes';
 
 		$element->start_controls_section(
-			'imagint_tt_section',
+			'eaddon_tt_section',
 			array(
 				'label' => __( 'Tooltip', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -93,7 +93,7 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_enable',
+			'eaddon_tt_enable',
 			array(
 				'label'        => __( 'Enable Tooltip', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -101,12 +101,12 @@ class Imagint_Extend_Tooltip {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-tooltip-',
+				'prefix_class' => 'eaddon-tooltip-',
 			)
 		);
 
 		$element->add_control(
-			'imagint_tt_content',
+			'eaddon_tt_content',
 			array(
 				'label'       => __( 'Tooltip Text', 'elementor-addon' ),
 				'type'        => $manager::TEXTAREA,
@@ -120,7 +120,7 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_position',
+			'eaddon_tt_position',
 			array(
 				'label'     => __( 'Position', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -137,7 +137,7 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_trigger',
+			'eaddon_tt_trigger',
 			array(
 				'label'     => __( 'Trigger', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -151,7 +151,7 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_animation',
+			'eaddon_tt_animation',
 			array(
 				'label'     => __( 'Animation', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -166,7 +166,7 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_delay',
+			'eaddon_tt_delay',
 			array(
 				'label'      => __( 'Show Delay (ms)', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -178,7 +178,7 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_arrow',
+			'eaddon_tt_arrow',
 			array(
 				'label'        => __( 'Show Arrow', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -194,7 +194,7 @@ class Imagint_Extend_Tooltip {
 		 * Style
 		 * ------------------------------------------------------------- */
 		$element->add_control(
-			'imagint_tt_style_heading',
+			'eaddon_tt_style_heading',
 			array(
 				'label'     => __( 'Tooltip Style', 'elementor-addon' ),
 				'type'      => $manager::HEADING,
@@ -204,29 +204,29 @@ class Imagint_Extend_Tooltip {
 		);
 
 		$element->add_control(
-			'imagint_tt_color',
+			'eaddon_tt_color',
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => '#ffffff',
 				'condition' => $on,
-				'selectors' => array( $wrap => '--imagint-tt-color: {{VALUE}};' ),
+				'selectors' => array( $wrap => '--eaddon-tt-color: {{VALUE}};' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_tt_bg',
+			'eaddon_tt_bg',
 			array(
 				'label'     => __( 'Background Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => '#1f2937',
 				'condition' => $on,
-				'selectors' => array( $wrap => '--imagint-tt-bg: {{VALUE}};' ),
+				'selectors' => array( $wrap => '--eaddon-tt-bg: {{VALUE}};' ),
 			)
 		);
 
 		$element->add_responsive_control(
-			'imagint_tt_size',
+			'eaddon_tt_size',
 			array(
 				'label'      => __( 'Font Size', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -234,12 +234,12 @@ class Imagint_Extend_Tooltip {
 				'range'      => array( 'px' => array( 'min' => 10, 'max' => 32 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 14 ),
 				'condition'  => $on,
-				'selectors'  => array( $wrap => '--imagint-tt-size: {{SIZE}}px;' ),
+				'selectors'  => array( $wrap => '--eaddon-tt-size: {{SIZE}}px;' ),
 			)
 		);
 
 		$element->add_responsive_control(
-			'imagint_tt_width',
+			'eaddon_tt_width',
 			array(
 				'label'      => __( 'Max Width', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -247,12 +247,12 @@ class Imagint_Extend_Tooltip {
 				'range'      => array( 'px' => array( 'min' => 80, 'max' => 600 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 260 ),
 				'condition'  => $on,
-				'selectors'  => array( $wrap => '--imagint-tt-width: {{SIZE}}px;' ),
+				'selectors'  => array( $wrap => '--eaddon-tt-width: {{SIZE}}px;' ),
 			)
 		);
 
 		$element->add_responsive_control(
-			'imagint_tt_padding',
+			'eaddon_tt_padding',
 			array(
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => $manager::DIMENSIONS,
@@ -267,13 +267,13 @@ class Imagint_Extend_Tooltip {
 				),
 				'condition'  => $on,
 				'selectors'  => array(
-					$wrap => '--imagint-tt-pad: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$wrap => '--eaddon-tt-pad: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
 
 		$element->add_control(
-			'imagint_tt_radius',
+			'eaddon_tt_radius',
 			array(
 				'label'      => __( 'Border Radius', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -281,12 +281,12 @@ class Imagint_Extend_Tooltip {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 8 ),
 				'condition'  => $on,
-				'selectors'  => array( $wrap => '--imagint-tt-radius: {{SIZE}}px;' ),
+				'selectors'  => array( $wrap => '--eaddon-tt-radius: {{SIZE}}px;' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_tt_gap',
+			'eaddon_tt_gap',
 			array(
 				'label'      => __( 'Distance from Element', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -294,7 +294,7 @@ class Imagint_Extend_Tooltip {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 10 ),
 				'condition'  => $on,
-				'selectors'  => array( $wrap => '--imagint-tt-gap: {{SIZE}}px;' ),
+				'selectors'  => array( $wrap => '--eaddon-tt-gap: {{SIZE}}px;' ),
 			)
 		);
 
@@ -306,12 +306,12 @@ class Imagint_Extend_Tooltip {
 	 * ---------------------------------------------------------------- */
 
 	public function before_render( $element ) {
-		if ( 'yes' !== $element->get_settings( 'imagint_tt_enable' ) ) {
+		if ( 'yes' !== $element->get_settings( 'eaddon_tt_enable' ) ) {
 			return;
 		}
 
 		$settings = $element->get_settings_for_display();
-		$content  = isset( $settings['imagint_tt_content'] ) ? trim( (string) $settings['imagint_tt_content'] ) : '';
+		$content  = isset( $settings['eaddon_tt_content'] ) ? trim( (string) $settings['eaddon_tt_content'] ) : '';
 
 		if ( '' === $content ) {
 			return;
@@ -331,37 +331,37 @@ class Imagint_Extend_Tooltip {
 		);
 		$content = nl2br( wp_kses( $content, $allowed ), false );
 
-		$position = isset( $settings['imagint_tt_position'] ) ? $settings['imagint_tt_position'] : 'top';
+		$position = isset( $settings['eaddon_tt_position'] ) ? $settings['eaddon_tt_position'] : 'top';
 		if ( ! in_array( $position, array( 'top', 'bottom', 'left', 'right' ), true ) ) {
 			$position = 'top';
 		}
 
-		$trigger = ( isset( $settings['imagint_tt_trigger'] ) && 'click' === $settings['imagint_tt_trigger'] ) ? 'click' : 'hover';
+		$trigger = ( isset( $settings['eaddon_tt_trigger'] ) && 'click' === $settings['eaddon_tt_trigger'] ) ? 'click' : 'hover';
 
-		$animation = isset( $settings['imagint_tt_animation'] ) ? $settings['imagint_tt_animation'] : 'fade';
+		$animation = isset( $settings['eaddon_tt_animation'] ) ? $settings['eaddon_tt_animation'] : 'fade';
 		if ( ! in_array( $animation, array( 'fade', 'scale', 'slide' ), true ) ) {
 			$animation = 'fade';
 		}
 
 		$delay = 0;
-		if ( isset( $settings['imagint_tt_delay']['size'] ) ) {
-			$delay = max( 0, min( 2000, (int) $settings['imagint_tt_delay']['size'] ) );
+		if ( isset( $settings['eaddon_tt_delay']['size'] ) ) {
+			$delay = max( 0, min( 2000, (int) $settings['eaddon_tt_delay']['size'] ) );
 		}
 
-		$arrow = ( isset( $settings['imagint_tt_arrow'] ) && 'yes' === $settings['imagint_tt_arrow'] ) ? 'yes' : 'no';
+		$arrow = ( isset( $settings['eaddon_tt_arrow'] ) && 'yes' === $settings['eaddon_tt_arrow'] ) ? 'yes' : 'no';
 
 		$element->add_render_attribute(
 			'_wrapper',
 			array(
-				'data-imagint-tt'           => $content,
-				'data-imagint-tt-position'  => $position,
-				'data-imagint-tt-trigger'   => $trigger,
-				'data-imagint-tt-animation' => $animation,
-				'data-imagint-tt-delay'     => (string) $delay,
-				'data-imagint-tt-arrow'     => $arrow,
+				'data-eaddon-tt'           => $content,
+				'data-eaddon-tt-position'  => $position,
+				'data-eaddon-tt-trigger'   => $trigger,
+				'data-eaddon-tt-animation' => $animation,
+				'data-eaddon-tt-delay'     => (string) $delay,
+				'data-eaddon-tt-arrow'     => $arrow,
 			)
 		);
 	}
 }
 
-new Imagint_Extend_Tooltip();
+new Eaddon_Extend_Tooltip();

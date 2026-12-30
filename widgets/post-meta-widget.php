@@ -18,12 +18,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Meta_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_post_meta';
+		return 'eaddon_post_meta';
 	}
 
 	public function get_title() {
@@ -243,8 +243,8 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta' => 'justify-content: {{VALUE}};',
-					'{{WRAPPER}} .imagint-post-meta.is-stacked' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-meta' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-meta.is-stacked' => 'align-items: {{VALUE}};',
 				),
 			)
 		);
@@ -253,7 +253,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'meta_typography',
-				'selector' => '{{WRAPPER}} .imagint-post-meta',
+				'selector' => '{{WRAPPER}} .eaddon-post-meta',
 			)
 		);
 
@@ -263,7 +263,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta__item' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-meta__item' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -274,7 +274,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta__item a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-meta__item a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -285,7 +285,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Hover Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta__item a:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-meta__item a:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -296,7 +296,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Icon Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta__icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-meta__icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			)
 		);
@@ -308,8 +308,8 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 8, 'max' => 48 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta__icon' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-post-meta__icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-meta__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-meta__icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -321,7 +321,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-meta' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-meta' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -334,7 +334,7 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 				'placeholder' => '•',
 				'description' => __( 'Shown between items when they are in a row.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}} .imagint-post-meta.is-inline .imagint-post-meta__item:not(:last-child)::after' => 'content: "{{VALUE}}"; margin-inline-start: 0.75em; opacity: .6;',
+					'{{WRAPPER}} .eaddon-post-meta.is-inline .eaddon-post-meta__item:not(:last-child)::after' => 'content: "{{VALUE}}"; margin-inline-start: 0.75em; opacity: .6;',
 				),
 			)
 		);
@@ -472,12 +472,12 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 			if ( ! empty( $item['icon']['value'] ) ) {
 				ob_start();
 				Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) );
-				$icon = '<span class="imagint-post-meta__icon">' . ob_get_clean() . '</span>';
+				$icon = '<span class="eaddon-post-meta__icon">' . ob_get_clean() . '</span>';
 			}
 
-			$prefix = ! empty( $item['prefix'] ) ? '<span class="imagint-post-meta__prefix">' . esc_html( $item['prefix'] ) . '</span> ' : '';
+			$prefix = ! empty( $item['prefix'] ) ? '<span class="eaddon-post-meta__prefix">' . esc_html( $item['prefix'] ) . '</span> ' : '';
 
-			$out .= '<li class="imagint-post-meta__item imagint-post-meta__item--' . esc_attr( $item['type'] ) . '">' . $icon . '<span class="imagint-post-meta__text">' . $prefix . $body . '</span></li>';
+			$out .= '<li class="eaddon-post-meta__item eaddon-post-meta__item--' . esc_attr( $item['type'] ) . '">' . $icon . '<span class="eaddon-post-meta__text">' . $prefix . $body . '</span></li>';
 		}
 
 		if ( '' === $out ) {
@@ -487,6 +487,6 @@ class Elementor_Post_Meta_Widget extends Imagint_Base_Widget {
 
 		$mode = 'stacked' === $settings['layout'] ? 'is-stacked' : 'is-inline';
 
-		echo '<ul class="imagint-post-meta ' . esc_attr( $mode ) . '">' . $out . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
+		echo '<ul class="eaddon-post-meta ' . esc_attr( $mode ) . '">' . $out . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
 	}
 }

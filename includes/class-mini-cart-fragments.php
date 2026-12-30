@@ -25,7 +25,7 @@ class Mini_Cart_Fragments {
 	 */
 	public static function count_html() {
 		$count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
-		return '<span class="imagint-mc__count' . ( 0 === $count ? ' is-empty' : '' ) . '" data-count="' . esc_attr( $count ) . '">' . esc_html( $count ) . '</span>';
+		return '<span class="eaddon-mc__count' . ( 0 === $count ? ' is-empty' : '' ) . '" data-count="' . esc_attr( $count ) . '">' . esc_html( $count ) . '</span>';
 	}
 
 	/**
@@ -33,7 +33,7 @@ class Mini_Cart_Fragments {
 	 */
 	public static function total_html() {
 		$total = ( function_exists( 'WC' ) && WC()->cart ) ? WC()->cart->get_cart_subtotal() : '';
-		return '<span class="imagint-mc__total">' . wp_kses_post( $total ) . '</span>';
+		return '<span class="eaddon-mc__total">' . wp_kses_post( $total ) . '</span>';
 	}
 
 	/**
@@ -116,7 +116,7 @@ class Mini_Cart_Fragments {
 	 */
 	public static function fs_data_html() {
 		$v = self::fs_values();
-		return '<span class="imagint-mc__fs-data" hidden'
+		return '<span class="eaddon-mc__fs-data" hidden'
 			. ' data-subtotal="' . esc_attr( $v['subtotal'] ) . '"'
 			. ' data-net="' . esc_attr( $v['net'] ) . '"'
 			. ' data-auto="' . esc_attr( $v['auto'] ) . '"'
@@ -130,9 +130,9 @@ class Mini_Cart_Fragments {
 	 * @return array
 	 */
 	public static function fragments( $fragments ) {
-		$fragments['span.imagint-mc__count']   = self::count_html();
-		$fragments['span.imagint-mc__total']   = self::total_html();
-		$fragments['span.imagint-mc__fs-data'] = self::fs_data_html();
+		$fragments['span.eaddon-mc__count']   = self::count_html();
+		$fragments['span.eaddon-mc__total']   = self::total_html();
+		$fragments['span.eaddon-mc__fs-data'] = self::fs_data_html();
 		return $fragments;
 	}
 }

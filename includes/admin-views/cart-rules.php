@@ -9,8 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$cr_data    = Imagint_Cart_Rules::get();
-$cr_templates = Imagint_Cart_Rules::templates();
+$cr_data    = Eaddon_Cart_Rules::get();
+$cr_templates = Eaddon_Cart_Rules::templates();
 $cr_tpl_js    = array();
 foreach ( $cr_templates as $cr_tpl_key => $cr_tpl ) {
 	$cr_tpl_js[ $cr_tpl_key ] = array(
@@ -18,7 +18,7 @@ foreach ( $cr_templates as $cr_tpl_key => $cr_tpl ) {
 		'focus' => $cr_tpl['focus'],
 	);
 }
-$cr_actions = Imagint_Cart_Rules::actions();
+$cr_actions = Eaddon_Cart_Rules::actions();
 $cr_state   = isset( $_GET['cart_rules'] ) ? sanitize_key( wp_unslash( $_GET['cart_rules'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a notice.
 $cr_symbol  = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '';
 
@@ -126,7 +126,7 @@ if ( function_exists( 'WC' ) && WC()->shipping() ) {
 }
 
 // Shipping methods: types (all Flat rate) and one method of a zone (Malaysia - Self Pickup).
-$cr_methods = Imagint_Cart_Rules::shipping_method_choices();
+$cr_methods = Eaddon_Cart_Rules::shipping_method_choices();
 
 /**
  * The <option> list of the shipping method boxes.
@@ -252,7 +252,7 @@ foreach ( $cr_actions as $cr_key => $cr_meta ) {
  */
 $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $cr_action_help, $cr_amount_for, $cr_symbol, $cr_roles, $cr_cats, $cr_countries, $cr_tags, $cr_brands, $cr_attr_groups, $cr_classes, $cr_method_options, $cr_cond_open, $cr_cond_close ) {
 	$blank = null === $rule;
-	$rule  = $blank ? Imagint_Cart_Rules::blank_rule() : $rule;
+	$rule  = $blank ? Eaddon_Cart_Rules::blank_rule() : $rule;
 	$name  = 'rules[' . $i . ']';
 	$unit  = isset( $cr_actions[ $rule['action'] ] ) ? $cr_actions[ $rule['action'] ][2] : 'percent';
 	$kind  = isset( $cr_actions[ $rule['action'] ] ) ? $cr_actions[ $rule['action'] ][1] : 'discount';
@@ -275,8 +275,8 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 	$act_sched = ! empty( $rule['days'] ) || '' !== $rule['time_from'] || '' !== $rule['time_to'];
 	$act_limit = '' !== $rule['limit_total'] || '' !== $rule['limit_customer'];
 	// How often the rule has been used so far (only worth asking when there is a total limit).
-	$cr_used   = ! $blank && $act_limit && '' !== $rule['limit_total'] && '' !== $rule['uid'] ? Imagint_Cart_Rules::usage_count( $rule['uid'] ) : null;
-	$cr_stat   = ! $blank && '' !== $rule['uid'] ? Imagint_Cart_Rules::stats_line( $rule['uid'] ) : null;
+	$cr_used   = ! $blank && $act_limit && '' !== $rule['limit_total'] && '' !== $rule['uid'] ? Eaddon_Cart_Rules::usage_count( $rule['uid'] ) : null;
+	$cr_stat   = ! $blank && '' !== $rule['uid'] ? Eaddon_Cart_Rules::stats_line( $rule['uid'] ) : null;
 	$act_who   = 'all' !== $rule['who'];
 	$act_place = ! empty( $rule['countries'] ) || '' !== $rule['states'] || '' !== $rule['postcodes'];
 	?>
@@ -569,7 +569,7 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 							<div class="eaa-cr-field">
 								<label><?php esc_html_e( 'Payment methods', 'elementor-addon' ); ?></label>
 								<select multiple size="6" name="<?php echo esc_attr( $name ); ?>[hide_pay_methods][]">
-									<?php foreach ( Imagint_Cart_Rules::payment_gateway_choices() as $gateway_id => $gateway_title ) : ?>
+									<?php foreach ( Eaddon_Cart_Rules::payment_gateway_choices() as $gateway_id => $gateway_title ) : ?>
 										<option value="<?php echo esc_attr( $gateway_id ); ?>" <?php selected( in_array( (string) $gateway_id, array_map( 'strval', (array) $rule['hide_pay_methods'] ), true ) ); ?>><?php echo esc_html( $gateway_title ); ?></option>
 									<?php endforeach; ?>
 								</select>
@@ -627,7 +627,7 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 					<?php $cr_cond_open( 'payment', __( 'Payment method', 'elementor-addon' ), __( 'Cart', 'elementor-addon' ), $act_pay ); ?>
 						<div class="eaa-cr-field">
 							<select multiple size="4" name="<?php echo esc_attr( $name ); ?>[payment_methods][]">
-								<?php foreach ( Imagint_Cart_Rules::payment_gateway_choices() as $gateway_id => $gateway_title ) : ?>
+								<?php foreach ( Eaddon_Cart_Rules::payment_gateway_choices() as $gateway_id => $gateway_title ) : ?>
 									<option value="<?php echo esc_attr( $gateway_id ); ?>" <?php selected( in_array( (string) $gateway_id, array_map( 'strval', (array) $rule['payment_methods'] ), true ) ); ?>><?php echo esc_html( $gateway_title ); ?></option>
 								<?php endforeach; ?>
 							</select>
@@ -661,7 +661,7 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 								<input type="text" name="<?php echo esc_attr( $name ); ?>[meta_value]" value="<?php echo esc_attr( $rule['meta_value'] ); ?>" placeholder="gold, silver" />
 							</div>
 						</div>
-						<span class="description"><?php esc_html_e( 'Use it for wholesale or membership levels stored in the customer\'s user meta. Separate several values with commas; capitals do not matter. Guests have no value. A plugin can supply the value with the imagint_cart_rules_user_meta filter.', 'elementor-addon' ); ?></span>
+						<span class="description"><?php esc_html_e( 'Use it for wholesale or membership levels stored in the customer\'s user meta. Separate several values with commas; capitals do not matter. Guests have no value. A plugin can supply the value with the eaddon_cart_rules_user_meta filter.', 'elementor-addon' ); ?></span>
 					<?php $cr_cond_close(); ?>
 
 					<?php $cr_cond_open( 'history', __( 'Customer history (previous orders, total spent)', 'elementor-addon' ), __( 'Customer and dates', 'elementor-addon' ), $act_hist ); ?>
@@ -707,7 +707,7 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 							<label><?php esc_html_e( 'Days of the week', 'elementor-addon' ); ?></label>
 							<div class="eaa-cr-days">
 								<?php foreach ( array( 1, 2, 3, 4, 5, 6, 7 ) as $cr_day ) : ?>
-									<label class="eaa-cr-check"><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[days][]" value="<?php echo (int) $cr_day; ?>" <?php checked( in_array( $cr_day, array_map( 'intval', (array) $rule['days'] ), true ) ); ?> /> <?php echo esc_html( Imagint_Cart_Rules::day_name( $cr_day ) ); ?></label>
+									<label class="eaa-cr-check"><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[days][]" value="<?php echo (int) $cr_day; ?>" <?php checked( in_array( $cr_day, array_map( 'intval', (array) $rule['days'] ), true ) ); ?> /> <?php echo esc_html( Eaddon_Cart_Rules::day_name( $cr_day ) ); ?></label>
 								<?php endforeach; ?>
 							</div>
 							<span class="description"><?php esc_html_e( 'Tick Sat and Sun for weekends only. Tick none for every day.', 'elementor-addon' ); ?></span>
@@ -858,8 +858,8 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 <?php endif; ?>
 
 <form method="post" id="eaa-cart-rules" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="eaa-settings eaa-cr">
-	<input type="hidden" name="action" value="imagint_cart_rules_save" />
-	<?php wp_nonce_field( Imagint_Cart_Rules::NONCE ); ?>
+	<input type="hidden" name="action" value="eaddon_cart_rules_save" />
+	<?php wp_nonce_field( Eaddon_Cart_Rules::NONCE ); ?>
 
 	<section class="eaa-list-group eaa-corners">
 		<header class="eaa-list-head">
@@ -885,13 +885,13 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 		</div>
 
 		<?php
-		$cr_all_stats = $cr_data['rules'] ? Imagint_Cart_Rules::rule_stats() : null;
+		$cr_all_stats = $cr_data['rules'] ? Eaddon_Cart_Rules::rule_stats() : null;
 		if ( $cr_all_stats && $cr_all_stats['rules'] ) :
 			?>
 			<p class="description eaa-cr-statnote">
 				<?php esc_html_e( 'The line under each rule name counts orders that are Processing, On hold or Completed. Revenue is the order total minus refunds. The discount is counted from orders placed since this was added, older orders only count as uses and revenue. Numbers refresh when an order changes status.', 'elementor-addon' ); ?>
 				<?php if ( ! empty( $cr_all_stats['capped'] ) ) : ?>
-					<strong><?php echo esc_html( sprintf( /* translators: %d: number of newest orders counted */ __( 'Only the newest %d orders are counted.', 'elementor-addon' ), (int) Imagint_Cart_Rules::STATS_MAX_ORDERS ) ); ?></strong>
+					<strong><?php echo esc_html( sprintf( /* translators: %d: number of newest orders counted */ __( 'Only the newest %d orders are counted.', 'elementor-addon' ), (int) Eaddon_Cart_Rules::STATS_MAX_ORDERS ) ); ?></strong>
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>
@@ -931,7 +931,7 @@ $cr_render_row = function ( $rule, $i ) use ( $cr_actions, $cr_action_groups, $c
 
 <?php
 // Which saved rules overlap, and who wins.
-$cr_report = Imagint_Cart_Rules::overlap_report();
+$cr_report = Eaddon_Cart_Rules::overlap_report();
 $cr_shown  = array_slice( $cr_report['pairs'], 0, 60 );
 $cr_tones  = array(
 	'win'     => __( 'One wins', 'elementor-addon' ),
@@ -1065,7 +1065,7 @@ $cr_base_country = function_exists( 'WC' ) && WC()->countries ? WC()->countries-
 				<label for="eaa-cr-test-payment"><?php esc_html_e( 'Payment method picked', 'elementor-addon' ); ?></label>
 				<select id="eaa-cr-test-payment">
 					<option value=""><?php esc_html_e( 'None yet', 'elementor-addon' ); ?></option>
-					<?php foreach ( Imagint_Cart_Rules::payment_gateway_choices() as $gateway_id => $gateway_title ) : ?>
+					<?php foreach ( Eaddon_Cart_Rules::payment_gateway_choices() as $gateway_id => $gateway_title ) : ?>
 						<option value="<?php echo esc_attr( $gateway_id ); ?>"><?php echo esc_html( $gateway_title ); ?></option>
 					<?php endforeach; ?>
 				</select>
@@ -1484,7 +1484,7 @@ $cr_base_country = function_exists( 'WC' ) && WC()->countries ? WC()->countries-
 	var out = document.getElementById( 'eaa-cr-test-out' );
 	var run = document.getElementById( 'eaa-cr-test-run' );
 	var ajaxUrl = <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;
-	var nonce = <?php echo wp_json_encode( wp_create_nonce( Imagint_Cart_Rules::TEST_NONCE ) ); ?>;
+	var nonce = <?php echo wp_json_encode( wp_create_nonce( Eaddon_Cart_Rules::TEST_NONCE ) ); ?>;
 	var L = {
 		running: <?php echo wp_json_encode( __( 'Checking…', 'elementor-addon' ) ); ?>,
 		failed: <?php echo wp_json_encode( __( 'The test could not be run. Reload the page and try again.', 'elementor-addon' ) ); ?>,
@@ -1589,7 +1589,7 @@ $cr_base_country = function_exists( 'WC' ) && WC()->countries ? WC()->countries-
 
 	run.addEventListener( 'click', function () {
 		var fd = new FormData();
-		fd.append( 'action', 'imagint_cart_rules_test' );
+		fd.append( 'action', 'eaddon_cart_rules_test' );
 		fd.append( 'nonce', nonce );
 		var n = 0;
 		Array.prototype.forEach.call( lines.querySelectorAll( '.eaa-cr-test-line' ), function ( line ) {

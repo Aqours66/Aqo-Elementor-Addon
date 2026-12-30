@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Rule data: defaults, reading the saved rules, cleaning a submitted rule, quantity and cart total levels.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Settings {
+trait Eaddon_Cart_Rules_Settings {
 
 	/** What a rule can do: key => array( label, kind, unit ). kind: discount, fee or shipping. unit: percent, money or none. */
 	public static function actions() {

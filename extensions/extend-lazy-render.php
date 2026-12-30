@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Lazy Render
+ * Addon Lazy Render
  *
  * Adds an Advanced > Lazy Render section to containers and widgets. When on,
  * the browser skips drawing the element (layout, painting) until the visitor
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    control's description): content is clipped to the element's box, and
  *    fixed/sticky descendants and scroll-pinned effects don't work inside.
  */
-class Imagint_Extend_Lazy_Render {
+class Eaddon_Extend_Lazy_Render {
 
 	public function __construct() {
 		// Widgets.
@@ -49,7 +49,7 @@ class Imagint_Extend_Lazy_Render {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_lazy_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_lazy_enable' ) ) ) {
 			return;
 		}
 
@@ -59,7 +59,7 @@ class Imagint_Extend_Lazy_Render {
 		$wrap = 'body:not(.elementor-editor-active) {{WRAPPER}}';
 
 		$element->start_controls_section(
-			'imagint_lazy_section',
+			'eaddon_lazy_section',
 			array(
 				'label' => __( 'Lazy Render', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -67,7 +67,7 @@ class Imagint_Extend_Lazy_Render {
 		);
 
 		$element->add_control(
-			'imagint_lazy_enable',
+			'eaddon_lazy_enable',
 			array(
 				'label'              => __( 'Lazy Render', 'elementor-addon' ),
 				'type'               => $manager::SWITCHER,
@@ -84,7 +84,7 @@ class Imagint_Extend_Lazy_Render {
 		);
 
 		$element->add_responsive_control(
-			'imagint_lazy_height',
+			'eaddon_lazy_height',
 			array(
 				'label'       => __( 'Estimated Height', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -95,7 +95,7 @@ class Imagint_Extend_Lazy_Render {
 				),
 				'default'     => array( 'unit' => 'px', 'size' => 600 ),
 				'description' => __( 'Placeholder height used until the section is drawn. A close guess keeps the scrollbar steady. After the first draw the browser remembers the real height.', 'elementor-addon' ),
-				'condition'   => array( 'imagint_lazy_enable' => 'yes' ),
+				'condition'   => array( 'eaddon_lazy_enable' => 'yes' ),
 				'selectors'   => array(
 					$wrap => 'contain-intrinsic-height: auto {{SIZE}}{{UNIT}};',
 				),
@@ -106,4 +106,4 @@ class Imagint_Extend_Lazy_Render {
 	}
 }
 
-new Imagint_Extend_Lazy_Render();
+new Eaddon_Extend_Lazy_Render();

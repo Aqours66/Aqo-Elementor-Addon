@@ -1,36 +1,36 @@
 /* Mega Menu widget */
 
-.imagint-mega {
+.eaddon-mega {
 	position: relative;
 	width: 100%;
-	--imagint-mega-toggle-size: 24px;
-	--imagint-mega-drawer-w: 340px;
+	--eaddon-mega-toggle-size: 24px;
+	--eaddon-mega-drawer-w: 340px;
 }
 
 /* Hidden until JS has picked desktop/mobile mode, so the wrong layout never flashes. */
-.imagint-mega:not(.is-ready) {
+.eaddon-mega:not(.is-ready) {
 	visibility: hidden;
 }
 
-.imagint-mega *,
-.imagint-mega *::before,
-.imagint-mega *::after {
+.eaddon-mega *,
+.eaddon-mega *::before,
+.eaddon-mega *::after {
 	box-sizing: border-box;
 }
 
-.imagint-mega ul {
+.eaddon-mega ul {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 }
 
-.imagint-mega li {
+.eaddon-mega li {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.imagint-mega-notice {
+.eaddon-mega-notice {
 	padding: 12px 16px;
 	border: 1px dashed #c3c4c7;
 	color: #50575e;
@@ -39,7 +39,7 @@
 
 /* ---------- Desktop bar ---------- */
 
-.imagint-mega__list {
+.eaddon-mega__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -47,20 +47,20 @@
 }
 
 /* Static items let "same as menu" / "full width" panels measure from the menu itself. */
-.imagint-mega__item {
+.eaddon-mega__item {
 	position: static;
 }
 
-.imagint-mega__item[data-panel-width="custom"] {
+.eaddon-mega__item[data-panel-width="custom"] {
 	position: relative;
 }
 
-.imagint-mega__row {
+.eaddon-mega__row {
 	display: flex;
 	align-items: center;
 }
 
-.imagint-mega__link {
+.eaddon-mega__link {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -73,29 +73,29 @@
 	transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.imagint-mega__link:hover,
-.imagint-mega__link:focus,
-.imagint-mega__link:active {
+.eaddon-mega__link:hover,
+.eaddon-mega__link:focus,
+.eaddon-mega__link:active {
 	color: inherit;
 	background-color: transparent;
 	text-decoration: none;
 }
 
-.imagint-mega__item-icon {
+.eaddon-mega__item-icon {
 	display: inline-flex;
 	align-items: center;
 	line-height: 1;
 }
 
-.imagint-mega__item-icon svg {
+.eaddon-mega__item-icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
 /* Arrow button: sits right after the link and is the keyboard / touch / click opener. */
-.imagint-mega__sub-toggle,
-.imagint-mega__sub-toggle[type]:where(:hover, :focus) {
+.eaddon-mega__sub-toggle,
+.eaddon-mega__sub-toggle[type]:where(:hover, :focus) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -110,23 +110,23 @@
 	line-height: 1;
 }
 
-.imagint-mega__sub-toggle:hover,
-.imagint-mega__sub-toggle:focus,
-.imagint-mega__sub-toggle:active {
+.eaddon-mega__sub-toggle:hover,
+.eaddon-mega__sub-toggle:focus,
+.eaddon-mega__sub-toggle:active {
 	background: transparent;
 	color: inherit;
 	box-shadow: none;
 }
 
-.imagint-mega__sub-toggle:focus-visible,
-.imagint-mega__toggle:focus-visible,
-.imagint-mega__close:focus-visible,
-.imagint-mega__link:focus-visible {
+.eaddon-mega__sub-toggle:focus-visible,
+.eaddon-mega__toggle:focus-visible,
+.eaddon-mega__close:focus-visible,
+.eaddon-mega__link:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
-.imagint-mega__sub-toggle.is-hidden-indicator .imagint-mega__chevron {
+.eaddon-mega__sub-toggle.is-hidden-indicator .eaddon-mega__chevron {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -134,17 +134,17 @@
 	overflow: hidden;
 }
 
-.imagint-mega__chevron {
+.eaddon-mega__chevron {
 	transition: transform 0.25s ease;
 }
 
-.imagint-mega__item.is-open > .imagint-mega__row .imagint-mega__chevron {
+.eaddon-mega__item.is-open > .eaddon-mega__row .eaddon-mega__chevron {
 	transform: rotate(180deg);
 }
 
 /* ---------- Mega panel ---------- */
 
-.imagint-mega__panel {
+.eaddon-mega__panel {
 	position: absolute;
 	top: 100%;
 	left: 0;
@@ -156,15 +156,15 @@
 	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
-.imagint-mega--anim-slide .imagint-mega__panel {
+.eaddon-mega--anim-slide .eaddon-mega__panel {
 	transform: translateY(10px);
 }
 
-.imagint-mega--anim-none .imagint-mega__panel {
+.eaddon-mega--anim-none .eaddon-mega__panel {
 	transition: none;
 }
 
-.imagint-mega__item.is-open > .imagint-mega__panel {
+.eaddon-mega__item.is-open > .eaddon-mega__panel {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
@@ -172,49 +172,49 @@
 	transition-delay: 0s;
 }
 
-.imagint-mega__panel-inner {
+.eaddon-mega__panel-inner {
 	background-color: #fff;
 	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
 }
 
 /* Same as menu */
-.imagint-mega__item[data-panel-width="nav"] > .imagint-mega__panel {
+.eaddon-mega__item[data-panel-width="nav"] > .eaddon-mega__panel {
 	left: 0;
 	width: 100%;
 }
 
 /* Full screen: JS measures where the menu starts and pulls the panel back to the screen edge. */
-.imagint-mega__item[data-panel-width="full"] > .imagint-mega__panel {
-	left: var(--imagint-mega-left, 0px);
-	width: var(--imagint-mega-vw, 100vw);
+.eaddon-mega__item[data-panel-width="full"] > .eaddon-mega__panel {
+	left: var(--eaddon-mega-left, 0px);
+	width: var(--eaddon-mega-vw, 100vw);
 	max-width: none;
 }
 
 /* Custom: width comes from the control, JS nudges it back inside the screen. */
-.imagint-mega__item[data-panel-width="custom"] > .imagint-mega__panel {
-	left: var(--imagint-mega-shift, 0px);
+.eaddon-mega__item[data-panel-width="custom"] > .eaddon-mega__panel {
+	left: var(--eaddon-mega-shift, 0px);
 	width: 640px;
 }
 
 /* ---------- Menu button, overlay, drawer head (mobile only) ---------- */
 
-.imagint-mega__toggle,
-.imagint-mega__overlay,
-.imagint-mega__drawer-head {
+.eaddon-mega__toggle,
+.eaddon-mega__overlay,
+.eaddon-mega__drawer-head {
 	display: none;
 }
 
 /* Themes paint every button on hover and focus. */
-.imagint-mega__toggle[type]:where(:hover, :focus) {
+.eaddon-mega__toggle[type]:where(:hover, :focus) {
 	background-color: transparent;
 	color: inherit;
 }
 
-.imagint-mega:not(.is-mobile) .imagint-mega__drawer {
+.eaddon-mega:not(.is-mobile) .eaddon-mega__drawer {
 	display: contents;
 }
 
-.imagint-mega__toggle {
+.eaddon-mega__toggle {
 	align-items: center;
 	gap: 10px;
 	padding: 8px;
@@ -228,22 +228,22 @@
 	line-height: 1;
 }
 
-.imagint-mega__toggle:hover,
-.imagint-mega__toggle:focus,
-.imagint-mega__toggle:active {
+.eaddon-mega__toggle:hover,
+.eaddon-mega__toggle:focus,
+.eaddon-mega__toggle:active {
 	background: transparent;
 	color: inherit;
 	box-shadow: none;
 }
 
-.imagint-mega__bars {
+.eaddon-mega__bars {
 	position: relative;
 	display: inline-block;
-	width: var(--imagint-mega-toggle-size);
-	height: calc(var(--imagint-mega-toggle-size) * 0.7);
+	width: var(--eaddon-mega-toggle-size);
+	height: calc(var(--eaddon-mega-toggle-size) * 0.7);
 }
 
-.imagint-mega__bars span {
+.eaddon-mega__bars span {
 	position: absolute;
 	left: 0;
 	width: 100%;
@@ -253,29 +253,29 @@
 	transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease;
 }
 
-.imagint-mega__bars span:nth-child(1) { top: 0; }
-.imagint-mega__bars span:nth-child(2) { top: 50%; margin-top: -1px; }
-.imagint-mega__bars span:nth-child(3) { top: 100%; margin-top: -2px; }
+.eaddon-mega__bars span:nth-child(1) { top: 0; }
+.eaddon-mega__bars span:nth-child(2) { top: 50%; margin-top: -1px; }
+.eaddon-mega__bars span:nth-child(3) { top: 100%; margin-top: -2px; }
 
-.imagint-mega__toggle-icon {
+.eaddon-mega__toggle-icon {
 	display: inline-flex;
-	font-size: var(--imagint-mega-toggle-size);
+	font-size: var(--eaddon-mega-toggle-size);
 	line-height: 1;
 }
 
-.imagint-mega__toggle-icon svg {
+.eaddon-mega__toggle-icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
-.imagint-mega.is-mobile .imagint-mega__toggle {
+.eaddon-mega.is-mobile .eaddon-mega__toggle {
 	display: inline-flex;
 }
 
 /* ---------- Off-canvas drawer ---------- */
 
-.imagint-mega.is-mobile .imagint-mega__overlay {
+.eaddon-mega.is-mobile .eaddon-mega__overlay {
 	display: block;
 	position: fixed;
 	inset: 0;
@@ -286,13 +286,13 @@
 	transition: opacity 0.3s ease, visibility 0s linear 0.3s;
 }
 
-.imagint-mega.is-mobile .imagint-mega__drawer {
+.eaddon-mega.is-mobile .eaddon-mega__drawer {
 	display: block;
 	position: fixed;
 	top: 0;
 	bottom: 0;
 	z-index: 100001;
-	width: var(--imagint-mega-drawer-w);
+	width: var(--eaddon-mega-drawer-w);
 	max-width: 100%;
 	padding: 16px 20px 28px;
 	overflow-y: auto;
@@ -302,36 +302,36 @@
 	transition: transform 0.3s ease, visibility 0s linear 0.3s;
 }
 
-.imagint-mega--side-left.is-mobile .imagint-mega__drawer {
+.eaddon-mega--side-left.is-mobile .eaddon-mega__drawer {
 	left: 0;
 	transform: translateX(-100%);
 }
 
-.imagint-mega--side-right.is-mobile .imagint-mega__drawer {
+.eaddon-mega--side-right.is-mobile .eaddon-mega__drawer {
 	right: 0;
 	transform: translateX(100%);
 }
 
-.imagint-mega.is-mobile.is-open .imagint-mega__overlay {
+.eaddon-mega.is-mobile.is-open .eaddon-mega__overlay {
 	opacity: 1;
 	visibility: visible;
 	transition-delay: 0s;
 }
 
-.imagint-mega.is-mobile.is-open .imagint-mega__drawer {
+.eaddon-mega.is-mobile.is-open .eaddon-mega__drawer {
 	visibility: visible;
 	transform: none;
 	transition-delay: 0s;
 }
 
-.imagint-mega.is-mobile .imagint-mega__drawer-head {
+.eaddon-mega.is-mobile .eaddon-mega__drawer-head {
 	display: flex;
 	justify-content: flex-end;
 	margin-bottom: 8px;
 }
 
-.imagint-mega__close,
-.imagint-mega__close[type]:where(:hover, :focus) {
+.eaddon-mega__close,
+.eaddon-mega__close[type]:where(:hover, :focus) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -346,53 +346,53 @@
 	box-shadow: none;
 }
 
-.imagint-mega__close:hover,
-.imagint-mega__close:focus,
-.imagint-mega__close:active {
+.eaddon-mega__close:hover,
+.eaddon-mega__close:focus,
+.eaddon-mega__close:active {
 	background: transparent;
 	color: inherit;
 	box-shadow: none;
 }
 
-.imagint-mega__close svg {
+.eaddon-mega__close svg {
 	width: 1em;
 	height: 1em;
 }
 
 /* Drawer list: one item per row, panels turn into accordions. */
-.imagint-mega.is-mobile .imagint-mega__list {
+.eaddon-mega.is-mobile .eaddon-mega__list {
 	flex-direction: column;
 	align-items: stretch;
 	flex-wrap: nowrap;
 	gap: 0;
 }
 
-.imagint-mega.is-mobile .imagint-mega__item {
+.eaddon-mega.is-mobile .eaddon-mega__item {
 	position: static;
 	border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.imagint-mega.is-mobile .imagint-mega__row {
+.eaddon-mega.is-mobile .eaddon-mega__row {
 	justify-content: space-between;
 }
 
-.imagint-mega.is-mobile .imagint-mega__link {
+.eaddon-mega.is-mobile .eaddon-mega__link {
 	flex: 1 1 auto;
 }
 
-.imagint-mega.is-mobile .imagint-mega__sub-toggle {
+.eaddon-mega.is-mobile .eaddon-mega__sub-toggle {
 	margin: 0;
 	padding: 12px 14px;
 }
 
-.imagint-mega.is-mobile .imagint-mega__sub-toggle.is-hidden-indicator .imagint-mega__chevron {
+.eaddon-mega.is-mobile .eaddon-mega__sub-toggle.is-hidden-indicator .eaddon-mega__chevron {
 	position: static;
 	width: 12px;
 	height: 12px;
 	opacity: 1;
 }
 
-.imagint-mega.is-mobile .imagint-mega__panel {
+.eaddon-mega.is-mobile .eaddon-mega__panel {
 	position: static !important;
 	left: auto !important;
 	width: auto !important;
@@ -407,13 +407,13 @@
 	transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s;
 }
 
-.imagint-mega.is-mobile .imagint-mega__item.is-open > .imagint-mega__panel {
+.eaddon-mega.is-mobile .eaddon-mega__item.is-open > .eaddon-mega__panel {
 	grid-template-rows: 1fr;
 	visibility: visible;
 	transition-delay: 0s;
 }
 
-.imagint-mega.is-mobile .imagint-mega__panel-inner {
+.eaddon-mega.is-mobile .eaddon-mega__panel-inner {
 	min-height: 0;
 	overflow: hidden;
 	padding: 0 !important;
@@ -423,23 +423,23 @@
 }
 
 /* The drawer lives on <body> while open on small screens, so its wrapper takes no space. */
-.imagint-mega.is-portal {
+.eaddon-mega.is-portal {
 	position: static;
 	width: 0;
 	height: 0;
 	overflow: visible;
 }
 
-html.imagint-mega-lock {
+html.eaddon-mega-lock {
 	overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-mega__panel,
-	.imagint-mega__overlay,
-	.imagint-mega__drawer,
-	.imagint-mega__chevron,
-	.imagint-mega__bars span {
+	.eaddon-mega__panel,
+	.eaddon-mega__overlay,
+	.eaddon-mega__drawer,
+	.eaddon-mega__chevron,
+	.eaddon-mega__bars span {
 		transition-duration: 0.01ms !important;
 	}
 }

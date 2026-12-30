@@ -1,9 +1,9 @@
 /**
- * Imagint Page Transitions (page script).
+ * Addon Page Transitions (page script).
  *
- * Settings come from window.imagintPageTransitions: { duration (ms), exclude (CSS selector), flagTtl (ms) }.
- * The head script (extend-page-transitions.php) has already added .imagint-pt and, when the
- * visitor arrived by clicking a link, .imagint-pt-in (the page starts covered).
+ * Settings come from window.eaddonPageTransitions: { duration (ms), exclude (CSS selector), flagTtl (ms) }.
+ * The head script (extend-page-transitions.php) has already added .eaddon-pt and, when the
+ * visitor arrived by clicking a link, .eaddon-pt-in (the page starts covered).
  *
  *  1. Lift the cover (if it is there) as soon as this script runs.
  *  2. On a click on a link to another page of this site: close the cover, remember it in
@@ -19,10 +19,10 @@
 (function () {
 	'use strict';
 
-	var cfg = window.imagintPageTransitions || {};
+	var cfg = window.eaddonPageTransitions || {};
 	var root = document.documentElement;
 
-	if (!root.classList.contains('imagint-pt')) {
+	if (!root.classList.contains('eaddon-pt')) {
 		return; // The head script did not switch it on (reduced motion, or it failed).
 	}
 
@@ -31,16 +31,16 @@
 
 	/* ---- 1. Lift the cover ---- */
 	function lift() {
-		if (!root.classList.contains('imagint-pt-in')) {
+		if (!root.classList.contains('eaddon-pt-in')) {
 			return;
 		}
 		// Two frames so the covered state has really been painted before it moves.
 		window.requestAnimationFrame(function () {
 			window.requestAnimationFrame(function () {
-				root.classList.remove('imagint-pt-in');
-				root.classList.add('imagint-pt-out');
+				root.classList.remove('eaddon-pt-in');
+				root.classList.add('eaddon-pt-out');
 				window.setTimeout(function () {
-					root.classList.remove('imagint-pt-out');
+					root.classList.remove('eaddon-pt-out');
 				}, dur + 60);
 			});
 		});
@@ -51,7 +51,7 @@
 	window.addEventListener('pageshow', function (e) {
 		if (e.persisted) {
 			leaving = false;
-			root.classList.remove('imagint-pt-leave', 'imagint-pt-in', 'imagint-pt-out');
+			root.classList.remove('eaddon-pt-leave', 'eaddon-pt-in', 'eaddon-pt-out');
 		}
 	});
 
@@ -108,7 +108,7 @@
 		if (leaving || !e.target || !e.target.closest) {
 			return;
 		}
-		if (e.imagintMorph) {
+		if (e.eaddonMorph) {
 			return; // page-morph.js: this link morphs its image instead of using the cover.
 		}
 		var a = e.target.closest('a');
@@ -120,11 +120,11 @@
 		e.preventDefault();
 
 		try {
-			window.sessionStorage.setItem('imagint_pt', String(Date.now()));
+			window.sessionStorage.setItem('eaddon_pt', String(Date.now()));
 		} catch (err) { /* private mode: the page just loads without the reveal */ }
 
-		root.classList.remove('imagint-pt-in', 'imagint-pt-out');
-		root.classList.add('imagint-pt-leave');
+		root.classList.remove('eaddon-pt-in', 'eaddon-pt-out');
+		root.classList.add('eaddon-pt-leave');
 
 		var href = a.href;
 		window.setTimeout(function () {

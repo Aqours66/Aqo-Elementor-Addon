@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Loop_Query_Render {
+trait Eaddon_Loop_Query_Render {
 
 	/* ------------------------------------------------------------
 	 * Rendering
@@ -111,7 +111,7 @@ trait Imagint_Loop_Query_Render {
 
 		$tpl = isset( $s['loop_template'] ) ? (int) $s['loop_template'] : 0;
 
-		$is_own_item = class_exists( 'Imagint_Theme_Builder' ) && Imagint_Theme_Builder::is_loop_item( $tpl );
+		$is_own_item = class_exists( 'Eaddon_Theme_Builder' ) && Eaddon_Theme_Builder::is_loop_item( $tpl );
 
 		if ( $tpl > 0 && 'publish' === get_post_status( $tpl ) && ( 'elementor_library' === get_post_type( $tpl ) || $is_own_item ) ) {
 			// A template that contains this very widget would loop forever.
@@ -139,9 +139,9 @@ trait Imagint_Loop_Query_Render {
 			}
 
 			// Lets Post Content know it is inside a loop item, not inside its own page.
-			$GLOBALS['imagint_loop_item_depth'] = ( isset( $GLOBALS['imagint_loop_item_depth'] ) ? (int) $GLOBALS['imagint_loop_item_depth'] : 0 ) + 1;
+			$GLOBALS['eaddon_loop_item_depth'] = ( isset( $GLOBALS['eaddon_loop_item_depth'] ) ? (int) $GLOBALS['eaddon_loop_item_depth'] : 0 ) + 1;
 			$content = $this->render_loop_template_for_post( $tpl, $post_id );
-			$GLOBALS['imagint_loop_item_depth'] = max( 0, (int) $GLOBALS['imagint_loop_item_depth'] - 1 );
+			$GLOBALS['eaddon_loop_item_depth'] = max( 0, (int) $GLOBALS['eaddon_loop_item_depth'] - 1 );
 
 			if ( $wp_query instanceof WP_Query ) {
 				$wp_query->in_the_loop = $was_in_loop;
@@ -275,16 +275,16 @@ trait Imagint_Loop_Query_Render {
 		// WooCommerce products get price, rating, badge, stock and SKU lines.
 		// Posts, pages and every other post type have no product, so nothing changes for them.
 		$product = null;
-		if ( ! class_exists( 'Imagint_Product_Data' ) ) {
+		if ( ! class_exists( 'Eaddon_Product_Data' ) ) {
 			require_once ELEMENTOR_ADDON_PATH . 'includes/class-product-data.php';
 		}
-		$product = Imagint_Product_Data::product_for_post( $post_id );
+		$product = Eaddon_Product_Data::product_for_post( $post_id );
 
 		echo '<article class="ilc-card' . ( $link_all ? ' ilc-card--link' : '' ) . '">';
 
 		/* ---- Sale badge (on the corner of the card) ---- */
 		if ( $product && $on( 'card_show_sale_badge' ) ) {
-			$badge = Imagint_Product_Data::badge_html(
+			$badge = Eaddon_Product_Data::badge_html(
 				$product,
 				array(
 					'type'           => isset( $s['card_badge_type'] ) ? $s['card_badge_type'] : 'text',
@@ -293,7 +293,7 @@ trait Imagint_Loop_Query_Render {
 				)
 			);
 			if ( '' !== $badge ) {
-				echo '<span class="ilc-card__badge">' . $badge . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Imagint_Product_Data.
+				echo '<span class="ilc-card__badge">' . $badge . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Eaddon_Product_Data.
 			}
 		}
 
@@ -343,7 +343,7 @@ trait Imagint_Loop_Query_Render {
 			$lines = array();
 
 			if ( $on( 'card_show_rating', '' ) ) {
-				$lines['rating'] = Imagint_Product_Data::rating_html(
+				$lines['rating'] = Eaddon_Product_Data::rating_html(
 					$product,
 					array(
 						'show_count' => true,
@@ -353,18 +353,18 @@ trait Imagint_Loop_Query_Render {
 				);
 			}
 			if ( $on( 'card_show_price' ) ) {
-				$lines['price'] = Imagint_Product_Data::price_html( $product );
+				$lines['price'] = Eaddon_Product_Data::price_html( $product );
 			}
 			if ( $on( 'card_show_stock', '' ) ) {
-				$lines['stock'] = Imagint_Product_Data::stock_html( $product );
+				$lines['stock'] = Eaddon_Product_Data::stock_html( $product );
 			}
 			if ( $on( 'card_show_sku', '' ) ) {
-				$lines['sku'] = Imagint_Product_Data::sku_html( $product, __( 'SKU:', 'elementor-addon' ) );
+				$lines['sku'] = Eaddon_Product_Data::sku_html( $product, __( 'SKU:', 'elementor-addon' ) );
 			}
 
 			foreach ( $lines as $key => $html ) {
 				if ( '' !== $html ) {
-					echo '<div class="imagint-pd ilc-card__pd ilc-card__pd--' . esc_attr( $key ) . '">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Imagint_Product_Data.
+					echo '<div class="eaddon-pd ilc-card__pd ilc-card__pd--' . esc_attr( $key ) . '">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Eaddon_Product_Data.
 				}
 			}
 		}

@@ -15,12 +15,12 @@ const SOURCES = ['assets/swatches/swatches.js', 'assets/swatches/swatches.min.js
 
 const html =
 	'<form class="variations_form"><label for="pa_color">Colour</label>' +
-	'<div class="imagint-sw" data-show-value="1"><div class="imagint-sw__select">' +
+	'<div class="eaddon-sw" data-show-value="1"><div class="eaddon-sw__select">' +
 	'<select id="pa_color"><option value="">Choose</option><option value="red">Red</option><option value="blue">Blue</option></select></div>' +
-	'<ul class="imagint-sw__list">' +
-	'<li><button type="button" class="imagint-sw__item" data-value="red" data-label="Red" aria-pressed="false"></button></li>' +
-	'<li><button type="button" class="imagint-sw__item" data-value="blue" data-label="Blue" aria-pressed="false"></button></li>' +
-	'<li><button type="button" class="imagint-sw__item" data-value="green" data-label="Green" aria-pressed="false"></button></li>' +
+	'<ul class="eaddon-sw__list">' +
+	'<li><button type="button" class="eaddon-sw__item" data-value="red" data-label="Red" aria-pressed="false"></button></li>' +
+	'<li><button type="button" class="eaddon-sw__item" data-value="blue" data-label="Blue" aria-pressed="false"></button></li>' +
+	'<li><button type="button" class="eaddon-sw__item" data-value="green" data-label="Green" aria-pressed="false"></button></li>' +
 	'</ul></div></form>';
 
 function boot(src) {
@@ -33,10 +33,10 @@ function boot(src) {
 for (const src of SOURCES) {
 	test(`swatches (${src}): the dropdown is hidden from users, swatches are ready, a missing option is unavailable`, async () => {
 		const win = await boot(src);
-		const wrap = win.document.querySelector('.imagint-sw');
+		const wrap = win.document.querySelector('.eaddon-sw');
 		assert.equal(wrap.classList.contains('is-ready'), true);
 		assert.equal(wrap.querySelector('select').getAttribute('aria-hidden'), 'true');
-		const [red, , green] = win.document.querySelectorAll('.imagint-sw__item');
+		const [red, , green] = win.document.querySelectorAll('.eaddon-sw__item');
 		assert.equal(red.classList.contains('is-unavailable'), false);
 		// "green" is not in the dropdown: WooCommerce removed it because no variation matches.
 		assert.equal(green.classList.contains('is-unavailable'), true);
@@ -48,14 +48,14 @@ for (const src of SOURCES) {
 		const select = win.document.querySelector('select');
 		let changes = 0;
 		select.addEventListener('change', () => changes++);
-		const [red, blue] = win.document.querySelectorAll('.imagint-sw__item');
+		const [red, blue] = win.document.querySelectorAll('.eaddon-sw__item');
 
 		red.click();
 		assert.equal(select.value, 'red');
 		assert.ok(changes >= 1);
 		assert.equal(red.classList.contains('is-selected'), true);
 		assert.equal(red.getAttribute('aria-pressed'), 'true');
-		assert.equal(win.document.querySelector('.imagint-sw__value').textContent, ': Red');
+		assert.equal(win.document.querySelector('.eaddon-sw__value').textContent, ': Red');
 
 		blue.click();
 		assert.equal(select.value, 'blue');
@@ -65,13 +65,13 @@ for (const src of SOURCES) {
 	test(`swatches (${src}): a second click takes the choice back, an unavailable swatch does nothing`, async () => {
 		const win = await boot(src);
 		const select = win.document.querySelector('select');
-		const [red, , green] = win.document.querySelectorAll('.imagint-sw__item');
+		const [red, , green] = win.document.querySelectorAll('.eaddon-sw__item');
 
 		red.click();
 		red.click();
 		assert.equal(select.value, '');
 		assert.equal(red.classList.contains('is-selected'), false);
-		assert.equal(win.document.querySelector('.imagint-sw__value').textContent, '');
+		assert.equal(win.document.querySelector('.eaddon-sw__value').textContent, '');
 
 		green.click();
 		assert.equal(select.value, '');
@@ -80,7 +80,7 @@ for (const src of SOURCES) {
 	test(`swatches (${src}): a change made by WooCommerce (the Clear link) updates the swatches`, async () => {
 		const win = await boot(src);
 		const select = win.document.querySelector('select');
-		const red = win.document.querySelector('.imagint-sw__item');
+		const red = win.document.querySelector('.eaddon-sw__item');
 		red.click();
 		select.value = '';
 		select.dispatchEvent(new win.Event('change', { bubbles: true }));

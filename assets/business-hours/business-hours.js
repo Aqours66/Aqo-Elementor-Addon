@@ -187,12 +187,12 @@
         }
         wrapper.setAttribute('data-bh-ready', 'true');
 
-        var box = wrapper.querySelector('.imagint-bh__status');
-        var badge = wrapper.querySelector('.imagint-bh__badge-text');
-        var detail = wrapper.querySelector('.imagint-bh__detail');
-        var rows = wrapper.querySelectorAll('.imagint-bh__row[data-days]');
-        var excRows = wrapper.querySelectorAll('.imagint-bh__row[data-date]');
-        var excBox = wrapper.querySelector('.imagint-bh__exceptions');
+        var box = wrapper.querySelector('.eaddon-bh__status');
+        var badge = wrapper.querySelector('.eaddon-bh__badge-text');
+        var detail = wrapper.querySelector('.eaddon-bh__detail');
+        var rows = wrapper.querySelectorAll('.eaddon-bh__row[data-days]');
+        var excRows = wrapper.querySelectorAll('.eaddon-bh__row[data-date]');
+        var excBox = wrapper.querySelector('.eaddon-bh__exceptions');
         var highlight = !wrapper.hasAttribute('data-no-today');
         var lastKey = '';
 
@@ -257,10 +257,10 @@
     if (typeof module === 'object' && module.exports) {
         module.exports = api;
     }
-    root.ImagintBusinessHours = api;
+    root.EaddonBusinessHours = api;
 
     function boot() {
-        var all = document.querySelectorAll('.imagint-bh[data-config]');
+        var all = document.querySelectorAll('.eaddon-bh[data-config]');
         for (var i = 0; i < all.length; i++) init(all[i]);
     }
 
@@ -273,8 +273,8 @@
         // Elementor editor and dynamic content.
         window.addEventListener('elementor/frontend/init', function () {
             if (window.elementorFrontend && window.elementorFrontend.hooks) {
-                window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_business_hours.default', function ($scope) {
-                    var el = $scope && $scope[0] ? $scope[0].querySelector('.imagint-bh[data-config]') : null;
+                window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_business_hours.default', function ($scope) {
+                    var el = $scope && $scope[0] ? $scope[0].querySelector('.eaddon-bh[data-config]') : null;
                     if (el) {
                         el.removeAttribute('data-bh-ready');
                         init(el);

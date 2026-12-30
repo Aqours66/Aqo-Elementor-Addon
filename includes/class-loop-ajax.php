@@ -27,15 +27,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Loop_Ajax {
+class Eaddon_Loop_Ajax {
 
-	const ACTION = 'imagint_loop_page';
+	const ACTION = 'eaddon_loop_page';
 
 	/** Option holding the cache "generation". Changing it makes every cached response unreachable. */
-	const CACHE_VERSION_OPTION = 'imagint_loop_cache_ver';
+	const CACHE_VERSION_OPTION = 'eaddon_loop_cache_ver';
 
 	/** Transient name prefix. */
-	const CACHE_PREFIX = 'imagint_loop_';
+	const CACHE_PREFIX = 'eaddon_loop_';
 
 	/** Most terms a filter may combine and still be cached (stops visitors from filling the cache with endless combinations). */
 	const CACHE_MAX_TERMS = 3;
@@ -136,17 +136,17 @@ class Imagint_Loop_Ajax {
 	/**
 	 * Seconds to keep a response. 0 turns the cache off.
 	 *
-	 * Filter: imagint_loop_ajax_cache_ttl( int $ttl, int $post_id, string $widget_id ).
-	 * `add_filter( 'imagint_loop_ajax_cache_ttl', '__return_zero' );` disables it.
+	 * Filter: eaddon_loop_ajax_cache_ttl( int $ttl, int $post_id, string $widget_id ).
+	 * `add_filter( 'eaddon_loop_ajax_cache_ttl', '__return_zero' );` disables it.
 	 */
 	private function cache_ttl( $post_id, $widget_id ) {
-		// Default comes from Imagint Addons > Settings > Performance; the filter can still override it.
+		// Default comes from Elementor Addon > Settings > Performance; the filter can still override it.
 		$default = 5 * MINUTE_IN_SECONDS;
 		if ( class_exists( 'Admin_Menu' ) ) {
 			$settings = Admin_Menu::get_settings();
 			$default  = (int) $settings['loop_cache_ttl'];
 		}
-		$ttl = (int) apply_filters( 'imagint_loop_ajax_cache_ttl', $default, $post_id, $widget_id );
+		$ttl = (int) apply_filters( 'eaddon_loop_ajax_cache_ttl', $default, $post_id, $widget_id );
 		return max( 0, $ttl );
 	}
 
@@ -181,7 +181,7 @@ class Imagint_Loop_Ajax {
 		sort( $mf_keys );
 
 		// A price range can be any number, so such a response is never stored.
-		if ( $pf && ! Imagint_Product_Filter::is_cacheable( $pf ) ) {
+		if ( $pf && ! Eaddon_Product_Filter::is_cacheable( $pf ) ) {
 			return '';
 		}
 
@@ -228,7 +228,7 @@ class Imagint_Loop_Ajax {
 	/** Tell whoever is debugging whether the response came from the cache. */
 	private function cache_header( $state ) {
 		if ( ! headers_sent() ) {
-			header( 'X-Imagint-Loop-Cache: ' . $state );
+			header( 'X-Addon-Loop-Cache: ' . $state );
 		}
 	}
 
@@ -275,7 +275,7 @@ class Imagint_Loop_Ajax {
 		}
 
 		$element = $this->find_element( (array) $document->get_elements_data(), $filter_id );
-		if ( ! $element || ! isset( $element['elType'], $element['widgetType'] ) || 'widget' !== $element['elType'] || 'imagint_loop_filter' !== $element['widgetType'] ) {
+		if ( ! $element || ! isset( $element['elType'], $element['widgetType'] ) || 'widget' !== $element['elType'] || 'eaddon_loop_filter' !== $element['widgetType'] ) {
 			return null;
 		}
 
@@ -284,7 +284,7 @@ class Imagint_Loop_Ajax {
 			return null;
 		}
 
-		$definition = Imagint_Loop_Field_Filter::definition( $settings );
+		$definition = Eaddon_Loop_Field_Filter::definition( $settings );
 		if ( ! $definition ) {
 			return null;
 		}
@@ -295,7 +295,7 @@ class Imagint_Loop_Ajax {
 			$keys = array_slice( $keys, 0, 1 );
 		}
 
-		return Imagint_Loop_Field_Filter::clause( $definition, $keys, $relation );
+		return Eaddon_Loop_Field_Filter::clause( $definition, $keys, $relation );
 	}
 
 	/** Throw away anything printed so far (PHP notices, theme output) so the JSON stays valid. */
@@ -340,9 +340,9 @@ class Imagint_Loop_Ajax {
 		$term_rel  = ( isset( $_POST['rel'] ) && 'and' === sanitize_key( wp_unslash( $_POST['rel'] ) ) ) ? 'AND' : 'OR';
 		$sort      = isset( $_POST['sort'] ) ? sanitize_key( wp_unslash( $_POST['sort'] ) ) : '';
 		// Price, attributes, stock and sale from the Product Filters widget (JSON). Cleaned up before anything uses it.
-		$pf        = isset( $_POST['pf'] ) ? Imagint_Product_Filter::normalize( (string) wp_unslash( $_POST['pf'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded and whitelisted in normalize().
+		$pf        = isset( $_POST['pf'] ) ? Eaddon_Product_Filter::normalize( (string) wp_unslash( $_POST['pf'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded and whitelisted in normalize().
 		// Attributes the Product Filters widget wants a product count for (JSON list, whitelisted in normalize_facets()).
-		$facets    = isset( $_POST['pf_facets'] ) ? Imagint_Product_Filter::normalize_facets( (string) wp_unslash( $_POST['pf_facets'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$facets    = isset( $_POST['pf_facets'] ) ? Eaddon_Product_Filter::normalize_facets( (string) wp_unslash( $_POST['pf_facets'] ) ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		// An ACF / custom field filter (Loop Taxonomy Filter, field mode): which filter widget (and the page it is saved in)
 		// plus the short keys of the choices. The field and the allowed values are read from that widget's saved settings.
 		$mf_doc  = isset( $_POST['mf_doc'] ) ? absint( wp_unslash( $_POST['mf_doc'] ) ) : 0;
@@ -355,7 +355,7 @@ class Imagint_Loop_Ajax {
 				$mf_keys[] = $mf_key;
 			}
 		}
-		$mf_keys = array_slice( array_values( array_unique( $mf_keys ) ), 0, Imagint_Loop_Field_Filter::MAX_SELECTED );
+		$mf_keys = array_slice( array_values( array_unique( $mf_keys ) ), 0, Eaddon_Loop_Field_Filter::MAX_SELECTED );
 		// phpcs:enable
 
 		if ( ! $post_id || '' === $widget_id || $page < ( $full ? 1 : 2 ) || $page > 500 ) {
@@ -403,8 +403,8 @@ class Imagint_Loop_Ajax {
 
 		// Only our two loop widgets can be asked for, never any other widget.
 		$widgets = array(
-			'imagint_loop_grid'     => array( 'Elementor_Loop_Grid_Widget', 'loop-grid-widget.php' ),
-			'imagint_loop_carousel' => array( 'Elementor_Loop_Carousel_Widget', 'loop-carousel-widget.php' ),
+			'eaddon_loop_grid'     => array( 'Elementor_Loop_Grid_Widget', 'loop-grid-widget.php' ),
+			'eaddon_loop_carousel' => array( 'Elementor_Loop_Carousel_Widget', 'loop-carousel-widget.php' ),
 		);
 		$type    = ( $data && isset( $data['widgetType'] ) ) ? (string) $data['widgetType'] : '';
 
@@ -413,7 +413,7 @@ class Imagint_Loop_Ajax {
 		}
 
 		// "Load more" pages only exist for the grid.
-		if ( ! $full && 'imagint_loop_grid' !== $type ) {
+		if ( ! $full && 'eaddon_loop_grid' !== $type ) {
 			$this->fail( $level, 'bad_request', 400 );
 		}
 

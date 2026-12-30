@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Grain Overlay
+ * Addon Grain Overlay
  *
  * Adds Advanced > Grain Overlay to widgets and containers: a fine noise texture
  * over the background (or over everything), so gradients look less flat.
@@ -12,9 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The switch adds a class (prefix_class) and the sliders set CSS variables, so it
  * previews live in the editor. assets/grain/grain.js only adds the texture layer.
  */
-class Imagint_Extend_Grain {
+class Eaddon_Extend_Grain {
 
-	const HANDLE = 'imagint-grain';
+	const HANDLE = 'eaddon-grain';
 
 	public function __construct() {
 		add_action( 'elementor/element/common/section_custom_css_pro/after_section_end', array( $this, 'register_controls' ), 999, 2 );
@@ -30,7 +30,7 @@ class Imagint_Extend_Grain {
 	}
 
 	public function maybe_enqueue( $element ) {
-		if ( 'yes' === $element->get_settings( 'imagint_grain_enable' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_grain_enable' ) ) {
 			$this->enqueue_assets();
 		}
 	}
@@ -42,29 +42,29 @@ class Imagint_Extend_Grain {
 	}
 
 	public function register_controls( $element, $args ) {
-		if ( ! empty( $element->get_controls( 'imagint_grain_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_grain_enable' ) ) ) {
 			return;
 		}
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_grain_enable' => 'yes' );
+		$on      = array( 'eaddon_grain_enable' => 'yes' );
 
-		$element->start_controls_section( 'imagint_grain_section', array( 'label' => __( 'Grain Overlay', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
+		$element->start_controls_section( 'eaddon_grain_section', array( 'label' => __( 'Grain Overlay', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
 		$element->add_control(
-			'imagint_grain_enable',
+			'eaddon_grain_enable',
 			array(
 				'label'        => __( 'Enable Grain', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'default'      => '',
-				'prefix_class' => 'imagint-grain-',
+				'prefix_class' => 'eaddon-grain-',
 			)
 		);
 		foreach ( array(
 			// id => label, min, max, step, default, CSS.
-			'strength' => array( __( 'Strength (%)', 'elementor-addon' ), 5, 100, 1, 35, '--imagint-grain-strength: calc({{SIZE}} / 100);' ),
-			'size'     => array( __( 'Grain Size (tile, px)', 'elementor-addon' ), 80, 500, 10, 180, '--imagint-grain-size: {{SIZE}}px;' ),
+			'strength' => array( __( 'Strength (%)', 'elementor-addon' ), 5, 100, 1, 35, '--eaddon-grain-strength: calc({{SIZE}} / 100);' ),
+			'size'     => array( __( 'Grain Size (tile, px)', 'elementor-addon' ), 80, 500, 10, 180, '--eaddon-grain-size: {{SIZE}}px;' ),
 		) as $id => $c ) {
 			$element->add_control(
-				'imagint_grain_' . $id,
+				'eaddon_grain_' . $id,
 				array(
 					'label'     => $c[0],
 					'type'      => $manager::SLIDER,
@@ -76,7 +76,7 @@ class Imagint_Extend_Grain {
 			);
 		}
 		$element->add_control(
-			'imagint_grain_blend',
+			'eaddon_grain_blend',
 			array(
 				'label'     => __( 'Blend', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -88,12 +88,12 @@ class Imagint_Extend_Grain {
 					'screen'     => __( 'Screen (for dark backgrounds)', 'elementor-addon' ),
 					'normal'     => __( 'Normal', 'elementor-addon' ),
 				),
-				'selectors' => array( '{{WRAPPER}}' => '--imagint-grain-blend: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}}' => '--eaddon-grain-blend: {{VALUE}};' ),
 				'condition' => $on,
 			)
 		);
 		$element->add_control(
-			'imagint_grain_layer',
+			'eaddon_grain_layer',
 			array(
 				'label'        => __( 'Grain Position', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -102,7 +102,7 @@ class Imagint_Extend_Grain {
 					'under' => __( 'Behind the content (background only)', 'elementor-addon' ),
 					'over'  => __( 'Over everything, including text and images', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-grain-',
+				'prefix_class' => 'eaddon-grain-',
 				'description'  => __( 'If a drop-down menu inside gets hidden behind the next section, choose Over everything.', 'elementor-addon' ),
 				'condition'    => $on,
 			)
@@ -111,4 +111,4 @@ class Imagint_Extend_Grain {
 	}
 }
 
-new Imagint_Extend_Grain();
+new Eaddon_Extend_Grain();

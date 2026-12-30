@@ -5,7 +5,7 @@
  * A button for product cards (Loop Item templates) and product pages. It
  * opens the product in a popup, with the pictures, price, WooCommerce's own
  * add to cart form (so variations work) and a link to the full page, without
- * leaving the shop. The popup content comes from Imagint_Quick_View.
+ * leaving the shop. The popup content comes from Eaddon_Quick_View.
  *
  * @package Elementor_Addon
  */
@@ -20,12 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Quick_View_Widget extends Imagint_Base_Widget {
+class Elementor_Quick_View_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_quick_view';
+		return 'eaddon_quick_view';
 	}
 
 	public function get_title() {
@@ -41,11 +41,11 @@ class Elementor_Quick_View_Widget extends Imagint_Base_Widget {
 	}
 
 	public function get_style_depends() {
-		return array_merge( array( 'quick-view-style' ), Imagint_Swatches::styles() );
+		return array_merge( array( 'quick-view-style' ), Eaddon_Swatches::styles() );
 	}
 
 	public function get_script_depends() {
-		return array_merge( array( 'quick-view-script' ), Imagint_Swatches::scripts() );
+		return array_merge( array( 'quick-view-script' ), Eaddon_Swatches::scripts() );
 	}
 
 	protected function register_controls() {
@@ -483,8 +483,8 @@ class Elementor_Quick_View_Widget extends Imagint_Base_Widget {
 				'aria-haspopup'    => 'dialog',
 				'aria-label'       => $name,
 				'data-product-id'  => $product ? $product->get_id() : 0,
-				'data-view-url'    => Imagint_Quick_View::endpoint( 'imagint_quick_view' ),
-				'data-add-url'     => Imagint_Quick_View::endpoint( 'imagint_qv_add' ),
+				'data-view-url'    => Eaddon_Quick_View::endpoint( 'eaddon_quick_view' ),
+				'data-add-url'     => Eaddon_Quick_View::endpoint( 'eaddon_qv_add' ),
 				'data-thumbs'      => $flag( 'show_thumbs' ),
 				'data-rating'      => $flag( 'show_rating' ),
 				'data-excerpt'     => $flag( 'show_excerpt' ),

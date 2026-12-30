@@ -1,21 +1,21 @@
 /**
- * Imagint Sticky.
+ * Addon Sticky.
  *
- * Every element with the class "imagint-sticky-yes" (set by Advanced > Sticky) is handled here.
+ * Every element with the class "eaddon-sticky-yes" (set by Advanced > Sticky) is handled here.
  * All settings arrive as classes and CSS variables, so the same script works on the live page and
  * inside the Elementor editor preview:
- *   imagint-sticky-mode-parent | -page   where it sticks
- *   imagint-sticky-edge-top | -bottom    which edge it sticks to
- *   imagint-sticky-fix-yes               repair parents that block position: sticky
- *   imagint-sticky-smart-yes             page mode only: hide while scrolling down, show on scroll up
- *   --imagint-sticky-offset              space to keep from the edge (px)
- *   --imagint-sticky-after               scroll distance before "imagint-is-stuck" is added (px)
- *   --imagint-sticky-admin               WordPress admin bar height to add (px)
- *   --imagint-sticky-on                  "sticky" or "static" (a device where it is switched off)
+ *   eaddon-sticky-mode-parent | -page   where it sticks
+ *   eaddon-sticky-edge-top | -bottom    which edge it sticks to
+ *   eaddon-sticky-fix-yes               repair parents that block position: sticky
+ *   eaddon-sticky-smart-yes             page mode only: hide while scrolling down, show on scroll up
+ *   --eaddon-sticky-offset              space to keep from the edge (px)
+ *   --eaddon-sticky-after               scroll distance before "eaddon-is-stuck" is added (px)
+ *   --eaddon-sticky-admin               WordPress admin bar height to add (px)
+ *   --eaddon-sticky-on                  "sticky" or "static" (a device where it is switched off)
  *
  * Mode "parent" is plain CSS position: sticky. This script only repairs parents that stop it from
  * working (overflow: hidden, a flex row that stretches the element) and adds the class
- * "imagint-is-stuck" while the element is stuck, so it can be styled.
+ * "eaddon-is-stuck" while the element is stuck, so it can be styled.
  *
  * Mode "page" keeps the element fixed to the screen once the visitor scrolls past it, and leaves an
  * empty placeholder behind so the page does not jump. It never runs inside the editor.
@@ -23,11 +23,11 @@
 (function () {
 	'use strict';
 
-	var CLS_ON = 'imagint-sticky-yes';
-	var CLS_STUCK = 'imagint-is-stuck';
-	var CLS_FIXED = 'imagint-sticky-fixed';
-	var CLS_HIDDEN = 'imagint-sticky-hidden';
-	var CLS_MEASURE = 'imagint-sticky-measure';
+	var CLS_ON = 'eaddon-sticky-yes';
+	var CLS_STUCK = 'eaddon-is-stuck';
+	var CLS_FIXED = 'eaddon-sticky-fixed';
+	var CLS_HIDDEN = 'eaddon-sticky-hidden';
+	var CLS_MEASURE = 'eaddon-sticky-measure';
 
 	var items = [];
 	var known = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -50,17 +50,17 @@
 	function read(it) {
 		var el = it.el;
 		var cs = window.getComputedStyle(el);
-		var edge = has(el, 'imagint-sticky-edge-bottom') ? 'bottom' : 'top';
-		var on = has(el, CLS_ON) && String(cs.getPropertyValue('--imagint-sticky-on') || '').trim() !== 'static';
-		var offset = cssNum(cs, '--imagint-sticky-offset');
-		var admin = edge === 'top' ? cssNum(cs, '--imagint-sticky-admin') : 0;
+		var edge = has(el, 'eaddon-sticky-edge-bottom') ? 'bottom' : 'top';
+		var on = has(el, CLS_ON) && String(cs.getPropertyValue('--eaddon-sticky-on') || '').trim() !== 'static';
+		var offset = cssNum(cs, '--eaddon-sticky-offset');
+		var admin = edge === 'top' ? cssNum(cs, '--eaddon-sticky-admin') : 0;
 		it.on = on;
 		it.edge = edge;
-		it.mode = has(el, 'imagint-sticky-mode-page') ? 'page' : 'parent';
-		it.smart = has(el, 'imagint-sticky-smart-yes') && edge === 'top';
-		it.repair = has(el, 'imagint-sticky-fix-yes');
+		it.mode = has(el, 'eaddon-sticky-mode-page') ? 'page' : 'parent';
+		it.smart = has(el, 'eaddon-sticky-smart-yes') && edge === 'top';
+		it.repair = has(el, 'eaddon-sticky-fix-yes');
 		it.line = offset + admin; // Distance between the screen edge and the element when stuck.
-		it.after = cssNum(cs, '--imagint-sticky-after'); // Scroll distance before the stuck styles apply.
+		it.after = cssNum(cs, '--eaddon-sticky-after'); // Scroll distance before the stuck styles apply.
 		return cs;
 	}
 
@@ -161,7 +161,7 @@
 		var el = it.el;
 		var cs = window.getComputedStyle(el);
 		var ph = document.createElement('div');
-		ph.className = 'imagint-sticky-placeholder';
+		ph.className = 'eaddon-sticky-placeholder';
 		ph.setAttribute('aria-hidden', 'true');
 		ph.style.height = r.height + 'px';
 		ph.style.width = r.width + 'px';
@@ -323,15 +323,15 @@
 	}
 
 	function register(el) {
-		if (known ? known.has(el) : el.__imagintSticky) {
+		if (known ? known.has(el) : el.__eaddonSticky) {
 			return;
 		}
 		var it = { el: el, stuck: false, fixed: false, hidden: false, ph: null, lastY: window.pageYOffset || 0, acc: 0 };
-		el.__imagintSticky = it;
+		el.__eaddonSticky = it;
 		if (known) {
 			known.add(el);
 		}
-		el.classList.add('imagint-sticky-ready'); // Turns the transitions on.
+		el.classList.add('eaddon-sticky-ready'); // Turns the transitions on.
 		items.push(it);
 	}
 
@@ -368,7 +368,7 @@
 				var m = list[i];
 				if (m.type === 'childList') {
 					need = true;
-				} else if (m.target.classList && m.target.classList.contains(CLS_ON) && !(known ? known.has(m.target) : m.target.__imagintSticky)) {
+				} else if (m.target.classList && m.target.classList.contains(CLS_ON) && !(known ? known.has(m.target) : m.target.__eaddonSticky)) {
 					need = true;
 				}
 			}

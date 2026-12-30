@@ -1,6 +1,6 @@
 
 /**
- * Imagint Magic Scroll 2.5
+ * Addon Magic Scroll 2.5
  * Scroll-linked effects: vertical, horizontal, opacity, blur, rotate, scale,
  * skew, 3D rotate, grayscale, clip reveal.
  * Uses the individual CSS properties translate / rotate / scale so it never

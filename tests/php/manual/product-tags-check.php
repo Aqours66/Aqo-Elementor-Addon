@@ -38,7 +38,7 @@ class WC_Product {
 	function get_gallery_image_ids() { return $this->d['gallery']; }
 	function is_type( $t ) { return false; }
 }
-class Imagint_Product_Data {
+class Eaddon_Product_Data {
 	static function has_woocommerce() { return true; }
 	static function product_for_post( $id ) { return $GLOBALS['PRODUCT']; }
 	static function editing() { return false; }
@@ -66,27 +66,27 @@ $ok = 0; $bad = 0;
 function t( $n, $c ) { global $ok, $bad; if ( $c ) { $ok++; echo "PASS $n\n"; } else { $bad++; echo "FAIL $n\n"; } }
 function out( $tag, array $settings = array() ) { $tag->settings = $settings; ob_start(); $tag->render(); return ob_get_clean(); }
 
-t( 'all 19 tag classes are listed', 19 === count( imagint_product_tag_classes() ) );
-foreach ( imagint_product_tag_classes() as $c ) { if ( ! class_exists( $c ) ) { t( "$c exists", false ); } }
+t( 'all 19 tag classes are listed', 19 === count( eaddon_product_tag_classes() ) );
+foreach ( eaddon_product_tag_classes() as $c ) { if ( ! class_exists( $c ) ) { t( "$c exists", false ); } }
 
-t( 'short description keeps formatting', '<p>Soft <b>leather</b></p>' === out( new Imagint_Product_Tag_Short_Description ) );
-t( 'short description plain text', 'Soft leather' === out( new Imagint_Product_Tag_Short_Description, array( 'plain' => 'yes' ) ) );
-t( 'categories joined and escaped', 'Shoes | Sale &amp; More' === out( new Imagint_Product_Tag_Categories, array( 'separator' => ' | ' ) ) );
-t( 'categories can link', false !== strpos( out( new Imagint_Product_Tag_Categories, array( 'separator' => ', ', 'link' => 'yes' ) ), 'href="https://shop.test/shoes/"' ) );
-t( 'no tags -> empty', '' === out( new Imagint_Product_Tag_Tags, array( 'separator' => ', ' ) ) );
-t( 'brand found automatically', 'Acme' === out( new Imagint_Product_Tag_Brand, array( 'separator' => ', ' ) ) );
-t( 'brand with a taxonomy that does not exist -> empty', '' === out( new Imagint_Product_Tag_Brand, array( 'taxonomy' => 'nope', 'separator' => ', ' ) ) );
-t( 'attribute: global, own separator', 'Red / Blue' === out( new Imagint_Product_Tag_Attribute, array( 'attribute' => 'pa_color', 'separator' => ' / ' ) ) );
-t( 'attribute: custom name wins', 'Leather' === out( new Imagint_Product_Tag_Attribute, array( 'attribute' => 'pa_color', 'custom_name' => 'Material', 'separator' => ', ' ) ) );
-t( 'attribute: nothing chosen -> empty', '' === out( new Imagint_Product_Tag_Attribute, array( 'separator' => ', ' ) ) );
-t( 'attribute: missing value -> empty', '' === out( new Imagint_Product_Tag_Attribute, array( 'custom_name' => 'Size', 'separator' => ', ' ) ) );
-t( 'sale end default format', '2026-12-31' === out( new Imagint_Product_Tag_Sale_End ) );
-t( 'sale end own format', '31/12/2026' === out( new Imagint_Product_Tag_Sale_End, array( 'format' => 'd/m/Y' ) ) );
+t( 'short description keeps formatting', '<p>Soft <b>leather</b></p>' === out( new Eaddon_Product_Tag_Short_Description ) );
+t( 'short description plain text', 'Soft leather' === out( new Eaddon_Product_Tag_Short_Description, array( 'plain' => 'yes' ) ) );
+t( 'categories joined and escaped', 'Shoes | Sale &amp; More' === out( new Eaddon_Product_Tag_Categories, array( 'separator' => ' | ' ) ) );
+t( 'categories can link', false !== strpos( out( new Eaddon_Product_Tag_Categories, array( 'separator' => ', ', 'link' => 'yes' ) ), 'href="https://shop.test/shoes/"' ) );
+t( 'no tags -> empty', '' === out( new Eaddon_Product_Tag_Tags, array( 'separator' => ', ' ) ) );
+t( 'brand found automatically', 'Acme' === out( new Eaddon_Product_Tag_Brand, array( 'separator' => ', ' ) ) );
+t( 'brand with a taxonomy that does not exist -> empty', '' === out( new Eaddon_Product_Tag_Brand, array( 'taxonomy' => 'nope', 'separator' => ', ' ) ) );
+t( 'attribute: global, own separator', 'Red / Blue' === out( new Eaddon_Product_Tag_Attribute, array( 'attribute' => 'pa_color', 'separator' => ' / ' ) ) );
+t( 'attribute: custom name wins', 'Leather' === out( new Eaddon_Product_Tag_Attribute, array( 'attribute' => 'pa_color', 'custom_name' => 'Material', 'separator' => ', ' ) ) );
+t( 'attribute: nothing chosen -> empty', '' === out( new Eaddon_Product_Tag_Attribute, array( 'separator' => ', ' ) ) );
+t( 'attribute: missing value -> empty', '' === out( new Eaddon_Product_Tag_Attribute, array( 'custom_name' => 'Size', 'separator' => ', ' ) ) );
+t( 'sale end default format', '2026-12-31' === out( new Eaddon_Product_Tag_Sale_End ) );
+t( 'sale end own format', '31/12/2026' === out( new Eaddon_Product_Tag_Sale_End, array( 'format' => 'd/m/Y' ) ) );
 $GLOBALS['PRODUCT']->d['sale_end'] = 0;
-t( 'no sale -> empty', '' === out( new Imagint_Product_Tag_Sale_End ) );
+t( 'no sale -> empty', '' === out( new Eaddon_Product_Tag_Sale_End ) );
 
-$sold = new Imagint_Product_Tag_Units_Sold; t( 'units sold is a number', 42 === $sold->value() );
-$g = new Imagint_Product_Tag_Gallery; $g->settings = array( 'with_main' => 'yes' );
+$sold = new Eaddon_Product_Tag_Units_Sold; t( 'units sold is a number', 42 === $sold->value() );
+$g = new Eaddon_Product_Tag_Gallery; $g->settings = array( 'with_main' => 'yes' );
 t( 'gallery: main first, no duplicates or zeros', array( array( 'id' => 10 ), array( 'id' => 11 ), array( 'id' => 12 ) ) === $g->value() );
 $g->settings = array( 'with_main' => '' );
 t( 'gallery: without main (it is in the gallery list here)', array( array( 'id' => 11 ), array( 'id' => 12 ), array( 'id' => 10 ) ) === $g->value() );

@@ -1,5 +1,5 @@
 /**
- * Imagint Back In Stock signup (Product Stock widget).
+ * Addon Back In Stock signup (Product Stock widget).
  *
  *  - Sends the email to WooCommerce's AJAX endpoint (wc-ajax) and shows the
  *    answer in the widget's own wording (the texts are printed on the widget).
@@ -7,18 +7,18 @@
  *    the visitor chooses a variation that is out of stock (WooCommerce's
  *    found_variation event), and the signup is then for that variation.
  *  - Fills in the email of a logged-in customer (or a returning shopper's billing
- *    email) with one small request to imagintBis.me. The address is never printed
+ *    email) with one small request to eaddonBis.me. The address is never printed
  *    in the page, because pages are cached and shared. Guests get an empty answer.
  *  - In the Elementor editor the form is only a preview: nothing is sent.
  */
 ( function ( $ ) {
 	'use strict';
 
-	var SELECTOR = '[data-imagint-bis]';
+	var SELECTOR = '[data-eaddon-bis]';
 	var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 	function cfg() {
-		return window.imagintBis || {};
+		return window.eaddonBis || {};
 	}
 
 	function inEditor() {
@@ -76,9 +76,9 @@
 		root.__bis = true;
 
 		var form    = root.querySelector( 'form' );
-		var msg     = root.querySelector( '.imagint-bis__msg' );
-		var email   = root.querySelector( '.imagint-bis__input' );
-		var btn     = root.querySelector( '.imagint-bis__btn' );
+		var msg     = root.querySelector( '.eaddon-bis__msg' );
+		var email   = root.querySelector( '.eaddon-bis__input' );
+		var btn     = root.querySelector( '.eaddon-bis__btn' );
 		var variant = root.querySelector( 'input[name="variation_id"]' );
 		var consent = root.querySelector( 'input[name="consent"]' );
 		if ( ! form || ! msg || ! email ) {
@@ -94,7 +94,7 @@
 
 		function say( text, kind ) {
 			msg.textContent = text || '';
-			msg.className   = 'imagint-bis__msg' + ( kind ? ' imagint-bis__msg--' + kind : '' );
+			msg.className   = 'eaddon-bis__msg' + ( kind ? ' eaddon-bis__msg--' + kind : '' );
 		}
 
 		function text( key ) {

@@ -1,5 +1,5 @@
 /**
- * Imagint Horizontal Timeline
+ * Addon Horizontal Timeline
  *
  * 1. Resolves the orientation for the current device (desktop / tablet /
  *    mobile settings) and toggles .imht--horizontal / .imht--vertical.
@@ -259,7 +259,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_horizontal_timeline.default', function ( $scope ) {
+		elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_horizontal_timeline.default', function ( $scope ) {
 			var root = $scope[ 0 ].querySelector( '.imht' );
 			if ( root ) {
 				Timeline( root );

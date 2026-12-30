@@ -1,6 +1,6 @@
 <?php
 /**
- * Stand-ins for the few WooCommerce things Imagint_Product_Data::sale_end_timestamp() touches.
+ * Stand-ins for the few WooCommerce things Eaddon_Product_Data::sale_end_timestamp() touches.
  * Loaded from SaleEndTimestampTest::setUp(), in its own process.
  */
 

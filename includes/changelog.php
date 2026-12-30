@@ -239,15 +239,15 @@ return array(
 			array( 'new', __( 'New WooCommerce Sales tools tab with six tools, each off until you switch it on: pre-order and coming soon (with a release date that ends the mode by itself), a delivery date and time slot picker at checkout, abandoned cart recovery with up to three reminder emails, request a quote, sales notifications from real orders, and sellable gift cards with a stored balance.', 'elementor-addon' ) ),
 			array( 'new', __( 'New Request a Quote Button widget for block carts, templates and landing pages, and new Product 360 View widget that turns a product around by dragging, swiping or the arrow keys.', 'elementor-addon' ) ),
 			array( 'new', __( 'Product Filters: a Mobile Drawer option. On small screens the filters hide behind a Filters button (with the number of active filters) and slide in from the side, the bottom or the right.', 'elementor-addon' ) ),
-			array( 'new', __( 'Quote requests are saved under Imagint Addons > Quotes. Saved carts and gift cards have their own tabs under WooCommerce, and they are removed when the plugin is uninstalled only if "delete data on uninstall" is on.', 'elementor-addon' ) ),
+			array( 'new', __( 'Quote requests are saved under Elementor Addon > Quotes. Saved carts and gift cards have their own tabs under WooCommerce, and they are removed when the plugin is uninstalled only if "delete data on uninstall" is on.', 'elementor-addon' ) ),
 		),
 	),
 	'1.173.0' => array(
 		'date'  => '2026-12-20',
 		'notes' => array(
 			array( 'new', __( 'New Page Preloader: a loading cover (spinner, dots, progress bar, pulse or percentage counter, with your logo and text) that shows while the first page of a visit loads, then fades, slides up or opens like a curtain. Set it in Settings > Page preloader. It never shows in the editor or to visitors who ask for less motion, and it can never keep a page covered longer than the time you set.', 'elementor-addon' ) ),
-			array( 'new', __( 'New A/B Testing: in Advanced > A/B Test, mark any section or widget as a version of an experiment. Each visitor sees one version and keeps seeing it. Imagint Addons > A/B Tests shows visitors, conversions, the difference from the original and how sure the result is, and works with page caching.', 'elementor-addon' ) ),
-			array( 'new', __( 'New REST API and WP-CLI commands for administrators: check the status, turn widgets and extensions on and off, read and change settings, export and import a setup, clear the caches, list unused widgets and read A/B results from a script (wp imagint ...).', 'elementor-addon' ) ),
+			array( 'new', __( 'New A/B Testing: in Advanced > A/B Test, mark any section or widget as a version of an experiment. Each visitor sees one version and keeps seeing it. Elementor Addon > A/B Tests shows visitors, conversions, the difference from the original and how sure the result is, and works with page caching.', 'elementor-addon' ) ),
+			array( 'new', __( 'New REST API and WP-CLI commands for administrators: check the status, turn widgets and extensions on and off, read and change settings, export and import a setup, clear the caches, list unused widgets and read A/B results from a script (wp eaddon ...).', 'elementor-addon' ) ),
 		),
 	),
 	'1.172.3' => array(
@@ -279,7 +279,7 @@ return array(
 		'date'  => '2026-12-17',
 		'notes' => array(
 			array( 'new', __( 'New extension: Cookie Consent. A cookie notice for the whole site with Accept all, Reject all and a preferences dialog (Statistics, Marketing, Preferences). Paste your tracking scripts per category and they only run after the visitor agrees. Switch it on in Settings > Cookie consent.', 'elementor-addon' ) ),
-			array( 'new', __( 'Cookie Consent speaks Google Consent Mode v2, can hold back YouTube / map embeds until the visitor allows them, and adds the shortcode [imagint_cookie_settings] for a footer link that reopens the choices.', 'elementor-addon' ) ),
+			array( 'new', __( 'Cookie Consent speaks Google Consent Mode v2, can hold back YouTube / map embeds until the visitor allows them, and adds the shortcode [eaddon_cookie_settings] for a footer link that reopens the choices.', 'elementor-addon' ) ),
 		),
 	),
 	'1.170.0' => array(
@@ -482,7 +482,7 @@ return array(
 		'notes' => array(
 			array( 'new', __( 'Star Rating: a standalone rating that needs no WooCommerce, with stars, hearts, circles or diamonds filled to any fraction, optional rating text and a caption. The number can come from a custom field.', 'elementor-addon' ) ),
 			array( 'new', __( 'Popups: an Age verification preset. A full-screen gate with no close button that asks the visitor to confirm, and only remembers them after they click the confirm button.', 'elementor-addon' ) ),
-			array( 'new', __( 'Popups: a new "After the visitor confirms" show-again choice. The popup comes back on every page until a button inside it with the class imagint-popup-confirm (or the link #imagint-popup-confirm) is clicked.', 'elementor-addon' ) ),
+			array( 'new', __( 'Popups: a new "After the visitor confirms" show-again choice. The popup comes back on every page until a button inside it with the class eaddon-popup-confirm (or the link #eaddon-popup-confirm) is clicked.', 'elementor-addon' ) ),
 		),
 	),
 	'1.139.0' => array(

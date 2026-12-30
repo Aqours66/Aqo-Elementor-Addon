@@ -1,8 +1,8 @@
 /**
- * Imagint Tooltip
+ * Addon Tooltip
  *
  * Document-level delegation: elements opt in with the class
- * .imagint-tooltip-yes and a data-imagint-tt attribute (printed by
+ * .eaddon-tooltip-yes and a data-eaddon-tt attribute (printed by
  * extensions/extend-tooltip.php). One shared tooltip node lives in <body>.
  * No per-element init is needed, so it also works after Elementor re-renders
  * an element inside the editor.
@@ -10,22 +10,22 @@
 (function () {
 	'use strict';
 
-	if (window.__imagintTooltip) {
+	if (window.__eaddonTooltip) {
 		return;
 	}
-	window.__imagintTooltip = true;
+	window.__eaddonTooltip = true;
 
-	var SELECTOR = '.imagint-tooltip-yes[data-imagint-tt]';
+	var SELECTOR = '.eaddon-tooltip-yes[data-eaddon-tt]';
 	var VARS = [
-		'--imagint-tt-bg',
-		'--imagint-tt-color',
-		'--imagint-tt-size',
-		'--imagint-tt-width',
-		'--imagint-tt-pad',
-		'--imagint-tt-radius',
-		'--imagint-tt-gap'
+		'--eaddon-tt-bg',
+		'--eaddon-tt-color',
+		'--eaddon-tt-size',
+		'--eaddon-tt-width',
+		'--eaddon-tt-pad',
+		'--eaddon-tt-radius',
+		'--eaddon-tt-gap'
 	];
-	var ID = 'imagint-tt-' + Math.random().toString(36).slice(2, 8);
+	var ID = 'eaddon-tt-' + Math.random().toString(36).slice(2, 8);
 	var EDGE = 8; // minimum distance to the viewport edge
 	var ARROW_INSET = 14; // keep the arrow away from rounded corners
 
@@ -54,15 +54,15 @@
 			return;
 		}
 		tip = document.createElement('div');
-		tip.className = 'imagint-tt';
+		tip.className = 'eaddon-tt';
 		tip.id = ID;
 		tip.setAttribute('role', 'tooltip');
 
 		bodyEl = document.createElement('div');
-		bodyEl.className = 'imagint-tt__body';
+		bodyEl.className = 'eaddon-tt__body';
 
 		var arrow = document.createElement('span');
-		arrow.className = 'imagint-tt__arrow';
+		arrow.className = 'eaddon-tt__arrow';
 
 		tip.appendChild(bodyEl);
 		tip.appendChild(arrow);
@@ -99,7 +99,7 @@
 		var vw = document.documentElement.clientWidth;
 		var vh = document.documentElement.clientHeight;
 
-		var wanted = current.getAttribute('data-imagint-tt-position') || 'top';
+		var wanted = current.getAttribute('data-eaddon-tt-position') || 'top';
 		var placement = wanted;
 		var order = [wanted, OPPOSITE[wanted], 'bottom', 'top', 'right', 'left'];
 		for (var i = 0; i < order.length; i++) {
@@ -130,11 +130,11 @@
 		if (placement === 'top' || placement === 'bottom') {
 			var ax = r.left + r.width / 2 - x;
 			ax = Math.max(ARROW_INSET, Math.min(ax, tw - ARROW_INSET));
-			tip.style.setProperty('--imagint-tt-ax', Math.round(ax) + 'px');
+			tip.style.setProperty('--eaddon-tt-ax', Math.round(ax) + 'px');
 		} else {
 			var ay = r.top + r.height / 2 - y;
 			ay = Math.max(ARROW_INSET, Math.min(ay, th - ARROW_INSET));
-			tip.style.setProperty('--imagint-tt-ay', Math.round(ay) + 'px');
+			tip.style.setProperty('--eaddon-tt-ay', Math.round(ay) + 'px');
 		}
 	}
 
@@ -153,7 +153,7 @@
 	}
 
 	function open(host) {
-		var html = host.getAttribute('data-imagint-tt');
+		var html = host.getAttribute('data-eaddon-tt');
 		if (!html) {
 			return;
 		}
@@ -178,13 +178,13 @@
 				tip.style.removeProperty(VARS[i]);
 			}
 		}
-		gap = parseFloat(cs.getPropertyValue('--imagint-tt-gap'));
+		gap = parseFloat(cs.getPropertyValue('--eaddon-tt-gap'));
 		if (isNaN(gap)) {
 			gap = 10;
 		}
 
-		tip.setAttribute('data-anim', host.getAttribute('data-imagint-tt-animation') || 'fade');
-		tip.setAttribute('data-arrow', host.getAttribute('data-imagint-tt-arrow') === 'no' ? 'no' : 'yes');
+		tip.setAttribute('data-anim', host.getAttribute('data-eaddon-tt-animation') || 'fade');
+		tip.setAttribute('data-arrow', host.getAttribute('data-eaddon-tt-arrow') === 'no' ? 'no' : 'yes');
 
 		// Measure and place while still hidden, then reveal.
 		tip.classList.remove('is-visible');
@@ -215,7 +215,7 @@
 		}
 		clearTimer();
 
-		var delay = immediate ? 0 : parseInt(host.getAttribute('data-imagint-tt-delay'), 10) || 0;
+		var delay = immediate ? 0 : parseInt(host.getAttribute('data-eaddon-tt-delay'), 10) || 0;
 		if (delay > 0) {
 			pending = host;
 			showTimer = setTimeout(function () {
@@ -231,7 +231,7 @@
 	}
 
 	function triggerOf(host) {
-		return host.getAttribute('data-imagint-tt-trigger') === 'click' ? 'click' : 'hover';
+		return host.getAttribute('data-eaddon-tt-trigger') === 'click' ? 'click' : 'hover';
 	}
 
 	/* ---------------- Events ---------------- */

@@ -9,16 +9,16 @@
 	}
 
 	document.addEventListener('submit', function (event) {
-		var form = event.target.closest('.imagint-track__form');
+		var form = event.target.closest('.eaddon-track__form');
 		if (!form) {
 			return;
 		}
 		event.preventDefault();
 
-		var box = form.closest('.imagint-track');
+		var box = form.closest('.eaddon-track');
 		var submit = form.querySelector('[type="submit"]');
-		var message = box.querySelector('.imagint-track__message');
-		var result = box.querySelector('.imagint-track__result');
+		var message = box.querySelector('.eaddon-track__message');
+		var result = box.querySelector('.eaddon-track__result');
 		if (box.dataset.preview || submit.disabled) {
 			return;
 		}
@@ -27,11 +27,11 @@
 		result.innerHTML = '';
 
 		var nonceData = new FormData();
-		nonceData.append('action', 'imagint_track_nonce');
+		nonceData.append('action', 'eaddon_track_nonce');
 
 		send(box.dataset.ajax, nonceData).then(function (fresh) {
 			var data = new FormData(form);
-			data.append('action', 'imagint_track');
+			data.append('action', 'eaddon_track');
 			data.append('nonce', fresh.data.nonce);
 			return send(box.dataset.ajax, data);
 		}).then(function (response) {

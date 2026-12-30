@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Storefront: free / extra shipping, hidden shipping methods and tax exempt roles.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Shipping_Tax {
+trait Eaddon_Cart_Rules_Shipping_Tax {
 
 	/**
 	 * Free shipping and shipping extra cost.
@@ -135,7 +135,7 @@ trait Imagint_Cart_Rules_Shipping_Tax {
 			$user = wp_get_current_user();
 			$sig  = $ver . ':' . ( $user && $user->exists() ? implode( ',', (array) $user->roles ) : 'guest' ) . ':' . self::meta_signature() . ':' . self::history_signature() . ':' . self::schedule_signature() . ':' . self::usage_signature() . ':' . ( self::uses_payment() ? self::chosen_payment() : '' );
 			foreach ( $packages as $i => $package ) {
-				$packages[ $i ]['imagint_cart_rules'] = $sig;
+				$packages[ $i ]['eaddon_cart_rules'] = $sig;
 			}
 		}
 		return $packages;
@@ -153,7 +153,7 @@ trait Imagint_Cart_Rules_Shipping_Tax {
 			return;
 		}
 		$rules = self::rules_of_kind( 'tax' );
-		$flag  = (bool) WC()->session->get( 'imagint_tax_exempt' );
+		$flag  = (bool) WC()->session->get( 'eaddon_tax_exempt' );
 		if ( ! $rules && ! $flag ) {
 			return;
 		}
@@ -175,11 +175,11 @@ trait Imagint_Cart_Rules_Shipping_Tax {
 		if ( $exempt ) {
 			if ( ! $customer->get_is_vat_exempt() ) {
 				$customer->set_is_vat_exempt( true );
-				WC()->session->set( 'imagint_tax_exempt', 1 );
+				WC()->session->set( 'eaddon_tax_exempt', 1 );
 			}
 		} elseif ( $flag ) {
 			$customer->set_is_vat_exempt( false );
-			WC()->session->set( 'imagint_tax_exempt', null );
+			WC()->session->set( 'eaddon_tax_exempt', null );
 		}
 	}
 }

@@ -2,10 +2,10 @@
  * Product 360 View (front end): turns a series of pictures into a rotation the visitor drives by
  * dragging, swiping, or with the arrow keys.
  *
- * Markup (from the widget): .imagint-360 with data-frames (JSON list of picture addresses),
+ * Markup (from the widget): .eaddon-360 with data-frames (JSON list of picture addresses),
  * data-autoplay, data-speed (pictures per second), data-reverse, data-preload (visible | click).
- * Inside: the first picture (.imagint-360__img), .imagint-360__progress, .imagint-360__hint and an
- * optional .imagint-360__play button.
+ * Inside: the first picture (.eaddon-360__img), .eaddon-360__progress, .eaddon-360__hint and an
+ * optional .eaddon-360__play button.
  *
  * - Pictures are loaded when the box comes into view (or on first touch with preload=click); the bar
  *   shows how far loading is. Dragging before everything has loaded uses the pictures that are there.
@@ -35,10 +35,10 @@
 		}
 		box.__i360 = true;
 
-		var img = box.querySelector('.imagint-360__img');
-		var bar = box.querySelector('.imagint-360__progress i');
-		var hint = box.querySelector('.imagint-360__hint');
-		var play = box.querySelector('.imagint-360__play');
+		var img = box.querySelector('.eaddon-360__img');
+		var bar = box.querySelector('.eaddon-360__progress i');
+		var hint = box.querySelector('.eaddon-360__hint');
+		var play = box.querySelector('.eaddon-360__play');
 		var reverse = box.getAttribute('data-reverse') === '1';
 		var speed = Math.max(1, Math.min(30, parseInt(box.getAttribute('data-speed'), 10) || 8));
 		var preload = box.getAttribute('data-preload') === 'click' ? 'click' : 'visible';
@@ -144,7 +144,7 @@
 			if (e.button !== undefined && e.button !== 0) {
 				return;
 			}
-			if (e.target && e.target.closest && e.target.closest('.imagint-360__play')) {
+			if (e.target && e.target.closest && e.target.closest('.eaddon-360__play')) {
 				return;
 			}
 			dragging = true;
@@ -221,7 +221,7 @@
 	}
 
 	function scan(root) {
-		Array.prototype.forEach.call((root || document).querySelectorAll('.imagint-360'), init);
+		Array.prototype.forEach.call((root || document).querySelectorAll('.eaddon-360'), init);
 	}
 
 	if (document.readyState === 'loading') {
@@ -235,7 +235,7 @@
 	// Inside the Elementor editor the widget is drawn again after each change.
 	window.addEventListener('elementor/frontend/init', function () {
 		if (window.elementorFrontend && window.elementorFrontend.hooks) {
-			window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_product_360.default', function ($el) {
+			window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_product_360.default', function ($el) {
 				scan($el[0]);
 			});
 		}

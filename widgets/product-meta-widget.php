@@ -17,13 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Meta_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
-	use Imagint_Product_Data_Widget;
+	use Eaddon_Product_Context;
+	use Eaddon_Product_Data_Widget;
 
 	public function get_name() {
-		return 'imagint_product_meta';
+		return 'eaddon_product_meta';
 	}
 
 	public function get_title() {
@@ -65,7 +65,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 					'stacked' => __( 'One row under the other', 'elementor-addon' ),
 					'inline'  => __( 'All on one line', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-pd-meta-',
+				'prefix_class' => 'eaddon-pd-meta-',
 			)
 		);
 
@@ -186,7 +186,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 0, 'max' => 60 ),
 					'em' => array( 'min' => 0, 'max' => 4, 'step' => 0.1 ),
 				),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd--meta' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd--meta' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -205,7 +205,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-meta__label' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-meta__label' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -213,7 +213,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'label_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-meta__label',
+				'selector' => '{{WRAPPER}} .eaddon-pd-meta__label',
 			)
 		);
 
@@ -232,7 +232,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-meta__value' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-meta__value' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -241,7 +241,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Link Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-meta__value a' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-meta__value a' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -250,7 +250,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Link Hover Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-meta__value a:hover, {{WRAPPER}} .imagint-pd-meta__value a:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-meta__value a:hover, {{WRAPPER}} .eaddon-pd-meta__value a:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -258,7 +258,7 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'value_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-meta__value',
+				'selector' => '{{WRAPPER}} .eaddon-pd-meta__value',
 			)
 		);
 
@@ -284,13 +284,13 @@ class Elementor_Product_Meta_Widget extends Imagint_Base_Widget {
 		$html = '';
 
 		if ( $yes( 'show_sku', 'yes' ) ) {
-			$html .= Imagint_Product_Data::sku_html( $product, $text( 'label_sku', __( 'SKU:', 'elementor-addon' ) ), $text( 'sku_fallback' ) );
+			$html .= Eaddon_Product_Data::sku_html( $product, $text( 'label_sku', __( 'SKU:', 'elementor-addon' ) ), $text( 'sku_fallback' ) );
 		}
 		if ( $yes( 'show_cats', 'yes' ) ) {
-			$html .= Imagint_Product_Data::terms_html( $product, 'product_cat', $text( 'label_cats', __( 'Category:', 'elementor-addon' ) ), $sep, $link );
+			$html .= Eaddon_Product_Data::terms_html( $product, 'product_cat', $text( 'label_cats', __( 'Category:', 'elementor-addon' ) ), $sep, $link );
 		}
 		if ( $yes( 'show_tags' ) ) {
-			$html .= Imagint_Product_Data::terms_html( $product, 'product_tag', $text( 'label_tags', __( 'Tags:', 'elementor-addon' ) ), $sep, $link );
+			$html .= Eaddon_Product_Data::terms_html( $product, 'product_tag', $text( 'label_tags', __( 'Tags:', 'elementor-addon' ) ), $sep, $link );
 		}
 
 		$this->pd_print( 'meta', $html );

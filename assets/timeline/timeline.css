@@ -1,4 +1,4 @@
-/* Imagint Timeline
+/* Addon Timeline
  * Grid per item: [side A] [marker] [side B]. Content and date are placed by
  * explicit grid-column so the DOM order stays date > marker > content.
  * All colours/sizes are CSS variables so the Elementor controls can override them.

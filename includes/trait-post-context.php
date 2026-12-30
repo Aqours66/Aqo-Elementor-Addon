@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Post_Context {
+trait Eaddon_Post_Context {
 
 	/* ------------------------------------------------------------
 	 * Controls
@@ -60,7 +60,7 @@ trait Imagint_Post_Context {
 	protected function context_template_types() {
 		return array(
 			'elementor_library',
-			class_exists( 'Imagint_Theme_Builder' ) ? Imagint_Theme_Builder::CPT : 'imagint_template',
+			class_exists( 'Eaddon_Theme_Builder' ) ? Eaddon_Theme_Builder::CPT : 'eaddon_template',
 		);
 	}
 
@@ -103,8 +103,8 @@ trait Imagint_Post_Context {
 
 		// Loop item template: the post type / post chosen in its "Template settings".
 		$tpl = get_post();
-		if ( $tpl && class_exists( 'Imagint_Theme_Builder' ) && Imagint_Theme_Builder::CPT === $tpl->post_type ) {
-			$src = Imagint_Theme_Builder::preview_source( $tpl->ID );
+		if ( $tpl && class_exists( 'Eaddon_Theme_Builder' ) && Eaddon_Theme_Builder::CPT === $tpl->post_type ) {
+			$src = Eaddon_Theme_Builder::preview_source( $tpl->ID );
 
 			if ( $src['post'] ) {
 				$picked = get_post( $src['post'] );
@@ -269,7 +269,7 @@ trait Imagint_Post_Context {
 		if ( ! $this->context_is_editing() ) {
 			return;
 		}
-		echo '<div class="imagint-post-notice">' . esc_html( $text ) . '</div>';
+		echo '<div class="eaddon-post-notice">' . esc_html( $text ) . '</div>';
 	}
 
 	/** Link target for a "link to" setting: none | post | custom. */

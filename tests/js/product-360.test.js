@@ -22,11 +22,11 @@ const urls = (n) => Array.from({ length: n }, (_, i) => `https://shop.test/f${i}
 function boot(src, { frames = urls(12), attrs = {}, reduce = false, failing = [], hint = true, play = true } = {}) {
 	const attr = Object.assign({ 'data-autoplay': '0', 'data-speed': '10', 'data-reverse': '0', 'data-preload': 'visible' }, attrs);
 	const attrText = Object.entries(attr).map(([k, v]) => `${k}="${v}"`).join(' ');
-	const html = `<div class="imagint-360" data-frames='${JSON.stringify(frames)}' ${attrText} tabindex="0">
-		<img class="imagint-360__img" src="${frames[0] || ''}" srcset="x 1x" sizes="100vw">
-		<span class="imagint-360__progress"><i></i></span>
-		${hint ? '<span class="imagint-360__hint">Drag to turn</span>' : ''}
-		${play ? '<button type="button" class="imagint-360__play" aria-pressed="false" aria-label="Play" data-label-play="Play" data-label-pause="Pause"></button>' : ''}</div>`;
+	const html = `<div class="eaddon-360" data-frames='${JSON.stringify(frames)}' ${attrText} tabindex="0">
+		<img class="eaddon-360__img" src="${frames[0] || ''}" srcset="x 1x" sizes="100vw">
+		<span class="eaddon-360__progress"><i></i></span>
+		${hint ? '<span class="eaddon-360__hint">Drag to turn</span>' : ''}
+		${play ? '<button type="button" class="eaddon-360__play" aria-pressed="false" aria-label="Play" data-label-play="Play" data-label-pause="Pause"></button>' : ''}</div>`;
 	const dom = new JSDOM('<html><body>' + html + '</body></html>', { url: 'https://shop.test/', runScripts: 'outside-only' });
 	const win = dom.window;
 	const ck = clock(win);
@@ -50,9 +50,9 @@ function boot(src, { frames = urls(12), attrs = {}, reduce = false, failing = []
 	};
 	win.eval(read(src));
 
-	const box = win.document.querySelector('.imagint-360');
+	const box = win.document.querySelector('.eaddon-360');
 	Object.defineProperty(box, 'clientWidth', { value: 360 });
-	const img = box.querySelector('.imagint-360__img');
+	const img = box.querySelector('.eaddon-360__img');
 	const ev = (type, x, extra = {}) => box.dispatchEvent(new win.MouseEvent(type, Object.assign({ clientX: x, bubbles: true }, extra)));
 	return {
 		win, box, img, ck, requested,
@@ -61,7 +61,7 @@ function boot(src, { frames = urls(12), attrs = {}, reduce = false, failing = []
 		move: (x) => ev('pointermove', x),
 		up: (x) => ev('pointerup', x),
 		key: (k) => box.dispatchEvent(new win.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })),
-		play: box.querySelector('.imagint-360__play'),
+		play: box.querySelector('.eaddon-360__play'),
 	};
 }
 
@@ -73,7 +73,7 @@ for (const src of SOURCES) {
 		t.ck.tick(1);
 		assert.ok(t.box.classList.contains('is-ready'));
 		assert.equal(t.box.classList.contains('is-loading'), false);
-		assert.equal(t.box.querySelector('.imagint-360__progress i').style.transform, 'scaleX(1)');
+		assert.equal(t.box.querySelector('.eaddon-360__progress i').style.transform, 'scaleX(1)');
 	});
 
 	test(`${src}: dragging sideways turns it, a full width drag is a full turn`, () => {
@@ -134,9 +134,9 @@ for (const src of SOURCES) {
 	test(`${src}: the first touch removes the hint and the picture's srcset`, () => {
 		const t = boot(src);
 		t.ck.tick(1);
-		assert.ok(t.box.querySelector('.imagint-360__hint'));
+		assert.ok(t.box.querySelector('.eaddon-360__hint'));
 		t.down(10);
-		assert.equal(t.box.querySelector('.imagint-360__hint'), null);
+		assert.equal(t.box.querySelector('.eaddon-360__hint'), null);
 		assert.ok(t.box.classList.contains('is-touched'));
 		t.move(40);
 		assert.equal(t.img.hasAttribute('srcset'), false, 'a stale srcset must not override the frame');
@@ -205,7 +205,7 @@ for (const src of SOURCES) {
 		const few = boot(src, { frames: urls(2) });
 		assert.equal(few.requested.length, 0);
 
-		const dom = new JSDOM('<html><body><div class="imagint-360" data-frames="{not json"></div></body></html>', { runScripts: 'outside-only' });
+		const dom = new JSDOM('<html><body><div class="eaddon-360" data-frames="{not json"></div></body></html>', { runScripts: 'outside-only' });
 		dom.window.matchMedia = () => ({ matches: false });
 		assert.doesNotThrow(() => dom.window.eval(read(src)));
 	});

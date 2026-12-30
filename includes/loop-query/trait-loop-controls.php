@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Loop_Query_Controls {
+trait Eaddon_Loop_Query_Controls {
 
 	/* ------------------------------------------------------------
 	 * Option helpers
@@ -43,12 +43,12 @@ trait Imagint_Loop_Query_Controls {
 	protected function loop_template_options() {
 		$options = array( '0' => __( 'Built-in card (no template)', 'elementor-addon' ) );
 
-		// Loop items designed in Imagint Addons > Templates come first.
-		if ( class_exists( 'Imagint_Theme_Builder' ) ) {
-			foreach ( Imagint_Theme_Builder::get_loop_items() as $id => $title ) {
+		// Loop items designed in Elementor Addon > Templates come first.
+		if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
+			foreach ( Eaddon_Theme_Builder::get_loop_items() as $id => $title ) {
 				$options[ (string) $id ] = sprintf(
 					/* translators: %s: template title */
-					__( '%s (Imagint Loop Item)', 'elementor-addon' ),
+					__( '%s (Addon Loop Item)', 'elementor-addon' ),
 					$title
 				);
 			}
@@ -385,7 +385,7 @@ trait Imagint_Loop_Query_Controls {
 			'loop_template',
 			array(
 				'label'       => __( 'Template', 'elementor-addon' ),
-				'description' => __( 'Pick a Loop Item (from Imagint Addons > Templates, or any Elementor template) to design every item yourself, or keep the built-in card.', 'elementor-addon' ),
+				'description' => __( 'Pick a Loop Item (from Elementor Addon > Templates, or any Elementor template) to design every item yourself, or keep the built-in card.', 'elementor-addon' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => '0',
 				'options'     => $this->loop_template_options(),

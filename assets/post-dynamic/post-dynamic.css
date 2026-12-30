@@ -1,33 +1,33 @@
 /* Dynamic post widgets: Post Title, Post Content, Post Excerpt, Featured Image, Post Meta */
 
 /* Title */
-.imagint-post-title {
+.eaddon-post-title {
 	margin: 0;
 }
-.imagint-post-title a {
+.eaddon-post-title a {
 	color: inherit;
 	text-decoration: none;
 }
 
 /* Content */
-.imagint-post-content {
+.eaddon-post-content {
 	overflow-wrap: break-word;
 }
-.imagint-post-content > :first-child {
+.eaddon-post-content > :first-child {
 	margin-top: 0;
 }
-.imagint-post-content > :last-child {
+.eaddon-post-content > :last-child {
 	margin-bottom: 0;
 }
-.imagint-post-content img,
-.imagint-post-content video,
-.imagint-post-content iframe {
+.eaddon-post-content img,
+.eaddon-post-content video,
+.eaddon-post-content iframe {
 	max-width: 100%;
 }
-.imagint-post-content img {
+.eaddon-post-content img {
 	height: auto;
 }
-.imagint-post-pages {
+.eaddon-post-pages {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5em;
@@ -35,21 +35,21 @@
 }
 
 /* Excerpt */
-.imagint-post-excerpt {
+.eaddon-post-excerpt {
 	margin: 0;
 }
 
 /* Featured image */
-.imagint-post-image__frame {
+.eaddon-post-image__frame {
 	display: inline-block;
 	max-width: 100%;
 	overflow: hidden;
 	vertical-align: top;
 }
-.imagint-post-image__frame a {
+.eaddon-post-image__frame a {
 	display: block;
 }
-.imagint-post-image__frame img {
+.eaddon-post-image__frame img {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -58,7 +58,7 @@
 }
 
 /* Meta */
-.imagint-post-meta {
+.eaddon-post-meta {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -67,37 +67,37 @@
 	padding: 0;
 	list-style: none;
 }
-.imagint-post-meta.is-stacked {
+.eaddon-post-meta.is-stacked {
 	flex-direction: column;
 	align-items: flex-start;
 }
-.imagint-post-meta__item {
+.eaddon-post-meta__item {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4em;
 	margin: 0;
 	padding: 0;
 }
-.imagint-post-meta__item a {
+.eaddon-post-meta__item a {
 	color: inherit;
 	text-decoration: none;
 }
-.imagint-post-meta__item a:hover {
+.eaddon-post-meta__item a:hover {
 	text-decoration: underline;
 }
-.imagint-post-meta__icon {
+.eaddon-post-meta__icon {
 	display: inline-flex;
 	align-items: center;
 	line-height: 1;
 }
-.imagint-post-meta__icon svg {
+.eaddon-post-meta__icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
 /* Editor notes */
-.imagint-post-notice {
+.eaddon-post-notice {
 	padding: 10px 12px;
 	border: 1px dashed #b4b9be;
 	border-radius: 4px;
@@ -108,13 +108,13 @@
 
 /* Reduced motion: no image zoom / fade on hover */
 @media (prefers-reduced-motion: reduce) {
-	.imagint-post-image__frame img {
+	.eaddon-post-image__frame img {
 		transition: none;
 	}
 }
 
 /* Text for screen readers only (for example "(opens in a new tab)"). */
-.imagint-sr-only {
+.eaddon-sr-only {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -128,7 +128,7 @@
 }
 
 /* Keyboard focus ring on the title link (does not show for mouse clicks). */
-.imagint-post-title a:focus-visible {
+.eaddon-post-title a:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 3px;
 }

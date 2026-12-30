@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Image_Trail_Widget extends Imagint_Base_Widget {
+class Elementor_Image_Trail_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
 		return 'image_trail';

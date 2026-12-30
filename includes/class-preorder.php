@@ -15,15 +15,15 @@
  * switched off by hand. Without a date the mode lasts until it is changed.
  *
  * Product meta:
- *   _imagint_sale_mode     '' | preorder | coming_soon
- *   _imagint_release_date  YYYY-MM-DD (empty for none)
+ *   _eaddon_sale_mode     '' | preorder | coming_soon
+ *   _eaddon_release_date  YYYY-MM-DD (empty for none)
  * Order meta:
- *   _imagint_preorder      yes when the order has a pre-order item
+ *   _eaddon_preorder      yes when the order has a pre-order item
  *
- * Settings (Imagint Addons > WooCommerce > Sales tools): po_* and cs_* in Imagint_Shop_Tools.
+ * Settings (Elementor Addon > WooCommerce > Sales tools): po_* and cs_* in Eaddon_Shop_Tools.
  *
  * Filters:
- *   imagint_preorder_status ( string $status, WC_Product $product )  none | preorder | coming_soon
+ *   eaddon_preorder_status ( string $status, WC_Product $product )  none | preorder | coming_soon
  *
  * @package Elementor_Addon
  */
@@ -32,17 +32,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Preorder {
+class Eaddon_Preorder {
 
-	const META_MODE  = '_imagint_sale_mode';
-	const META_DATE  = '_imagint_release_date';
-	const META_ORDER = '_imagint_preorder';
+	const META_MODE  = '_eaddon_sale_mode';
+	const META_DATE  = '_eaddon_release_date';
+	const META_ORDER = '_eaddon_preorder';
 
 	const MODE_PREORDER    = 'preorder';
 	const MODE_COMING_SOON = 'coming_soon';
 
 	public static function init() {
-		if ( ! Imagint_Shop_Tools::is_on( 'preorder' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'preorder' ) ) {
 			return;
 		}
 
@@ -68,7 +68,7 @@ class Imagint_Preorder {
 		add_action( 'woocommerce_checkout_create_order_line_item', array( __CLASS__, 'save_item_meta' ), 20, 3 );
 		add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'save_order_meta' ), 20 );
 
-		add_action( 'wp_enqueue_scripts', array( 'Imagint_Shop_Assets', 'enqueue' ) );
+		add_action( 'wp_enqueue_scripts', array( 'Eaddon_Shop_Assets', 'enqueue' ) );
 	}
 
 	/* ---------------------------------------------------------------
@@ -142,7 +142,7 @@ class Imagint_Preorder {
 		$src    = self::source( $product );
 		$status = self::status( (string) $src->get_meta( self::META_MODE ), (string) $src->get_meta( self::META_DATE ), self::today() );
 
-		$status = apply_filters( 'imagint_preorder_status', $status, $product );
+		$status = apply_filters( 'eaddon_preorder_status', $status, $product );
 		return in_array( $status, array( 'none', 'preorder', 'coming_soon' ), true ) ? $status : 'none';
 	}
 
@@ -161,10 +161,10 @@ class Imagint_Preorder {
 		$status = self::product_status( $product );
 		$date   = self::product_date_text( $product );
 		if ( 'preorder' === $status ) {
-			return self::note( (string) Imagint_Shop_Tools::get( 'po_note' ), (string) Imagint_Shop_Tools::get( 'po_note_nodate' ), $date );
+			return self::note( (string) Eaddon_Shop_Tools::get( 'po_note' ), (string) Eaddon_Shop_Tools::get( 'po_note_nodate' ), $date );
 		}
 		if ( 'coming_soon' === $status ) {
-			return self::note( (string) Imagint_Shop_Tools::get( 'cs_note' ), (string) Imagint_Shop_Tools::get( 'cs_note_nodate' ), $date );
+			return self::note( (string) Eaddon_Shop_Tools::get( 'cs_note' ), (string) Eaddon_Shop_Tools::get( 'cs_note_nodate' ), $date );
 		}
 		return '';
 	}
@@ -245,10 +245,10 @@ class Imagint_Preorder {
 	public static function button_text( $text, $product ) {
 		$status = self::product_status( $product );
 		if ( 'preorder' === $status ) {
-			return (string) Imagint_Shop_Tools::get( 'po_button' );
+			return (string) Eaddon_Shop_Tools::get( 'po_button' );
 		}
 		if ( 'coming_soon' === $status ) {
-			return (string) Imagint_Shop_Tools::get( 'cs_badge' );
+			return (string) Eaddon_Shop_Tools::get( 'cs_badge' );
 		}
 		return $text;
 	}
@@ -260,12 +260,12 @@ class Imagint_Preorder {
 		}
 		return array(
 			'availability' => self::product_note( $product ),
-			'class'        => 'imagint-sale-mode imagint-sale-mode--' . str_replace( '_', '-', $status ),
+			'class'        => 'eaddon-sale-mode eaddon-sale-mode--' . str_replace( '_', '-', $status ),
 		);
 	}
 
 	public static function price_html( $html, $product ) {
-		if ( 'coming_soon' === self::product_status( $product ) && 'yes' === Imagint_Shop_Tools::get( 'cs_hide_price' ) ) {
+		if ( 'coming_soon' === self::product_status( $product ) && 'yes' === Eaddon_Shop_Tools::get( 'cs_hide_price' ) ) {
 			return '';
 		}
 		return $html;
@@ -280,11 +280,11 @@ class Imagint_Preorder {
 		if ( 'none' === $status ) {
 			return;
 		}
-		$text = 'preorder' === $status ? (string) Imagint_Shop_Tools::get( 'po_badge' ) : (string) Imagint_Shop_Tools::get( 'cs_badge' );
+		$text = 'preorder' === $status ? (string) Eaddon_Shop_Tools::get( 'po_badge' ) : (string) Eaddon_Shop_Tools::get( 'cs_badge' );
 		if ( '' === $text ) {
 			return;
 		}
-		echo '<span class="imagint-st-badge imagint-st-badge--' . esc_attr( str_replace( '_', '-', $status ) ) . '">' . esc_html( $text ) . '</span>';
+		echo '<span class="eaddon-st-badge eaddon-st-badge--' . esc_attr( str_replace( '_', '-', $status ) ) . '">' . esc_html( $text ) . '</span>';
 	}
 
 	/* ---------------------------------------------------------------
@@ -296,7 +296,7 @@ class Imagint_Preorder {
 			return $item_data;
 		}
 		$item_data[] = array(
-			'key'   => (string) Imagint_Shop_Tools::get( 'po_badge' ),
+			'key'   => (string) Eaddon_Shop_Tools::get( 'po_badge' ),
 			'value' => self::product_note( $cart_item['data'] ),
 		);
 		return $item_data;
@@ -306,7 +306,7 @@ class Imagint_Preorder {
 		if ( empty( $values['data'] ) || 'preorder' !== self::product_status( $values['data'] ) ) {
 			return;
 		}
-		$item->add_meta_data( (string) Imagint_Shop_Tools::get( 'po_badge' ), self::product_note( $values['data'] ), true );
+		$item->add_meta_data( (string) Eaddon_Shop_Tools::get( 'po_badge' ), self::product_note( $values['data'] ), true );
 	}
 
 	public static function save_order_meta( $order ) {

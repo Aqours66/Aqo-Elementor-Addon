@@ -20,9 +20,9 @@ class CartRulesGiftTaxTest extends TestCase {
 	private static function save( array ...$rules ) {
 		$out = array();
 		foreach ( $rules as $i => $rule ) {
-			$out[] = array_merge( Imagint_Cart_Rules::blank_rule(), array( 'uid' => "r$i" ), $rule );
+			$out[] = array_merge( Eaddon_Cart_Rules::blank_rule(), array( 'uid' => "r$i" ), $rule );
 		}
-		$GLOBALS['eaa_stub']['options'][ Imagint_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $out );
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $out );
 	}
 
 	private static function gift( array $over = array() ) {
@@ -34,7 +34,7 @@ class CartRulesGiftTaxTest extends TestCase {
 		$gifts = array_filter(
 			$GLOBALS['eaa_shop']['cart'],
 			function ( $item ) {
-				return ! empty( $item['imagint_gift'] );
+				return ! empty( $item['eaddon_gift'] );
 			}
 		);
 		$GLOBALS['eaa_shop']['cart'] = $gifts;
@@ -45,12 +45,12 @@ class CartRulesGiftTaxTest extends TestCase {
 
 	/** Run the hook, then return the gift lines. */
 	private static function sync() {
-		Imagint_Cart_Rules::sync_gifts( WC()->cart );
+		Eaddon_Cart_Rules::sync_gifts( WC()->cart );
 		return array_values(
 			array_filter(
 				WC()->cart->get_cart(),
 				function ( $item ) {
-					return ! empty( $item['imagint_gift'] );
+					return ! empty( $item['eaddon_gift'] );
 				}
 			)
 		);
@@ -86,7 +86,7 @@ class CartRulesGiftTaxTest extends TestCase {
 	public function test_the_gift_does_not_satisfy_a_product_condition() {
 		self::save( self::gift( array( 'min_subtotal' => '', 'products' => array( 99 ) ) ) );
 		self::buy( 500 );
-		$GLOBALS['eaa_shop']['cart']['old'] = array( 'data' => new EAA_Product( 50 ), 'quantity' => 1, 'product_id' => 99, 'imagint_gift' => 'g0-99' );
+		$GLOBALS['eaa_shop']['cart']['old'] = array( 'data' => new EAA_Product( 50 ), 'quantity' => 1, 'product_id' => 99, 'eaddon_gift' => 'g0-99' );
 		$this->assertCount( 0, self::sync() );
 	}
 
@@ -124,11 +124,11 @@ class CartRulesGiftTaxTest extends TestCase {
 		$GLOBALS['eaa_shop']['cart'][ $key ]['quantity'] = 5;
 		$this->assertSame( 2, self::sync()[0]['quantity'] );
 
-		Imagint_Cart_Rules::price_gifts( WC()->cart );
+		Eaddon_Cart_Rules::price_gifts( WC()->cart );
 		$this->assertSame( 0, WC()->cart->get_cart_item( $key )['data']->price );
 		$this->assertSame( 100, WC()->cart->get_cart_item( 'paid' )['data']->price, 'paid items keep their price' );
-		$this->assertSame( '', Imagint_Cart_Rules::gift_remove_link( 'x', $key ) );
-		$this->assertFalse( Imagint_Cart_Rules::gift_editable( true, null, WC()->cart->get_cart_item( $key ) ) );
+		$this->assertSame( '', Eaddon_Cart_Rules::gift_remove_link( 'x', $key ) );
+		$this->assertFalse( Eaddon_Cart_Rules::gift_editable( true, null, WC()->cart->get_cart_item( $key ) ) );
 	}
 
 	/* ---------------- tax exempt ---------------- */
@@ -143,7 +143,7 @@ class CartRulesGiftTaxTest extends TestCase {
 	}
 
 	private static function exempt() {
-		Imagint_Cart_Rules::sync_tax_exempt();
+		Eaddon_Cart_Rules::sync_tax_exempt();
 		return WC()->customer->get_is_vat_exempt();
 	}
 

@@ -2,7 +2,7 @@
 /**
  * Widget Usage Class
  *
- * Finds which pages / posts / templates use each Imagint widget by searching
+ * Finds which pages / posts / templates use each Addon widget by searching
  * Elementor's saved page data (_elementor_data post meta) for the widget's
  * name.
  *
@@ -98,8 +98,8 @@ class Widget_Usage {
 		delete_option( self::STALE_OPTION );
 
 		// The animation audit (System Status) is counted in the same run, so it is as old as the usage scan.
-		if ( class_exists( 'Imagint_Animation_Audit' ) ) {
-			Imagint_Animation_Audit::rescan();
+		if ( class_exists( 'Eaddon_Animation_Audit' ) ) {
+			Eaddon_Animation_Audit::rescan();
 		}
 
 		return $result;
@@ -244,9 +244,9 @@ class Widget_Usage {
 			return $template ? ucfirst( str_replace( array( '-', '_' ), ' ', $template ) ) : __( 'Template', 'elementor-addon' );
 		}
 
-		if ( 'imagint_template' === $row['type'] && class_exists( 'Imagint_Theme_Builder' ) ) {
-			$types = Imagint_Theme_Builder::types();
-			$kind  = get_post_meta( $row['id'], Imagint_Theme_Builder::META_TYPE, true );
+		if ( 'eaddon_template' === $row['type'] && class_exists( 'Eaddon_Theme_Builder' ) ) {
+			$types = Eaddon_Theme_Builder::types();
+			$kind  = get_post_meta( $row['id'], Eaddon_Theme_Builder::META_TYPE, true );
 			return isset( $types[ $kind ] ) ? $types[ $kind ] : __( 'Template', 'elementor-addon' );
 		}
 

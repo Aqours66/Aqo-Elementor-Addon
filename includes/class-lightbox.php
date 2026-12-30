@@ -2,9 +2,9 @@
 /**
  * Lightbox controller
  *
- * Glue between gallery widgets that use Imagint_Lightbox_Support and the shared
+ * Glue between gallery widgets that use Eaddon_Lightbox_Support and the shared
  * viewer in assets/lightbox/. Before a widget prints its wrapper, this adds the
- * widget's lightbox settings to it as data-imagint-lb and loads the viewer's
+ * widget's lightbox settings to it as data-eaddon-lb and loads the viewer's
  * CSS/JS (only on pages where at least one widget has the lightbox turned on).
  *
  * @package Elementor_Addon
@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Lightbox {
+class Eaddon_Lightbox {
 
-	const SCRIPT = 'imagint-lightbox-script';
-	const STYLE  = 'imagint-lightbox-style';
+	const SCRIPT = 'eaddon-lightbox-script';
+	const STYLE  = 'eaddon-lightbox-style';
 
 	/** @var bool Inline translations already printed. */
 	private static $i18n_done = false;
@@ -33,16 +33,16 @@ class Imagint_Lightbox {
 	 * @param \Elementor\Widget_Base $widget Widget about to render.
 	 */
 	public function before_render( $widget ) {
-		if ( ! method_exists( $widget, 'get_imagint_lightbox_config' ) ) {
+		if ( ! method_exists( $widget, 'get_eaddon_lightbox_config' ) ) {
 			return;
 		}
 
-		$config = $widget->get_imagint_lightbox_config();
+		$config = $widget->get_eaddon_lightbox_config();
 		if ( empty( $config ) || ! is_array( $config ) ) {
 			return;
 		}
 
-		$widget->add_render_attribute( '_wrapper', 'data-imagint-lb', wp_json_encode( $config ) );
+		$widget->add_render_attribute( '_wrapper', 'data-eaddon-lb', wp_json_encode( $config ) );
 
 		self::enqueue();
 	}
@@ -81,7 +81,7 @@ class Imagint_Lightbox {
 
 		wp_add_inline_script(
 			self::SCRIPT,
-			'window.imagintLightboxI18n=' . wp_json_encode( $strings ) . ';',
+			'window.eaddonLightboxI18n=' . wp_json_encode( $strings ) . ';',
 			'before'
 		);
 	}

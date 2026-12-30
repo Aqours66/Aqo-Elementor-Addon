@@ -98,12 +98,12 @@
     var authFailed = false;
 
     function ensureAuthHook() {
-        if (window.__imagintMapsAuthHooked) return;
-        window.__imagintMapsAuthHooked = true;
+        if (window.__eaddonMapsAuthHooked) return;
+        window.__eaddonMapsAuthHooked = true;
         var previous = window.gm_authFailure;
         window.gm_authFailure = function () {
             authFailed = true;
-            document.dispatchEvent(new CustomEvent('imagint-maps-auth-failure'));
+            document.dispatchEvent(new CustomEvent('eaddon-maps-auth-failure'));
             if (typeof previous === 'function') previous();
         };
     }
@@ -119,7 +119,7 @@
         ensureAuthHook();
 
         googlePromise = new Promise(function (resolve, reject) {
-            window.__imagintMapsReady = function () {
+            window.__eaddonMapsReady = function () {
                 // With the async loader the classes are added by importLibrary()
                 if (google.maps.importLibrary) {
                     Promise.all([google.maps.importLibrary('maps'), google.maps.importLibrary('geocoding')])
@@ -131,7 +131,7 @@
             };
 
             var src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) +
-                '&callback=__imagintMapsReady&loading=async&v=weekly';
+                '&callback=__eaddonMapsReady&loading=async&v=weekly';
             if (lang) src += '&language=' + encodeURIComponent(String(lang).split('_')[0]);
 
             var s = document.createElement('script');
@@ -189,7 +189,7 @@
     /* ===============================================================
      * Geocoding (address -> lat/lng), with a browser cache
      * ============================================================= */
-    var GEO_KEY = 'imagint_ml_geo_v2';
+    var GEO_KEY = 'eaddon_ml_geo_v2';
 
     function readCache() {
         try {
@@ -1596,9 +1596,9 @@
         }
 
         // Google reports a bad key / billing / referrer problem after the map was already created
-        document.addEventListener('imagint-maps-auth-failure', function onFail() {
+        document.addEventListener('eaddon-maps-auth-failure', function onFail() {
             if (!wrap.isConnected) {
-                document.removeEventListener('imagint-maps-auth-failure', onFail);
+                document.removeEventListener('eaddon-maps-auth-failure', onFail);
                 return;
             }
             if (provider === 'google') googleFailed(runId);
@@ -1665,7 +1665,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_map_locator.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_map_locator.default', function ($scope) {
             initMapLocator($scope[0].querySelector('.ml-wrap'));
         });
     }

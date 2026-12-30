@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Storefront: free gift lines in the cart.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Gifts {
+trait Eaddon_Cart_Rules_Gifts {
 
 	/** True while the gifts are being added or removed, so the cart is not worked out again inside itself. */
 	private static $busy = false;
@@ -46,7 +46,7 @@ trait Imagint_Cart_Rules_Gifts {
 		$rules    = self::rules_of_kind( 'gift' );
 		$existing = array();
 		foreach ( $cart->get_cart() as $cart_key => $item ) {
-			if ( ! empty( $item['imagint_gift'] ) ) {
+			if ( ! empty( $item['eaddon_gift'] ) ) {
 				$existing[ $cart_key ] = $item;
 			}
 		}
@@ -81,7 +81,7 @@ trait Imagint_Cart_Rules_Gifts {
 		}
 
 		foreach ( $existing as $cart_key => $item ) {
-			$gift_key = (string) $item['imagint_gift'];
+			$gift_key = (string) $item['eaddon_gift'];
 			if ( ! isset( $want[ $gift_key ] ) ) {
 				$cart->remove_cart_item( $cart_key );
 				continue;
@@ -92,7 +92,7 @@ trait Imagint_Cart_Rules_Gifts {
 			unset( $want[ $gift_key ] );
 		}
 		foreach ( $want as $gift_key => $gift ) {
-			$cart->add_to_cart( $gift[0], $gift[3], $gift[1], $gift[2], array( 'imagint_gift' => $gift_key ) );
+			$cart->add_to_cart( $gift[0], $gift[3], $gift[1], $gift[2], array( 'eaddon_gift' => $gift_key ) );
 		}
 
 		self::$busy = false;
@@ -108,7 +108,7 @@ trait Imagint_Cart_Rules_Gifts {
 			return;
 		}
 		foreach ( $cart->get_cart() as $item ) {
-			if ( ! empty( $item['imagint_gift'] ) && ! empty( $item['data'] ) && is_object( $item['data'] ) ) {
+			if ( ! empty( $item['eaddon_gift'] ) && ! empty( $item['data'] ) && is_object( $item['data'] ) ) {
 				$item['data']->set_price( 0 );
 			}
 		}
@@ -118,7 +118,7 @@ trait Imagint_Cart_Rules_Gifts {
 	public static function gift_remove_link( $link, $cart_item_key ) {
 		if ( function_exists( 'WC' ) && WC()->cart ) {
 			$item = WC()->cart->get_cart_item( $cart_item_key );
-			if ( ! empty( $item['imagint_gift'] ) ) {
+			if ( ! empty( $item['eaddon_gift'] ) ) {
 				return '';
 			}
 		}
@@ -127,7 +127,7 @@ trait Imagint_Cart_Rules_Gifts {
 
 	/** A gift shows its quantity as plain text, not as a box to change. */
 	public static function gift_quantity( $html, $cart_item_key, $cart_item = array() ) {
-		if ( ! empty( $cart_item['imagint_gift'] ) ) {
+		if ( ! empty( $cart_item['eaddon_gift'] ) ) {
 			return '<span class="eaa-gift-qty">' . (int) $cart_item['quantity'] . '</span>';
 		}
 		return $html;
@@ -135,12 +135,12 @@ trait Imagint_Cart_Rules_Gifts {
 
 	/** Cart and checkout blocks: the quantity of a gift cannot be changed. */
 	public static function gift_editable( $editable, $product = null, $cart_item = array() ) {
-		return ! empty( $cart_item['imagint_gift'] ) ? false : $editable;
+		return ! empty( $cart_item['eaddon_gift'] ) ? false : $editable;
 	}
 
 	/** A small "Free gift" label after the product name. */
 	public static function gift_name( $name, $cart_item = array(), $cart_item_key = '' ) {
-		if ( ! empty( $cart_item['imagint_gift'] ) ) {
+		if ( ! empty( $cart_item['eaddon_gift'] ) ) {
 			$name .= ' <span class="eaa-gift-badge" style="display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#e8f5e9;color:#1b5e20;font-size:.75em;font-weight:600;white-space:nowrap;">' . esc_html__( 'Free gift', 'elementor-addon' ) . '</span>';
 		}
 		return $name;
@@ -148,8 +148,8 @@ trait Imagint_Cart_Rules_Gifts {
 
 	/** The order line of a gift is marked (hidden field), so it can be told apart in the order. */
 	public static function gift_order_meta( $item, $cart_item_key, $values ) {
-		if ( ! empty( $values['imagint_gift'] ) ) {
-			$item->add_meta_data( '_imagint_free_gift', 'yes' );
+		if ( ! empty( $values['eaddon_gift'] ) ) {
+			$item->add_meta_data( '_eaddon_free_gift', 'yes' );
 		}
 	}
 }

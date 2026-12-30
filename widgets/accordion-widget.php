@@ -23,9 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Accordion_Widget extends Imagint_Base_Widget {
+class Elementor_Accordion_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -46,7 +46,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_accordion';
+		return 'eaddon_accordion';
 	}
 
 	public function get_title() {
@@ -329,7 +329,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 1000, 'step' => 50 ) ),
 				'default'    => array( 'size' => 300, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc' => '--imagint-acc-dur: {{SIZE}}ms;',
+					'{{WRAPPER}} .eaddon-acc' => '--eaddon-acc-dur: {{SIZE}}ms;',
 				),
 			)
 		);
@@ -370,7 +370,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -383,7 +383,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -394,7 +394,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item.is-open' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item.is-open' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -402,7 +402,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item.is-open' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item.is-open' => 'border-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -413,7 +413,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'item_border',
-				'selector'  => '{{WRAPPER}} .imagint-acc__item',
+				'selector'  => '{{WRAPPER}} .eaddon-acc__item',
 				'separator' => 'before',
 			)
 		);
@@ -425,7 +425,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc__item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc__item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -434,7 +434,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'item_shadow',
-				'selector' => '{{WRAPPER}} .imagint-acc__item',
+				'selector' => '{{WRAPPER}} .eaddon-acc__item',
 			)
 		);
 
@@ -453,7 +453,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .imagint-acc__title',
+				'selector' => '{{WRAPPER}} .eaddon-acc__title',
 			)
 		);
 
@@ -465,7 +465,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__trigger' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__trigger' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -473,7 +473,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__trigger' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__trigger' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -484,7 +484,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__trigger:hover, {{WRAPPER}} .imagint-acc__trigger:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__trigger:hover, {{WRAPPER}} .eaddon-acc__trigger:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -492,7 +492,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__trigger:hover, {{WRAPPER}} .imagint-acc__trigger:focus-visible' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__trigger:hover, {{WRAPPER}} .eaddon-acc__trigger:focus-visible' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -500,7 +500,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__trigger:hover, {{WRAPPER}} .imagint-acc__trigger:focus-visible' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__trigger:hover, {{WRAPPER}} .eaddon-acc__trigger:focus-visible' => 'border-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -511,7 +511,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__trigger' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__trigger' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -519,7 +519,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__trigger' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__trigger' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -527,7 +527,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__trigger' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__trigger' => 'border-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -539,7 +539,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'title_border',
 				'label'     => __( 'Title Border', 'elementor-addon' ),
-				'selector'  => '{{WRAPPER}} .imagint-acc__trigger',
+				'selector'  => '{{WRAPPER}} .eaddon-acc__trigger',
 				'separator' => 'before',
 			)
 		);
@@ -552,7 +552,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px', 'em' ),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -568,7 +568,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0.5, 'max' => 5, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc__title-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc__title-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -578,7 +578,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Title Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__title-icon' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__title-icon' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -604,7 +604,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0.5, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc__icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -617,7 +617,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc__trigger' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc__trigger' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -630,7 +630,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__icon' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__icon' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -641,7 +641,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__trigger:hover .imagint-acc__icon, {{WRAPPER}} .imagint-acc__trigger:focus-visible .imagint-acc__icon' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__trigger:hover .eaddon-acc__icon, {{WRAPPER}} .eaddon-acc__trigger:focus-visible .eaddon-acc__icon' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -652,7 +652,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__icon' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__icon' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -674,7 +674,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'content_typography',
-				'selector' => '{{WRAPPER}} .imagint-acc__body',
+				'selector' => '{{WRAPPER}} .eaddon-acc__body',
 			)
 		);
 
@@ -683,7 +683,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__body' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__body' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -692,7 +692,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-acc__body' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-acc__body' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -703,7 +703,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-acc__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-acc__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -712,7 +712,7 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'content_border',
-				'selector'  => '{{WRAPPER}} .imagint-acc__body',
+				'selector'  => '{{WRAPPER}} .eaddon-acc__body',
 				'separator' => 'before',
 			)
 		);
@@ -824,20 +824,20 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 			$open[0] = true;
 		}
 
-		$classes = 'imagint-acc';
+		$classes = 'eaddon-acc';
 		if ( $swap ) {
-			$classes .= ' imagint-acc--swap';
+			$classes .= ' eaddon-acc--swap';
 		}
 		if ( '' === $icon_closed ) {
-			$classes .= ' imagint-acc--no-icon';
+			$classes .= ' eaddon-acc--no-icon';
 		}
 
 		$toggle_icon = '';
 		if ( '' !== $icon_closed ) {
-			$toggle_icon  = '<span class="imagint-acc__icon" aria-hidden="true">';
-			$toggle_icon .= '<span class="imagint-acc__icon-closed">' . $icon_closed . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			$toggle_icon  = '<span class="eaddon-acc__icon" aria-hidden="true">';
+			$toggle_icon .= '<span class="eaddon-acc__icon-closed">' . $icon_closed . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			if ( $swap ) {
-				$toggle_icon .= '<span class="imagint-acc__icon-open">' . $icon_open . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				$toggle_icon .= '<span class="eaddon-acc__icon-open">' . $icon_open . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 			$toggle_icon .= '</span>';
 		}
@@ -851,16 +851,16 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 		foreach ( $items as $i => $item ) {
 			$n          = $i + 1;
 			$is_open    = ! empty( $open[ $i ] );
-			$trigger_id = 'imagint-acc-' . $wid . '-t' . $n;
-			$panel_id   = 'imagint-acc-' . $wid . '-p' . $n;
+			$trigger_id = 'eaddon-acc-' . $wid . '-t' . $n;
+			$panel_id   = 'eaddon-acc-' . $wid . '-p' . $n;
 			$anchor     = ! empty( $item['item_id'] ) ? sanitize_title( $item['item_id'] ) : '';
 			$title      = isset( $item['title'] ) ? $item['title'] : '';
 			$source     = isset( $item['source'] ) && 'template' === $item['source'] ? 'template' : 'editor';
 
-			echo '<div class="imagint-acc__item' . ( $is_open ? ' is-open' : '' ) . '"' . ( '' !== $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . '>';
+			echo '<div class="eaddon-acc__item' . ( $is_open ? ' is-open' : '' ) . '"' . ( '' !== $anchor ? ' id="' . esc_attr( $anchor ) . '"' : '' ) . '>';
 
-			echo '<' . $tag . ' class="imagint-acc__heading">'; // phpcs:ignore WordPress.Security.EscapeOutput
-			echo '<button type="button" class="imagint-acc__trigger" id="' . esc_attr( $trigger_id ) . '"'
+			echo '<' . $tag . ' class="eaddon-acc__heading">'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<button type="button" class="eaddon-acc__trigger" id="' . esc_attr( $trigger_id ) . '"'
 				. ' aria-expanded="' . ( $is_open ? 'true' : 'false' ) . '" aria-controls="' . esc_attr( $panel_id ) . '">';
 
 			if ( $icon_left ) {
@@ -869,10 +869,10 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 
 			$title_icon = $this->get_icon_html( isset( $item['title_icon'] ) ? $item['title_icon'] : array() );
 			if ( '' !== $title_icon ) {
-				echo '<span class="imagint-acc__title-icon" aria-hidden="true">' . $title_icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<span class="eaddon-acc__title-icon" aria-hidden="true">' . $title_icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
 
-			echo '<span class="imagint-acc__title">' . wp_kses_post( $title ) . '</span>';
+			echo '<span class="eaddon-acc__title">' . wp_kses_post( $title ) . '</span>';
 
 			if ( ! $icon_left ) {
 				echo $toggle_icon; // phpcs:ignore WordPress.Security.EscapeOutput
@@ -883,8 +883,8 @@ class Elementor_Accordion_Widget extends Imagint_Base_Widget {
 
 			// Up to 6 panels get role="region"; more would flood a screen reader's landmark list.
 			$region_attrs = count( $items ) <= 6 ? ' role="region" aria-labelledby="' . esc_attr( $trigger_id ) . '"' : '';
-			echo '<div class="imagint-acc__panel" id="' . esc_attr( $panel_id ) . '"' . $region_attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
-			echo '<div class="imagint-acc__panel-inner"><div class="imagint-acc__body">';
+			echo '<div class="eaddon-acc__panel" id="' . esc_attr( $panel_id ) . '"' . $region_attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<div class="eaddon-acc__panel-inner"><div class="eaddon-acc__body">';
 
 			if ( 'template' === $source ) {
 				$this->render_template_content( isset( $item['template_id'] ) ? $item['template_id'] : 0 );

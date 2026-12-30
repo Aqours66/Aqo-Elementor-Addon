@@ -6,7 +6,7 @@
  * widgets.
  *
  * Which products a visitor picked is NOT kept on the server. It lives in a
- * first-party cookie (imagint_compare, product IDs, newest first) that
+ * first-party cookie (eaddon_compare, product IDs, newest first) that
  * compare.js writes in the browser, on purpose: pages are often served from a
  * page cache, where PHP does not run, so a server-side cookie would silently
  * stop working. The comparison is a short-lived choice, so it is not saved in
@@ -16,18 +16,18 @@
  * same fast route WooCommerce uses for its own cart requests). Both only read
  * public product data, so they need no nonce:
  *
- *   imagint_compare_items   GET  ids=1,2,3
+ *   eaddon_compare_items   GET  ids=1,2,3
  *                                Small cards (name, link, picture) for the
  *                                floating Compare Bar. Answers with the IDs
  *                                that are still valid.
- *   imagint_compare_table   GET  ids, rows, remove, words
+ *   eaddon_compare_table   GET  ids, rows, remove, words
  *                                The side-by-side table, ready to drop into
  *                                the Compare Table widget.
  *
  * Filters:
- *   imagint_compare_max          ( int )   how many products can be compared (default 4, from 2 to 8).
- *   imagint_compare_cookie_days  ( int )   how long the cookie lives (default 30).
- *   imagint_compare_labels       ( array ) the row names of the table, by row key.
+ *   eaddon_compare_max          ( int )   how many products can be compared (default 4, from 2 to 8).
+ *   eaddon_compare_cookie_days  ( int )   how long the cookie lives (default 30).
+ *   eaddon_compare_labels       ( array ) the row names of the table, by row key.
  *
  * @package Elementor_Addon
  */
@@ -36,22 +36,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Compare {
+class Eaddon_Compare {
 
 	/** Cookie with the list (comma separated IDs, newest first). */
-	const COOKIE = 'imagint_compare';
+	const COOKIE = 'eaddon_compare';
 
 	/** Rows a table can show, in the order they are printed. */
 	const ROWS = array( 'image', 'price', 'rating', 'stock', 'sku', 'desc', 'weight', 'dims', 'attrs', 'cart' );
 
 	public static function init() {
-		// Switched off on the Imagint Addons > WooCommerce screen.
-		if ( ! Imagint_Woo_Settings::is_enabled( 'compare' ) ) {
+		// Switched off on the Elementor Addon > WooCommerce screen.
+		if ( ! Eaddon_Woo_Settings::is_enabled( 'compare' ) ) {
 			return;
 		}
 
-		add_action( 'wc_ajax_imagint_compare_items', array( __CLASS__, 'ajax_items' ) );
-		add_action( 'wc_ajax_imagint_compare_table', array( __CLASS__, 'ajax_table' ) );
+		add_action( 'wc_ajax_eaddon_compare_items', array( __CLASS__, 'ajax_items' ) );
+		add_action( 'wc_ajax_eaddon_compare_table', array( __CLASS__, 'ajax_table' ) );
 
 		// Safety net: the widgets print the settings themselves, this covers pages where only one of them is present.
 		add_action( 'wp_footer', array( __CLASS__, 'print_config' ), 4 );
@@ -71,16 +71,16 @@ class Imagint_Compare {
 
 	/** How many products can be compared at once. */
 	public static function max_items() {
-		return max( 2, min( 8, (int) apply_filters( 'imagint_compare_max', Imagint_Woo_Settings::number( 'cmp_max', 4, 2, 8 ) ) ) );
+		return max( 2, min( 8, (int) apply_filters( 'eaddon_compare_max', Eaddon_Woo_Settings::number( 'cmp_max', 4, 2, 8 ) ) ) );
 	}
 
 	/** Settings for compare.js. */
 	public static function config() {
 		return array(
-			'items' => self::endpoint( 'imagint_compare_items' ),
-			'table' => self::endpoint( 'imagint_compare_table' ),
+			'items' => self::endpoint( 'eaddon_compare_items' ),
+			'table' => self::endpoint( 'eaddon_compare_table' ),
 			'max'   => self::max_items(),
-			'days'  => max( 1, min( 365, (int) apply_filters( 'imagint_compare_cookie_days', 30 ) ) ),
+			'days'  => max( 1, min( 365, (int) apply_filters( 'eaddon_compare_cookie_days', 30 ) ) ),
 		);
 	}
 
@@ -94,13 +94,13 @@ class Imagint_Compare {
 			return;
 		}
 		$done = true;
-		wp_add_inline_script( 'compare-script', 'window.imagintCompare=' . wp_json_encode( self::config() ) . ';', 'before' );
+		wp_add_inline_script( 'compare-script', 'window.eaddonCompare=' . wp_json_encode( self::config() ) . ';', 'before' );
 	}
 
 	/** The names of the table rows. */
 	public static function labels() {
 		return apply_filters(
-			'imagint_compare_labels',
+			'eaddon_compare_labels',
 			array(
 				'product' => __( 'Product', 'elementor-addon' ),
 				'price'   => __( 'Price', 'elementor-addon' ),
@@ -153,7 +153,7 @@ class Imagint_Compare {
 		}
 		$out = array();
 		foreach ( $ids as $id ) {
-			$product = Imagint_Quick_View::usable( wc_get_product( (int) $id ) );
+			$product = Eaddon_Quick_View::usable( wc_get_product( (int) $id ) );
 			if ( $product && ! isset( $out[ $product->get_id() ] ) ) {
 				$out[ $product->get_id() ] = $product;
 			}
@@ -279,7 +279,7 @@ class Imagint_Compare {
 
 	/** The value shown when a product has nothing for a row. */
 	private static function dash() {
-		return '<span class="imagint-cmp-none" aria-label="' . esc_attr__( 'Not available', 'elementor-addon' ) . '">&ndash;</span>';
+		return '<span class="eaddon-cmp-none" aria-label="' . esc_attr__( 'Not available', 'elementor-addon' ) . '">&ndash;</span>';
 	}
 
 	/** The cell of one row for one product: array( html, text used to compare ). */
@@ -295,7 +295,7 @@ class Imagint_Compare {
 					return array( self::dash(), '' );
 				}
 				$avg  = (float) $product->get_average_rating();
-				$html = wc_get_rating_html( $avg, $count ) . '<span class="imagint-cmp-rating-count">(' . esc_html( $count ) . ')</span>';
+				$html = wc_get_rating_html( $avg, $count ) . '<span class="eaddon-cmp-rating-count">(' . esc_html( $count ) . ')</span>';
 				return array( wp_kses_post( $html ), (string) $avg );
 
 			case 'stock':
@@ -305,7 +305,7 @@ class Imagint_Compare {
 				if ( '' === $text ) {
 					$text = $in ? __( 'In stock', 'elementor-addon' ) : __( 'Out of stock', 'elementor-addon' );
 				}
-				$html = '<span class="imagint-cmp-stock imagint-cmp-stock--' . ( $in ? 'in' : 'out' ) . '">' . esc_html( $text ) . '</span>';
+				$html = '<span class="eaddon-cmp-stock eaddon-cmp-stock--' . ( $in ? 'in' : 'out' ) . '">' . esc_html( $text ) . '</span>';
 				return array( $html, $text );
 
 			case 'sku':
@@ -405,10 +405,10 @@ class Imagint_Compare {
 	/** One finished table row. */
 	private static function row_html( $class, $label, array $cells, $state ) {
 		// $state: "same" (every product has the same value), "diff", or "" (rows that are not a comparison, like Buy).
-		$html = '<tr class="imagint-cmp-row ' . esc_attr( $class ) . ( 'same' === $state ? ' is-same' : ( 'diff' === $state ? ' has-diff' : '' ) ) . '">';
-		$html .= '<th scope="row" class="imagint-cmp-label">' . esc_html( $label ) . '</th>';
+		$html = '<tr class="eaddon-cmp-row ' . esc_attr( $class ) . ( 'same' === $state ? ' is-same' : ( 'diff' === $state ? ' has-diff' : '' ) ) . '">';
+		$html .= '<th scope="row" class="eaddon-cmp-label">' . esc_html( $label ) . '</th>';
 		foreach ( $cells as $cell ) {
-			$html .= '<td class="imagint-cmp-cell">' . $cell[0] . '</td>'; // Escaped when the cell was made.
+			$html .= '<td class="eaddon-cmp-cell">' . $cell[0] . '</td>'; // Escaped when the cell was made.
 		}
 		return $html . '</tr>';
 	}
@@ -435,24 +435,24 @@ class Imagint_Compare {
 
 		// A named, focusable region, so the keyboard can scroll a table that is wider than the screen.
 		$name  = esc_attr__( 'Product comparison', 'elementor-addon' );
-		$html  = '<div class="imagint-cmp-scroll" role="region" aria-label="' . $name . '" tabindex="0"><table class="imagint-cmp-table" style="--imagint-cmp-n:' . (int) $count . '">';
-		$html .= '<caption class="imagint-cmp-sr">' . esc_html__( 'Product comparison', 'elementor-addon' ) . '</caption>';
-		$html .= '<thead><tr><th scope="col" class="imagint-cmp-corner"><span class="imagint-cmp-sr">' . esc_html( $labels['product'] ) . '</span></th>';
+		$html  = '<div class="eaddon-cmp-scroll" role="region" aria-label="' . $name . '" tabindex="0"><table class="eaddon-cmp-table" style="--eaddon-cmp-n:' . (int) $count . '">';
+		$html .= '<caption class="eaddon-cmp-sr">' . esc_html__( 'Product comparison', 'elementor-addon' ) . '</caption>';
+		$html .= '<thead><tr><th scope="col" class="eaddon-cmp-corner"><span class="eaddon-cmp-sr">' . esc_html( $labels['product'] ) . '</span></th>';
 
 		foreach ( $products as $product ) {
 			$id   = $product->get_id();
 			$name = wp_strip_all_tags( $product->get_name() );
 			$link = get_permalink( $id );
 
-			$html .= '<th scope="col" class="imagint-cmp-col" data-id="' . esc_attr( $id ) . '"><div class="imagint-cmp-prod">';
+			$html .= '<th scope="col" class="eaddon-cmp-col" data-id="' . esc_attr( $id ) . '"><div class="eaddon-cmp-prod">';
 			if ( ! empty( $opts['remove'] ) ) {
-				$html .= '<button type="button" class="imagint-cmp-remove" data-cmp-remove="' . esc_attr( $id ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: product name */ __( 'Remove %s from the comparison', 'elementor-addon' ), $name ) ) . '">'
+				$html .= '<button type="button" class="eaddon-cmp-remove" data-cmp-remove="' . esc_attr( $id ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: product name */ __( 'Remove %s from the comparison', 'elementor-addon' ), $name ) ) . '">'
 					. '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 			}
 			if ( in_array( 'image', $rows, true ) ) {
-				$html .= '<a class="imagint-cmp-prod__img" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $product->get_image( 'woocommerce_thumbnail' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes the image markup.
+				$html .= '<a class="eaddon-cmp-prod__img" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $product->get_image( 'woocommerce_thumbnail' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes the image markup.
 			}
-			$html .= '<a class="imagint-cmp-prod__name" href="' . esc_url( $link ) . '">' . esc_html( $name ) . '</a>';
+			$html .= '<a class="eaddon-cmp-prod__name" href="' . esc_url( $link ) . '">' . esc_html( $name ) . '</a>';
 			$html .= '</div></th>';
 		}
 		$html .= '</tr></thead><tbody>';
@@ -468,7 +468,7 @@ class Imagint_Compare {
 					foreach ( $attr_row['cells'] as $cell ) {
 						$texts[] = $cell[1];
 					}
-					$html .= self::row_html( 'imagint-cmp-row--attr', $attr_row['label'], $attr_row['cells'], ( $count < 2 || 1 === count( array_unique( $texts ) ) ) ? 'same' : 'diff' );
+					$html .= self::row_html( 'eaddon-cmp-row--attr', $attr_row['label'], $attr_row['cells'], ( $count < 2 || 1 === count( array_unique( $texts ) ) ) ? 'same' : 'diff' );
 				}
 				continue;
 			}
@@ -487,7 +487,7 @@ class Imagint_Compare {
 			} else {
 				$state = ( $count < 2 || 1 === count( array_unique( $texts ) ) ) ? 'same' : 'diff';
 			}
-			$html .= self::row_html( 'imagint-cmp-row--' . $key, isset( $labels[ $key ] ) ? $labels[ $key ] : $key, $cells, $state );
+			$html .= self::row_html( 'eaddon-cmp-row--' . $key, isset( $labels[ $key ] ) ? $labels[ $key ] : $key, $cells, $state );
 		}
 
 		return $html . '</tbody></table></div>';

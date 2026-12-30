@@ -7,9 +7,9 @@
         btn.dataset.bttwReady = 'true';
 
         const isEdit = !!(window.elementorFrontend && elementorFrontend.isEditMode && elementorFrontend.isEditMode());
-        const fixed = btn.classList.contains('imagint-bttw--fixed');
+        const fixed = btn.classList.contains('eaddon-bttw--fixed');
         const offset = parseInt(btn.dataset.offset, 10) || 0;
-        const ringBar = btn.querySelector('.imagint-bttw__ring-bar');
+        const ringBar = btn.querySelector('.eaddon-bttw__ring-bar');
         const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         let ticking = false;
 
@@ -76,8 +76,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_back_to_top.default', function ($scope) {
-            initBackToTop($scope[0].querySelector('.imagint-bttw'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_back_to_top.default', function ($scope) {
+            initBackToTop($scope[0].querySelector('.eaddon-bttw'));
         });
     }
 

@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Page Helpers
+ * Addon Page Helpers
  *
- * Two small site-wide helpers, both switched on in Imagint Addons > Settings:
+ * Two small site-wide helpers, both switched on in Elementor Addon > Settings:
  *  - a Back to top button (appears after the visitor scrolls down)
  *  - a reading progress bar (fixed to the top or bottom of the screen)
  *
@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * small CSS file and one small script, only on pages where a helper is shown.
  * Colors and sizes are passed as CSS custom properties.
  */
-class Imagint_Extend_Page_Helpers {
+class Eaddon_Extend_Page_Helpers {
 
-	const STYLE_HANDLE  = 'imagint-page-helpers-style';
-	const SCRIPT_HANDLE = 'imagint-page-helpers-script';
+	const STYLE_HANDLE  = 'eaddon-page-helpers-style';
+	const SCRIPT_HANDLE = 'eaddon-page-helpers-script';
 
 	/** @var array|null Settings of this request. */
 	private $opts = null;
@@ -76,12 +76,12 @@ class Imagint_Extend_Page_Helpers {
 
 		if ( $this->show_progress() ) {
 			$style = sprintf(
-				'--imagint-rp-h:%dpx;--imagint-rp-color:%s;',
+				'--eaddon-rp-h:%dpx;--eaddon-rp-color:%s;',
 				(int) $o['rp_height'],
 				sanitize_hex_color( $o['rp_color'] ) ? $o['rp_color'] : '#6a4df0'
 			);
 			printf(
-				'<div class="imagint-progress imagint-progress--%1$s" style="%2$s" data-selector="%3$s" aria-hidden="true"><span></span></div>',
+				'<div class="eaddon-progress eaddon-progress--%1$s" style="%2$s" data-selector="%3$s" aria-hidden="true"><span></span></div>',
 				'bottom' === $o['rp_position'] ? 'bottom' : 'top',
 				esc_attr( $style ),
 				esc_attr( $o['rp_selector'] )
@@ -90,14 +90,14 @@ class Imagint_Extend_Page_Helpers {
 
 		if ( $this->show_button() ) {
 			$style = sprintf(
-				'--imagint-btt-size:%dpx;--imagint-btt-edge:%dpx;--imagint-btt-bg:%s;--imagint-btt-fg:%s;',
+				'--eaddon-btt-size:%dpx;--eaddon-btt-edge:%dpx;--eaddon-btt-bg:%s;--eaddon-btt-fg:%s;',
 				(int) $o['btt_size'],
 				(int) $o['btt_edge'],
 				sanitize_hex_color( $o['btt_bg'] ) ? $o['btt_bg'] : '#6a4df0',
 				sanitize_hex_color( $o['btt_fg'] ) ? $o['btt_fg'] : '#ffffff'
 			);
 			printf(
-				'<button type="button" class="imagint-btt imagint-btt--%1$s imagint-btt--%2$s" style="%3$s" data-offset="%4$d" aria-label="%5$s" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="50%%" height="50%%" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>',
+				'<button type="button" class="eaddon-btt eaddon-btt--%1$s eaddon-btt--%2$s" style="%3$s" data-offset="%4$d" aria-label="%5$s" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="50%%" height="50%%" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>',
 				'left' === $o['btt_position'] ? 'left' : 'right',
 				'rounded' === $o['btt_shape'] ? 'rounded' : 'circle',
 				esc_attr( $style ),
@@ -108,4 +108,4 @@ class Imagint_Extend_Page_Helpers {
 	}
 }
 
-new Imagint_Extend_Page_Helpers();
+new Eaddon_Extend_Page_Helpers();

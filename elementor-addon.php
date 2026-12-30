@@ -3,8 +3,6 @@
  * Plugin Name: Elementor Addon
  * Description: Collection of custom Elementor widgets for enhanced design capabilities
  * Version: 1.200.0
- * Author: Imagint
- * Author URI: https://imagint.my
  * Text Domain: elementor-addon
  * Domain Path: /languages
  *

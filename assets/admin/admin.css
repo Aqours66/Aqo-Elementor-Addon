@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Imagint Addons — Admin UI
+   Elementor Addon — Admin UI
    Re:Zero palette: Emilia's snow-white and amethyst, Rem's ice blue,
    Ram's pink, a midnight-navy night sky, and the crimson of Return by Death.
    Panels use one asymmetric "ice shard" corner shape; the header carries the
@@ -635,28 +635,28 @@
 /* Custom JS manager (shares the same wrapper)                             */
 /* ---------------------------------------------------------------------- */
 
-.eaa-wrap.imagint-js-wrap .imagint-switch-slider {
+.eaa-wrap.eaddon-js-wrap .eaddon-switch-slider {
 	border-color: var(--eaa-amethyst);
 }
 
-.eaa-wrap.imagint-js-wrap .imagint-switch-slider:before {
+.eaa-wrap.eaddon-js-wrap .eaddon-switch-slider:before {
 	background: var(--eaa-amethyst);
 }
 
-.eaa-wrap.imagint-js-wrap .imagint-switch input:checked + .imagint-switch-slider {
+.eaa-wrap.eaddon-js-wrap .eaddon-switch input:checked + .eaddon-switch-slider {
 	background: var(--eaa-amethyst);
 }
 
-.eaa-wrap.imagint-js-wrap .imagint-switch input:checked + .imagint-switch-slider:before {
+.eaa-wrap.eaddon-js-wrap .eaddon-switch input:checked + .eaddon-switch-slider:before {
 	background: var(--eaa-white);
 }
 
-.eaa-wrap.imagint-js-wrap .imagint-js-import {
+.eaa-wrap.eaddon-js-wrap .eaddon-js-import {
 	border-radius: var(--eaa-shard-sm);
 	border-color: var(--eaa-line);
 }
 
-.eaa-wrap.imagint-js-wrap .wp-list-table {
+.eaa-wrap.eaddon-js-wrap .wp-list-table {
 	border-color: var(--eaa-line);
 	border-radius: var(--eaa-shard-sm);
 	overflow: hidden;
@@ -2200,11 +2200,11 @@
 	vertical-align: middle;
 }
 
-.eaa-tb-list .column-imagint_tb_type {
+.eaa-tb-list .column-eaddon_tb_type {
 	width: 130px;
 }
 
-.eaa-tb-list .column-imagint_tb_where {
+.eaa-tb-list .column-eaddon_tb_where {
 	width: 38%;
 }
 
@@ -3095,27 +3095,27 @@ a.eaa-chip:hover {
 	line-height: 1.5;
 }
 
-.eaa-sub-list .column-imagint_form_state {
+.eaa-sub-list .column-eaddon_form_state {
 	width: 100px;
 	white-space: nowrap;
 }
 
-.eaa-sub-list .column-imagint_form_name {
+.eaa-sub-list .column-eaddon_form_name {
 	width: 110px;
 }
 
-.eaa-sub-list .column-imagint_form_email,
-.eaa-sub-list .column-imagint_form_to {
+.eaa-sub-list .column-eaddon_form_email,
+.eaa-sub-list .column-eaddon_form_to {
 	width: 16%;
 	min-width: 140px;
 	word-break: break-word;
 }
 
-.eaa-sub-list .column-imagint_form_status {
+.eaa-sub-list .column-eaddon_form_status {
 	width: 120px;
 }
 
-.eaa-sub-list .column-imagint_form_page {
+.eaa-sub-list .column-eaddon_form_page {
 	width: 90px;
 }
 
@@ -3124,7 +3124,7 @@ a.eaa-chip:hover {
 }
 
 @media (max-width: 1280px) {
-	.eaa-sub-list .column-imagint_form_page {
+	.eaa-sub-list .column-eaddon_form_page {
 		display: none;
 	}
 }

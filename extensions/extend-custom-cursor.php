@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Custom Cursor
+ * Addon Custom Cursor
  *
  * A custom mouse cursor you turn on per element, in Advanced > Custom Cursor of any widget or
  * container. It only shows while the mouse is over that element:
@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * It only runs for visitors with a mouse (never on touch screens), never inside the Elementor
  * editor, and the markup is a few empty elements printed in the footer, only on pages that use it.
  */
-class Imagint_Extend_Custom_Cursor {
+class Eaddon_Extend_Custom_Cursor {
 
-	const STYLE_HANDLE  = 'imagint-custom-cursor-style';
-	const SCRIPT_HANDLE = 'imagint-custom-cursor-script';
+	const STYLE_HANDLE  = 'eaddon-custom-cursor-style';
+	const SCRIPT_HANDLE = 'eaddon-custom-cursor-script';
 
 	/** @var bool Whether an element on this page turned the cursor on. */
 	private $used = false;
@@ -66,7 +66,7 @@ class Imagint_Extend_Custom_Cursor {
 		}
 
 		// Empty markup: the look comes from the element the mouse is over (data attributes read by the script).
-		echo '<div class="imagint-cursor imagint-cursor--ring" aria-hidden="true"><div class="imagint-cursor__dot"><span></span></div><div class="imagint-cursor__follower"><span class="imagint-cursor__ring"></span><span class="imagint-cursor__label"></span><span class="imagint-cursor__media"></span></div></div>';
+		echo '<div class="eaddon-cursor eaddon-cursor--ring" aria-hidden="true"><div class="eaddon-cursor__dot"><span></span></div><div class="eaddon-cursor__follower"><span class="eaddon-cursor__ring"></span><span class="eaddon-cursor__label"></span><span class="eaddon-cursor__media"></span></div></div>';
 	}
 
 	/** The element turns the cursor on: its look becomes data attributes the script reads. */
@@ -80,24 +80,24 @@ class Imagint_Extend_Custom_Cursor {
 			return ( is_string( $v ) && preg_match( '/^#[0-9a-fA-F]{3,8}$/', $v ) ) ? $v : $default;
 		};
 
-		$ring_style = $element->get_settings( 'imagint_cursor_ring_style' );
+		$ring_style = $element->get_settings( 'eaddon_cursor_ring_style' );
 		$ring_style = in_array( $ring_style, array( 'ring', 'filled', 'none' ), true ) ? $ring_style : 'ring';
-		$blend      = $element->get_settings( 'imagint_cursor_blend' );
+		$blend      = $element->get_settings( 'eaddon_cursor_blend' );
 		$blend      = array_key_exists( $blend, Admin_Menu::cursor_blend_modes() ) ? $blend : 'difference';
 
 		$attrs = array(
-			'data-imagint-cursor-on' => 'yes',
-			'data-cc-dot'            => (string) (int) $num( 'imagint_cursor_dot_size', 0, 40, 8 ),
-			'data-cc-dot-color'      => $hex( 'imagint_cursor_dot_color', '#ffffff' ),
+			'data-eaddon-cursor-on' => 'yes',
+			'data-cc-dot'            => (string) (int) $num( 'eaddon_cursor_dot_size', 0, 40, 8 ),
+			'data-cc-dot-color'      => $hex( 'eaddon_cursor_dot_color', '#ffffff' ),
 			'data-cc-ring-style'     => $ring_style,
-			'data-cc-ring'           => (string) (int) $num( 'imagint_cursor_ring_size', 16, 120, 40 ),
-			'data-cc-ring-border'    => (string) (int) $num( 'imagint_cursor_ring_border', 1, 6, 2 ),
-			'data-cc-ring-color'     => $hex( 'imagint_cursor_ring_color', '#ffffff' ),
+			'data-cc-ring'           => (string) (int) $num( 'eaddon_cursor_ring_size', 16, 120, 40 ),
+			'data-cc-ring-border'    => (string) (int) $num( 'eaddon_cursor_ring_border', 1, 6, 2 ),
+			'data-cc-ring-color'     => $hex( 'eaddon_cursor_ring_color', '#ffffff' ),
 			'data-cc-blend'          => $blend,
-			'data-cc-delay'          => (string) $num( 'imagint_cursor_delay', 0, 10, 4 ),
-			'data-cc-hover'          => 'yes' === $element->get_settings( 'imagint_cursor_hover_grow' ) ? 'yes' : 'no',
-			'data-cc-hover-scale'    => (string) round( $num( 'imagint_cursor_hover_scale', 1, 5, 1.8 ), 1 ),
-			'data-cc-hide-native'    => 'yes' === $element->get_settings( 'imagint_cursor_hide_native' ) ? 'yes' : 'no',
+			'data-cc-delay'          => (string) $num( 'eaddon_cursor_delay', 0, 10, 4 ),
+			'data-cc-hover'          => 'yes' === $element->get_settings( 'eaddon_cursor_hover_grow' ) ? 'yes' : 'no',
+			'data-cc-hover-scale'    => (string) round( $num( 'eaddon_cursor_hover_scale', 1, 5, 1.8 ), 1 ),
+			'data-cc-hide-native'    => 'yes' === $element->get_settings( 'eaddon_cursor_hide_native' ) ? 'yes' : 'no',
 		);
 		foreach ( $attrs as $name => $value ) {
 			$element->add_render_attribute( '_wrapper', $name, $value );
@@ -115,20 +115,20 @@ class Imagint_Extend_Custom_Cursor {
 			return;
 		}
 
-		if ( 'yes' === $element->get_settings( 'imagint_cursor_enable' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_cursor_enable' ) ) {
 			$this->add_zone_attributes( $element );
 		}
 
-		$state = $element->get_settings( 'imagint_cursor_state' );
+		$state = $element->get_settings( 'eaddon_cursor_state' );
 		if ( ! in_array( $state, array( 'grow', 'shrink', 'text', 'media', 'hide', 'native' ), true ) ) {
 			return;
 		}
 
-		$element->add_render_attribute( '_wrapper', 'data-imagint-cursor', $state );
+		$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor', $state );
 
 		if ( 'text' === $state ) {
-			$text = trim( wp_strip_all_tags( (string) $element->get_settings( 'imagint_cursor_text' ) ) );
-			$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-text', $text );
+			$text = trim( wp_strip_all_tags( (string) $element->get_settings( 'eaddon_cursor_text' ) ) );
+			$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-text', $text );
 		}
 
 		if ( 'media' === $state ) {
@@ -136,42 +136,42 @@ class Imagint_Extend_Custom_Cursor {
 		}
 
 		if ( in_array( $state, array( 'grow', 'shrink', 'text', 'media' ), true ) ) {
-			$scale = $element->get_settings( 'imagint_cursor_scale' );
+			$scale = $element->get_settings( 'eaddon_cursor_scale' );
 			if ( '' !== $scale && is_numeric( $scale ) ) {
-				$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-scale', (string) max( 0.2, min( 8, (float) $scale ) ) );
+				$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-scale', (string) max( 0.2, min( 8, (float) $scale ) ) );
 			}
 		}
 
 		if ( in_array( $state, array( 'grow', 'shrink', 'text', 'media' ), true ) ) {
-			$color = $element->get_settings( 'imagint_cursor_color' );
+			$color = $element->get_settings( 'eaddon_cursor_color' );
 			if ( is_string( $color ) && preg_match( '/^#[0-9a-fA-F]{3,8}$/', $color ) ) {
-				$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-color', $color );
+				$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-color', $color );
 			}
 		}
 	}
 
 	/** Image or icon shown in the cursor: becomes data attributes the script reads. */
 	private function add_media_attributes( $element ) {
-		$type = $element->get_settings( 'imagint_cursor_media_type' );
-		$size = $element->get_settings( 'imagint_cursor_media_size' );
+		$type = $element->get_settings( 'eaddon_cursor_media_type' );
+		$size = $element->get_settings( 'eaddon_cursor_media_size' );
 		$size = ( '' !== $size && is_numeric( $size ) ) ? max( 8, min( 400, (int) $size ) ) : 32;
 
-		$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-size', (string) $size );
+		$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-size', (string) $size );
 
-		if ( 'yes' === $element->get_settings( 'imagint_cursor_media_ring' ) ) {
-			$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-ring', 'yes' );
+		if ( 'yes' === $element->get_settings( 'eaddon_cursor_media_ring' ) ) {
+			$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-ring', 'yes' );
 		}
 
 		if ( 'image' === $type ) {
-			$image = $element->get_settings( 'imagint_cursor_image' );
+			$image = $element->get_settings( 'eaddon_cursor_image' );
 			$url   = ( is_array( $image ) && ! empty( $image['url'] ) ) ? esc_url_raw( $image['url'] ) : '';
 			if ( $url ) {
-				$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-image', $url );
+				$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-image', $url );
 			}
 			return;
 		}
 
-		$icon = $element->get_settings( 'imagint_cursor_icon' );
+		$icon = $element->get_settings( 'eaddon_cursor_icon' );
 		if ( ! is_array( $icon ) || empty( $icon['value'] ) ) {
 			return;
 		}
@@ -180,7 +180,7 @@ class Imagint_Extend_Custom_Cursor {
 		if ( is_array( $icon['value'] ) ) {
 			$url = ! empty( $icon['value']['url'] ) ? esc_url_raw( $icon['value']['url'] ) : '';
 			if ( $url ) {
-				$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-image', $url );
+				$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-image', $url );
 			}
 			return;
 		}
@@ -189,11 +189,11 @@ class Imagint_Extend_Custom_Cursor {
 		if ( '' === $class ) {
 			return;
 		}
-		$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-icon', $class );
+		$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-icon', $class );
 
-		$icon_color = $element->get_settings( 'imagint_cursor_icon_color' );
+		$icon_color = $element->get_settings( 'eaddon_cursor_icon_color' );
 		if ( is_string( $icon_color ) && preg_match( '/^#[0-9a-fA-F]{3,8}$/', $icon_color ) ) {
-			$element->add_render_attribute( '_wrapper', 'data-imagint-cursor-icon-color', $icon_color );
+			$element->add_render_attribute( '_wrapper', 'data-eaddon-cursor-icon-color', $icon_color );
 		}
 
 		// Make sure the icon font is on the page (Elementor only loads what its own widgets use).
@@ -230,24 +230,24 @@ class Imagint_Extend_Custom_Cursor {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_cursor_state' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_cursor_state' ) ) ) {
 			return;
 		}
 
 		$manager = \Elementor\Controls_Manager::class;
 
 		$element->start_controls_section(
-			'imagint_cursor_section',
+			'eaddon_cursor_section',
 			array(
 				'label' => __( 'Custom Cursor', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
 			)
 		);
 
-		$on = array( 'imagint_cursor_enable' => 'yes' );
+		$on = array( 'eaddon_cursor_enable' => 'yes' );
 
 		$element->add_control(
-			'imagint_cursor_enable',
+			'eaddon_cursor_enable',
 			array(
 				'label'        => __( 'Use a custom cursor here', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -260,7 +260,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_dot_size',
+			'eaddon_cursor_dot_size',
 			array(
 				'label'       => __( 'Dot size (px)', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -274,7 +274,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_dot_color',
+			'eaddon_cursor_dot_color',
 			array(
 				'label'     => __( 'Dot color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
@@ -284,7 +284,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_ring_style',
+			'eaddon_cursor_ring_style',
 			array(
 				'label'     => __( 'Follower style', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -299,7 +299,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_ring_size',
+			'eaddon_cursor_ring_size',
 			array(
 				'label'     => __( 'Follower size (px)', 'elementor-addon' ),
 				'type'      => $manager::NUMBER,
@@ -307,12 +307,12 @@ class Imagint_Extend_Custom_Cursor {
 				'max'       => 120,
 				'step'      => 1,
 				'default'   => 40,
-				'condition' => $on + array( 'imagint_cursor_ring_style!' => 'none' ),
+				'condition' => $on + array( 'eaddon_cursor_ring_style!' => 'none' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_ring_border',
+			'eaddon_cursor_ring_border',
 			array(
 				'label'     => __( 'Ring thickness (px)', 'elementor-addon' ),
 				'type'      => $manager::NUMBER,
@@ -320,22 +320,22 @@ class Imagint_Extend_Custom_Cursor {
 				'max'       => 6,
 				'step'      => 1,
 				'default'   => 2,
-				'condition' => $on + array( 'imagint_cursor_ring_style' => 'ring' ),
+				'condition' => $on + array( 'eaddon_cursor_ring_style' => 'ring' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_ring_color',
+			'eaddon_cursor_ring_color',
 			array(
 				'label'     => __( 'Follower color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => '#ffffff',
-				'condition' => $on + array( 'imagint_cursor_ring_style!' => 'none' ),
+				'condition' => $on + array( 'eaddon_cursor_ring_style!' => 'none' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_blend',
+			'eaddon_cursor_blend',
 			array(
 				'label'       => __( 'Blend mode', 'elementor-addon' ),
 				'type'        => $manager::SELECT,
@@ -347,7 +347,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_delay',
+			'eaddon_cursor_delay',
 			array(
 				'label'       => __( 'Follower delay', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -356,12 +356,12 @@ class Imagint_Extend_Custom_Cursor {
 				'step'        => 1,
 				'default'     => 4,
 				'description' => __( '0 = the follower sticks to the dot, 10 = very lazy.', 'elementor-addon' ),
-				'condition'   => $on + array( 'imagint_cursor_ring_style!' => 'none' ),
+				'condition'   => $on + array( 'eaddon_cursor_ring_style!' => 'none' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_hover_grow',
+			'eaddon_cursor_hover_grow',
 			array(
 				'label'        => __( 'Grow over links and buttons', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -374,7 +374,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_hover_scale',
+			'eaddon_cursor_hover_scale',
 			array(
 				'label'       => __( 'Grow size (times)', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -382,12 +382,12 @@ class Imagint_Extend_Custom_Cursor {
 				'max'         => 5,
 				'step'        => 0.1,
 				'default'     => 1.8,
-				'condition'   => $on + array( 'imagint_cursor_hover_grow' => 'yes' ),
+				'condition'   => $on + array( 'eaddon_cursor_hover_grow' => 'yes' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_hide_native',
+			'eaddon_cursor_hide_native',
 			array(
 				'label'        => __( 'Hide the normal arrow cursor', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -401,7 +401,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_state',
+			'eaddon_cursor_state',
 			array(
 				'label'       => __( 'Cursor over this element', 'elementor-addon' ),
 				'type'        => $manager::SELECT,
@@ -420,20 +420,20 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_text',
+			'eaddon_cursor_text',
 			array(
 				'label'       => __( 'Label', 'elementor-addon' ),
 				'type'        => $manager::TEXT,
 				'default'     => __( 'View', 'elementor-addon' ),
-				'condition'   => array( 'imagint_cursor_state' => 'text' ),
+				'condition'   => array( 'eaddon_cursor_state' => 'text' ),
 				'ai'          => array( 'active' => false ),
 			)
 		);
 
-		$media = array( 'imagint_cursor_state' => 'media' );
+		$media = array( 'eaddon_cursor_state' => 'media' );
 
 		$element->add_control(
-			'imagint_cursor_media_type',
+			'eaddon_cursor_media_type',
 			array(
 				'label'     => __( 'Show', 'elementor-addon' ),
 				'type'      => $manager::CHOOSE,
@@ -454,7 +454,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_icon',
+			'eaddon_cursor_icon',
 			array(
 				'label'       => __( 'Icon', 'elementor-addon' ),
 				'type'        => $manager::ICONS,
@@ -464,32 +464,32 @@ class Imagint_Extend_Custom_Cursor {
 				),
 				'skin'        => 'inline',
 				'label_block' => false,
-				'condition'   => $media + array( 'imagint_cursor_media_type' => 'icon' ),
+				'condition'   => $media + array( 'eaddon_cursor_media_type' => 'icon' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_icon_color',
+			'eaddon_cursor_icon_color',
 			array(
 				'label'       => __( 'Icon color', 'elementor-addon' ),
 				'type'        => $manager::COLOR,
 				'description' => __( 'Leave empty for white.', 'elementor-addon' ),
-				'condition'   => $media + array( 'imagint_cursor_media_type' => 'icon' ),
+				'condition'   => $media + array( 'eaddon_cursor_media_type' => 'icon' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_image',
+			'eaddon_cursor_image',
 			array(
 				'label'       => __( 'Image', 'elementor-addon' ),
 				'type'        => $manager::MEDIA,
 				'description' => __( 'PNG, SVG or GIF with a transparent background works best.', 'elementor-addon' ),
-				'condition'   => $media + array( 'imagint_cursor_media_type' => 'image' ),
+				'condition'   => $media + array( 'eaddon_cursor_media_type' => 'image' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_media_size',
+			'eaddon_cursor_media_size',
 			array(
 				'label'       => __( 'Size (px)', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -502,7 +502,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_media_ring',
+			'eaddon_cursor_media_ring',
 			array(
 				'label'        => __( 'Keep the circle behind it', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -515,7 +515,7 @@ class Imagint_Extend_Custom_Cursor {
 		);
 
 		$element->add_control(
-			'imagint_cursor_scale',
+			'eaddon_cursor_scale',
 			array(
 				'label'       => __( 'Follower size (times)', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -524,17 +524,17 @@ class Imagint_Extend_Custom_Cursor {
 				'step'        => 0.1,
 				'placeholder' => '1.8',
 				'description' => __( 'Leave empty for the default: the "Grow size" when growing, 0.5 when shrinking, 2.6 for a label, 1.6 for an image or icon with the circle.', 'elementor-addon' ),
-				'condition'   => array( 'imagint_cursor_state' => array( 'grow', 'shrink', 'text', 'media' ) ),
+				'condition'   => array( 'eaddon_cursor_state' => array( 'grow', 'shrink', 'text', 'media' ) ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_cursor_color',
+			'eaddon_cursor_color',
 			array(
 				'label'       => __( 'Circle color over this element', 'elementor-addon' ),
 				'type'        => $manager::COLOR,
 				'description' => __( 'Leave empty to keep the follower color of the cursor.', 'elementor-addon' ),
-				'condition'   => array( 'imagint_cursor_state' => array( 'grow', 'shrink', 'text', 'media' ) ),
+				'condition'   => array( 'eaddon_cursor_state' => array( 'grow', 'shrink', 'text', 'media' ) ),
 			)
 		);
 
@@ -542,4 +542,4 @@ class Imagint_Extend_Custom_Cursor {
 	}
 }
 
-new Imagint_Extend_Custom_Cursor();
+new Eaddon_Extend_Custom_Cursor();

@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Progress_Bar_Widget extends Imagint_Base_Widget {
+class Elementor_Progress_Bar_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_progress_bar';
+		return 'eaddon_progress_bar';
 	}
 
 	public function get_title() {

@@ -30,7 +30,7 @@ function eaa_cr_at( $date, $time ) {
 	$GLOBALS['eaa_cr']['time'] = $time;
 }
 
-/** Add an order to the fake order table. 'uses' are the rule ids the order remembers in _imagint_cart_rule_use. */
+/** Add an order to the fake order table. 'uses' are the rule ids the order remembers in _eaddon_cart_rule_use. */
 function eaa_cr_order( array $order ) {
 	$GLOBALS['eaa_cr']['orders'][] = array_merge(
 		array(
@@ -131,8 +131,8 @@ if ( ! function_exists( 'WC' ) ) {
 }
 if ( ! function_exists( 'wc_get_orders' ) ) {
 	/**
-	 * Understands exactly what Imagint_Cart_Rules::usage_count() sends: status, a meta_query on
-	 * _imagint_cart_rule_use, customer_id or billing_email, paginate => true.
+	 * Understands exactly what Eaddon_Cart_Rules::usage_count() sends: status, a meta_query on
+	 * _eaddon_cart_rule_use, customer_id or billing_email, paginate => true.
 	 */
 	function wc_get_orders( $args ) {
 		++$GLOBALS['eaa_cr']['order_calls'];

@@ -1,15 +1,15 @@
-/* Imagint Gradient Text */
+/* Addon Gradient Text */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
 
-.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
-.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
-.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .imagint-st-i,
-.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .imagint-st-i,
-.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .imagint-st-i,
-.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .imagint-st-i {
-  background-image: linear-gradient(var(--imagint-gt-angle, 90deg), var(--imagint-gt-c1, #7c3aed), var(--imagint-gt-mid,) var(--imagint-gt-c2, #06b6d4));
+.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .eaddon-st-i,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .eaddon-st-i,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .eaddon-st-i,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .eaddon-st-i {
+  background-image: linear-gradient(var(--eaddon-gt-angle, 90deg), var(--eaddon-gt-c1, #7c3aed), var(--eaddon-gt-mid,) var(--eaddon-gt-c2, #06b6d4));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -17,47 +17,47 @@
 }
 
 /* Moving: the first colour is repeated at the end so the loop has no seam. */
-.imagint-gt-move-yes.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-move-yes.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .imagint-st-i,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .imagint-st-i,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .imagint-st-i,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .imagint-st-i {
-  background-image: linear-gradient(90deg, var(--imagint-gt-c1, #7c3aed), var(--imagint-gt-mid,) var(--imagint-gt-c2, #06b6d4), var(--imagint-gt-c1, #7c3aed));
+.eaddon-gt-move-yes.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-move-yes.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .eaddon-st-i,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .eaddon-st-i,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .eaddon-st-i,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .eaddon-st-i {
+  background-image: linear-gradient(90deg, var(--eaddon-gt-c1, #7c3aed), var(--eaddon-gt-mid,) var(--eaddon-gt-c2, #06b6d4), var(--eaddon-gt-c1, #7c3aed));
   background-size: 200% 100%;
   background-repeat: repeat;
-  animation: imagint-gt-flow var(--imagint-gt-time, 5s) linear infinite var(--imagint-gt-dir, normal);
+  animation: eaddon-gt-flow var(--eaddon-gt-time, 5s) linear infinite var(--eaddon-gt-dir, normal);
 }
 
 /* Keep a short heading's gradient as wide as its words, not the whole column. */
-.imagint-gt-yes .elementor-heading-title {
+.eaddon-gt-yes .elementor-heading-title {
   display: inline-block;
 }
 
 @media (prefers-reduced-motion: reduce) {
-.imagint-gt-move-yes.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-move-yes.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .imagint-st-i,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .imagint-st-i,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .imagint-st-i,
-.imagint-gt-move-yes.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .imagint-st-i {
+.eaddon-gt-move-yes.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-move-yes.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .eaddon-st-i,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .eaddon-st-i,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .eaddon-st-i,
+.eaddon-gt-move-yes.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .eaddon-st-i {
     animation: none;
   }
 }
 
 @media (forced-colors: active), print {
-.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
-.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
-.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
-.imagint-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .imagint-st-i,
-.imagint-gt-yes:not(.imagint-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .imagint-st-i,
-.imagint-gt-yes:not(.imagint-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .imagint-st-i,
-.imagint-gt-yes:not(.imagint-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .imagint-st-i {
+.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]),
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote),
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container,
+.eaddon-gt-yes :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"]) .eaddon-st-i,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, [class$="title"], p, li, blockquote) .eaddon-st-i,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings) .elementor-widget-text-editor .elementor-widget-container .eaddon-st-i,
+.eaddon-gt-yes:not(.eaddon-gt-on-headings).elementor-widget-text-editor .elementor-widget-container .eaddon-st-i {
     background-image: none;
     -webkit-text-fill-color: currentColor;
   }
@@ -65,7 +65,7 @@
 
 }
 
-@keyframes imagint-gt-flow {
+@keyframes eaddon-gt-flow {
   from { background-position: 0% 50%; }
   to { background-position: 200% 50%; }
 }

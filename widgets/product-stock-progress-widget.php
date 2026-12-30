@@ -24,13 +24,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Stock_Progress_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Stock_Progress_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
-	use Imagint_Product_Data_Widget;
+	use Eaddon_Product_Context;
+	use Eaddon_Product_Data_Widget;
 
 	public function get_name() {
-		return 'imagint_product_stock_progress';
+		return 'eaddon_product_stock_progress';
 	}
 
 	public function get_title() {
@@ -322,7 +322,7 @@ class Elementor_Product_Stock_Progress_Widget extends Imagint_Base_Widget {
 		}
 
 		$mode   = ( isset( $s['mode'] ) && 'target' === $s['mode'] ) ? 'target' : 'stock';
-		$editor = Imagint_Product_Data::editing();
+		$editor = Eaddon_Product_Data::editing();
 
 		$left = ( 'stock' === $mode ) ? $this->units_left( $product ) : null;
 		$f    = self::figures( $product->get_total_sales(), $left, $mode, isset( $s['target'] ) ? $s['target'] : 0 );
@@ -332,7 +332,7 @@ class Elementor_Product_Stock_Progress_Widget extends Imagint_Base_Widget {
 				$msg = ( 'target' === $mode )
 					? __( 'Type the Total Units to see the bar.', 'elementor-addon' )
 					: __( 'This product does not count its stock, so there is nothing to compare the sales with. Turn on "Manage stock" in the product, or choose "Sold out of a number I type".', 'elementor-addon' );
-				echo Imagint_Product_Data::editor_notice( $msg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+				echo Eaddon_Product_Data::editor_notice( $msg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
 			}
 			return;
 		}

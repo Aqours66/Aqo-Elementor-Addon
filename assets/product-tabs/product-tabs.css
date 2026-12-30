@@ -1,13 +1,13 @@
 /* WooCommerce Product Tabs widget
  *
- * Markup: a tab list (.imagint-pt__nav) and, for every tab, an item that holds an
- * accordion header (.imagint-pt__acc) and the panel (.imagint-pt__panel).
+ * Markup: a tab list (.eaddon-pt__nav) and, for every tab, an item that holds an
+ * accordion header (.eaddon-pt__acc) and the panel (.eaddon-pt__panel).
  * data-mode on the root decides what is shown: "tabs" shows the tab list and hides
  * the accordion headers, "accordion" does the opposite. product-tabs.js sets it
  * (it also switches on tablet / mobile when the widget asks for it).
  */
 
-.imagint-pt {
+.eaddon-pt {
 	--pt-gap: 4px;
 	--pt-ind: currentColor;
 	--pt-ind-w: 2px;
@@ -19,40 +19,40 @@
 	box-sizing: border-box;
 }
 
-.imagint-pt *,
-.imagint-pt *::before,
-.imagint-pt *::after {
+.eaddon-pt *,
+.eaddon-pt *::before,
+.eaddon-pt *::after {
 	box-sizing: border-box;
 }
 
 /* ---------------- Which parts show ---------------- */
 
-.imagint-pt[data-mode="tabs"] .imagint-pt__acc {
+.eaddon-pt[data-mode="tabs"] .eaddon-pt__acc {
 	display: none;
 }
 
-.imagint-pt[data-mode="accordion"] .imagint-pt__nav {
+.eaddon-pt[data-mode="accordion"] .eaddon-pt__nav {
 	display: none;
 }
 
-.imagint-pt__panel[hidden] {
+.eaddon-pt__panel[hidden] {
 	display: none !important;
 }
 
 /* ---------------- Tab list ---------------- */
 
-.imagint-pt__nav {
+.eaddon-pt__nav {
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--pt-gap);
 }
 
-.imagint-pt--tabs-top[data-mode="tabs"] .imagint-pt__nav {
+.eaddon-pt--tabs-top[data-mode="tabs"] .eaddon-pt__nav {
 	border-bottom: 1px solid var(--pt-line);
 }
 
-button.imagint-pt__tab,
-.imagint-pt__tab[type]:where(:hover, :focus) {
+button.eaddon-pt__tab,
+.eaddon-pt__tab[type]:where(:hover, :focus) {
 	-webkit-appearance: none;
 	appearance: none;
 	flex: var(--pt-grow) 0 auto;
@@ -79,25 +79,25 @@ button.imagint-pt__tab,
 }
 
 /* The indicator line sits on top of the line along the tabs. */
-.imagint-pt--tabs-top button.imagint-pt__tab {
+.eaddon-pt--tabs-top button.eaddon-pt__tab {
 	margin-bottom: -1px;
 }
 
-button.imagint-pt__tab:hover,
-button.imagint-pt__tab:focus,
-button.imagint-pt__tab:active {
+button.eaddon-pt__tab:hover,
+button.eaddon-pt__tab:focus,
+button.eaddon-pt__tab:active {
 	background-color: transparent;
 	color: inherit;
 	box-shadow: none;
 	opacity: 1;
 }
 
-button.imagint-pt__tab[aria-selected="true"] {
+button.eaddon-pt__tab[aria-selected="true"] {
 	border-bottom-color: var(--pt-ind);
 	opacity: 1;
 }
 
-button.imagint-pt__tab:focus-visible {
+button.eaddon-pt__tab:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -3px;
 	opacity: 1;
@@ -105,13 +105,13 @@ button.imagint-pt__tab:focus-visible {
 
 /* ---------------- Tabs on the side ---------------- */
 
-.imagint-pt--tabs-side[data-mode="tabs"] {
+.eaddon-pt--tabs-side[data-mode="tabs"] {
 	display: flex;
 	align-items: flex-start;
 	gap: 28px;
 }
 
-.imagint-pt--tabs-side[data-mode="tabs"] .imagint-pt__nav {
+.eaddon-pt--tabs-side[data-mode="tabs"] .eaddon-pt__nav {
 	flex: 0 0 auto;
 	flex-direction: column;
 	flex-wrap: nowrap;
@@ -120,7 +120,7 @@ button.imagint-pt__tab:focus-visible {
 	border-inline-end: 1px solid var(--pt-line);
 }
 
-.imagint-pt--tabs-side[data-mode="tabs"] button.imagint-pt__tab {
+.eaddon-pt--tabs-side[data-mode="tabs"] button.eaddon-pt__tab {
 	flex: 0 0 auto;
 	margin-inline-end: -1px;
 	border-bottom: 0;
@@ -128,11 +128,11 @@ button.imagint-pt__tab:focus-visible {
 	text-align: start;
 }
 
-.imagint-pt--tabs-side[data-mode="tabs"] button.imagint-pt__tab[aria-selected="true"] {
+.eaddon-pt--tabs-side[data-mode="tabs"] button.eaddon-pt__tab[aria-selected="true"] {
 	border-inline-end-color: var(--pt-ind);
 }
 
-.imagint-pt--tabs-side[data-mode="tabs"] .imagint-pt__panels {
+.eaddon-pt--tabs-side[data-mode="tabs"] .eaddon-pt__panels {
 	flex: 1 1 0;
 	min-width: 0;
 }
@@ -140,59 +140,59 @@ button.imagint-pt__tab:focus-visible {
 /* ---------------- Tab styles: pills and boxed ----------------
    :where() keeps these weak, so the colors and radius set in Elementor still win. */
 
-:where(.imagint-pt-look-pills, .imagint-pt-look-boxed) button.imagint-pt__tab {
+:where(.eaddon-pt-look-pills, .eaddon-pt-look-boxed) button.eaddon-pt__tab {
 	margin-bottom: 0;
 	border: 1px solid var(--pt-line);
 }
 
-:where(.imagint-pt-look-pills) button.imagint-pt__tab {
+:where(.eaddon-pt-look-pills) button.eaddon-pt__tab {
 	border-color: transparent;
 	border-radius: 999px;
 }
 
-:where(.imagint-pt-look-pills) button.imagint-pt__tab[aria-selected="true"] {
+:where(.eaddon-pt-look-pills) button.eaddon-pt__tab[aria-selected="true"] {
 	background-color: #111827;
 	color: #fff;
 }
 
-:where(.imagint-pt-look-boxed) button.imagint-pt__tab[aria-selected="true"] {
+:where(.eaddon-pt-look-boxed) button.eaddon-pt__tab[aria-selected="true"] {
 	border-color: var(--pt-ind);
 }
 
-:where(.imagint-pt-look-pills, .imagint-pt-look-boxed) .imagint-pt--tabs-top[data-mode="tabs"] .imagint-pt__nav {
+:where(.eaddon-pt-look-pills, .eaddon-pt-look-boxed) .eaddon-pt--tabs-top[data-mode="tabs"] .eaddon-pt__nav {
 	padding-bottom: 8px;
 }
 
-:where(.imagint-pt-look-pills) .imagint-pt--tabs-top[data-mode="tabs"] .imagint-pt__nav {
+:where(.eaddon-pt-look-pills) .eaddon-pt--tabs-top[data-mode="tabs"] .eaddon-pt__nav {
 	border-bottom: 0;
 }
 
-:where(.imagint-pt-look-pills, .imagint-pt-look-boxed) .imagint-pt--tabs-side[data-mode="tabs"] .imagint-pt__nav {
+:where(.eaddon-pt-look-pills, .eaddon-pt-look-boxed) .eaddon-pt--tabs-side[data-mode="tabs"] .eaddon-pt__nav {
 	border-inline-end: 0;
 }
 
-:where(.imagint-pt-look-pills, .imagint-pt-look-boxed) .imagint-pt--tabs-side[data-mode="tabs"] button.imagint-pt__tab {
+:where(.eaddon-pt-look-pills, .eaddon-pt-look-boxed) .eaddon-pt--tabs-side[data-mode="tabs"] button.eaddon-pt__tab {
 	margin-inline-end: 0;
 	border: 1px solid var(--pt-line);
 }
 
-:where(.imagint-pt-look-pills) .imagint-pt--tabs-side[data-mode="tabs"] button.imagint-pt__tab {
+:where(.eaddon-pt-look-pills) .eaddon-pt--tabs-side[data-mode="tabs"] button.eaddon-pt__tab {
 	border-color: transparent;
 }
 
-:where(.imagint-pt-look-boxed) .imagint-pt--tabs-side[data-mode="tabs"] button.imagint-pt__tab[aria-selected="true"] {
+:where(.eaddon-pt-look-boxed) .eaddon-pt--tabs-side[data-mode="tabs"] button.eaddon-pt__tab[aria-selected="true"] {
 	border-color: var(--pt-ind);
 }
 
 /* ---------------- Icons ---------------- */
 
-.imagint-pt__icon {
+.eaddon-pt__icon {
 	display: inline-block;
 	margin-inline-end: 8px;
 	line-height: 1;
 }
 
-.imagint-pt__icon svg {
+.eaddon-pt__icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
@@ -201,7 +201,7 @@ button.imagint-pt__tab:focus-visible {
 
 /* ---------------- Sticky tab bar ---------------- */
 
-:where(.imagint-pt-sticky-yes) .imagint-pt__nav {
+:where(.eaddon-pt-sticky-yes) .eaddon-pt__nav {
 	position: sticky;
 	top: var(--pt-top, 0px);
 	z-index: 5;
@@ -209,33 +209,33 @@ button.imagint-pt__tab:focus-visible {
 	background-color: #fff;
 }
 
-:where(.imagint-pt-sticky-yes) .imagint-pt--tabs-top .imagint-pt__nav {
+:where(.eaddon-pt-sticky-yes) .eaddon-pt--tabs-top .eaddon-pt__nav {
 	align-self: stretch;
 }
 
-:where(.admin-bar .imagint-pt-sticky-yes) .imagint-pt__nav {
+:where(.admin-bar .eaddon-pt-sticky-yes) .eaddon-pt__nav {
 	top: calc(var(--pt-top, 0px) + 32px);
 }
 
-.imagint-pt {
+.eaddon-pt {
 	scroll-margin-top: var(--pt-top, 0px);
 }
 
 /* ---------------- Read more ---------------- */
 
-.imagint-pt__clamp > :first-child {
+.eaddon-pt__clamp > :first-child {
 	margin-top: 0;
 }
 
-.imagint-pt__clamp.is-clamped {
+.eaddon-pt__clamp.is-clamped {
 	max-height: var(--pt-clamp, 220px);
 	overflow: hidden;
 	-webkit-mask-image: linear-gradient(#000 60%, transparent);
 	mask-image: linear-gradient(#000 60%, transparent);
 }
 
-button.imagint-pt__more,
-.imagint-pt__more[type]:where(:hover, :focus) {
+button.eaddon-pt__more,
+.eaddon-pt__more[type]:where(:hover, :focus) {
 	margin-top: 12px;
 	padding: 8px 0;
 	border: 0;
@@ -247,106 +247,106 @@ button.imagint-pt__more,
 	cursor: pointer;
 }
 
-button.imagint-pt__more[hidden] {
+button.eaddon-pt__more[hidden] {
 	display: none;
 }
 
-button.imagint-pt__more:hover,
-button.imagint-pt__more:focus {
+button.eaddon-pt__more:hover,
+button.eaddon-pt__more:focus {
 	background: transparent;
 	color: inherit;
 }
 
 /* ---------------- Panels ---------------- */
 
-.imagint-pt__panels {
+.eaddon-pt__panels {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 }
 
-.imagint-pt__panel {
+.eaddon-pt__panel {
 	min-width: 0;
 	padding: 24px 0;
 	overflow-wrap: anywhere;
 }
 
-.imagint-pt__panel:focus {
+.eaddon-pt__panel:focus {
 	outline: none;
 }
 
-.imagint-pt__panel:focus-visible {
+.eaddon-pt__panel:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
-.imagint-pt__panel > :first-child {
+.eaddon-pt__panel > :first-child {
 	margin-top: 0;
 }
 
-.imagint-pt__panel > :last-child {
+.eaddon-pt__panel > :last-child {
 	margin-bottom: 0;
 }
 
 /* WooCommerce content inside the panels */
-.imagint-pt__panel table.shop_attributes {
+.eaddon-pt__panel table.shop_attributes {
 	width: 100%;
 	border-collapse: collapse;
 }
 
-.imagint-pt__panel table.shop_attributes th,
-.imagint-pt__panel table.shop_attributes td {
+.eaddon-pt__panel table.shop_attributes th,
+.eaddon-pt__panel table.shop_attributes td {
 	padding: 10px 12px;
 	border-bottom: 1px solid var(--pt-line);
 	text-align: start;
 	vertical-align: top;
 }
 
-.imagint-pt__panel table.shop_attributes th {
+.eaddon-pt__panel table.shop_attributes th {
 	width: 30%;
 	font-weight: 600;
 }
 
-.imagint-pt__panel table.shop_attributes p {
+.eaddon-pt__panel table.shop_attributes p {
 	margin: 0;
 }
 
-.imagint-pt__panel .woocommerce-Reviews .comment-reply-title {
+.eaddon-pt__panel .woocommerce-Reviews .comment-reply-title {
 	display: block;
 	margin-bottom: 12px;
 	font-weight: 600;
 }
 
-.imagint-pt__panel .woocommerce-Reviews ol.commentlist {
+.eaddon-pt__panel .woocommerce-Reviews ol.commentlist {
 	margin: 0 0 24px;
 	padding: 0;
 	list-style: none;
 }
 
-.imagint-pt__panel .woocommerce-Reviews ol.commentlist li {
+.eaddon-pt__panel .woocommerce-Reviews ol.commentlist li {
 	margin: 0 0 18px;
 }
 
-.imagint-pt__panel .woocommerce-Reviews .comment_container {
+.eaddon-pt__panel .woocommerce-Reviews .comment_container {
 	display: flex;
 	gap: 14px;
 }
 
-.imagint-pt__panel .woocommerce-Reviews .comment_container img.avatar {
+.eaddon-pt__panel .woocommerce-Reviews .comment_container img.avatar {
 	flex: 0 0 auto;
 	width: 48px;
 	height: 48px;
 	border-radius: 50%;
 }
 
-.imagint-pt__panel .woocommerce-Reviews .comment-text {
+.eaddon-pt__panel .woocommerce-Reviews .comment-text {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-.imagint-pt__panel .woocommerce-Reviews textarea,
-.imagint-pt__panel .woocommerce-Reviews input[type="text"],
-.imagint-pt__panel .woocommerce-Reviews input[type="email"] {
+.eaddon-pt__panel .woocommerce-Reviews textarea,
+.eaddon-pt__panel .woocommerce-Reviews input[type="text"],
+.eaddon-pt__panel .woocommerce-Reviews input[type="email"] {
 	width: 100%;
 	max-width: 100%;
 }
@@ -355,25 +355,25 @@ button.imagint-pt__more:focus {
 
 /* Lines between the items. In tabs mode there are none (the rule below wins on
    specificity), so the "Line Between Items" control only ever affects the accordion. */
-.imagint-pt__item {
+.eaddon-pt__item {
 	border-bottom: 1px solid var(--pt-line);
 }
 
-.imagint-pt[data-mode="tabs"] .imagint-pt__item {
+.eaddon-pt[data-mode="tabs"] .eaddon-pt__item {
 	border-bottom: 0;
 }
 
-.imagint-pt[data-mode="accordion"] .imagint-pt__item:first-child {
+.eaddon-pt[data-mode="accordion"] .eaddon-pt__item:first-child {
 	border-top: 1px solid var(--pt-line);
 }
 
-.imagint-pt[data-mode="accordion"] .imagint-pt__panel {
+.eaddon-pt[data-mode="accordion"] .eaddon-pt__panel {
 	padding-top: 4px;
 	padding-bottom: 20px;
 }
 
-button.imagint-pt__acc,
-.imagint-pt__acc[type]:where(:hover, :focus) {
+button.eaddon-pt__acc,
+.eaddon-pt__acc[type]:where(:hover, :focus) {
 	-webkit-appearance: none;
 	appearance: none;
 	display: flex;
@@ -401,26 +401,26 @@ button.imagint-pt__acc,
 	transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-button.imagint-pt__acc:hover,
-button.imagint-pt__acc:focus,
-button.imagint-pt__acc:active {
+button.eaddon-pt__acc:hover,
+button.eaddon-pt__acc:focus,
+button.eaddon-pt__acc:active {
 	background-color: transparent;
 	color: inherit;
 	box-shadow: none;
 }
 
-button.imagint-pt__acc:focus-visible {
+button.eaddon-pt__acc:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -3px;
 }
 
-.imagint-pt__acc-title {
+.eaddon-pt__acc-title {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
 /* Chevron, drawn with borders so no icon font is needed. */
-.imagint-pt__acc-icon {
+.eaddon-pt__acc-icon {
 	flex: 0 0 auto;
 	width: 9px;
 	height: 9px;
@@ -431,13 +431,13 @@ button.imagint-pt__acc:focus-visible {
 	transition: transform 0.25s ease;
 }
 
-button.imagint-pt__acc[aria-expanded="true"] .imagint-pt__acc-icon {
+button.eaddon-pt__acc[aria-expanded="true"] .eaddon-pt__acc-icon {
 	transform: rotate(-135deg) translate(-2px, -2px);
 }
 
 /* ---------------- Opening animation (only after the first click) ---------------- */
 
-@keyframes imagint-pt-in {
+@keyframes eaddon-pt-in {
 	from {
 		opacity: 0;
 		transform: translateY(6px);
@@ -448,13 +448,13 @@ button.imagint-pt__acc[aria-expanded="true"] .imagint-pt__acc-icon {
 	}
 }
 
-.imagint-pt--ready .imagint-pt__panel:not([hidden]) {
-	animation: imagint-pt-in 0.28s ease;
+.eaddon-pt--ready .eaddon-pt__panel:not([hidden]) {
+	animation: eaddon-pt-in 0.28s ease;
 }
 
 /* ---------------- Editor notice ---------------- */
 
-.imagint-pt-notice {
+.eaddon-pt-notice {
 	padding: 14px 16px;
 	border: 1px dashed rgba(17, 24, 39, 0.3);
 	border-radius: 8px;
@@ -466,13 +466,13 @@ button.imagint-pt__acc[aria-expanded="true"] .imagint-pt__acc-icon {
 /* ---------------- Reduced motion ---------------- */
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-pt--ready .imagint-pt__panel:not([hidden]) {
+	.eaddon-pt--ready .eaddon-pt__panel:not([hidden]) {
 		animation: none;
 	}
 
-	button.imagint-pt__tab,
-	button.imagint-pt__acc,
-	.imagint-pt__acc-icon {
+	button.eaddon-pt__tab,
+	button.eaddon-pt__acc,
+	.eaddon-pt__acc-icon {
 		transition: none;
 	}
 }
@@ -480,25 +480,25 @@ button.imagint-pt__acc[aria-expanded="true"] .imagint-pt__acc-icon {
 /* ---------------- Print: show everything ---------------- */
 
 @media print {
-	.imagint-pt__nav {
+	.eaddon-pt__nav {
 		display: none;
 	}
 
-	.imagint-pt__panel[hidden] {
+	.eaddon-pt__panel[hidden] {
 		display: block !important;
 	}
 
-	.imagint-pt[data-mode="tabs"] .imagint-pt__acc {
+	.eaddon-pt[data-mode="tabs"] .eaddon-pt__acc {
 		display: block;
 	}
 
-	.imagint-pt__clamp.is-clamped {
+	.eaddon-pt__clamp.is-clamped {
 		max-height: none;
 		-webkit-mask-image: none;
 		mask-image: none;
 	}
 
-	.imagint-pt__more {
+	.eaddon-pt__more {
 		display: none;
 	}
 }

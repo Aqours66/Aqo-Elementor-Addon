@@ -27,10 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
+class Elementor_Business_Hours_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_business_hours';
+		return 'eaddon_business_hours';
 	}
 
 	public function get_title() {
@@ -749,7 +749,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'label'        => __( 'Dotted Line Between Day and Time', 'elementor-addon' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'prefix_class' => 'imagint-bh-leader-',
+				'prefix_class' => 'eaddon-bh-leader-',
 			)
 		);
 
@@ -813,7 +813,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__title' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__title' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -821,7 +821,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .imagint-bh__title',
+				'selector' => '{{WRAPPER}} .eaddon-bh__title',
 			)
 		);
 
@@ -835,7 +835,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 					'center' => array( 'title' => __( 'Center', 'elementor-addon' ), 'icon' => 'eicon-text-align-center' ),
 					'right'  => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__title' => 'text-align: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__title' => 'text-align: {{VALUE}};' ),
 			)
 		);
 
@@ -855,7 +855,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'badge_typography',
-				'selector' => '{{WRAPPER}} .imagint-bh__badge',
+				'selector' => '{{WRAPPER}} .eaddon-bh__badge',
 			)
 		);
 
@@ -869,7 +869,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 					'center'     => array( 'title' => __( 'Center', 'elementor-addon' ), 'icon' => 'eicon-h-align-center' ),
 					'flex-end'   => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-h-align-right' ),
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__status' => 'justify-content: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__status' => 'justify-content: {{VALUE}};' ),
 			)
 		);
 
@@ -879,7 +879,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bh__badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bh__badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -890,7 +890,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bh__badge' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bh__badge' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -900,7 +900,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'label'        => __( 'Hide the Status Dot', 'elementor-addon' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'hide-dot',
-				'prefix_class' => 'imagint-bh-',
+				'prefix_class' => 'eaddon-bh-',
 			)
 		);
 
@@ -911,7 +911,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'prefix_class' => 'imagint-bh-pulse-',
+				'prefix_class' => 'eaddon-bh-pulse-',
 				'condition'    => array( 'hide_dot' => '' ),
 			)
 		);
@@ -937,7 +937,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Text Color', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-bh__status[data-state="' . $key . '"] .imagint-bh__badge' => 'color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-bh__status[data-state="' . $key . '"] .eaddon-bh__badge' => 'color: {{VALUE}};' ),
 				)
 			);
 
@@ -946,7 +946,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Background', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-bh__status[data-state="' . $key . '"] .imagint-bh__badge' => 'background-color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-bh__status[data-state="' . $key . '"] .eaddon-bh__badge' => 'background-color: {{VALUE}};' ),
 				)
 			);
 		}
@@ -971,7 +971,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__detail' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__detail' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -979,7 +979,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'detail_typography',
-				'selector' => '{{WRAPPER}} .imagint-bh__detail',
+				'selector' => '{{WRAPPER}} .eaddon-bh__detail',
 			)
 		);
 
@@ -999,7 +999,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Day Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__day' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__day' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1008,7 +1008,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'day_typography',
 				'label'    => __( 'Day Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-bh__day',
+				'selector' => '{{WRAPPER}} .eaddon-bh__day',
 			)
 		);
 
@@ -1018,7 +1018,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Time Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__time' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__time' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1027,7 +1027,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'time_typography',
 				'label'    => __( 'Time Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-bh__time',
+				'selector' => '{{WRAPPER}} .eaddon-bh__time',
 			)
 		);
 
@@ -1036,7 +1036,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Note Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__note' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__note' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1048,7 +1048,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'separator'  => 'before',
-				'selectors'  => array( '{{WRAPPER}} .imagint-bh__row' => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bh__row' => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -1057,7 +1057,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Divider Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__row' => 'border-bottom-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__row' => 'border-bottom-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1068,7 +1068,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 8 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bh__row' => 'border-bottom-width: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bh__row' => 'border-bottom-width: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -1088,7 +1088,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'highlight_today' => 'yes' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__row.is-today .imagint-bh__day, {{WRAPPER}} .imagint-bh__row.is-today .imagint-bh__time' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__row.is-today .eaddon-bh__day, {{WRAPPER}} .eaddon-bh__row.is-today .eaddon-bh__time' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1098,7 +1098,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'highlight_today' => 'yes' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__row.is-today' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__row.is-today' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1115,7 +1115,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 					'700' => __( 'Bold', 'elementor-addon' ),
 				),
 				'condition' => array( 'highlight_today' => 'yes' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__row.is-today' => 'font-weight: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__row.is-today' => 'font-weight: {{VALUE}};' ),
 			)
 		);
 
@@ -1126,7 +1126,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'condition'  => array( 'highlight_today' => 'yes' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bh__row.is-today' => 'padding-left: {{LEFT}}{{UNIT}}; padding-right: {{RIGHT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bh__row.is-today' => 'padding-left: {{LEFT}}{{UNIT}}; padding-right: {{RIGHT}}{{UNIT}};' ),
 			)
 		);
 
@@ -1147,7 +1147,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Heading Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__exceptions-title' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__exceptions-title' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1156,7 +1156,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'exceptions_title_typography',
 				'label'    => __( 'Heading Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-bh__exceptions-title',
+				'selector' => '{{WRAPPER}} .eaddon-bh__exceptions-title',
 			)
 		);
 
@@ -1165,7 +1165,7 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bh__exceptions .imagint-bh__row' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bh__exceptions .eaddon-bh__row' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1325,34 +1325,34 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 		$today_on     = 'yes' === $settings['highlight_today'];
 		$title_tag    = in_array( $settings['title_tag'], array( 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'p' ), true ) ? $settings['title_tag'] : 'h3';
 		?>
-		<div class="imagint-bh"
+		<div class="eaddon-bh"
 			data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>"
 			<?php echo $today_on ? '' : 'data-no-today="1"'; ?>>
 
 			<?php if ( '' !== $settings['title'] ) : ?>
-				<<?php echo esc_attr( $title_tag ); ?> class="imagint-bh__title"><?php echo esc_html( $settings['title'] ); ?></<?php echo esc_attr( $title_tag ); ?>>
+				<<?php echo esc_attr( $title_tag ); ?> class="eaddon-bh__title"><?php echo esc_html( $settings['title'] ); ?></<?php echo esc_attr( $title_tag ); ?>>
 			<?php endif; ?>
 
 			<?php if ( $show_status ) : ?>
-				<div class="imagint-bh__status" role="status" aria-live="polite" data-state="closed" hidden>
-					<span class="imagint-bh__badge"><span class="imagint-bh__dot" aria-hidden="true"></span><span class="imagint-bh__badge-text"></span></span>
+				<div class="eaddon-bh__status" role="status" aria-live="polite" data-state="closed" hidden>
+					<span class="eaddon-bh__badge"><span class="eaddon-bh__dot" aria-hidden="true"></span><span class="eaddon-bh__badge-text"></span></span>
 					<?php if ( $show_detail ) : ?>
-						<span class="imagint-bh__detail" hidden></span>
+						<span class="eaddon-bh__detail" hidden></span>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 
-			<ul class="imagint-bh__list">
+			<ul class="eaddon-bh__list">
 				<?php foreach ( $rows as $row ) : ?>
-					<li class="imagint-bh__row" data-days="<?php echo esc_attr( implode( ',', $row['dows'] ) ); ?>">
-						<span class="imagint-bh__day"><?php echo esc_html( $row['label'] ); ?></span>
-						<span class="imagint-bh__leader" aria-hidden="true"></span>
-						<span class="imagint-bh__time">
+					<li class="eaddon-bh__row" data-days="<?php echo esc_attr( implode( ',', $row['dows'] ) ); ?>">
+						<span class="eaddon-bh__day"><?php echo esc_html( $row['label'] ); ?></span>
+						<span class="eaddon-bh__leader" aria-hidden="true"></span>
+						<span class="eaddon-bh__time">
 							<?php foreach ( $row['lines'] as $line ) : ?>
-								<span class="imagint-bh__range"><?php echo esc_html( $line ); ?></span>
+								<span class="eaddon-bh__range"><?php echo esc_html( $line ); ?></span>
 							<?php endforeach; ?>
 							<?php if ( '' !== $row['note'] ) : ?>
-								<small class="imagint-bh__note"><?php echo esc_html( $row['note'] ); ?></small>
+								<small class="eaddon-bh__note"><?php echo esc_html( $row['note'] ); ?></small>
 							<?php endif; ?>
 						</span>
 					</li>
@@ -1360,22 +1360,22 @@ class Elementor_Business_Hours_Widget extends Imagint_Base_Widget {
 			</ul>
 
 			<?php if ( 'yes' === $settings['show_exceptions'] && ! empty( $exc_rows ) ) : ?>
-				<div class="imagint-bh__exceptions" hidden>
+				<div class="eaddon-bh__exceptions" hidden>
 					<?php if ( '' !== $settings['exceptions_title'] ) : ?>
-						<h4 class="imagint-bh__exceptions-title"><?php echo esc_html( $settings['exceptions_title'] ); ?></h4>
+						<h4 class="eaddon-bh__exceptions-title"><?php echo esc_html( $settings['exceptions_title'] ); ?></h4>
 					<?php endif; ?>
-					<ul class="imagint-bh__list">
+					<ul class="eaddon-bh__list">
 						<?php foreach ( $exc_rows as $row ) : ?>
 							<?php
 							$date_text = date_i18n( get_option( 'date_format' ), strtotime( $row['ymd'] . ' 12:00:00 UTC' ), true );
 							$label     = '' !== $row['label'] ? $row['label'] . ' (' . $date_text . ')' : $date_text;
 							?>
-							<li class="imagint-bh__row" data-date="<?php echo esc_attr( $row['ymd'] ); ?>" hidden>
-								<span class="imagint-bh__day"><?php echo esc_html( $label ); ?></span>
-								<span class="imagint-bh__leader" aria-hidden="true"></span>
-								<span class="imagint-bh__time">
+							<li class="eaddon-bh__row" data-date="<?php echo esc_attr( $row['ymd'] ); ?>" hidden>
+								<span class="eaddon-bh__day"><?php echo esc_html( $label ); ?></span>
+								<span class="eaddon-bh__leader" aria-hidden="true"></span>
+								<span class="eaddon-bh__time">
 									<?php foreach ( $row['lines'] as $line ) : ?>
-										<span class="imagint-bh__range"><?php echo esc_html( $line ); ?></span>
+										<span class="eaddon-bh__range"><?php echo esc_html( $line ); ?></span>
 									<?php endforeach; ?>
 								</span>
 							</li>

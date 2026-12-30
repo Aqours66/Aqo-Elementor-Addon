@@ -1,11 +1,11 @@
 /**
- * Imagint Page Transitions: shared-element morph (cross-document View Transitions).
+ * Addon Page Transitions: shared-element morph (cross-document View Transitions).
  *
  * The image of a clicked card (product, post, loop item) grows into the main image of the
  * page it opens; Back shrinks it into the card again. Loaded in <head>, because
  * "pagereveal" fires before the first paint.
  *
- * Settings come from window.imagintPageMorph: { main (extra selector), exclude (selector) }.
+ * Settings come from window.eaddonPageMorph: { main (extra selector), exclude (selector) }.
  * Browsers without cross-document view transitions never get past the first check, so
  * the normal cover effect keeps working there.
  */
@@ -15,18 +15,18 @@
 	if (typeof window.PageSwapEvent !== 'function') return;
 	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-	var cfg = window.imagintPageMorph || {};
-	var NAME = 'imagint-morph';
-	var CLICK = 'imagint_morph_click';
-	var GO = 'imagint_morph_go';
+	var cfg = window.eaddonPageMorph || {};
+	var NAME = 'eaddon-morph';
+	var CLICK = 'eaddon_morph_click';
+	var GO = 'eaddon_morph_go';
 	var TTL = 6000;
-	var CARDS = '[data-morph-card], li.product, .ilg-item, .ilc-card, .imagint-pc__card, .e-loop-item, article';
+	var CARDS = '[data-morph-card], li.product, .ilg-item, .ilc-card, .eaddon-pc__card, .e-loop-item, article';
 	var MAIN = [
-		'.imagint-morph-target img',
-		'img.imagint-morph-target',
+		'.eaddon-morph-target img',
+		'img.eaddon-morph-target',
 		'body.single-product .woocommerce-product-gallery__image img',
 		'body.single-product .elementor-widget-theme-post-featured-image img',
-		'body.single .imagint-post-image img',
+		'body.single .eaddon-post-image img',
 		'body.single .elementor-widget-theme-post-featured-image img',
 		'body.single .post-thumbnail img'
 	];
@@ -74,7 +74,7 @@
 	/** The image that goes with a link: only links that are part of a card. */
 	function imageFor(a) {
 		var card = a.closest(CARDS);
-		if (a.matches('.imagint-morph, [data-morph]')) return a.querySelector('img');
+		if (a.matches('.eaddon-morph, [data-morph]')) return a.querySelector('img');
 		// An <article> that holds the page's main image is the page itself, not a card.
 		var main = mainImage();
 		if (!card || (main && card.contains(main))) return null;
@@ -129,7 +129,7 @@
 		var img = imageFor(a);
 		if (!img) return;
 		clicked = { to: norm(a.href), img: img };
-		e.imagintMorph = true;
+		e.eaddonMorph = true;
 		store(CLICK, { to: clicked.to, t: Date.now() });
 	}, true);
 

@@ -1,5 +1,5 @@
 {
- "plugin": "imagint-addons",
+ "plugin": "eaddon-addons",
  "kind": "templates",
  "format": 1,
  "site": "",
@@ -86,7 +86,7 @@
          {
           "id": "a100001",
           "elType": "widget",
-          "widgetType": "imagint_post_title",
+          "widgetType": "eaddon_post_title",
           "settings": {
            "title_source": "archive",
            "html_tag": "h1",
@@ -109,7 +109,7 @@
          {
           "id": "a100002",
           "elType": "widget",
-          "widgetType": "imagint_post_excerpt",
+          "widgetType": "eaddon_post_excerpt",
           "settings": {
            "excerpt_source": "archive"
           },
@@ -123,14 +123,14 @@
         "elType": "widget",
         "widgetType": "shortcode",
         "settings": {
-         "shortcode": "[imagint_shop_toolbar]"
+         "shortcode": "[eaddon_shop_toolbar]"
         },
         "elements": []
        },
        {
         "id": "a100005",
         "elType": "widget",
-        "widgetType": "imagint_loop_grid",
+        "widgetType": "eaddon_loop_grid",
         "settings": {
          "loop_source": "current",
          "loop_post_types": [

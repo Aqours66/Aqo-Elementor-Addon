@@ -24,19 +24,19 @@ async function boot(src, { cfg = {}, reply = ITEMS, mobile = false, closed = fal
 	const win = dom.window;
 	const ck = clock(win);
 	let fetches = 0;
-	win.imagintSales = Object.assign({ endpoint: '/wp-json/imagint/v1/sales-notices', text: '{who} bought {product}', position: 'bottom-left', delay: 2, duration: 5, gap: 10, link: true, hideMobile: false, close: 'Close', justNow: 'just now' }, cfg);
+	win.eaddonSales = Object.assign({ endpoint: '/wp-json/eaddon/v1/sales-notices', text: '{who} bought {product}', position: 'bottom-left', delay: 2, duration: 5, gap: 10, link: true, hideMobile: false, close: 'Close', justNow: 'just now' }, cfg);
 	win.matchMedia = () => ({ matches: mobile });
 	win.fetch = () => {
 		fetches++;
 		return failFetch ? Promise.reject(new Error('x')) : Promise.resolve({ ok: true, json: () => Promise.resolve(reply) });
 	};
 	if (closed) {
-		win.sessionStorage.setItem('imagint_sn_closed', '1');
+		win.sessionStorage.setItem('eaddon_sn_closed', '1');
 	}
 	win.eval(read(src));
 	await settle();
 	const doc = win.document;
-	return { win, doc, ck, fetches: () => fetches, card: () => doc.querySelector('.imagint-sn') };
+	return { win, doc, ck, fetches: () => fetches, card: () => doc.querySelector('.eaddon-sn') };
 }
 
 for (const src of SOURCES) {
@@ -53,10 +53,10 @@ for (const src of SOURCES) {
 		const t = await boot(src, { cfg: { position: 'top-right' } });
 		t.ck.tick(2100);
 		const card = t.card();
-		assert.ok(card.classList.contains('imagint-sn--top-right'));
+		assert.ok(card.classList.contains('eaddon-sn--top-right'));
 		assert.equal(card.getAttribute('role'), 'status');
 		assert.equal(card.getAttribute('aria-live'), 'polite');
-		assert.equal(card.querySelector('a.imagint-sn-main').getAttribute('href'), 'https://shop.test/p/1');
+		assert.equal(card.querySelector('a.eaddon-sn-main').getAttribute('href'), 'https://shop.test/p/1');
 		assert.equal(card.querySelector('img').getAttribute('src'), 'https://shop.test/a.jpg');
 		assert.equal(card.querySelector('strong').textContent, 'Linen Shirt', 'the product is in bold');
 	});
@@ -75,7 +75,7 @@ for (const src of SOURCES) {
 		t.ck.tick(2100);
 		const card = t.card();
 		assert.equal(card.querySelector('script'), null);
-		assert.equal(card.querySelector('.imagint-sn-line img'), null, 'no element was made from the text');
+		assert.equal(card.querySelector('.eaddon-sn-line img'), null, 'no element was made from the text');
 		assert.ok(card.textContent.includes('<img src=x'), 'it is shown as plain text');
 		assert.equal(t.win.pwned, undefined);
 	});
@@ -86,7 +86,7 @@ for (const src of SOURCES) {
 		assert.match(t.card().textContent, /Linen Shirt/);
 
 		t.ck.tick(5000);
-		assert.equal(t.doc.querySelector('.imagint-sn.is-in'), null, 'leaving');
+		assert.equal(t.doc.querySelector('.eaddon-sn.is-in'), null, 'leaving');
 		t.ck.tick(400);
 		assert.equal(t.card(), null, 'gone from the page');
 
@@ -111,24 +111,24 @@ for (const src of SOURCES) {
 		const now = Math.round(Date.now() / 1000);
 		const t = await boot(src, { reply: [{ who: 'A', product: 'P1', url: '', image: '', ts: now - 10 }, { who: 'B', product: 'P2', url: '', image: '', ts: now - 3 * 3600 }] });
 		t.ck.tick(2100);
-		assert.equal(t.card().querySelector('.imagint-sn-time').textContent, 'just now');
+		assert.equal(t.card().querySelector('.eaddon-sn-time').textContent, 'just now');
 		t.ck.tick(5000 + 400 + 10000 + 10);
-		assert.match(t.card().querySelector('.imagint-sn-time').textContent, /3 hours ago/);
+		assert.match(t.card().querySelector('.eaddon-sn-time').textContent, /3 hours ago/);
 	});
 
 	test(`${src}: a template without {who} or with extra words is placed as written`, async () => {
 		const t = await boot(src, { cfg: { text: 'Just sold: {product}!' } });
 		t.ck.tick(2100);
-		assert.equal(t.card().querySelector('.imagint-sn-line').textContent, 'Just sold: Linen Shirt!');
+		assert.equal(t.card().querySelector('.eaddon-sn-line').textContent, 'Just sold: Linen Shirt!');
 	});
 
 	test(`${src}: closing a notice stops them for the rest of the visit`, async () => {
 		const t = await boot(src);
 		t.ck.tick(2100);
-		t.card().querySelector('.imagint-sn-close').click();
+		t.card().querySelector('.eaddon-sn-close').click();
 		t.ck.tick(60000);
 		assert.equal(t.card(), null, 'no more notices');
-		assert.equal(t.win.sessionStorage.getItem('imagint_sn_closed'), '1');
+		assert.equal(t.win.sessionStorage.getItem('eaddon_sn_closed'), '1');
 
 		const next = await boot(src, { closed: true });
 		assert.equal(next.fetches(), 0, 'not even fetched on the next page of the visit');
@@ -137,7 +137,7 @@ for (const src of SOURCES) {
 	test(`${src}: the close button can be read by a screen reader`, async () => {
 		const t = await boot(src);
 		t.ck.tick(2100);
-		assert.equal(t.card().querySelector('.imagint-sn-close').getAttribute('aria-label'), 'Close');
+		assert.equal(t.card().querySelector('.eaddon-sn-close').getAttribute('aria-label'), 'Close');
 	});
 
 	test(`${src}: nothing shows on phones when that is chosen`, async () => {

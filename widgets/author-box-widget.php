@@ -19,12 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
+class Elementor_Author_Box_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_author_box';
+		return 'eaddon_author_box';
 	}
 
 	public function get_title() {
@@ -132,7 +132,7 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 					'right' => __( 'Right', 'elementor-addon' ),
 					'top'   => __( 'Top (centered)', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-ab-layout-',
+				'prefix_class' => 'eaddon-ab-layout-',
 			)
 		);
 		foreach ( array(
@@ -211,20 +211,20 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 		$this->register_preview_post_section();
 
 		$this->start_controls_section( 'style_box', array( 'label' => __( 'Box', 'elementor-addon' ), 'tab' => Controls_Manager::TAB_STYLE ) );
-		$this->add_control( 'box_bg', array( 'label' => __( 'Background', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .imagint-ab' => 'background-color: {{VALUE}};' ) ) );
+		$this->add_control( 'box_bg', array( 'label' => __( 'Background', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .eaddon-ab' => 'background-color: {{VALUE}};' ) ) );
 		$this->add_responsive_control(
 			'box_padding',
 			array(
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-ab' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-ab' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
-		$this->add_group_control( Group_Control_Border::get_type(), array( 'name' => 'box_border', 'selector' => '{{WRAPPER}} .imagint-ab' ) );
-		$this->add_control( 'box_radius', array( 'label' => __( 'Corner Radius', 'elementor-addon' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 40 ) ), 'selectors' => array( '{{WRAPPER}} .imagint-ab' => 'border-radius: {{SIZE}}{{UNIT}};' ) ) );
-		$this->add_responsive_control( 'image_size', array( 'label' => __( 'Picture Size', 'elementor-addon' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 40, 'max' => 240 ) ), 'selectors' => array( '{{WRAPPER}} .imagint-ab__image' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ) ) );
-		$this->add_control( 'image_radius', array( 'label' => __( 'Picture Radius', 'elementor-addon' ), 'type' => Controls_Manager::SLIDER, 'size_units' => array( 'px', '%' ), 'selectors' => array( '{{WRAPPER}} .imagint-ab__image' => 'border-radius: {{SIZE}}{{UNIT}};' ) ) );
+		$this->add_group_control( Group_Control_Border::get_type(), array( 'name' => 'box_border', 'selector' => '{{WRAPPER}} .eaddon-ab' ) );
+		$this->add_control( 'box_radius', array( 'label' => __( 'Corner Radius', 'elementor-addon' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 40 ) ), 'selectors' => array( '{{WRAPPER}} .eaddon-ab' => 'border-radius: {{SIZE}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'image_size', array( 'label' => __( 'Picture Size', 'elementor-addon' ), 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 40, 'max' => 240 ) ), 'selectors' => array( '{{WRAPPER}} .eaddon-ab__image' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ) ) );
+		$this->add_control( 'image_radius', array( 'label' => __( 'Picture Radius', 'elementor-addon' ), 'type' => Controls_Manager::SLIDER, 'size_units' => array( 'px', '%' ), 'selectors' => array( '{{WRAPPER}} .eaddon-ab__image' => 'border-radius: {{SIZE}}{{UNIT}};' ) ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'style_text', array( 'label' => __( 'Text and Button', 'elementor-addon' ), 'tab' => Controls_Manager::TAB_STYLE ) );
@@ -234,13 +234,13 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 			'bio'  => __( 'Bio', 'elementor-addon' ),
 		);
 		foreach ( $parts as $key => $label ) {
-			$selector = '{{WRAPPER}} .imagint-ab__' . $key . ( 'name' === $key ? ', {{WRAPPER}} .imagint-ab__name a' : '' );
+			$selector = '{{WRAPPER}} .eaddon-ab__' . $key . ( 'name' === $key ? ', {{WRAPPER}} .eaddon-ab__name a' : '' );
 			$this->add_control( $key . '_color', array( 'label' => sprintf( /* translators: %s: part name */ __( '%s Color', 'elementor-addon' ), $label ), 'type' => Controls_Manager::COLOR, 'selectors' => array( $selector => 'color: {{VALUE}};' ) ) );
-			$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => $key . '_typo', 'label' => $label, 'selector' => '{{WRAPPER}} .imagint-ab__' . $key ) );
+			$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => $key . '_typo', 'label' => $label, 'selector' => '{{WRAPPER}} .eaddon-ab__' . $key ) );
 		}
-		$this->add_control( 'link_color', array( 'label' => __( 'Icon Color', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'separator' => 'before', 'selectors' => array( '{{WRAPPER}} .imagint-ab__links a' => 'color: {{VALUE}};' ) ) );
-		$this->add_control( 'button_color', array( 'label' => __( 'Button Text Color', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} a.imagint-ab__button' => 'color: {{VALUE}};' ) ) );
-		$this->add_control( 'button_bg', array( 'label' => __( 'Button Background', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} a.imagint-ab__button' => 'background-color: {{VALUE}}; border-color: {{VALUE}};' ) ) );
+		$this->add_control( 'link_color', array( 'label' => __( 'Icon Color', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'separator' => 'before', 'selectors' => array( '{{WRAPPER}} .eaddon-ab__links a' => 'color: {{VALUE}};' ) ) );
+		$this->add_control( 'button_color', array( 'label' => __( 'Button Text Color', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} a.eaddon-ab__button' => 'color: {{VALUE}};' ) ) );
+		$this->add_control( 'button_bg', array( 'label' => __( 'Button Background', 'elementor-addon' ), 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} a.eaddon-ab__button' => 'background-color: {{VALUE}}; border-color: {{VALUE}};' ) ) );
 		$this->end_controls_section();
 	}
 
@@ -291,12 +291,12 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 		$tag   = in_array( $s['name_tag'], array( 'h2', 'h3', 'h4', 'h5', 'div', 'p' ), true ) ? $s['name_tag'] : 'h3';
 		$links = 'post' !== $s['source'] ? (array) $s['links'] : array();
 		?>
-		<div class="imagint-ab">
+		<div class="eaddon-ab">
 			<?php if ( 'yes' === $s['show_image'] && $image ) : ?>
-				<img class="imagint-ab__image" src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
+				<img class="eaddon-ab__image" src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy">
 			<?php endif; ?>
-			<div class="imagint-ab__body">
-				<<?php echo esc_attr( $tag ); ?> class="imagint-ab__name">
+			<div class="eaddon-ab__body">
+				<<?php echo esc_attr( $tag ); ?> class="eaddon-ab__name">
 					<?php if ( $archive ) : ?>
 						<a <?php $this->print_render_attribute_string( 'archive' ); ?>><?php echo esc_html( $name ); ?></a>
 					<?php else : ?>
@@ -304,13 +304,13 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 					<?php endif; ?>
 				</<?php echo esc_attr( $tag ); ?>>
 				<?php if ( '' !== trim( (string) $s['role'] ) ) : ?>
-					<div class="imagint-ab__role"><?php echo esc_html( $s['role'] ); ?></div>
+					<div class="eaddon-ab__role"><?php echo esc_html( $s['role'] ); ?></div>
 				<?php endif; ?>
 				<?php if ( 'yes' === $s['show_bio'] && '' !== trim( (string) $bio ) ) : ?>
-					<div class="imagint-ab__bio"><?php echo wp_kses_post( wpautop( $bio ) ); ?></div>
+					<div class="eaddon-ab__bio"><?php echo wp_kses_post( wpautop( $bio ) ); ?></div>
 				<?php endif; ?>
 				<?php if ( $website || $links ) : ?>
-					<ul class="imagint-ab__links">
+					<ul class="eaddon-ab__links">
 						<?php if ( $website ) : ?>
 							<li><a href="<?php echo esc_url( $website ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Website', 'elementor-addon' ); ?></a></li>
 						<?php endif; ?>
@@ -336,7 +336,7 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 					</ul>
 				<?php endif; ?>
 				<?php if ( 'yes' === $s['show_button'] && $archive && '' !== $s['button_text'] ) : ?>
-					<a class="imagint-ab__button" <?php $this->print_render_attribute_string( 'archive' ); ?>><?php echo esc_html( $s['button_text'] ); ?></a>
+					<a class="eaddon-ab__button" <?php $this->print_render_attribute_string( 'archive' ); ?>><?php echo esc_html( $s['button_text'] ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -353,7 +353,7 @@ class Elementor_Author_Box_Widget extends Imagint_Base_Widget {
 			}
 
 			// Only what the box shows: no picture or bio in the data when they are switched off.
-			Imagint_Person_Schema::render(
+			Eaddon_Person_Schema::render(
 				array(
 					'name'        => $name,
 					'job_title'   => $s['role'],

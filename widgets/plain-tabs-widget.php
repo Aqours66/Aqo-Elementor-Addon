@@ -25,11 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once dirname( __DIR__ ) . '/includes/trait-own-animation.php';
 
-class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
+class Elementor_Plain_Tabs_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Own_Animation;
+	use Eaddon_Own_Animation;
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -50,7 +50,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_plain_tabs';
+		return 'eaddon_plain_tabs';
 	}
 
 	public function get_title() {
@@ -272,7 +272,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 					'end'    => 'flex-end',
 				),
 				'selectors'            => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -288,7 +288,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'default'      => '',
 				'description'  => __( 'The tabs grow to share the full width.', 'elementor-addon' ),
 				'selectors'    => array(
-					'{{WRAPPER}} .imagint-ptabs__tab' => 'flex-grow: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs__tab' => 'flex-grow: {{VALUE}};',
 				),
 			)
 		);
@@ -312,7 +312,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 					'stack'  => 'flex-direction: column; flex-wrap: nowrap; overflow-x: visible;',
 				),
 				'selectors'            => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => '{{VALUE}}',
 				),
 			)
 		);
@@ -387,7 +387,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'tab_typography',
-				'selector' => '{{WRAPPER}} .imagint-ptabs__tab',
+				'selector' => '{{WRAPPER}} .eaddon-ptabs__tab',
 			)
 		);
 
@@ -398,7 +398,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__tab' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__tab' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -414,7 +414,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -427,7 +427,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__tab' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__tab' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -443,7 +443,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0.5, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -455,7 +455,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__tab' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__tab' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array( 'look' => array( 'pill', 'outline' ) ),
 			)
@@ -474,7 +474,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-color: {{VALUE}};',
 				),
 			)
 		);
@@ -485,7 +485,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-bg: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-bg: {{VALUE}};',
 				),
 			)
 		);
@@ -496,7 +496,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-border: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-border: {{VALUE}};',
 				),
 				'condition' => array( 'look' => 'outline' ),
 			)
@@ -515,7 +515,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-color-h: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-color-h: {{VALUE}};',
 				),
 			)
 		);
@@ -526,7 +526,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-bg-h: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-bg-h: {{VALUE}};',
 				),
 			)
 		);
@@ -537,7 +537,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-border-h: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-border-h: {{VALUE}};',
 				),
 				'condition' => array( 'look' => 'outline' ),
 			)
@@ -556,7 +556,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-color-a: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-color-a: {{VALUE}};',
 				),
 			)
 		);
@@ -567,7 +567,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-bg-a: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-bg-a: {{VALUE}};',
 				),
 			)
 		);
@@ -578,7 +578,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs' => '--imagint-ptabs-border-a: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs' => '--eaddon-ptabs-border-a: {{VALUE}};',
 				),
 				'condition' => array( 'look' => 'outline' ),
 			)
@@ -590,7 +590,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Underline Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => '--imagint-ptabs-line: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => '--eaddon-ptabs-line: {{VALUE}};',
 				),
 				'condition' => array( 'look' => 'underline' ),
 			)
@@ -618,7 +618,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 1, 'max' => 10 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => '--imagint-ptabs-line-h: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => '--eaddon-ptabs-line-h: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'look' => 'underline' ),
 			)
@@ -630,7 +630,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Line Under All Tabs', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => '--imagint-ptabs-rule: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => '--eaddon-ptabs-rule: {{VALUE}};',
 				),
 				'condition' => array( 'look' => 'underline' ),
 			)
@@ -644,7 +644,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 10 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => '--imagint-ptabs-rule-h: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => '--eaddon-ptabs-rule-h: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'look' => 'underline' ),
 			)
@@ -662,7 +662,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__nav' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__nav' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -682,7 +682,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'panel_typography',
-				'selector' => '{{WRAPPER}} .imagint-ptabs__body',
+				'selector' => '{{WRAPPER}} .eaddon-ptabs__body',
 			)
 		);
 
@@ -692,7 +692,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs__body' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs__body' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -703,7 +703,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ptabs__panel' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ptabs__panel' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -712,7 +712,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'panel_border',
-				'selector' => '{{WRAPPER}} .imagint-ptabs__panel',
+				'selector' => '{{WRAPPER}} .eaddon-ptabs__panel',
 			)
 		);
 
@@ -723,7 +723,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -735,7 +735,7 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ptabs__panel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ptabs__panel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -808,25 +808,25 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 			}
 		}
 
-		$classes = 'imagint-ptabs imagint-ptabs--' . $look . ' imagint-ptabs--anim-' . $anim . ' imagint-ptabs--icon-' . $icon_pos;
+		$classes = 'eaddon-ptabs eaddon-ptabs--' . $look . ' eaddon-ptabs--anim-' . $anim . ' eaddon-ptabs--icon-' . $icon_pos;
 
 		echo '<div class="' . esc_attr( $classes ) . '"'
 			. ' data-trigger="' . esc_attr( $trigger ) . '"'
 			. ' data-hash="' . esc_attr( $use_hash ? 'yes' : 'no' ) . '">';
 
 		/* ---- Tab row ---- */
-		echo '<div class="imagint-ptabs__nav" role="tablist" aria-orientation="horizontal">';
+		echo '<div class="eaddon-ptabs__nav" role="tablist" aria-orientation="horizontal">';
 
 		foreach ( $items as $i => $item ) {
 			$n         = $i + 1;
 			$is_active = ( $i === $active );
 			$anchor    = ! empty( $item['item_id'] ) ? sanitize_title( $item['item_id'] ) : '';
-			$tab_id    = '' !== $anchor ? $anchor : 'imagint-ptabs-' . $wid . '-t' . $n;
-			$panel_id  = 'imagint-ptabs-' . $wid . '-p' . $n;
+			$tab_id    = '' !== $anchor ? $anchor : 'eaddon-ptabs-' . $wid . '-t' . $n;
+			$panel_id  = 'eaddon-ptabs-' . $wid . '-p' . $n;
 			$title     = isset( $item['title'] ) ? $item['title'] : '';
 			$icon      = $this->get_icon_html( isset( $item['title_icon'] ) ? $item['title_icon'] : array() );
 
-			echo '<button type="button" class="imagint-ptabs__tab' . ( $is_active ? ' is-active' : '' ) . '" role="tab"'
+			echo '<button type="button" class="eaddon-ptabs__tab' . ( $is_active ? ' is-active' : '' ) . '" role="tab"'
 				. ' id="' . esc_attr( $tab_id ) . '"'
 				. ' aria-selected="' . ( $is_active ? 'true' : 'false' ) . '"'
 				. ' aria-controls="' . esc_attr( $panel_id ) . '"'
@@ -835,33 +835,33 @@ class Elementor_Plain_Tabs_Widget extends Imagint_Base_Widget {
 				. '>';
 
 			if ( '' !== $icon ) {
-				echo '<span class="imagint-ptabs__icon" aria-hidden="true">' . $icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<span class="eaddon-ptabs__icon" aria-hidden="true">' . $icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 
-			echo '<span class="imagint-ptabs__title">' . wp_kses_post( $title ) . '</span>';
+			echo '<span class="eaddon-ptabs__title">' . wp_kses_post( $title ) . '</span>';
 			echo '</button>';
 		}
 
 		echo '</div>';
 
 		/* ---- Panels ---- */
-		echo '<div class="imagint-ptabs__panels">';
+		echo '<div class="eaddon-ptabs__panels">';
 
 		foreach ( $items as $i => $item ) {
 			$n         = $i + 1;
 			$is_active = ( $i === $active );
 			$anchor    = ! empty( $item['item_id'] ) ? sanitize_title( $item['item_id'] ) : '';
-			$tab_id    = '' !== $anchor ? $anchor : 'imagint-ptabs-' . $wid . '-t' . $n;
-			$panel_id  = 'imagint-ptabs-' . $wid . '-p' . $n;
+			$tab_id    = '' !== $anchor ? $anchor : 'eaddon-ptabs-' . $wid . '-t' . $n;
+			$panel_id  = 'eaddon-ptabs-' . $wid . '-p' . $n;
 			$source    = isset( $item['source'] ) && 'template' === $item['source'] ? 'template' : 'editor';
 
-			echo '<div class="imagint-ptabs__panel' . ( $is_active ? ' is-active' : '' ) . '" role="tabpanel"'
+			echo '<div class="eaddon-ptabs__panel' . ( $is_active ? ' is-active' : '' ) . '" role="tabpanel"'
 				. ' id="' . esc_attr( $panel_id ) . '"'
 				. ' aria-labelledby="' . esc_attr( $tab_id ) . '"'
 				. ' tabindex="0"'
 				. ( $is_active ? '' : ' hidden' )
 				. '>';
-			echo '<div class="imagint-ptabs__body">';
+			echo '<div class="eaddon-ptabs__body">';
 
 			if ( 'template' === $source ) {
 				$this->render_template_content( isset( $item['template_id'] ) ? $item['template_id'] : 0 );

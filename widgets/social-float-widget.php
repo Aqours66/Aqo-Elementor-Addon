@@ -28,12 +28,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once dirname( __DIR__ ) . '/includes/trait-own-animation.php';
 
-class Elementor_Social_Float_Widget extends Imagint_Base_Widget {
+class Elementor_Social_Float_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Own_Animation;
+	use Eaddon_Own_Animation;
 
 	public function get_name() {
-		return 'imagint_social_float';
+		return 'eaddon_social_float';
 	}
 
 	public function get_title() {

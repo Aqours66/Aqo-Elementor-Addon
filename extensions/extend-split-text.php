@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Split Text Reveal
+ * Addon Split Text Reveal
  *
  * Adds an Advanced > Split Text Reveal section to widgets and containers.
  * The text inside is split into letters, words or lines and animates in when it
@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * page HTML stays normal and search engines and screen readers read the real text.
  * Assets load only on pages that use it.
  */
-class Imagint_Extend_Split_Text {
+class Eaddon_Extend_Split_Text {
 
-	const SCRIPT = 'imagint-split-text-js';
-	const STYLE  = 'imagint-split-text-css';
+	const SCRIPT = 'eaddon-split-text-js';
+	const STYLE  = 'eaddon-split-text-css';
 
 	public function __construct() {
 		// Widgets.
@@ -96,7 +96,7 @@ class Imagint_Extend_Split_Text {
 		$on      = array( 'ist_enable' => 'yes' );
 
 		$element->start_controls_section(
-			'imagint_split_text_section',
+			'eaddon_split_text_section',
 			array(
 				'label' => __( 'Split Text Reveal', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -110,7 +110,7 @@ class Imagint_Extend_Split_Text {
 				'label'        => __( 'Enable Split Text Reveal', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
-				'prefix_class' => 'imagint-st-',
+				'prefix_class' => 'eaddon-st-',
 				'description'  => __( 'Animates the text inside this element, letter by letter, word by word or line by line, when it scrolls into view. On a container it animates every heading and paragraph inside.', 'elementor-addon' ),
 			)
 		);
@@ -354,4 +354,4 @@ class Imagint_Extend_Split_Text {
 	}
 }
 
-new Imagint_Extend_Split_Text();
+new Eaddon_Extend_Split_Text();

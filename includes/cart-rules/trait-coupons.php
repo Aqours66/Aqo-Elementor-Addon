@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Coupon for the next order.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Coupons {
+trait Eaddon_Cart_Rules_Coupons {
 
 	/** Guards against creating the same coupon twice inside one request. */
 	private static $issuing = array();
@@ -164,8 +164,8 @@ trait Imagint_Cart_Rules_Coupons {
 					'no_found_rows'  => true,
 					'meta_query'     => array(
 						'relation' => 'AND',
-						array( 'key' => '_imagint_rule_key', 'value' => (string) $rule['key'] ),
-						array( 'key' => '_imagint_for_email', 'value' => $email ),
+						array( 'key' => '_eaddon_rule_key', 'value' => (string) $rule['key'] ),
+						array( 'key' => '_eaddon_for_email', 'value' => $email ),
 					),
 				)
 			);
@@ -204,9 +204,9 @@ trait Imagint_Cart_Rules_Coupons {
 		}
 		/* translators: 1: order number, 2: rule name */
 		$coupon->set_description( sprintf( __( 'Created for order #%1$s by the cart rule: %2$s', 'elementor-addon' ), $order->get_order_number(), $rule['name'] ) );
-		$coupon->update_meta_data( '_imagint_rule_key', (string) $rule['key'] );
-		$coupon->update_meta_data( '_imagint_for_email', $email );
-		$coupon->update_meta_data( '_imagint_for_order', (int) $order->get_id() );
+		$coupon->update_meta_data( '_eaddon_rule_key', (string) $rule['key'] );
+		$coupon->update_meta_data( '_eaddon_for_email', $email );
+		$coupon->update_meta_data( '_eaddon_for_order', (int) $order->get_id() );
 		$coupon->save();
 
 		return $coupon->get_id() ? $code : '';
@@ -263,7 +263,7 @@ trait Imagint_Cart_Rules_Coupons {
 		}
 		$coupons = self::order_coupons( $order );
 		if ( $coupons ) {
-			echo '<div class="imagint-order-coupons" style="margin:1.5em 0;padding:1em 1.25em;border:2px dashed currentColor;border-radius:8px">';
+			echo '<div class="eaddon-order-coupons" style="margin:1.5em 0;padding:1em 1.25em;border:2px dashed currentColor;border-radius:8px">';
 			echo '<p style="margin:0 0 .5em"><strong>' . esc_html__( 'Your coupon for the next order', 'elementor-addon' ) . '</strong></p>';
 			foreach ( $coupons as $c ) {
 				echo '<p style="margin:.25em 0"><strong style="font-size:1.25em;letter-spacing:.05em">' . esc_html( $c[0] ) . '</strong><br>' . esc_html( $c[1] ) . '</p>';
@@ -283,7 +283,7 @@ trait Imagint_Cart_Rules_Coupons {
 		if ( ! $waiting ) {
 			return;
 		}
-		echo '<p class="imagint-order-coupons">' . esc_html__( 'You have earned a coupon for your next order. It will be sent to you once your order is paid or completed.', 'elementor-addon' ) . '</p>';
+		echo '<p class="eaddon-order-coupons">' . esc_html__( 'You have earned a coupon for your next order. It will be sent to you once your order is paid or completed.', 'elementor-addon' ) . '</p>';
 	}
 
 	/** Customer emails: add the coupon under the order table. */

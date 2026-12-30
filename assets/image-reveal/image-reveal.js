@@ -1,5 +1,5 @@
 /**
- * Imagint Image Reveal: opens the images inside .imagint-irv-yes as they scroll
+ * Addon Image Reveal: opens the images inside .eaddon-irv-yes as they scroll
  * into view. The image's parent is watched, not the image: a fully clipped image
  * never counts as "on screen".
  */
@@ -9,7 +9,7 @@
 	if (!window.IntersectionObserver || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
 		// No reveal: show everything.
 		var style = document.createElement('style');
-		style.textContent = '.imagint-irv-yes img{clip-path:none!important;opacity:1!important;animation:none!important}';
+		style.textContent = '.eaddon-irv-yes img{clip-path:none!important;opacity:1!important;animation:none!important}';
 		document.head.appendChild(style);
 		return;
 	}
@@ -19,7 +19,7 @@
 			(entry.target.__irv || []).forEach(function (img) {
 				if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
 					play(img);
-				} else if (!entry.isIntersecting && img.closest('.imagint-irv-replay-yes')) {
+				} else if (!entry.isIntersecting && img.closest('.eaddon-irv-replay-yes')) {
 					reset(img);
 				}
 			});
@@ -35,7 +35,7 @@
 	}
 
 	function cover(img, scope) {
-		if (!scope.classList.contains('imagint-irv-style-curtain') && !scope.classList.contains('imagint-irv-style-sweep')) {
+		if (!scope.classList.contains('eaddon-irv-style-curtain') && !scope.classList.contains('eaddon-irv-style-sweep')) {
 			return null;
 		}
 		var el = document.createElement('span');
@@ -56,7 +56,7 @@
 			}, { once: true });
 			return;
 		}
-		var scope = img.closest('.imagint-irv-yes');
+		var scope = img.closest('.eaddon-irv-yes');
 		if (!scope) {
 			return;
 		}
@@ -102,7 +102,7 @@
 		if (computed.display === 'inline') {
 			img.parentElement.style.display = 'inline-block';
 		}
-		if (img.closest('.imagint-irv-zoom-yes')) {
+		if (img.closest('.eaddon-irv-zoom-yes')) {
 			img.parentElement.classList.add('irv-frame');
 		}
 		(frame.__irv = frame.__irv || []).push(img);
@@ -112,7 +112,7 @@
 	}
 
 	function scan() {
-		Array.prototype.forEach.call(document.querySelectorAll('.imagint-irv-yes'), function (scope) {
+		Array.prototype.forEach.call(document.querySelectorAll('.eaddon-irv-yes'), function (scope) {
 			Array.prototype.forEach.call(scope.querySelectorAll('img'), prepare);
 		});
 	}

@@ -318,7 +318,7 @@ class Assets_Loader
 				'deps'    => array('jquery', 'elementor-frontend'),
 				'version' => '1.0.0',
 			),
-			'imagint-lightbox-script' => array(
+			'eaddon-lightbox-script' => array(
 				'src'     => 'assets/lightbox/lightbox.js',
 				'deps'    => array(),
 				'version' => '1.0.0',
@@ -448,22 +448,22 @@ class Assets_Loader
 				'deps'    => array(),
 				'version' => '1.0.0',
 			),
-			'imagint-whatsapp-order-script' => array(
+			'eaddon-whatsapp-order-script' => array(
 				'src'     => 'assets/whatsapp-order/whatsapp-order.js',
 				'deps'    => array(),
 				'version' => '1.0.0',
 			),
-			'imagint-quote-script' => array(
+			'eaddon-quote-script' => array(
 				'src'     => 'assets/quote/quote.js',
 				'deps'    => array(),
 				'version' => '1.0.0',
 			),
-			'imagint-sales-notice-script' => array(
+			'eaddon-sales-notice-script' => array(
 				'src'     => 'assets/sales-notice/sales-notice.js',
 				'deps'    => array(),
 				'version' => '1.0.0',
 			),
-			'imagint-gift-card-script' => array(
+			'eaddon-gift-card-script' => array(
 				'src'     => 'assets/gift-card/gift-card.js',
 				'deps'    => array(),
 				'version' => '1.0.0',
@@ -731,7 +731,7 @@ class Assets_Loader
 				'src'     => 'assets/project-showcase/project-showcase.css',
 				'version' => '1.0.0',
 			),
-			'imagint-lightbox-style' => array(
+			'eaddon-lightbox-style' => array(
 				'src'     => 'assets/lightbox/lightbox.css',
 				'version' => '1.0.0',
 			),
@@ -869,15 +869,15 @@ class Assets_Loader
 				'src'     => 'assets/product-360/product-360.css',
 				'version' => '1.0.0',
 			),
-			'imagint-whatsapp-order-style' => array(
+			'eaddon-whatsapp-order-style' => array(
 				'src'     => 'assets/whatsapp-order/whatsapp-order.css',
 				'version' => '1.0.0',
 			),
-			'imagint-quote-style' => array(
+			'eaddon-quote-style' => array(
 				'src'     => 'assets/quote/quote.css',
 				'version' => '1.0.0',
 			),
-			'imagint-sales-notice-style' => array(
+			'eaddon-sales-notice-style' => array(
 				'src'     => 'assets/sales-notice/sales-notice.css',
 				'version' => '1.0.0',
 			),
@@ -894,7 +894,7 @@ class Assets_Loader
 	 * The widget script that needs one fetches it itself, the first time the widget is
 	 * about to be used (close to the viewport), so a page that only has the widget far
 	 * below the fold does not pay for the download. Each widget script receives the URL
-	 * through window.imagintVendors.<key>.
+	 * through window.eaddonVendors.<key>.
 	 *
 	 * @var array widget script handle => array( JS key => vendor script handle )
 	 */
@@ -1065,14 +1065,14 @@ class Assets_Loader
 	private function add_on_demand_vendor_urls()
 	{
 		foreach ($this->on_demand_vendors as $handle => $vendors) {
-			$js = 'window.imagintVendors=window.imagintVendors||{};';
+			$js = 'window.eaddonVendors=window.eaddonVendors||{};';
 			foreach ($vendors as $key => $vendor_handle) {
 				if (! isset($this->assets['scripts'][$vendor_handle])) {
 					continue;
 				}
 				$config = $this->assets['scripts'][$vendor_handle];
 				$url    = add_query_arg('ver', isset($config['version']) ? $config['version'] : ELEMENTOR_ADDON_VERSION, self::url($config['src']));
-				$js    .= 'window.imagintVendors.' . $key . '=' . wp_json_encode($url) . ';';
+				$js    .= 'window.eaddonVendors.' . $key . '=' . wp_json_encode($url) . ';';
 			}
 			wp_add_inline_script($handle, $js, 'before');
 		}

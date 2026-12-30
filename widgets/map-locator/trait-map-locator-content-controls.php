@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 
-trait Imagint_Map_Locator_Content_Controls {
+trait Eaddon_Map_Locator_Content_Controls {
 
 	private function register_content_controls() {
 
@@ -441,7 +441,7 @@ trait Imagint_Map_Locator_Content_Controls {
 			array(
 				'label'       => __( 'Google Maps API Key (optional here)', 'elementor-addon' ),
 				'type'        => Controls_Manager::TEXT,
-				'description' => __( 'Leave empty to use the key saved in Imagint Addons > Settings. Enable "Maps JavaScript API" (and "Geocoding API" if you use addresses without coordinates) for the key in Google Cloud.', 'elementor-addon' ),
+				'description' => __( 'Leave empty to use the key saved in Elementor Addon > Settings. Enable "Maps JavaScript API" (and "Geocoding API" if you use addresses without coordinates) for the key in Google Cloud.', 'elementor-addon' ),
 				'label_block' => true,
 				'condition'   => array( 'provider' => 'google' ),
 			)

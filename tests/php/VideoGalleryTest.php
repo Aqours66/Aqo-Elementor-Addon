@@ -18,7 +18,7 @@ class VideoGalleryTest extends TestCase {
 		define( 'ELEMENTOR_ADDON_PATH', dirname( __DIR__, 2 ) . '/' );
 
 		eval( 'namespace Elementor { abstract class Widget_Base {} }' ); // phpcs:ignore
-		eval( 'abstract class Imagint_Base_Widget extends \Elementor\Widget_Base {}' ); // phpcs:ignore
+		eval( 'abstract class Eaddon_Base_Widget extends \Elementor\Widget_Base {}' ); // phpcs:ignore
 
 		if ( ! function_exists( '__' ) ) {
 			function __( $text ) {

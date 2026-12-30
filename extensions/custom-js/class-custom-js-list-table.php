@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;
 /**
  * List table for the Custom JS manager (Code Snippets–style).
  */
-class Imagint_Custom_JS_List_Table extends WP_List_Table
+class Eaddon_Custom_JS_List_Table extends WP_List_Table
 {
     private $ext;
     private $can_edit;
@@ -28,14 +28,14 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
 
     private function url($args = [])
     {
-        return add_query_arg(array_merge(['page' => Imagint_Extend_Custom_JS::PAGE_SLUG], $args), admin_url('admin.php'));
+        return add_query_arg(array_merge(['page' => Eaddon_Extend_Custom_JS::PAGE_SLUG], $args), admin_url('admin.php'));
     }
 
     private function row_url($action, $id)
     {
         return wp_nonce_url(
             $this->url(['action' => $action, 'id' => (int) $id]),
-            'imagint_js_' . $action . '_' . (int) $id
+            'eaddon_js_' . $action . '_' . (int) $id
         );
     }
 
@@ -81,14 +81,14 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
 
     protected function get_views()
     {
-        $counts = wp_count_posts(Imagint_Extend_Custom_JS::CPT);
+        $counts = wp_count_posts(Eaddon_Extend_Custom_JS::CPT);
         $all    = (int) $counts->publish;
         $trash  = (int) $counts->trash;
 
         $q = new WP_Query([
-            'post_type'      => Imagint_Extend_Custom_JS::CPT,
+            'post_type'      => Eaddon_Extend_Custom_JS::CPT,
             'post_status'    => 'publish',
-            'meta_key'       => '_imagint_js_enabled',
+            'meta_key'       => '_eaddon_js_enabled',
             'meta_value'     => 'yes',
             'fields'         => 'ids',
             'posts_per_page' => 1,
@@ -145,19 +145,19 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
         $meta_query = [
             'relation'        => 'AND',
             'priority_clause' => [
-                'key'     => '_imagint_js_priority',
+                'key'     => '_eaddon_js_priority',
                 'type'    => 'NUMERIC',
                 'compare' => 'EXISTS',
             ],
         ];
 
         if ('active' === $this->status) {
-            $meta_query[] = ['key' => '_imagint_js_enabled', 'value' => 'yes'];
+            $meta_query[] = ['key' => '_eaddon_js_enabled', 'value' => 'yes'];
         } elseif ('inactive' === $this->status) {
             $meta_query[] = [
                 'relation' => 'OR',
-                ['key' => '_imagint_js_enabled', 'value' => 'yes', 'compare' => '!='],
-                ['key' => '_imagint_js_enabled', 'compare' => 'NOT EXISTS'],
+                ['key' => '_eaddon_js_enabled', 'value' => 'yes', 'compare' => '!='],
+                ['key' => '_eaddon_js_enabled', 'compare' => 'NOT EXISTS'],
             ];
         }
 
@@ -170,7 +170,7 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
         }
 
         $args = [
-            'post_type'      => Imagint_Extend_Custom_JS::CPT,
+            'post_type'      => Eaddon_Extend_Custom_JS::CPT,
             'post_status'    => 'trash' === $this->status ? 'trash' : 'publish',
             'posts_per_page' => $per_page,
             'paged'          => $paged,
@@ -185,7 +185,7 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
 
         $this->items = [];
         foreach ($query->posts as $post) {
-            $s = Imagint_Extend_Custom_JS::get_snippet($post);
+            $s = Eaddon_Extend_Custom_JS::get_snippet($post);
             if ($s) $this->items[] = $s;
         }
 
@@ -210,7 +210,7 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
         if ('trash' === $item['status']) return '';
 
         return sprintf(
-            '<label class="imagint-switch" title="%s"><input type="checkbox" class="imagint-js-toggle" data-id="%d" %s %s /><span class="imagint-switch-slider"></span></label>',
+            '<label class="eaddon-switch" title="%s"><input type="checkbox" class="eaddon-js-toggle" data-id="%d" %s %s /><span class="eaddon-switch-slider"></span></label>',
             esc_attr__('Activate / deactivate', 'elementor-addon'),
             (int) $item['id'],
             checked('yes', $item['enabled'], false),
@@ -242,7 +242,7 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
 
         // A PHP snippet that was switched off by an error shows why
         if (!empty($item['error']) && 'trash' !== $item['status']) {
-            $name .= '<div class="imagint-js-error">' . esc_html(sprintf(/* translators: %s: error message */ __('Switched off: %s', 'elementor-addon'), $item['error'])) . '</div>';
+            $name .= '<div class="eaddon-js-error">' . esc_html(sprintf(/* translators: %s: error message */ __('Switched off: %s', 'elementor-addon'), $item['error'])) . '</div>';
         }
 
         return $name . $this->row_actions($actions);
@@ -257,14 +257,14 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
                 'admin'      => __('Admin', 'elementor-addon'),
             ];
             return sprintf(
-                '<span class="imagint-badge imagint-badge-php">PHP &middot; %s</span>',
+                '<span class="eaddon-badge eaddon-badge-php">PHP &middot; %s</span>',
                 esc_html($labels[$item['php_scope']] ?? $labels['everywhere'])
             );
         }
 
         $is_header = ('header' === $item['location']);
         return sprintf(
-            '<span class="imagint-badge imagint-badge-%s">JS &middot; %s</span>',
+            '<span class="eaddon-badge eaddon-badge-%s">JS &middot; %s</span>',
             $is_header ? 'header' : 'footer',
             $is_header ? esc_html__('Header', 'elementor-addon') : esc_html__('Footer', 'elementor-addon')
         );
@@ -320,7 +320,7 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
         if ('trash' === $item['status']) return esc_html((int) $item['priority']);
 
         return sprintf(
-            '<input type="number" class="imagint-js-priority small-text" data-id="%d" value="%d" %s />',
+            '<input type="number" class="eaddon-js-priority small-text" data-id="%d" value="%d" %s />',
             (int) $item['id'],
             (int) $item['priority'],
             disabled(!$this->can_edit, true, false)
@@ -334,7 +334,7 @@ class Imagint_Custom_JS_List_Table extends WP_List_Table
 
     public function single_row($item)
     {
-        $class = ('yes' === $item['enabled'] && 'trash' !== $item['status']) ? 'imagint-row-active' : 'imagint-row-inactive';
+        $class = ('yes' === $item['enabled'] && 'trash' !== $item['status']) ? 'eaddon-row-active' : 'eaddon-row-inactive';
         echo '<tr class="' . esc_attr($class) . '">';
         $this->single_row_columns($item);
         echo '</tr>';

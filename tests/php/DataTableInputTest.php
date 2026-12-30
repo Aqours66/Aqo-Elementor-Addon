@@ -11,8 +11,8 @@ use PHPUnit\Framework\TestCase;
 class DataTableInputTest extends TestCase {
 
 	protected function setUp(): void {
-		if ( ! class_exists( 'Imagint_Base_Widget' ) ) {
-			eval( 'class Imagint_Base_Widget {}' ); // phpcs:ignore Squiz.PHP.Eval
+		if ( ! class_exists( 'Eaddon_Base_Widget' ) ) {
+			eval( 'class Eaddon_Base_Widget {}' ); // phpcs:ignore Squiz.PHP.Eval
 		}
 		require_once dirname( __DIR__, 2 ) . '/widgets/data-table-widget.php';
 	}

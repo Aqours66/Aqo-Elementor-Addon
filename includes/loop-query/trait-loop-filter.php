@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Loop_Query_Filter {
+trait Eaddon_Loop_Query_Filter {
 
 	/** True when a visitor narrowed or re-sorted the list with a filter widget. */
 	protected function loop_is_filtered() {
@@ -33,7 +33,7 @@ trait Imagint_Loop_Query_Filter {
 	public function set_loop_sort( $key ) {
 		$this->loop_sort = '';
 		$key             = sanitize_key( $key );
-		$map             = Imagint_Loop_Ajax::sort_options();
+		$map             = Eaddon_Loop_Ajax::sort_options();
 		if ( ! isset( $map[ $key ] ) ) {
 			return false;
 		}
@@ -45,7 +45,7 @@ trait Imagint_Loop_Query_Filter {
 	 * Narrow the query by price, attributes, stock and sale (used by the Product Filters widget).
 	 * Does nothing to a loop that does not list products.
 	 *
-	 * @param array $pf Result of Imagint_Product_Filter::normalize() (already cleaned; empty = no filter).
+	 * @param array $pf Result of Eaddon_Product_Filter::normalize() (already cleaned; empty = no filter).
 	 * @return bool
 	 */
 	public function set_loop_product_filter( array $pf ) {
@@ -56,7 +56,7 @@ trait Imagint_Loop_Query_Filter {
 	/**
 	 * Narrow the query by an ACF / custom field (used by the Loop Taxonomy Filter's field mode).
 	 *
-	 * @param array|null $clause A meta_query clause from Imagint_Loop_Field_Filter::clause(), or null to clear it.
+	 * @param array|null $clause A meta_query clause from Eaddon_Loop_Field_Filter::clause(), or null to clear it.
 	 * @param array      $ref    array( 'doc' => int, 'id' => string, 'keys' => string ): where the filter lives and what was chosen.
 	 */
 	public function set_loop_field_filter( $clause, array $ref = array() ) {
@@ -178,12 +178,12 @@ trait Imagint_Loop_Query_Filter {
 	 * of that attribute's own counts, so "Red (12)" is what a visitor gets by adding Red, while the
 	 * other attributes, price, stock and sale still narrow it. Needs no markup, so it is cheap.
 	 *
-	 * @param string[] $taxonomies Attribute taxonomies (already checked by Imagint_Product_Filter::normalize_facets()).
+	 * @param string[] $taxonomies Attribute taxonomies (already checked by Eaddon_Product_Filter::normalize_facets()).
 	 * @param int      $ctx        ID of the post / page the widget is shown on.
 	 * @return array taxonomy => array( term slug => count ). A taxonomy is left out when the list is too large to count.
 	 */
 	protected function loop_facet_counts( array $taxonomies, $ctx ) {
-		if ( ! class_exists( 'Imagint_Product_Filter' ) ) {
+		if ( ! class_exists( 'Eaddon_Product_Filter' ) ) {
 			return array();
 		}
 
@@ -205,13 +205,13 @@ trait Imagint_Loop_Query_Filter {
 					$this->loop_pf = $pf;
 					$query         = $this->get_loop_query( $s, 1, $ctx, false );
 					$ids           = array_map( 'intval', (array) $query->posts );
-					$sets[ $left_out ] = ( count( $ids ) > Imagint_Product_Filter::FACET_MAX_IDS ) ? null : $ids;
+					$sets[ $left_out ] = ( count( $ids ) > Eaddon_Product_Filter::FACET_MAX_IDS ) ? null : $ids;
 				}
 
 				if ( null === $sets[ $left_out ] ) {
 					continue;
 				}
-				$counts[ $taxonomy ] = Imagint_Product_Filter::count_terms( $sets[ $left_out ], $taxonomy );
+				$counts[ $taxonomy ] = Eaddon_Product_Filter::count_terms( $sets[ $left_out ], $taxonomy );
 			}
 		} finally {
 			$this->loop_ids_only = false;

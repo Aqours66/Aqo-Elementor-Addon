@@ -47,11 +47,11 @@ class PersonSchemaTest extends TestCase {
 		}
 		unset( $GLOBALS['eaa_person_filter'] );
 		require_once dirname( __DIR__, 2 ) . '/includes/class-person-schema.php';
-		Imagint_Person_Schema::reset();
+		Eaddon_Person_Schema::reset();
 	}
 
 	public function test_a_full_person() {
-		$data = Imagint_Person_Schema::build(
+		$data = Eaddon_Person_Schema::build(
 			array(
 				'name'        => 'Alex Morgan',
 				'job_title'   => 'Creative Director',
@@ -82,16 +82,16 @@ class PersonSchemaTest extends TestCase {
 	}
 
 	public function test_nothing_is_printed_without_a_name() {
-		$this->assertSame( array(), Imagint_Person_Schema::build( array( 'name' => '   ', 'job_title' => 'Boss' ) ) );
-		$this->assertSame( array(), Imagint_Person_Schema::build( array() ) );
+		$this->assertSame( array(), Eaddon_Person_Schema::build( array( 'name' => '   ', 'job_title' => 'Boss' ) ) );
+		$this->assertSame( array(), Eaddon_Person_Schema::build( array() ) );
 		ob_start();
-		$printed = Imagint_Person_Schema::render( array( 'name' => '' ) );
+		$printed = Eaddon_Person_Schema::render( array( 'name' => '' ) );
 		$this->assertSame( '', ob_get_clean() );
 		$this->assertFalse( $printed );
 	}
 
 	public function test_empty_parts_are_left_out_not_printed_empty() {
-		$data = Imagint_Person_Schema::build(
+		$data = Eaddon_Person_Schema::build(
 			array(
 				'name'        => 'Sam',
 				'job_title'   => '',
@@ -106,7 +106,7 @@ class PersonSchemaTest extends TestCase {
 	}
 
 	public function test_links_are_sorted_out() {
-		$data = Imagint_Person_Schema::build(
+		$data = Eaddon_Person_Schema::build(
 			array(
 				'name'  => 'Sam',
 				'url'   => 'https://example.test/sam/',
@@ -129,7 +129,7 @@ class PersonSchemaTest extends TestCase {
 	}
 
 	public function test_a_bad_email_and_a_non_web_picture_are_dropped() {
-		$data = Imagint_Person_Schema::build(
+		$data = Eaddon_Person_Schema::build(
 			array(
 				'name'  => 'Sam',
 				'image' => 'data:image/png;base64,AAAA',
@@ -142,14 +142,14 @@ class PersonSchemaTest extends TestCase {
 	}
 
 	public function test_html_in_text_is_removed() {
-		$data = Imagint_Person_Schema::build( array( 'name' => '<b>Sam</b>', 'description' => '<p>Hello <em>there</em></p>' ) );
+		$data = Eaddon_Person_Schema::build( array( 'name' => '<b>Sam</b>', 'description' => '<p>Hello <em>there</em></p>' ) );
 		$this->assertSame( 'Sam', $data['name'] );
 		$this->assertSame( 'Hello there', $data['description'] );
 	}
 
 	public function test_render_prints_one_safe_script_per_person() {
 		ob_start();
-		$first = Imagint_Person_Schema::render( array( 'name' => 'Sam </script><b>', 'description' => 'Fish & Chips' ) );
+		$first = Eaddon_Person_Schema::render( array( 'name' => 'Sam </script><b>', 'description' => 'Fish & Chips' ) );
 		$out   = ob_get_clean();
 
 		$this->assertTrue( $first );
@@ -165,9 +165,9 @@ class PersonSchemaTest extends TestCase {
 	public function test_the_same_person_is_printed_once_per_page() {
 		$args = array( 'name' => 'Sam', 'url' => 'https://example.test/author/sam/' );
 		ob_start();
-		$a = Imagint_Person_Schema::render( $args );
-		$b = Imagint_Person_Schema::render( $args );
-		$c = Imagint_Person_Schema::render( array( 'name' => 'Jo' ) );
+		$a = Eaddon_Person_Schema::render( $args );
+		$b = Eaddon_Person_Schema::render( $args );
+		$c = Eaddon_Person_Schema::render( array( 'name' => 'Jo' ) );
 		$out = ob_get_clean();
 
 		$this->assertTrue( $a );
@@ -175,9 +175,9 @@ class PersonSchemaTest extends TestCase {
 		$this->assertTrue( $c, 'a different person still prints' );
 		$this->assertSame( 2, substr_count( $out, '<script' ) );
 
-		Imagint_Person_Schema::reset();
+		Eaddon_Person_Schema::reset();
 		ob_start();
-		$this->assertTrue( Imagint_Person_Schema::render( $args ) );
+		$this->assertTrue( Eaddon_Person_Schema::render( $args ) );
 		ob_end_clean();
 	}
 
@@ -187,13 +187,13 @@ class PersonSchemaTest extends TestCase {
 			$data['knowsAbout'] = 'Design';
 			return $data;
 		};
-		$this->assertSame( 'Design', Imagint_Person_Schema::build( array( 'name' => 'Sam' ) )['knowsAbout'] );
+		$this->assertSame( 'Design', Eaddon_Person_Schema::build( array( 'name' => 'Sam' ) )['knowsAbout'] );
 
 		$GLOBALS['eaa_person_filter'] = function () {
 			return array();
 		};
 		ob_start();
-		$printed = Imagint_Person_Schema::render( array( 'name' => 'Sam' ) );
+		$printed = Eaddon_Person_Schema::render( array( 'name' => 'Sam' ) );
 		$this->assertSame( '', ob_get_clean() );
 		$this->assertFalse( $printed );
 	}
@@ -206,7 +206,7 @@ class PersonSchemaTest extends TestCase {
 			$this->assertSame( 1, preg_match( "/'schema',\s*array\((.*?)\n\t\t\t\)\n\t\t\);/s", $php, $block ), $file . ' switch block found' );
 			$this->assertStringNotContainsString( "'default'", $block[1], $file . ' is off by default' );
 			$this->assertMatchesRegularExpression( "/'yes' === \\\$s\['schema'\] && ! \\\\Elementor\\\\Plugin::\\\$instance->editor->is_edit_mode\(\)/", $php, $file . ' prints on the live page only' );
-			$this->assertStringContainsString( 'Imagint_Person_Schema::render(', $php, $file );
+			$this->assertStringContainsString( 'Eaddon_Person_Schema::render(', $php, $file );
 		}
 	}
 }

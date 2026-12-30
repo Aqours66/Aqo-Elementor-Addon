@@ -17,7 +17,7 @@
  * give the Loop Grid / Carousel a CSS ID (Advanced > CSS ID) and type the same ID here.
  *
  * The browser only sends the chosen values. The server reads the loop widget's saved
- * settings and adds them on top (see Imagint_Loop_Ajax and Imagint_Product_Filter).
+ * settings and adds them on top (see Eaddon_Loop_Ajax and Eaddon_Product_Filter).
  *
  * @package Elementor_Addon
  */
@@ -31,10 +31,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Filter_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Filter_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_product_filter';
+		return 'eaddon_product_filter';
 	}
 
 	public function get_title() {
@@ -1318,7 +1318,7 @@ class Elementor_Product_Filter_Widget extends Imagint_Base_Widget {
 		$s       = $this->get_settings_for_display();
 		$editing = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
-		if ( ! class_exists( 'Imagint_Product_Filter' ) || ! Imagint_Product_Filter::is_available() ) {
+		if ( ! class_exists( 'Eaddon_Product_Filter' ) || ! Eaddon_Product_Filter::is_available() ) {
 			if ( $editing ) {
 				echo '<p class="ipf-note">' . esc_html__( 'Product Filters need WooCommerce. Install and activate it first.', 'elementor-addon' ) . '</p>';
 			}
@@ -1343,7 +1343,7 @@ class Elementor_Product_Filter_Widget extends Imagint_Base_Widget {
 		$lo         = null;
 		$hi         = null;
 		if ( $show_price ) {
-			$auto = Imagint_Product_Filter::price_bounds();
+			$auto = Eaddon_Product_Filter::price_bounds();
 			$lo   = ( isset( $s['price_min'] ) && '' !== $s['price_min'] ) ? (float) $s['price_min'] : ( $auto ? (float) $auto[0] : null );
 			$hi   = ( isset( $s['price_max'] ) && '' !== $s['price_max'] ) ? (float) $s['price_max'] : ( $auto ? (float) $auto[1] : null );
 			if ( null !== $lo && null !== $hi ) {
@@ -1518,7 +1518,7 @@ class Elementor_Product_Filter_Widget extends Imagint_Base_Widget {
 						continue;
 					}
 
-					$color = ( 'swatch' === $display ) ? Imagint_Product_Filter::swatch_color( $term ) : '';
+					$color = ( 'swatch' === $display ) ? Eaddon_Product_Filter::swatch_color( $term ) : '';
 					if ( $color ) {
 						$badge = $counts ? '<span class="ipf-count ipf-count--badge" aria-hidden="true">' . esc_html( $n ) . '</span>' : '';
 						echo '<button type="button" class="ipf-swatch" data-slug="' . $slug . '" data-label="' . $label . '" aria-pressed="false" title="' . $label . '" style="--ipf-swatch:' . esc_attr( $color ) . '"><span class="ipf-sr">' . esc_html( $term->name ) . '</span>' . $badge . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.

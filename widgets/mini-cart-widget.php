@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
+class Elementor_Mini_Cart_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_mini_cart';
+		return 'eaddon_mini_cart';
 	}
 
 	public function get_title() {
@@ -493,7 +493,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 					'center'     => array( 'title' => __( 'Center', 'elementor-addon' ), 'icon' => 'eicon-text-align-center' ),
 					'flex-end'   => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__trigger-wrap' => 'justify-content: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__trigger-wrap' => 'justify-content: {{VALUE}};' ),
 			)
 		);
 
@@ -506,8 +506,8 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 10, 'max' => 80 ) ),
 				'default'    => array( 'size' => 24, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mc__icon' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-mc__icon svg' => 'width: 1em; height: 1em;',
+					'{{WRAPPER}} .eaddon-mc__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mc__icon svg' => 'width: 1em; height: 1em;',
 				),
 			)
 		);
@@ -517,7 +517,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'button_typography',
 				'label'    => __( 'Text / Total Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-mc__text, {{WRAPPER}} .imagint-mc__total',
+				'selector' => '{{WRAPPER}} .eaddon-mc__text, {{WRAPPER}} .eaddon-mc__total',
 			)
 		);
 
@@ -529,7 +529,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__trigger' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__trigger' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -537,7 +537,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__trigger' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__trigger' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -549,7 +549,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mc__trigger:hover, {{WRAPPER}} .imagint-mc__trigger:focus-visible' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mc__trigger:hover, {{WRAPPER}} .eaddon-mc__trigger:focus-visible' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -559,7 +559,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mc__trigger:hover, {{WRAPPER}} .imagint-mc__trigger:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mc__trigger:hover, {{WRAPPER}} .eaddon-mc__trigger:focus-visible' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -573,7 +573,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -584,7 +584,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'   => array( 'size' => 8, 'unit' => 'px' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__trigger' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__trigger' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -592,7 +592,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'button_border',
-				'selector' => '{{WRAPPER}} .imagint-mc__trigger',
+				'selector' => '{{WRAPPER}} .eaddon-mc__trigger',
 			)
 		);
 
@@ -602,7 +602,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__trigger' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__trigger' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -626,7 +626,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__count' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__count' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -636,7 +636,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#e5383b',
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__count' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__count' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -647,7 +647,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 12, 'max' => 40 ) ),
 				'default'   => array( 'size' => 18, 'unit' => 'px' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__count' => 'min-width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__count' => 'min-width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -655,7 +655,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'badge_typography',
-				'selector' => '{{WRAPPER}} .imagint-mc__count',
+				'selector' => '{{WRAPPER}} .eaddon-mc__count',
 			)
 		);
 
@@ -677,7 +677,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'range'      => array( 'px' => array( 'min' => -30, 'max' => 30 ) ),
 				'default'    => array( 'size' => 0, 'unit' => 'px' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__icon-wrap .imagint-mc__count' => 'right: calc(-0.4em - {{SIZE}}{{UNIT}});' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__icon-wrap .eaddon-mc__count' => 'right: calc(-0.4em - {{SIZE}}{{UNIT}});' ),
 				'condition'  => array( 'badge_inline!' => 'yes' ),
 			)
 		);
@@ -689,7 +689,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'range'      => array( 'px' => array( 'min' => -30, 'max' => 30 ) ),
 				'default'    => array( 'size' => 0, 'unit' => 'px' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__icon-wrap .imagint-mc__count' => 'top: calc(-0.5em + {{SIZE}}{{UNIT}});' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__icon-wrap .eaddon-mc__count' => 'top: calc(-0.5em + {{SIZE}}{{UNIT}});' ),
 				'condition'  => array( 'badge_inline!' => 'yes' ),
 			)
 		);
@@ -719,7 +719,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 					'vw' => array( 'min' => 30, 'max' => 100 ),
 				),
 				'default'    => array( 'size' => 400, 'unit' => 'px' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__panel' => 'width: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__panel' => 'width: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -729,7 +729,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__panel' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__panel' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -738,7 +738,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__panel' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__panel' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -748,7 +748,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -758,7 +758,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -766,7 +766,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'panel_shadow',
-				'selector' => '{{WRAPPER}} .imagint-mc__panel',
+				'selector' => '{{WRAPPER}} .eaddon-mc__panel',
 			)
 		);
 
@@ -776,7 +776,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Dim Color (behind the panel)', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(0,0,0,0.45)',
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__overlay' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__overlay' => 'background-color: {{VALUE}};' ),
 				'condition' => array( 'panel_type' => 'side' ),
 			)
 		);
@@ -794,7 +794,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .imagint-mc__title',
+				'selector' => '{{WRAPPER}} .eaddon-mc__title',
 			)
 		);
 
@@ -803,7 +803,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Title Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__title' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__title' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -812,7 +812,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Close Button Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__close' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__close' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -838,7 +838,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'fs_typography',
 				'label'    => __( 'Message Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-mc__fs-text',
+				'selector' => '{{WRAPPER}} .eaddon-mc__fs-text',
 			)
 		);
 
@@ -847,7 +847,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Message Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs-text' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs-text' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -856,7 +856,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Message Color When Unlocked', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs.is-unlocked .imagint-mc__fs-text' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs.is-unlocked .eaddon-mc__fs-text' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -865,7 +865,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Bar Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs-track' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs-track' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -875,7 +875,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Bar Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#2b8a3e',
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs-fill' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs-fill' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -884,7 +884,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Bar Color When Unlocked', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs.is-unlocked .imagint-mc__fs-fill' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs.is-unlocked .eaddon-mc__fs-fill' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -895,7 +895,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 2, 'max' => 24 ) ),
 				'default'   => array( 'size' => 8, 'unit' => 'px' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs-track' => 'height: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs-track' => 'height: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -907,7 +907,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 24 ) ),
 				'default'   => array( 'size' => 999, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mc__fs-track, {{WRAPPER}} .imagint-mc__fs-fill' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mc__fs-track, {{WRAPPER}} .eaddon-mc__fs-fill' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -918,7 +918,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Box Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__fs' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__fs' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -928,7 +928,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Box Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__fs' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__fs' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -938,7 +938,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Box Margin', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__fs' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__fs' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -946,7 +946,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'fs_box_border',
-				'selector' => '{{WRAPPER}} .imagint-mc__fs',
+				'selector' => '{{WRAPPER}} .eaddon-mc__fs',
 			)
 		);
 
@@ -956,7 +956,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Box Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__fs' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__fs' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -1157,7 +1157,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'xs_heading_typography',
 				'label'    => __( 'Heading Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-mc__xs .imagint-pc__heading',
+				'selector' => '{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__heading',
 			)
 		);
 		$this->add_control(
@@ -1165,7 +1165,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Heading Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__xs .imagint-pc__heading' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__heading' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_group_control(
@@ -1173,7 +1173,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'xs_title_typography',
 				'label'     => __( 'Name Typography', 'elementor-addon' ),
-				'selector'  => '{{WRAPPER}} .imagint-mc__xs .imagint-pc__title',
+				'selector'  => '{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__title',
 				'separator' => 'before',
 			)
 		);
@@ -1182,7 +1182,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Name Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__xs .imagint-pc__title a' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__title a' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -1190,7 +1190,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Price Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-mc__xs .imagint-pc__price' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__price' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_responsive_control(
@@ -1200,7 +1200,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 32, 'max' => 140 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc__xs' => '--imc-xs-img: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc__xs' => '--imc-xs-img: {{SIZE}}{{UNIT}};' ),
 				'separator'  => 'before',
 			)
 		);
@@ -1211,7 +1211,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-mc .imagint-mc__xs .imagint-pc__list' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-mc .eaddon-mc__xs .eaddon-pc__list' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 		$this->add_control(
@@ -1221,7 +1221,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mc__xs .imagint-pc__action .button, {{WRAPPER}} .imagint-mc__xs .imagint-pc__action .button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__action .button, {{WRAPPER}} .eaddon-mc__xs .eaddon-pc__action .button:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1231,7 +1231,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Button Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mc__xs .imagint-pc__action .button, {{WRAPPER}} .imagint-mc__xs .imagint-pc__action .button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mc__xs .eaddon-pc__action .button, {{WRAPPER}} .eaddon-mc__xs .eaddon-pc__action .button:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1241,7 +1241,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 
 	/**
 	 * Free shipping progress bar, drawn once here and then redrawn by
-	 * mini-cart.js from the numbers in the .imagint-mc__fs-data fragment.
+	 * mini-cart.js from the numbers in the .eaddon-mc__fs-data fragment.
 	 *
 	 * @param array $settings Widget settings.
 	 * @param bool  $is_edit  True in the Elementor editor.
@@ -1273,7 +1273,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 		$amount    = html_entity_decode( wp_strip_all_tags( wc_price( $remaining ) ), ENT_QUOTES, 'UTF-8' );
 		$text      = $unlocked ? $msg_done : str_replace( '{amount}', $amount, $msg_go );
 
-		echo '<div class="imagint-mc__fs' . ( $unlocked ? ' is-unlocked' : '' ) . '"'
+		echo '<div class="eaddon-mc__fs' . ( $unlocked ? ' is-unlocked' : '' ) . '"'
 			. ( $hide ? ' hidden' : '' )
 			. ' data-mode="' . esc_attr( $mode ) . '"'
 			. ' data-threshold="' . esc_attr( $custom ) . '"'
@@ -1283,16 +1283,16 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			. ' data-msg-success="' . esc_attr( $msg_done ) . '"'
 			. ' data-currency="' . esc_attr( wp_json_encode( $currency ) ) . '">';
 		echo Mini_Cart_Fragments::fs_data_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-		echo '<div class="imagint-mc__fs-text" aria-live="polite">' . esc_html( $text ) . '</div>';
-		echo '<div class="imagint-mc__fs-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( round( $percent ) ) . '" aria-label="' . esc_attr__( 'Progress to free shipping', 'elementor-addon' ) . '">';
-		echo '<span class="imagint-mc__fs-fill" style="width:' . esc_attr( round( $percent, 1 ) ) . '%"></span>';
+		echo '<div class="eaddon-mc__fs-text" aria-live="polite">' . esc_html( $text ) . '</div>';
+		echo '<div class="eaddon-mc__fs-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( round( $percent ) ) . '" aria-label="' . esc_attr__( 'Progress to free shipping', 'elementor-addon' ) . '">';
+		echo '<span class="eaddon-mc__fs-fill" style="width:' . esc_attr( round( $percent, 1 ) ) . '%"></span>';
 		echo '</div>';
 		echo '</div>';
 	}
 
 	/**
 	 * "You may also like" under the products of the cart. It is the same card list as the Cart
-	 * Cross-sells widget (Imagint_Product_Cards). The page prints it empty and hidden: the script
+	 * Cross-sells widget (Eaddon_Product_Cards). The page prints it empty and hidden: the script
 	 * asks for the cards the first time the panel opens, and again whenever the cart changes, so
 	 * a cached page never shows another visitor's suggestions and no page view pays for it.
 	 *
@@ -1300,13 +1300,13 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 	 * @param bool  $is_edit  True in the Elementor editor.
 	 */
 	private function render_suggestions( $settings, $is_edit ) {
-		if ( ! class_exists( 'Imagint_Product_Cards' ) ) {
+		if ( ! class_exists( 'Eaddon_Product_Cards' ) ) {
 			return;
 		}
 
 		$source = isset( $settings['xs_source'] ) ? (string) $settings['xs_source'] : 'cross';
 		$source = in_array( $source, array( 'cross', 'upsell', 'crossup' ), true ) ? $source : 'cross';
-		$args   = Imagint_Product_Cards::clean_args(
+		$args   = Eaddon_Product_Cards::clean_args(
 			array(
 				'source' => $source,
 				'limit'  => max( 1, min( 6, isset( $settings['xs_limit'] ) ? (int) $settings['xs_limit'] : 3 ) ),
@@ -1316,16 +1316,16 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 		);
 
 		// The editor has no cart: sample products let the cards be styled.
-		$html = $is_edit ? Imagint_Product_Cards::cards_html( Imagint_Product_Cards::sample_ids( $args['limit'] ), $args ) : '';
+		$html = $is_edit ? Eaddon_Product_Cards::cards_html( Eaddon_Product_Cards::sample_ids( $args['limit'] ), $args ) : '';
 
 		$heading = isset( $settings['xs_heading'] ) ? trim( (string) $settings['xs_heading'] ) : '';
 
 		wp_enqueue_script( 'product-cards-script' );
 		wp_enqueue_style( 'product-cards-style' );
 
-		echo '<section class="imagint-pc imagint-pc--' . esc_attr( $source ) . ' imagint-mc__xs"'
-			. ' data-imagint-pc="1"'
-			. ' data-endpoint="' . esc_url( Imagint_Product_Cards::endpoint() ) . '"'
+		echo '<section class="eaddon-pc eaddon-pc--' . esc_attr( $source ) . ' eaddon-mc__xs"'
+			. ' data-eaddon-pc="1"'
+			. ' data-endpoint="' . esc_url( Eaddon_Product_Cards::endpoint() ) . '"'
 			. ' data-source="' . esc_attr( $args['source'] ) . '"'
 			. ' data-limit="' . esc_attr( $args['limit'] ) . '"'
 			. ' data-show="' . esc_attr( implode( ',', $args['show'] ) ) . '"'
@@ -1334,9 +1334,9 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			. ( ! $is_edit && '' === $html ? ' hidden' : '' )
 			. '>';
 		if ( '' !== $heading ) {
-			echo '<p class="imagint-pc__heading">' . esc_html( $heading ) . '</p>';
+			echo '<p class="eaddon-pc__heading">' . esc_html( $heading ) . '</p>';
 		}
-		echo '<ul class="imagint-pc__list" role="list" aria-live="polite">' . $html . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when the cards are built.
+		echo '<ul class="eaddon-pc__list" role="list" aria-live="polite">' . $html . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when the cards are built.
 		echo '</section>';
 	}
 
@@ -1346,7 +1346,7 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 
 		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-mc-notice">' . esc_html__( 'WooCommerce Mini Cart: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-mc-notice">' . esc_html__( 'WooCommerce Mini Cart: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -1370,32 +1370,32 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 		$label    = __( 'Shopping cart', 'elementor-addon' );
 
 		$classes = array(
-			'imagint-mc',
-			'imagint-mc--' . $type,
-			'imagint-mc--pos-' . $position,
-			'imagint-mc--align-' . $align,
+			'eaddon-mc',
+			'eaddon-mc--' . $type,
+			'eaddon-mc--pos-' . $position,
+			'eaddon-mc--align-' . $align,
 		);
 		if ( 'yes' === $settings['hide_empty_count'] ) {
-			$classes[] = 'imagint-mc--hide-empty';
+			$classes[] = 'eaddon-mc--hide-empty';
 		}
 		if ( ! $overlay ) {
-			$classes[] = 'imagint-mc--no-overlay';
+			$classes[] = 'eaddon-mc--no-overlay';
 		}
 		if ( 'yes' === $settings['badge_inline'] ) {
-			$classes[] = 'imagint-mc--badge-inline';
+			$classes[] = 'eaddon-mc--badge-inline';
 		}
 		if ( isset( $settings['show_view_cart_btn'] ) && 'yes' !== $settings['show_view_cart_btn'] ) {
-			$classes[] = 'imagint-mc--no-view-btn';
+			$classes[] = 'eaddon-mc--no-view-btn';
 		}
 		if ( isset( $settings['show_checkout_btn'] ) && 'yes' !== $settings['show_checkout_btn'] ) {
-			$classes[] = 'imagint-mc--no-checkout-btn';
+			$classes[] = 'eaddon-mc--no-checkout-btn';
 		}
 		if ( 'side' === $type && isset( $settings['buttons_bottom'] ) && 'yes' === $settings['buttons_bottom'] ) {
-			$classes[] = 'imagint-mc--btn-bottom';
+			$classes[] = 'eaddon-mc--btn-bottom';
 		}
 		$show_xs = 'link' !== $type && isset( $settings['xs_enable'] ) && 'yes' === $settings['xs_enable'];
 		if ( $show_xs ) {
-			$classes[] = 'imagint-mc--has-xs';
+			$classes[] = 'eaddon-mc--has-xs';
 		}
 
 		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"'
@@ -1403,21 +1403,21 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 			. ' data-lock="' . esc_attr( 'yes' === $settings['lock_scroll'] ? 'yes' : 'no' ) . '"'
 			. ' data-editor-open="' . esc_attr( $is_edit && 'yes' === $settings['editor_open'] ? 'yes' : 'no' ) . '">';
 
-		echo '<div class="imagint-mc__trigger-wrap">';
+		echo '<div class="eaddon-mc__trigger-wrap">';
 
 		$tag_open = 'link' === $type
-			? '<a class="imagint-mc__trigger" href="' . esc_url( $cart_url ) . '" aria-label="' . esc_attr( $label ) . '">'
-			: '<button type="button" class="imagint-mc__trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $label ) . '">';
+			? '<a class="eaddon-mc__trigger" href="' . esc_url( $cart_url ) . '" aria-label="' . esc_attr( $label ) . '">'
+			: '<button type="button" class="eaddon-mc__trigger" aria-haspopup="dialog" aria-expanded="false" aria-label="' . esc_attr( $label ) . '">';
 		echo $tag_open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 
-		echo '<span class="imagint-mc__icon-wrap"><span class="imagint-mc__icon">' . $this->get_icon_html( $settings['icon'] ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<span class="eaddon-mc__icon-wrap"><span class="eaddon-mc__icon">' . $this->get_icon_html( $settings['icon'] ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( 'yes' === $settings['show_count'] ) {
 			echo Mini_Cart_Fragments::count_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		}
 		echo '</span>';
 
 		if ( '' !== $text ) {
-			echo '<span class="imagint-mc__text">' . esc_html( $text ) . '</span>';
+			echo '<span class="eaddon-mc__text">' . esc_html( $text ) . '</span>';
 		}
 		if ( 'yes' === $settings['show_total'] ) {
 			echo Mini_Cart_Fragments::total_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
@@ -1428,19 +1428,19 @@ class Elementor_Mini_Cart_Widget extends Imagint_Base_Widget {
 
 		if ( 'link' !== $type ) {
 			if ( 'side' === $type ) {
-				echo '<div class="imagint-mc__overlay" hidden></div>';
+				echo '<div class="eaddon-mc__overlay" hidden></div>';
 			}
-			echo '<div class="imagint-mc__panel" role="dialog" aria-label="' . esc_attr( $label ) . '" hidden>';
-			echo '<div class="imagint-mc__head">';
+			echo '<div class="eaddon-mc__panel" role="dialog" aria-label="' . esc_attr( $label ) . '" hidden>';
+			echo '<div class="eaddon-mc__head">';
 			if ( '' !== $title ) {
-				echo '<span class="imagint-mc__title">' . esc_html( $title ) . '</span>';
+				echo '<span class="eaddon-mc__title">' . esc_html( $title ) . '</span>';
 			}
-			echo '<button type="button" class="imagint-mc__close" aria-label="' . esc_attr__( 'Close cart', 'elementor-addon' ) . '"><span aria-hidden="true">&times;</span></button>';
+			echo '<button type="button" class="eaddon-mc__close" aria-label="' . esc_attr__( 'Close cart', 'elementor-addon' ) . '"><span aria-hidden="true">&times;</span></button>';
 			echo '</div>';
 			if ( isset( $settings['fs_enable'] ) && 'yes' === $settings['fs_enable'] ) {
 				$this->render_free_shipping_bar( $settings, $is_edit );
 			}
-			echo '<div class="imagint-mc__body"><div class="widget_shopping_cart_content">';
+			echo '<div class="eaddon-mc__body"><div class="widget_shopping_cart_content">';
 			if ( function_exists( 'woocommerce_mini_cart' ) ) {
 				woocommerce_mini_cart();
 			}

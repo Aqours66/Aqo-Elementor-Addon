@@ -1,5 +1,5 @@
 /**
- * Imagint Stack Cards
+ * Addon Stack Cards
  *
  * The pile itself is CSS position: sticky. This script:
  *   1. Repairs parents that stop sticky from working: an ancestor with overflow: hidden is changed
@@ -120,7 +120,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_stack_cards.default', function ( $scope ) {
+		elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_stack_cards.default', function ( $scope ) {
 			StackCards( $scope[ 0 ].querySelector( '.isc' ) );
 		} );
 	}

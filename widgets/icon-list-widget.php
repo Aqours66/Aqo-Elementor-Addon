@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Icon_List_Widget extends Imagint_Base_Widget {
+class Elementor_Icon_List_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -41,7 +41,7 @@ class Elementor_Icon_List_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_icon_list';
+		return 'eaddon_icon_list';
 	}
 
 	public function get_title() {

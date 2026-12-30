@@ -27,10 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
+class Elementor_Woo_Page_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_woo_page';
+		return 'eaddon_woo_page';
 	}
 
 	public function get_title() {
@@ -88,7 +88,7 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 
 	/** Selector inside the widget. */
 	private function sel( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-woo-page' . $suffix;
+		return '{{WRAPPER}} .eaddon-woo-page' . $suffix;
 	}
 
 	/** The same rule for several selectors. */
@@ -213,7 +213,7 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 						),
 					),
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-woo-page' => '--iwp-accent: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-woo-page' => '--iwp-accent: {{VALUE}};' ),
 			)
 		);
 
@@ -518,10 +518,10 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 		if ( false === strpos( $html, 'wp-block-woocommerce-cart' ) || ! function_exists( 'wc_get_page_id' ) || wc_get_page_id( 'checkout' ) <= 0 ) {
 			return '';
 		}
-		$out  = '<a class="imagint-woo-checkout-fallback wc-block-components-button wp-element-button contained" href="' . esc_url( wc_get_checkout_url() ) . '" hidden>';
+		$out  = '<a class="eaddon-woo-checkout-fallback wc-block-components-button wp-element-button contained" href="' . esc_url( wc_get_checkout_url() ) . '" hidden>';
 		$out .= '<span class="wc-block-components-button__text">' . esc_html__( 'Proceed to checkout', 'elementor-addon' ) . '</span></a>';
-		$out .= '<script>(function(){var a=document.currentScript&&document.currentScript.previousElementSibling;if(!a)return;var root=a.closest(".imagint-woo-page");if(!root)return;var ready=false;'
-			. 'function check(){if(!ready)return;var b=root.querySelector(".wc-block-cart__submit-button:not(.imagint-woo-checkout-fallback)");'
+		$out .= '<script>(function(){var a=document.currentScript&&document.currentScript.previousElementSibling;if(!a)return;var root=a.closest(".eaddon-woo-page");if(!root)return;var ready=false;'
+			. 'function check(){if(!ready)return;var b=root.querySelector(".wc-block-cart__submit-button:not(.eaddon-woo-checkout-fallback)");'
 			. 'var ok=b&&b.offsetHeight>0&&b.offsetWidth>0&&getComputedStyle(b).visibility!=="hidden";'
 			. 'var side=root.querySelector(".wc-block-cart__sidebar");var filled=root.querySelector(".wc-block-cart-items__row");'
 			. 'if(ok||!side||!filled){a.hidden=true;return;}if(a.parentNode!==side)side.appendChild(a);a.hidden=false;}'
@@ -575,7 +575,7 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 			$init = '?';
 		}
 
-		$chip = '<div class="imagint-account-user"><span class="imagint-account-user__avatar" aria-hidden="true">' . esc_html( $init ) . '</span><span class="imagint-account-user__text"><strong>' . esc_html( $name ) . '</strong><small>' . esc_html( $user->user_email ) . '</small></span></div>';
+		$chip = '<div class="eaddon-account-user"><span class="eaddon-account-user__avatar" aria-hidden="true">' . esc_html( $init ) . '</span><span class="eaddon-account-user__text"><strong>' . esc_html( $name ) . '</strong><small>' . esc_html( $user->user_email ) . '</small></span></div>';
 
 		$html = preg_replace_callback(
 			'/<nav\b[^>]*class="[^"]*woocommerce-MyAccount-navigation[^"]*"[^>]*>/',
@@ -590,7 +590,7 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 		$key      = '' === $endpoint ? 'dashboard' : $endpoint;
 		$items    = function_exists( 'wc_get_account_menu_items' ) ? wc_get_account_menu_items() : array();
 		if ( isset( $items[ $key ] ) && 'customer-logout' !== $key ) {
-			$title = '<h2 class="imagint-account-title">' . esc_html( $items[ $key ] ) . '</h2>';
+			$title = '<h2 class="eaddon-account-title">' . esc_html( $items[ $key ] ) . '</h2>';
 			$html  = preg_replace_callback(
 				'/<div\b[^>]*class="[^"]*woocommerce-MyAccount-content[^"]*"[^>]*>/',
 				function ( $m ) use ( $title ) {
@@ -626,7 +626,7 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 		try {
 			$doc = \Elementor\Plugin::$instance->documents->get_current();
 			$id  = $doc ? (int) $doc->get_main_id() : 0;
-			$type = $id ? (string) get_post_meta( $id, Imagint_Theme_Builder::META_TYPE, true ) : '';
+			$type = $id ? (string) get_post_meta( $id, Eaddon_Theme_Builder::META_TYPE, true ) : '';
 			if ( isset( $map[ $type ] ) ) {
 				return $map[ $type ];
 			}
@@ -639,33 +639,33 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 	/** A neutral picture of each page for the editor. */
 	private function sample_html( $kind ) {
 		$row = function ( $name, $price ) {
-			return '<tr><td class="imagint-woo-mock__thumb"><span></span></td><td>' . esc_html( $name ) . '</td><td>' . esc_html( $price ) . '</td></tr>';
+			return '<tr><td class="eaddon-woo-mock__thumb"><span></span></td><td>' . esc_html( $name ) . '</td><td>' . esc_html( $price ) . '</td></tr>';
 		};
 		$field = function ( $label ) {
-			return '<div class="imagint-woo-mock__field"><label>' . esc_html( $label ) . '</label><span></span></div>';
+			return '<div class="eaddon-woo-mock__field"><label>' . esc_html( $label ) . '</label><span></span></div>';
 		};
 
 		switch ( $kind ) {
 			case 'checkout':
-				$html  = '<div class="imagint-woo-mock__cols"><div class="imagint-woo-mock__main"><h3>' . esc_html__( 'Billing details', 'elementor-addon' ) . '</h3>';
-				$html .= '<div class="imagint-woo-mock__two">' . $field( __( 'First name', 'elementor-addon' ) ) . $field( __( 'Last name', 'elementor-addon' ) ) . '</div>';
+				$html  = '<div class="eaddon-woo-mock__cols"><div class="eaddon-woo-mock__main"><h3>' . esc_html__( 'Billing details', 'elementor-addon' ) . '</h3>';
+				$html .= '<div class="eaddon-woo-mock__two">' . $field( __( 'First name', 'elementor-addon' ) ) . $field( __( 'Last name', 'elementor-addon' ) ) . '</div>';
 				$html .= $field( __( 'Email address', 'elementor-addon' ) ) . $field( __( 'Street address', 'elementor-addon' ) );
-				$html .= '<div class="imagint-woo-mock__two">' . $field( __( 'Town / City', 'elementor-addon' ) ) . $field( __( 'Postcode', 'elementor-addon' ) ) . '</div></div>';
-				$html .= '<div class="imagint-woo-mock__box"><h3>' . esc_html__( 'Your order', 'elementor-addon' ) . '</h3><table>' . $row( __( 'Product name × 1', 'elementor-addon' ), '$49.00' ) . $row( __( 'Product name × 2', 'elementor-addon' ), '$36.00' ) . '</table>';
-				$html .= '<p class="imagint-woo-mock__total"><span>' . esc_html__( 'Total', 'elementor-addon' ) . '</span><strong>$85.00</strong></p><span class="imagint-woo-mock__btn">' . esc_html__( 'Place order', 'elementor-addon' ) . '</span></div></div>';
+				$html .= '<div class="eaddon-woo-mock__two">' . $field( __( 'Town / City', 'elementor-addon' ) ) . $field( __( 'Postcode', 'elementor-addon' ) ) . '</div></div>';
+				$html .= '<div class="eaddon-woo-mock__box"><h3>' . esc_html__( 'Your order', 'elementor-addon' ) . '</h3><table>' . $row( __( 'Product name × 1', 'elementor-addon' ), '$49.00' ) . $row( __( 'Product name × 2', 'elementor-addon' ), '$36.00' ) . '</table>';
+				$html .= '<p class="eaddon-woo-mock__total"><span>' . esc_html__( 'Total', 'elementor-addon' ) . '</span><strong>$85.00</strong></p><span class="eaddon-woo-mock__btn">' . esc_html__( 'Place order', 'elementor-addon' ) . '</span></div></div>';
 				break;
 			case 'account':
-				$html  = '<div class="imagint-woo-mock__cols"><ul class="imagint-woo-mock__nav"><li>' . esc_html__( 'Dashboard', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Orders', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Addresses', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Account details', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Log out', 'elementor-addon' ) . '</li></ul>';
-				$html .= '<div class="imagint-woo-mock__box imagint-woo-mock__main"><p>' . esc_html__( 'Hello, customer! From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details.', 'elementor-addon' ) . '</p></div></div>';
+				$html  = '<div class="eaddon-woo-mock__cols"><ul class="eaddon-woo-mock__nav"><li>' . esc_html__( 'Dashboard', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Orders', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Addresses', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Account details', 'elementor-addon' ) . '</li><li>' . esc_html__( 'Log out', 'elementor-addon' ) . '</li></ul>';
+				$html .= '<div class="eaddon-woo-mock__box eaddon-woo-mock__main"><p>' . esc_html__( 'Hello, customer! From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details.', 'elementor-addon' ) . '</p></div></div>';
 				break;
 			case 'order-received':
-				$html  = '<p class="imagint-woo-mock__note">' . esc_html__( 'Thank you. Your order has been received.', 'elementor-addon' ) . '</p>';
-				$html .= '<ul class="imagint-woo-mock__overview"><li>' . esc_html__( 'Order number', 'elementor-addon' ) . '<strong>1042</strong></li><li>' . esc_html__( 'Date', 'elementor-addon' ) . '<strong>6 Dec 2026</strong></li><li>' . esc_html__( 'Total', 'elementor-addon' ) . '<strong>$85.00</strong></li><li>' . esc_html__( 'Payment method', 'elementor-addon' ) . '<strong>' . esc_html__( 'Card', 'elementor-addon' ) . '</strong></li></ul>';
-				$html .= '<div class="imagint-woo-mock__box"><h3>' . esc_html__( 'Order details', 'elementor-addon' ) . '</h3><table>' . $row( __( 'Product name × 1', 'elementor-addon' ), '$49.00' ) . $row( __( 'Product name × 2', 'elementor-addon' ), '$36.00' ) . '</table></div>';
+				$html  = '<p class="eaddon-woo-mock__note">' . esc_html__( 'Thank you. Your order has been received.', 'elementor-addon' ) . '</p>';
+				$html .= '<ul class="eaddon-woo-mock__overview"><li>' . esc_html__( 'Order number', 'elementor-addon' ) . '<strong>1042</strong></li><li>' . esc_html__( 'Date', 'elementor-addon' ) . '<strong>6 Dec 2026</strong></li><li>' . esc_html__( 'Total', 'elementor-addon' ) . '<strong>$85.00</strong></li><li>' . esc_html__( 'Payment method', 'elementor-addon' ) . '<strong>' . esc_html__( 'Card', 'elementor-addon' ) . '</strong></li></ul>';
+				$html .= '<div class="eaddon-woo-mock__box"><h3>' . esc_html__( 'Order details', 'elementor-addon' ) . '</h3><table>' . $row( __( 'Product name × 1', 'elementor-addon' ), '$49.00' ) . $row( __( 'Product name × 2', 'elementor-addon' ), '$36.00' ) . '</table></div>';
 				break;
 			default: // Cart.
-				$html  = '<div class="imagint-woo-mock__cols"><div class="imagint-woo-mock__main"><table>' . $row( __( 'Product name', 'elementor-addon' ), '$49.00' ) . $row( __( 'Product name', 'elementor-addon' ), '$36.00' ) . '</table></div>';
-				$html .= '<div class="imagint-woo-mock__box"><h3>' . esc_html__( 'Cart totals', 'elementor-addon' ) . '</h3><p class="imagint-woo-mock__total"><span>' . esc_html__( 'Total', 'elementor-addon' ) . '</span><strong>$85.00</strong></p><span class="imagint-woo-mock__btn">' . esc_html__( 'Proceed to checkout', 'elementor-addon' ) . '</span></div></div>';
+				$html  = '<div class="eaddon-woo-mock__cols"><div class="eaddon-woo-mock__main"><table>' . $row( __( 'Product name', 'elementor-addon' ), '$49.00' ) . $row( __( 'Product name', 'elementor-addon' ), '$36.00' ) . '</table></div>';
+				$html .= '<div class="eaddon-woo-mock__box"><h3>' . esc_html__( 'Cart totals', 'elementor-addon' ) . '</h3><p class="eaddon-woo-mock__total"><span>' . esc_html__( 'Total', 'elementor-addon' ) . '</span><strong>$85.00</strong></p><span class="eaddon-woo-mock__btn">' . esc_html__( 'Proceed to checkout', 'elementor-addon' ) . '</span></div></div>';
 		}
 		return $html;
 	}
@@ -675,17 +675,17 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 
 		if ( ! class_exists( 'WooCommerce' ) ) {
 			if ( $this->is_editing() ) {
-				echo '<div class="imagint-woo-page-notice">' . esc_html__( 'The WooCommerce Page widget needs WooCommerce.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-woo-page-notice">' . esc_html__( 'The WooCommerce Page widget needs WooCommerce.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
 
 		if ( $this->is_editing() ) {
 			$kind = $this->sample_kind( (string) $settings['preview_as'] );
-			echo '<div class="imagint-woo-page imagint-woo-mock imagint-woo-mock--' . esc_attr( $kind ) . '">';
+			echo '<div class="eaddon-woo-page eaddon-woo-mock eaddon-woo-mock--' . esc_attr( $kind ) . '">';
 			echo $this->sample_html( $kind ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped strings above.
 			echo '</div>';
-			echo '<div class="imagint-woo-page-notice">' . esc_html__( 'A sample, so the form is not live while you design. Visitors see the real WooCommerce page here, with everything working as usual.', 'elementor-addon' ) . '</div>';
+			echo '<div class="eaddon-woo-page-notice">' . esc_html__( 'A sample, so the form is not live while you design. Visitors see the real WooCommerce page here, with everything working as usual.', 'elementor-addon' ) . '</div>';
 			return;
 		}
 
@@ -704,9 +704,9 @@ class Elementor_Woo_Page_Widget extends Imagint_Base_Widget {
 		$modern      = 'account' === $kind && isset( $settings['account_style'] ) && 'modern' === $settings['account_style'];
 		$shop_modern = 'account' !== $kind && isset( $settings['shop_style'] ) && 'modern' === $settings['shop_style'];
 
-		$classes = 'imagint-woo-page imagint-woo-page--' . $kind;
+		$classes = 'eaddon-woo-page eaddon-woo-page--' . $kind;
 		if ( $modern || $shop_modern ) {
-			$classes .= ' imagint-woo-page--ui imagint-woo-page--modern';
+			$classes .= ' eaddon-woo-page--ui eaddon-woo-page--modern';
 		}
 
 		echo '<div class="' . esc_attr( $classes ) . '">';

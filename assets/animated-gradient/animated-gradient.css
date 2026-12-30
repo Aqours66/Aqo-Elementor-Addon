@@ -1,4 +1,4 @@
-/* Imagint Animated Gradient Background (containers).
+/* Addon Animated Gradient Background (containers).
    Colours come from --iag-c1..c4, the angle from --iag-angle-start, the speed from --iag-speed.
    Colour 3 and 4 are optional: an empty one falls back to the colour before it. */
 
@@ -12,12 +12,12 @@
    extensions/extend-animated-gradient.php, once per screen size, so "Turn Off On Tablet / Mobile"
    can leave them out. */
 
-@keyframes imagint-iag-flow {
+@keyframes eaddon-iag-flow {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-@keyframes imagint-iag-spin {
+@keyframes eaddon-iag-spin {
   to { --iag-turn: 360deg; }
 }

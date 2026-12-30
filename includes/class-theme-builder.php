@@ -31,33 +31,33 @@ require_once ELEMENTOR_ADDON_PATH . 'includes/theme-builder/trait-tb-transfer.ph
 require_once ELEMENTOR_ADDON_PATH . 'includes/theme-builder/trait-tb-starters.php';
 require_once ELEMENTOR_ADDON_PATH . 'includes/theme-builder/trait-tb-debug.php';
 
-class Imagint_Theme_Builder {
-	use Imagint_TB_Conditions,
-	    Imagint_TB_Render,
-	    Imagint_TB_Popups,
-	    Imagint_TB_Metabox,
-	    Imagint_TB_Popup_Form,
-	    Imagint_TB_Admin_List,
-	    Imagint_TB_Transfer,
-	    Imagint_TB_Starters,
-	    Imagint_TB_Debug;
+class Eaddon_Theme_Builder {
+	use Eaddon_TB_Conditions,
+	    Eaddon_TB_Render,
+	    Eaddon_TB_Popups,
+	    Eaddon_TB_Metabox,
+	    Eaddon_TB_Popup_Form,
+	    Eaddon_TB_Admin_List,
+	    Eaddon_TB_Transfer,
+	    Eaddon_TB_Starters,
+	    Eaddon_TB_Debug;
 
-	const CPT             = 'imagint_template';
-	const META_TYPE       = '_imagint_tb_type';
-	const META_CONDITIONS = '_imagint_tb_conditions';
-	const META_PRIORITY   = '_imagint_tb_priority';
-	const META_STICKY     = '_imagint_tb_sticky';
-	const META_SCROLL     = '_imagint_tb_scroll';
-	const META_SCROLL_AT  = '_imagint_tb_scroll_at';
-	const META_SCROLL_BG  = '_imagint_tb_scroll_bg';
-	const META_SCROLL_SH  = '_imagint_tb_scroll_shadow';
-	const META_PREVIEW_W  = '_imagint_tb_preview_w';
-	const META_PREVIEW_PT = '_imagint_tb_preview_pt';
-	const META_PREVIEW_ID = '_imagint_tb_preview_post';
-	const META_POPUP      = '_imagint_tb_popup';
-	const META_OPENS      = '_imagint_tb_popup_opens';
-	const META_CLICKS     = '_imagint_tb_popup_clicks';
-	const NONCE_ACTION    = 'imagint_tb_save';
+	const CPT             = 'eaddon_template';
+	const META_TYPE       = '_eaddon_tb_type';
+	const META_CONDITIONS = '_eaddon_tb_conditions';
+	const META_PRIORITY   = '_eaddon_tb_priority';
+	const META_STICKY     = '_eaddon_tb_sticky';
+	const META_SCROLL     = '_eaddon_tb_scroll';
+	const META_SCROLL_AT  = '_eaddon_tb_scroll_at';
+	const META_SCROLL_BG  = '_eaddon_tb_scroll_bg';
+	const META_SCROLL_SH  = '_eaddon_tb_scroll_shadow';
+	const META_PREVIEW_W  = '_eaddon_tb_preview_w';
+	const META_PREVIEW_PT = '_eaddon_tb_preview_pt';
+	const META_PREVIEW_ID = '_eaddon_tb_preview_post';
+	const META_POPUP      = '_eaddon_tb_popup';
+	const META_OPENS      = '_eaddon_tb_popup_opens';
+	const META_CLICKS     = '_eaddon_tb_popup_clicks';
+	const NONCE_ACTION    = 'eaddon_tb_save';
 
 	/** Template export file: format version (bump when the layout changes) and the largest file an import accepts. */
 	const EXPORT_FORMAT    = 1;
@@ -70,10 +70,10 @@ class Imagint_Theme_Builder {
 	private static $done = array();
 
 	/** Option holding how many published templates exist per type (type => count). Tiny and autoloaded. */
-	const OPT_TYPES = 'imagint_tb_types';
+	const OPT_TYPES = 'eaddon_tb_types';
 
-	/** Shortcode that shows a Section template: [imagint_section id="123"]. */
-	const SECTION_SHORTCODE = 'imagint_section';
+	/** Shortcode that shows a Section template: [eaddon_section id="123"]. */
+	const SECTION_SHORTCODE = 'eaddon_section';
 
 	/** @var array|null The saved type => count map, read once per request. */
 	private static $types_present = null;
@@ -99,14 +99,14 @@ class Imagint_Theme_Builder {
 		add_action( 'in_admin_header', array( $this, 'screen_header' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_action( 'pre_get_posts', array( $this, 'filter_list_by_type' ) );
-		add_action( 'wp_ajax_imagint_tb_search', array( $this, 'ajax_search' ) );
+		add_action( 'wp_ajax_eaddon_tb_search', array( $this, 'ajax_search' ) );
 
 		// Let Elementor edit this post type.
 		add_filter( 'elementor/utils/is_post_support', array( $this, 'elementor_support' ), 10, 3 );
 
 		// The template itself (editor preview) and keeping it away from visitors / search engines.
 		add_filter( 'template_include', array( $this, 'single_template' ), 98 );
-		add_shortcode( 'imagint_search_form', array( __CLASS__, 'search_form_shortcode' ) );
+		add_shortcode( 'eaddon_search_form', array( __CLASS__, 'search_form_shortcode' ) );
 		add_shortcode( self::SECTION_SHORTCODE, array( __CLASS__, 'section_shortcode' ) );
 		add_filter( 'template_include', array( $this, 'canvas' ), 99 );
 		add_action( 'template_redirect', array( $this, 'block_public_view' ) );
@@ -117,8 +117,8 @@ class Imagint_Theme_Builder {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_popups' ), 21 );
 		// Priority 5: the markup is in the page before Elementor's footer scripts run.
 		add_action( 'wp_footer', array( $this, 'render_popups' ), 5 );
-		add_action( 'wp_ajax_imagint_popup_stat', array( $this, 'ajax_popup_stat' ) );
-		add_action( 'wp_ajax_nopriv_imagint_popup_stat', array( $this, 'ajax_popup_stat' ) );
+		add_action( 'wp_ajax_eaddon_popup_stat', array( $this, 'ajax_popup_stat' ) );
+		add_action( 'wp_ajax_nopriv_eaddon_popup_stat', array( $this, 'ajax_popup_stat' ) );
 		add_action( 'get_header', array( $this, 'replace_header' ), 5 );
 		add_action( 'get_footer', array( $this, 'replace_footer' ), 5 );
 		add_filter( 'render_block', array( $this, 'replace_block' ), 10, 2 );
@@ -178,7 +178,7 @@ class Imagint_Theme_Builder {
 			}
 		}
 
-		return apply_filters( 'imagint_theme_builder_types', $types );
+		return apply_filters( 'eaddon_theme_builder_types', $types );
 	}
 
 	/** @var array|null Cache for retired_types_in_use(). */
@@ -216,7 +216,7 @@ class Imagint_Theme_Builder {
 			'header'    => __( 'The top of your website (usually the logo and menu). It replaces the theme\'s header on the pages you choose.', 'elementor-addon' ),
 			'footer'    => __( 'The bottom of your website (links, contact details, copyright). It replaces the theme\'s footer on the pages you choose.', 'elementor-addon' ),
 			'loop-item' => __( 'The design of ONE card in a list, for example one blog post in a list of posts. Loop Grid and Loop Carousel repeat it for every item.', 'elementor-addon' ),
-			'section'   => __( 'A reusable block you design once (for example a call-to-action, a contact strip or a team row) and show wherever you like. Add it to any page with the Section Template widget or the [imagint_section] shortcode. Change it here and it changes everywhere.', 'elementor-addon' ),
+			'section'   => __( 'A reusable block you design once (for example a call-to-action, a contact strip or a team row) and show wherever you like. Add it to any page with the Section Template widget or the [eaddon_section] shortcode. Change it here and it changes everywhere.', 'elementor-addon' ),
 			'single'    => __( 'The layout of the full page of a post, for example every blog post, built with the Post Title, Post Content and other Post widgets.', 'elementor-addon' ),
 			'single-product' => __( 'The layout of a WooCommerce product page. It replaces the page body of the products you choose under "Where to show it" (all products, one category, or specific products). Needs WooCommerce.', 'elementor-addon' ),
 			'product-archive' => __( 'The layout of your WooCommerce Shop page and of the product category, tag and attribute pages. It replaces the page body. Add a Loop Grid, set its Source to \"Current query\" and pick a product Loop Item: it lists the products of the page being shown, with the normal page numbers. Use Post Title / Post Excerpt set to \"Archive heading\" for the shop or category name and description. Under \"Where to show it\" choose the whole shop, one category or specific categories. Needs WooCommerce.', 'elementor-addon' ),
@@ -241,7 +241,7 @@ class Imagint_Theme_Builder {
 	 *
 	 * Rebuilt with one query when the option is missing, and dropped whenever a
 	 * template is published, unpublished, deleted or changes type.
-	 * To turn this shortcut off: add_filter( 'imagint_tb_use_type_index', '__return_false' );
+	 * To turn this shortcut off: add_filter( 'eaddon_tb_use_type_index', '__return_false' );
 	 *
 	 * @return array type => count
 	 */
@@ -283,7 +283,7 @@ class Imagint_Theme_Builder {
 
 	/** True when at least one published template of this type exists (or the shortcut is turned off). */
 	public static function has_type( $type ) {
-		if ( ! apply_filters( 'imagint_tb_use_type_index', true ) ) {
+		if ( ! apply_filters( 'eaddon_tb_use_type_index', true ) ) {
 			return true;
 		}
 		$present = self::types_present();
@@ -410,7 +410,7 @@ class Imagint_Theme_Builder {
 
 	/**
 	 * The HTML of one Section template, used by the Section Template widget and the
-	 * [imagint_section] shortcode. Only published Section templates are shown (the
+	 * [eaddon_section] shortcode. Only published Section templates are shown (the
 	 * shortcode can never print any other post), and a section that contains itself
 	 * is shown once instead of looping forever.
 	 *
@@ -436,10 +436,10 @@ class Imagint_Theme_Builder {
 			return '';
 		}
 
-		return '<div class="imagint-section" data-imagint-template="' . (int) $id . '">' . $html . '</div>'; // Elementor output, already escaped by the widgets.
+		return '<div class="eaddon-section" data-eaddon-template="' . (int) $id . '">' . $html . '</div>'; // Elementor output, already escaped by the widgets.
 	}
 
-	/** [imagint_section id="123"] shows the Section template with that ID. */
+	/** [eaddon_section id="123"] shows the Section template with that ID. */
 	public static function section_shortcode( $atts ) {
 		$atts = shortcode_atts( array( 'id' => 0 ), $atts, self::SECTION_SHORTCODE );
 		return self::render_section( $atts['id'] );
@@ -481,7 +481,7 @@ class Imagint_Theme_Builder {
 				'publicly_queryable'  => true,
 				'exclude_from_search' => true,
 				'show_ui'             => true,
-				'show_in_menu'        => false, // Added under "Imagint Addons" by register_menu().
+				'show_in_menu'        => false, // Added under "Elementor Addon" by register_menu().
 				'show_in_nav_menus'   => false,
 				'show_in_admin_bar'   => false,
 				'show_in_rest'        => false,
@@ -608,7 +608,7 @@ class Imagint_Theme_Builder {
 		return '';
 	}
 
-	/** Search form for the Search Results / 404 templates: [imagint_search_form placeholder="Search…" button="Search"]. */
+	/** Search form for the Search Results / 404 templates: [eaddon_search_form placeholder="Search…" button="Search"]. */
 	public static function search_form_shortcode( $atts ) {
 		$atts = shortcode_atts(
 			array(
@@ -616,17 +616,17 @@ class Imagint_Theme_Builder {
 				'button'      => __( 'Search', 'elementor-addon' ),
 			),
 			$atts,
-			'imagint_search_form'
+			'eaddon_search_form'
 		);
 
 		static $n = 0;
 		++$n;
-		$id = 'imagint-sf-' . $n;
+		$id = 'eaddon-sf-' . $n;
 
-		return '<form role="search" method="get" class="imagint-search-form" action="' . esc_url( home_url( '/' ) ) . '">'
+		return '<form role="search" method="get" class="eaddon-search-form" action="' . esc_url( home_url( '/' ) ) . '">'
 			. '<label class="screen-reader-text" for="' . esc_attr( $id ) . '">' . esc_html( $atts['placeholder'] ) . '</label>'
-			. '<input type="search" id="' . esc_attr( $id ) . '" class="imagint-search-form__input" name="s" value="' . esc_attr( get_search_query( false ) ) . '" placeholder="' . esc_attr( $atts['placeholder'] ) . '">'
-			. '<button type="submit" class="imagint-search-form__btn">' . esc_html( $atts['button'] ) . '</button>'
+			. '<input type="search" id="' . esc_attr( $id ) . '" class="eaddon-search-form__input" name="s" value="' . esc_attr( get_search_query( false ) ) . '" placeholder="' . esc_attr( $atts['placeholder'] ) . '">'
+			. '<button type="submit" class="eaddon-search-form__btn">' . esc_html( $atts['button'] ) . '</button>'
 			. '</form>';
 	}
 

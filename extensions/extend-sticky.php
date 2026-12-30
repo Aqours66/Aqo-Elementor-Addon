@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Sticky
+ * Addon Sticky
  *
  * Adds an Advanced > Sticky section to widgets and containers (and to old sections and columns).
  * The element stays on screen while the visitor scrolls, like a sidebar, a table of contents,
@@ -20,14 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * How it works: this class only prints classes (through the controls' prefix_class) and a few CSS
  * variables, and loads one small stylesheet and one small script. The script repairs parents that
  * stop sticky from working (overflow: hidden, a flex row that stretches the element) and adds the
- * class "imagint-is-stuck" while the element is stuck, which the "When Stuck" controls style.
+ * class "eaddon-is-stuck" while the element is stuck, which the "When Stuck" controls style.
  * Nothing is read from PHP at render time except whether the effect is on, so the effect also shows
  * in the Elementor editor preview ("Whole page" mode is live-page only).
  */
-class Imagint_Extend_Sticky {
+class Eaddon_Extend_Sticky {
 
-	const SCRIPT_HANDLE = 'imagint-sticky-script';
-	const STYLE_HANDLE  = 'imagint-sticky-style';
+	const SCRIPT_HANDLE = 'eaddon-sticky-script';
+	const STYLE_HANDLE  = 'eaddon-sticky-style';
 
 	public function __construct() {
 		// Widgets.
@@ -73,30 +73,30 @@ class Imagint_Extend_Sticky {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_sticky_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_sticky_enable' ) ) ) {
 			return;
 		}
 
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_sticky_enable' => 'yes' );
+		$on      = array( 'eaddon_sticky_enable' => 'yes' );
 		$page    = array(
-			'imagint_sticky_enable' => 'yes',
-			'imagint_sticky_mode'   => 'page',
+			'eaddon_sticky_enable' => 'yes',
+			'eaddon_sticky_mode'   => 'page',
 		);
 		$parent  = array(
-			'imagint_sticky_enable' => 'yes',
-			'imagint_sticky_mode'   => 'parent',
+			'eaddon_sticky_enable' => 'yes',
+			'eaddon_sticky_mode'   => 'parent',
 		);
 		$top     = array(
-			'imagint_sticky_enable' => 'yes',
-			'imagint_sticky_edge'   => 'top',
+			'eaddon_sticky_enable' => 'yes',
+			'eaddon_sticky_edge'   => 'top',
 		);
 
 		// While stuck, a widget is styled on its inner box and a container on itself.
-		$stuck_selector = '{{WRAPPER}}.imagint-is-stuck:not(.elementor-widget), {{WRAPPER}}.imagint-is-stuck.elementor-widget > .elementor-widget-container';
+		$stuck_selector = '{{WRAPPER}}.eaddon-is-stuck:not(.elementor-widget), {{WRAPPER}}.eaddon-is-stuck.elementor-widget > .elementor-widget-container';
 
 		$element->start_controls_section(
-			'imagint_sticky_section',
+			'eaddon_sticky_section',
 			array(
 				'label' => __( 'Sticky', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -104,7 +104,7 @@ class Imagint_Extend_Sticky {
 		);
 
 		$element->add_control(
-			'imagint_sticky_enable',
+			'eaddon_sticky_enable',
 			array(
 				'label'        => __( 'Enable Sticky', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -112,13 +112,13 @@ class Imagint_Extend_Sticky {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-sticky-',
+				'prefix_class' => 'eaddon-sticky-',
 				'description'  => __( 'Keeps this element on screen while the visitor scrolls, like a sidebar or a header. Do not combine it with the Position setting under Advanced > Positioning.', 'elementor-addon' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_mode',
+			'eaddon_sticky_mode',
 			array(
 				'label'        => __( 'Stick', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -127,14 +127,14 @@ class Imagint_Extend_Sticky {
 					'page'   => __( 'Whole page (stays for the rest of the page)', 'elementor-addon' ),
 				),
 				'default'      => 'parent',
-				'prefix_class' => 'imagint-sticky-mode-',
+				'prefix_class' => 'eaddon-sticky-mode-',
 				'description'  => __( 'Inside its parent suits a sidebar next to long content: put the sticky element in a container that is as tall as the content. Whole page suits a header or a bar that should stay until the end of the page.', 'elementor-addon' ),
 				'condition'    => $on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_page_note',
+			'eaddon_sticky_page_note',
 			array(
 				'type'            => $manager::RAW_HTML,
 				'raw'             => esc_html__( 'Whole page mode works on the live page only. In the editor the element stays where it is, so open the page to check it.', 'elementor-addon' ),
@@ -144,7 +144,7 @@ class Imagint_Extend_Sticky {
 		);
 
 		$element->add_control(
-			'imagint_sticky_edge',
+			'eaddon_sticky_edge',
 			array(
 				'label'        => __( 'Stick To', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -153,13 +153,13 @@ class Imagint_Extend_Sticky {
 					'bottom' => __( 'Bottom of the screen', 'elementor-addon' ),
 				),
 				'default'      => 'top',
-				'prefix_class' => 'imagint-sticky-edge-',
+				'prefix_class' => 'eaddon-sticky-edge-',
 				'condition'    => $on,
 			)
 		);
 
 		$element->add_responsive_control(
-			'imagint_sticky_offset',
+			'eaddon_sticky_offset',
 			array(
 				'label'       => __( 'Offset', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -177,14 +177,14 @@ class Imagint_Extend_Sticky {
 				),
 				'description' => __( 'Space to keep between the element and the edge of the screen. Use the height of your fixed header if the element should stop just below it.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}}' => '--imagint-sticky-offset: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}' => '--eaddon-sticky-offset: {{SIZE}}{{UNIT}};',
 				),
 				'condition'   => $on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_admin',
+			'eaddon_sticky_admin',
 			array(
 				'label'        => __( 'Leave Room For The Admin Bar', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -192,14 +192,14 @@ class Imagint_Extend_Sticky {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'prefix_class' => 'imagint-sticky-admin-',
+				'prefix_class' => 'eaddon-sticky-admin-',
 				'description'  => __( 'Adds the height of the black WordPress bar when you are logged in, so the element is not hidden behind it. Visitors do not see this bar.', 'elementor-addon' ),
 				'condition'    => $top,
 			)
 		);
 
 		$element->add_responsive_control(
-			'imagint_sticky_device',
+			'eaddon_sticky_device',
 			array(
 				'label'       => __( 'On This Screen Size', 'elementor-addon' ),
 				'type'        => $manager::SELECT,
@@ -210,15 +210,15 @@ class Imagint_Extend_Sticky {
 				'default'     => 'sticky',
 				'description' => __( 'Switch the effect off on tablets or phones, where a sticky element can take too much of a small screen. Use the device icons to set each size.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}}.imagint-sticky-yes.imagint-sticky-mode-parent' => 'position: {{VALUE}};',
-					'{{WRAPPER}}.imagint-sticky-yes' => '--imagint-sticky-on: {{VALUE}};',
+					'{{WRAPPER}}.eaddon-sticky-yes.eaddon-sticky-mode-parent' => 'position: {{VALUE}};',
+					'{{WRAPPER}}.eaddon-sticky-yes' => '--eaddon-sticky-on: {{VALUE}};',
 				),
 				'condition'   => $on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_zindex',
+			'eaddon_sticky_zindex',
 			array(
 				'label'       => __( 'Layer (Z-Index)', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -227,14 +227,14 @@ class Imagint_Extend_Sticky {
 				'default'     => 99,
 				'description' => __( 'Higher numbers sit on top of other elements while it slides over them. 99 suits most pages; raise it if something covers it.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}}.imagint-sticky-yes' => 'z-index: {{VALUE}};',
+					'{{WRAPPER}}.eaddon-sticky-yes' => 'z-index: {{VALUE}};',
 				),
 				'condition'   => $on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_fix',
+			'eaddon_sticky_fix',
 			array(
 				'label'        => __( 'Repair Parents That Block Sticky', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -242,14 +242,14 @@ class Imagint_Extend_Sticky {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'prefix_class' => 'imagint-sticky-fix-',
+				'prefix_class' => 'eaddon-sticky-fix-',
 				'description'  => __( 'Sticky does not work inside a container set to Overflow: Hidden, or in a row that stretches its children to the same height. This fixes both automatically. Switch it off only if it changes your layout.', 'elementor-addon' ),
 				'condition'    => $parent,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_smart',
+			'eaddon_sticky_smart',
 			array(
 				'label'        => __( 'Hide When Scrolling Down', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -257,18 +257,18 @@ class Imagint_Extend_Sticky {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-sticky-smart-',
+				'prefix_class' => 'eaddon-sticky-smart-',
 				'description'  => __( 'A smart header: it slides away while the visitor scrolls down and comes back as soon as they scroll up.', 'elementor-addon' ),
 				'condition'    => array(
-					'imagint_sticky_enable' => 'yes',
-					'imagint_sticky_mode'   => 'page',
-					'imagint_sticky_edge'   => 'top',
+					'eaddon_sticky_enable' => 'yes',
+					'eaddon_sticky_mode'   => 'page',
+					'eaddon_sticky_edge'   => 'top',
 				),
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_stuck_heading',
+			'eaddon_sticky_stuck_heading',
 			array(
 				'label'       => __( 'When Stuck', 'elementor-addon' ),
 				'type'        => $manager::HEADING,
@@ -278,30 +278,30 @@ class Imagint_Extend_Sticky {
 		);
 
 		$element->add_control(
-			'imagint_sticky_stuck_note',
+			'eaddon_sticky_stuck_note',
 			array(
 				'type'            => $manager::RAW_HTML,
-				'raw'             => esc_html__( 'Optional. These apply only while the element is stuck, for example a header that gets thinner, with a white background and a shadow, after the visitor scrolls. For anything else, style the class imagint-is-stuck in Custom CSS.', 'elementor-addon' ),
+				'raw'             => esc_html__( 'Optional. These apply only while the element is stuck, for example a header that gets thinner, with a white background and a shadow, after the visitor scrolls. For anything else, style the class eaddon-is-stuck in Custom CSS.', 'elementor-addon' ),
 				'content_classes' => 'elementor-descriptor',
 				'condition'       => $on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_after',
+			'eaddon_sticky_after',
 			array(
 				'label'       => __( 'Start After Scrolling (px)', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
 				'min'         => 0,
 				'max'         => 3000,
 				'description' => __( 'Empty: as soon as the element sticks. 80 waits until the visitor has scrolled 80px.', 'elementor-addon' ),
-				'selectors'   => array( '{{WRAPPER}}.imagint-sticky-yes' => '--imagint-sticky-after: {{VALUE}};' ),
+				'selectors'   => array( '{{WRAPPER}}.eaddon-sticky-yes' => '--eaddon-sticky-after: {{VALUE}};' ),
 				'condition'   => $on,
 			)
 		);
 
 		$element->add_responsive_control(
-			'imagint_sticky_stuck_padding',
+			'eaddon_sticky_stuck_padding',
 			array(
 				'label'       => __( 'Padding', 'elementor-addon' ),
 				'type'        => $manager::DIMENSIONS,
@@ -316,7 +316,7 @@ class Imagint_Extend_Sticky {
 		);
 
 		$element->add_responsive_control(
-			'imagint_sticky_stuck_height',
+			'eaddon_sticky_stuck_height',
 			array(
 				'label'       => __( 'Min Height', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -329,12 +329,12 @@ class Imagint_Extend_Sticky {
 		);
 
 		$logo = array();
-		foreach ( array( '.elementor-widget-image', '.elementor-widget-theme-site-logo', '.elementor-widget-imagint_site_logo' ) as $widget ) {
-			$logo[] = '{{WRAPPER}}.imagint-is-stuck ' . $widget . ' img';
+		foreach ( array( '.elementor-widget-image', '.elementor-widget-theme-site-logo', '.elementor-widget-eaddon_site_logo' ) as $widget ) {
+			$logo[] = '{{WRAPPER}}.eaddon-is-stuck ' . $widget . ' img';
 		}
-		$logo[] = '{{WRAPPER}}.imagint-is-stuck.elementor-widget-image img';
+		$logo[] = '{{WRAPPER}}.eaddon-is-stuck.elementor-widget-image img';
 		$element->add_responsive_control(
-			'imagint_sticky_stuck_logo',
+			'eaddon_sticky_stuck_logo',
 			array(
 				'label'       => __( 'Logo / Image Height', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -347,7 +347,7 @@ class Imagint_Extend_Sticky {
 		);
 
 		$element->add_control(
-			'imagint_sticky_speed',
+			'eaddon_sticky_speed',
 			array(
 				'label'     => __( 'Transition (ms)', 'elementor-addon' ),
 				'type'      => $manager::NUMBER,
@@ -355,13 +355,13 @@ class Imagint_Extend_Sticky {
 				'max'       => 2000,
 				'step'      => 50,
 				'default'   => 300,
-				'selectors' => array( '{{WRAPPER}}.imagint-sticky-yes' => '--imagint-sticky-speed: {{VALUE}}ms;' ),
+				'selectors' => array( '{{WRAPPER}}.eaddon-sticky-yes' => '--eaddon-sticky-speed: {{VALUE}}ms;' ),
 				'condition' => $on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_sticky_stuck_bg',
+			'eaddon_sticky_stuck_bg',
 			array(
 				'label'     => __( 'Background Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
@@ -375,7 +375,7 @@ class Imagint_Extend_Sticky {
 		$element->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
-				'name'      => 'imagint_sticky_stuck_shadow',
+				'name'      => 'eaddon_sticky_stuck_shadow',
 				'selector'  => $stuck_selector,
 				'condition' => $on,
 			)
@@ -385,7 +385,7 @@ class Imagint_Extend_Sticky {
 	}
 
 	public function before_render( $element ) {
-		if ( 'yes' !== $element->get_settings( 'imagint_sticky_enable' ) ) {
+		if ( 'yes' !== $element->get_settings( 'eaddon_sticky_enable' ) ) {
 			return;
 		}
 
@@ -393,4 +393,4 @@ class Imagint_Extend_Sticky {
 	}
 }
 
-new Imagint_Extend_Sticky();
+new Eaddon_Extend_Sticky();

@@ -25,9 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once dirname( __DIR__ ) . '/includes/trait-own-animation.php';
 
-class Elementor_Animated_Headline_Widget extends Imagint_Base_Widget {
+class Elementor_Animated_Headline_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Own_Animation;
+	use Eaddon_Own_Animation;
 
 	private static function get_shapes() {
 		return array(
@@ -135,7 +135,7 @@ class Elementor_Animated_Headline_Widget extends Imagint_Base_Widget {
 	}
 
 	public function get_name() {
-		return 'imagint_animated_headline';
+		return 'eaddon_animated_headline';
 	}
 
 	public function get_title() {

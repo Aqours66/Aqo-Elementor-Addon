@@ -3,7 +3,7 @@
  *
  * Click a term and the linked Loop Grid / Loop Carousel is replaced, over
  * AJAX, by the same widget filtered to that term. The server reads the loop
- * widget's saved settings (see Imagint_Loop_Ajax); only the term comes from
+ * widget's saved settings (see Eaddon_Loop_Ajax); only the term comes from
  * the browser.
  *
  * Runs through Elementor's element_ready hook. In the editor the buttons only
@@ -95,11 +95,11 @@
 	}
 
 	function skeleton( target, on ) {
-		if ( window.ImagintLoop && target.root.classList.contains( 'ilg' ) ) {
+		if ( window.EaddonLoop && target.root.classList.contains( 'ilg' ) ) {
 			if ( on ) {
-				window.ImagintLoop.skeletonOn( target.root, true );
+				window.EaddonLoop.skeletonOn( target.root, true );
 			} else {
-				window.ImagintLoop.skeletonOff( target.root );
+				window.EaddonLoop.skeletonOff( target.root );
 			}
 		}
 	}
@@ -206,7 +206,7 @@
 			skeleton( target, true );
 
 			var body = new FormData();
-			body.append( 'action', 'imagint_loop_page' );
+			body.append( 'action', 'eaddon_loop_page' );
 			body.append( 'mode', 'full' );
 			body.append( 'post_id', cfg.doc );
 			body.append( 'widget_id', cfg.widgetId );
@@ -322,7 +322,7 @@
 	}
 
 	function register() {
-		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_loop_filter.default', init );
+		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_loop_filter.default', init );
 	}
 
 	if ( window.elementorFrontend && window.elementorFrontend.hooks ) {

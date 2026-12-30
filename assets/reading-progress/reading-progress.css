@@ -1,6 +1,6 @@
 /* Reading Progress Bar widget */
 
-.imagint-rpw {
+.eaddon-rpw {
 	--rpw-h: 4px;
 	--rpw-bar: #6a4df0;
 	display: flex;
@@ -9,7 +9,7 @@
 	width: 100%;
 }
 
-.imagint-rpw__track {
+.eaddon-rpw__track {
 	flex: 1 1 auto;
 	height: var(--rpw-h);
 	overflow: hidden;
@@ -17,7 +17,7 @@
 	background: var(--rpw-track, transparent);
 }
 
-.imagint-rpw__bar {
+.eaddon-rpw__bar {
 	width: 100%;
 	height: 100%;
 	border-radius: inherit;
@@ -27,11 +27,11 @@
 	will-change: transform;
 }
 
-[dir="rtl"] .imagint-rpw__bar {
+[dir="rtl"] .eaddon-rpw__bar {
 	transform-origin: 100% 50%;
 }
 
-.imagint-rpw__label {
+.eaddon-rpw__label {
 	flex: 0 0 auto;
 	min-width: 3ch;
 	font-size: 0.875em;
@@ -40,14 +40,14 @@
 }
 
 /* Inline: a light track so the unfilled part is visible, rounded ends. */
-.imagint-rpw--inline .imagint-rpw__track {
+.eaddon-rpw--inline .eaddon-rpw__track {
 	background: var(--rpw-track, rgba(0, 0, 0, 0.12));
 	border-radius: var(--rpw-radius, 999px);
 }
 
 /* Fixed to the screen (the script moves these to <body> on the live site). */
-.imagint-rpw--top,
-.imagint-rpw--bottom {
+.eaddon-rpw--top,
+.eaddon-rpw--bottom {
 	position: fixed;
 	left: 0;
 	right: 0;
@@ -57,44 +57,44 @@
 	pointer-events: none;
 }
 
-.imagint-rpw--top {
+.eaddon-rpw--top {
 	top: var(--rpw-offset, 0px);
 }
 
-.imagint-rpw--bottom {
+.eaddon-rpw--bottom {
 	bottom: 0;
 }
 
 /* Sit under the WordPress admin bar for logged-in users. */
-body.admin-bar .imagint-rpw--top {
+body.admin-bar .eaddon-rpw--top {
 	top: calc(32px + var(--rpw-offset, 0px));
 }
 
 @media (max-width: 782px) {
-	body.admin-bar .imagint-rpw--top {
+	body.admin-bar .eaddon-rpw--top {
 		top: calc(46px + var(--rpw-offset, 0px));
 	}
 }
 
 @media (max-width: 600px) {
 	/* The admin bar scrolls away on small screens. */
-	body.admin-bar .imagint-rpw--top {
+	body.admin-bar .eaddon-rpw--top {
 		top: var(--rpw-offset, 0px);
 	}
 }
 
-.imagint-rpw--reveal {
+.eaddon-rpw--reveal {
 	opacity: 0;
 	transition: opacity 0.25s ease;
 }
 
-.imagint-rpw--reveal.is-visible {
+.eaddon-rpw--reveal.is-visible {
 	opacity: 1;
 }
 
 /* In the Elementor editor a fixed bar would cover the panel and the toolbar:
    show it in place, half full, so it can be styled. */
-.imagint-rpw.is-editor {
+.eaddon-rpw.is-editor {
 	position: relative;
 	top: auto;
 	bottom: auto;
@@ -105,23 +105,23 @@ body.admin-bar .imagint-rpw--top {
 	pointer-events: auto;
 }
 
-body.admin-bar .imagint-rpw.is-editor {
+body.admin-bar .eaddon-rpw.is-editor {
 	top: auto;
 }
 
-.imagint-rpw.is-editor .imagint-rpw__track {
+.eaddon-rpw.is-editor .eaddon-rpw__track {
 	background: var(--rpw-track, rgba(0, 0, 0, 0.12));
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-rpw--reveal {
+	.eaddon-rpw--reveal {
 		transition: none;
 	}
 }
 
 @media print {
-	.imagint-rpw--top,
-	.imagint-rpw--bottom {
+	.eaddon-rpw--top,
+	.eaddon-rpw--bottom {
 		display: none;
 	}
 }

@@ -8,7 +8,7 @@
  *
  * Pagination: none, page numbers, previous / next, a Load More button or
  * infinite scroll. Load More and infinite scroll fetch the next page over
- * AJAX (see Imagint_Loop_Ajax) and add it to the grid without reloading.
+ * AJAX (see Eaddon_Loop_Ajax) and add it to the grid without reloading.
  *
  * @package Elementor_Addon
  */
@@ -22,14 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once dirname( __DIR__ ) . '/includes/trait-own-animation.php';
 
-class Elementor_Loop_Grid_Widget extends Imagint_Base_Widget {
+class Elementor_Loop_Grid_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Own_Animation;
+	use Eaddon_Own_Animation;
 
-	use \Imagint_Loop_Query;
+	use \Eaddon_Loop_Query;
 
 	public function get_name() {
-		return 'imagint_loop_grid';
+		return 'eaddon_loop_grid';
 	}
 
 	public function get_title() {
@@ -573,7 +573,7 @@ class Elementor_Loop_Grid_Widget extends Imagint_Base_Widget {
 	}
 
 	/**
-	 * Called by Imagint_Loop_Ajax to render one more page of items.
+	 * Called by Eaddon_Loop_Ajax to render one more page of items.
 	 *
 	 * @param int $page 2, 3, ...
 	 * @param int $ctx  ID of the post / page the widget is on.
@@ -855,7 +855,7 @@ class Elementor_Loop_Grid_Widget extends Imagint_Base_Widget {
 				)
 			);
 			// A shared link shows somebody else's list: a heart click there must not remove the card.
-			if ( class_exists( 'Imagint_Wishlist' ) && Imagint_Wishlist::is_shared_view() && ! $this->loop_is_editing() ) {
+			if ( class_exists( 'Eaddon_Wishlist' ) && Eaddon_Wishlist::is_shared_view() && ! $this->loop_is_editing() ) {
 				$this->add_render_attribute( 'wrap', 'data-wl-shared', '1' );
 			}
 		}

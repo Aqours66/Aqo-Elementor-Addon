@@ -1,16 +1,16 @@
-/* Imagint widgets, Elementor editor only.
-   Marks the settings panel of every Imagint widget with the class
-   "imagint-panel" so editor.css can tidy it. Other widgets are not touched. */
+/* Addon widgets, Elementor editor only.
+   Marks the settings panel of every Addon widget with the class
+   "eaddon-panel" so editor.css can tidy it. Other widgets are not touched. */
 (function () {
 	'use strict';
 
-	var names = (window.ImagintEditorPanel && window.ImagintEditorPanel.widgets) || [];
+	var names = (window.EaddonEditorPanel && window.EaddonEditorPanel.widgets) || [];
 
 	function mark(panel, model) {
 		try {
 			if (names.indexOf(model.get('widgetType')) < 0) return;
 			var view = panel.getCurrentPageView();
-			if (view && view.$el) view.$el.addClass('imagint-panel');
+			if (view && view.$el) view.$el.addClass('eaddon-panel');
 		} catch (e) { /* panel not ready: leave it as Elementor draws it */ }
 	}
 

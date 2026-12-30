@@ -3,11 +3,11 @@
  * Social login (Google, Facebook) for the Login / Register widget.
  *
  * Plain OAuth 2.0 authorization code flow done on the server: no SDK and no
- * third-party script on the page. Keys are set in Imagint Addons > Settings >
+ * third-party script on the page. Keys are set in Elementor Addon > Settings >
  * Forms, or in wp-config.php (which wins):
  *
- *   IMAGINT_GOOGLE_CLIENT_ID   / IMAGINT_GOOGLE_CLIENT_SECRET
- *   IMAGINT_FACEBOOK_APP_ID    / IMAGINT_FACEBOOK_APP_SECRET
+ *   EADDON_GOOGLE_CLIENT_ID   / EADDON_GOOGLE_CLIENT_SECRET
+ *   EADDON_FACEBOOK_APP_ID    / EADDON_FACEBOOK_APP_SECRET
  *
  * Account rules:
  *  - A provider account that was connected before signs that user in.
@@ -25,14 +25,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Social_Login {
+class Eaddon_Social_Login {
 
-	const START        = 'imagint_social_start';
-	const CALLBACK     = 'imagint_social_';
-	const STATE_COOKIE = 'imagint_social_state';
-	const LINK_COOKIE  = 'imagint_social_link';
-	const META         = 'imagint_social_';
-	const QUERY        = 'imagint_social';
+	const START        = 'eaddon_social_start';
+	const CALLBACK     = 'eaddon_social_';
+	const STATE_COOKIE = 'eaddon_social_state';
+	const LINK_COOKIE  = 'eaddon_social_link';
+	const META         = 'eaddon_social_';
+	const QUERY        = 'eaddon_social';
 
 	public static function init() {
 		foreach ( array( 'wp_ajax_', 'wp_ajax_nopriv_' ) as $hook ) {
@@ -59,7 +59,7 @@ class Imagint_Social_Login {
 
 	public static function key( $provider, $kind ) {
 		$name     = self::key_names( $provider )[ $kind ];
-		$constant = 'IMAGINT_' . strtoupper( $name );
+		$constant = 'EADDON_' . strtoupper( $name );
 		if ( defined( $constant ) ) {
 			return trim( (string) constant( $constant ) );
 		}
@@ -92,7 +92,7 @@ class Imagint_Social_Login {
 		return add_query_arg( $args, admin_url( 'admin-ajax.php' ) );
 	}
 
-	/** Message for the ?imagint_social= code a failed sign-in comes back with. */
+	/** Message for the ?eaddon_social= code a failed sign-in comes back with. */
 	public static function message( $code, $provider ) {
 		$names = self::providers();
 		$name  = isset( $names[ $provider ] ) ? $names[ $provider ] : __( 'social', 'elementor-addon' );
@@ -129,7 +129,7 @@ class Imagint_Social_Login {
 		if ( '' === $back ) {
 			$back = wp_validate_redirect( (string) wp_get_raw_referer(), home_url( '/' ) );
 		}
-		$back = remove_query_arg( array( self::QUERY, 'imagint_provider' ), $back );
+		$back = remove_query_arg( array( self::QUERY, 'eaddon_provider' ), $back );
 		$to   = wp_validate_redirect( esc_url_raw( self::get( 'to' ) ), '' );
 
 		if ( is_user_logged_in() ) {
@@ -225,7 +225,7 @@ class Imagint_Social_Login {
 			return $user;
 		}
 
-		if ( ! Imagint_Auth::can_register() ) {
+		if ( ! Eaddon_Auth::can_register() ) {
 			return 'closed';
 		}
 		$names = array_filter(
@@ -236,7 +236,7 @@ class Imagint_Social_Login {
 			)
 		);
 		// A random password: "Forgot password" sets a real one if they ever want it.
-		$user_id = Imagint_Auth::create_account( $profile['email'], wp_generate_password( 32 ), $names, 'admin' );
+		$user_id = Eaddon_Auth::create_account( $profile['email'], wp_generate_password( 32 ), $names, 'admin' );
 		if ( is_wp_error( $user_id ) ) {
 			return 'blocked';
 		}
@@ -260,7 +260,7 @@ class Imagint_Social_Login {
 
 	private static function is_staff( $user ) {
 		$staff = user_can( $user, 'edit_posts' ) || user_can( $user, 'manage_options' ) || user_can( $user, 'manage_woocommerce' );
-		return (bool) apply_filters( 'imagint_social_is_staff', $staff, $user );
+		return (bool) apply_filters( 'eaddon_social_is_staff', $staff, $user );
 	}
 
 	/** After the one-off password sign-in, connect the provider account. */
@@ -283,7 +283,7 @@ class Imagint_Social_Login {
 	 * ------------------------------------------------------------- */
 
 	private static function graph( $path ) {
-		return 'https://graph.facebook.com/' . apply_filters( 'imagint_social_facebook_version', 'v25.0' ) . '/' . $path;
+		return 'https://graph.facebook.com/' . apply_filters( 'eaddon_social_facebook_version', 'v25.0' ) . '/' . $path;
 	}
 
 	private static function authorize_url( $provider, array $state ) {
@@ -301,7 +301,7 @@ class Imagint_Social_Login {
 			$base                          = 'https://accounts.google.com/o/oauth2/v2/auth';
 		} else {
 			$args['scope'] = 'email,public_profile';
-			$base          = 'https://www.facebook.com/' . apply_filters( 'imagint_social_facebook_version', 'v25.0' ) . '/dialog/oauth';
+			$base          = 'https://www.facebook.com/' . apply_filters( 'eaddon_social_facebook_version', 'v25.0' ) . '/dialog/oauth';
 		}
 		return $base . '?' . http_build_query( $args, '', '&' );
 	}
@@ -420,7 +420,7 @@ class Imagint_Social_Login {
 	}
 
 	private static function back_with( $url, $code, $provider ) {
-		self::leave( add_query_arg( array( self::QUERY => $code, 'imagint_provider' => $provider ), $url ) );
+		self::leave( add_query_arg( array( self::QUERY => $code, 'eaddon_provider' => $provider ), $url ) );
 	}
 
 	private static function leave( $url ) {

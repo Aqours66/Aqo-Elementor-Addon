@@ -12,7 +12,7 @@
  *  - The same person is printed once per page (a Loop Grid of posts by one author prints one Person).
  *
  * Filter:
- *   imagint_person_schema ( array $data, array $args ) change the data, or return an empty array to print nothing.
+ *   eaddon_person_schema ( array $data, array $args ) change the data, or return an empty array to print nothing.
  *
  * @package Elementor_Addon
  */
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Person_Schema {
+class Eaddon_Person_Schema {
 
 	/**
 	 * Fingerprints of the people already printed on this page.
@@ -106,7 +106,7 @@ class Imagint_Person_Schema {
 			);
 		}
 
-		$data = apply_filters( 'imagint_person_schema', $data, $args );
+		$data = apply_filters( 'eaddon_person_schema', $data, $args );
 
 		return is_array( $data ) ? $data : array();
 	}

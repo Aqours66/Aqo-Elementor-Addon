@@ -2,7 +2,7 @@
 /**
  * Shop tools: the settings of the WooCommerce sales features
  *
- * One option (imagint_shop_tools) holds the settings of six features, each with its own prefix:
+ * One option (eaddon_shop_tools) holds the settings of six features, each with its own prefix:
  *
  *   po_  Pre-order and coming soon   (class-preorder.php)
  *   dd_  Delivery date and time slot (class-delivery-date.php)
@@ -11,9 +11,9 @@
  *   sn_  Sales notifications         (class-sales-notice.php)
  *   gc_  Gift cards                  (class-gift-card.php)
  *
- * Every feature is off until it is switched on in Imagint Addons > WooCommerce > Sales tools, and a
+ * Every feature is off until it is switched on in Elementor Addon > WooCommerce > Sales tools, and a
  * site that never opens that tab changes nothing. This class only knows the keys, what they start
- * as and how a value is cleaned; the features read them with Imagint_Shop_Tools::get().
+ * as and how a value is cleaned; the features read them with Eaddon_Shop_Tools::get().
  *
  * Settings are cleaned on the way in, so a feature can trust what it reads: switches are 'yes' or
  * 'no', numbers are inside their range, choices are one of the known values and text is cut to its
@@ -26,14 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Shop_Tools {
+class Eaddon_Shop_Tools {
 
 	/** Option holding every setting. */
-	const OPTION = 'imagint_shop_tools';
+	const OPTION = 'eaddon_shop_tools';
 
 	/** Admin form: nonce action and admin-post action. */
-	const NONCE  = 'imagint_shop_tools_save';
-	const ACTION = 'imagint_shop_tools_save';
+	const NONCE  = 'eaddon_shop_tools_save';
+	const ACTION = 'eaddon_shop_tools_save';
 
 	/** The features, for the admin screen and for is_on(): key => prefix. */
 	public static function features() {
@@ -359,7 +359,7 @@ class Imagint_Shop_Tools {
 		$raw = isset( $_POST['st'] ) && is_array( $_POST['st'] ) ? wp_unslash( $_POST['st'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean() cleans every value.
 		update_option( self::OPTION, self::clean( $raw, self::all(), true ) );
 
-		wp_safe_redirect( Imagint_Woo_Settings::page_url( array( 'tab' => 'sales-tools', 'st_saved' => '1' ) ) );
+		wp_safe_redirect( Eaddon_Woo_Settings::page_url( array( 'tab' => 'sales-tools', 'st_saved' => '1' ) ) );
 		exit;
 	}
 }
@@ -368,9 +368,9 @@ class Imagint_Shop_Tools {
  * The small stylesheet shared by the shop tools (badges, the delivery and gift card fields, the
  * notice box). Enqueued by a feature that is switched on, so a site that uses none loads nothing.
  */
-class Imagint_Shop_Assets {
+class Eaddon_Shop_Assets {
 
-	const STYLE = 'imagint-shop-tools';
+	const STYLE = 'eaddon-shop-tools';
 
 	public static function enqueue() {
 		if ( is_admin() ) {

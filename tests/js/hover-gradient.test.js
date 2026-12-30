@@ -11,9 +11,9 @@ const path = require('path');
 const { ROOT, read } = require('./helpers');
 
 const EXTS = {
-	'extend-stagger': { section: 'imagint_isg_section', css: 'assets/stagger/stagger.css', js: 'assets/stagger/stagger.js' },
-	'extend-hover-fx': { section: 'imagint_hfx_section', css: 'assets/hover-fx/hover-fx.css' },
-	'extend-animated-gradient': { section: 'imagint_iag_section', css: 'assets/animated-gradient/animated-gradient.css' },
+	'extend-stagger': { section: 'eaddon_isg_section', css: 'assets/stagger/stagger.css', js: 'assets/stagger/stagger.js' },
+	'extend-hover-fx': { section: 'eaddon_hfx_section', css: 'assets/hover-fx/hover-fx.css' },
+	'extend-animated-gradient': { section: 'eaddon_iag_section', css: 'assets/animated-gradient/animated-gradient.css' },
 };
 
 test('the three animation extensions are listed, have a help box and ship their built assets', () => {
@@ -35,12 +35,12 @@ test('hover effects: lift, glow and shine each have a switch, a class and a rule
 	const php = read('extensions/extend-hover-fx.php');
 	const css = read('assets/hover-fx/hover-fx.css');
 	for (const fx of ['lift', 'glow', 'shine']) {
-		assert.match(php, new RegExp("'prefix_class' => 'imagint-hfx-" + fx + "-'"));
-		assert.match(php, new RegExp('\\.imagint-hfx-' + fx + '-yes%g'));
+		assert.match(php, new RegExp("'prefix_class' => 'eaddon-hfx-" + fx + "-'"));
+		assert.match(php, new RegExp('\\.eaddon-hfx-' + fx + '-yes%g'));
 	}
 	assert.match(php, /\(hover: hover\)/, 'mouse only');
 	assert.match(php, /prefers-reduced-motion: no-preference/);
-	assert.match(css, /@keyframes imagint-hfx-shine/);
+	assert.match(css, /@keyframes eaddon-hfx-shine/);
 	assert.match(css, /prefers-reduced-motion/);
 	assert.doesNotMatch(css, /:hover\s*\{/, 'the hover rules are not in the static file any more');
 });
@@ -48,19 +48,19 @@ test('hover effects: lift, glow and shine each have a switch, a class and a rule
 test('animated gradient: flow and spin, optional colours, still on phones and for reduced motion', () => {
 	const php = read('extensions/extend-animated-gradient.php');
 	const css = read('assets/animated-gradient/animated-gradient.css');
-	assert.match(php, /'prefix_class'\s*=> 'imagint-iag-style-'/);
+	assert.match(php, /'prefix_class'\s*=> 'eaddon-iag-style-'/);
 	assert.match(php, /'container', 'section'/);
 	assert.match(php, /var\(--iag-c4,var\(--iag-c3/, 'colour 4 falls back to colour 3');
-	assert.match(php, /imagint-iag-still-mobile-yes/);
+	assert.match(php, /eaddon-iag-still-mobile-yes/);
 	assert.match(php, /prefers-reduced-motion: no-preference/);
-	assert.match(css, /@keyframes imagint-iag-flow/);
-	assert.match(css, /@keyframes imagint-iag-spin/);
+	assert.match(css, /@keyframes eaddon-iag-flow/);
+	assert.match(css, /@keyframes eaddon-iag-spin/);
 	assert.match(css, /@property --iag-turn/);
 });
 
 test('the three extensions each have the Turn Off On Tablet / Mobile switches', () => {
-	for (const [file, control, cls] of [['extend-stagger', 'imagint_isg_', 'imagint-isg'], ['extend-hover-fx', 'imagint_hfx_', 'imagint-hfx'], ['extend-animated-gradient', 'imagint_iag_', 'imagint-iag']]) {
-		assert.match(read('extensions/' + file + '.php'), new RegExp("Imagint_Device_Switch::add_controls\\(\\s*\\$element,\\s*'" + control + "',\\s*'" + cls + "'"), file);
+	for (const [file, control, cls] of [['extend-stagger', 'eaddon_isg_', 'eaddon-isg'], ['extend-hover-fx', 'eaddon_hfx_', 'eaddon-hfx'], ['extend-animated-gradient', 'eaddon_iag_', 'eaddon-iag']]) {
+		assert.match(read('extensions/' + file + '.php'), new RegExp("Eaddon_Device_Switch::add_controls\\(\\s*\\$element,\\s*'" + control + "',\\s*'" + cls + "'"), file);
 	}
 	assert.match(read('includes/class-elementor-addon.php'), /class-device-switch\.php/);
 });

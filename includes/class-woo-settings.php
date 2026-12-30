@@ -2,7 +2,7 @@
 /**
  * WooCommerce tab
  *
- * Imagint Addons > WooCommerce, with two parts:
+ * Elementor Addon > WooCommerce, with two parts:
  *
  *  1. Page templates: for every WooCommerce page (Cart, Checkout, Thank You, My Account, Shop,
  *     Product Category, Single Product) choose which template replaces the WooCommerce page,
@@ -13,7 +13,7 @@
  *     main options, in one place.
  *
  * Storage:
- *  - the chosen templates: option imagint_woo_templates, type => template ID or -1 ("keep the
+ *  - the chosen templates: option eaddon_woo_templates, type => template ID or -1 ("keep the
  *    WooCommerce page"). A type that is not in the list is "Automatic" (the old behaviour: the
  *    template that matches its conditions is used).
  *  - everything else: the normal settings option (Admin_Menu::OPTION_SETTINGS), so the Settings
@@ -28,13 +28,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Woo_Settings {
+class Eaddon_Woo_Settings {
 
 	/** Option holding the chosen templates (type => template ID, or -1 for the WooCommerce page). */
-	const OPT_TEMPLATES = 'imagint_woo_templates';
+	const OPT_TEMPLATES = 'eaddon_woo_templates';
 
 	/** Nonce action of the form. */
-	const NONCE = 'imagint_woo_save';
+	const NONCE = 'eaddon_woo_save';
 
 	/* ------------------------------------------------------------
 	 * Registration
@@ -45,10 +45,10 @@ class Imagint_Woo_Settings {
 			return;
 		}
 		add_action( 'admin_menu', array( __CLASS__, 'register_menu' ), 19 );
-		add_action( 'admin_post_imagint_woo_save', array( __CLASS__, 'handle_save' ) );
+		add_action( 'admin_post_eaddon_woo_save', array( __CLASS__, 'handle_save' ) );
 		add_filter( 'parent_file', array( __CLASS__, 'menu_parent' ) );
 		add_filter( 'submenu_file', array( __CLASS__, 'menu_current' ) );
-		add_action( 'admin_post_imagint_woo_starter', array( __CLASS__, 'handle_starter' ) );
+		add_action( 'admin_post_eaddon_woo_starter', array( __CLASS__, 'handle_starter' ) );
 	}
 
 	/** The screen only makes sense with WooCommerce. */
@@ -100,18 +100,18 @@ class Imagint_Woo_Settings {
 	/** Tabs that stand in for a post list: tab => post type. Their own menu items are hidden. */
 	public static function post_tabs() {
 		return array(
-			'size-charts' => 'imagint_sizechart',
-			'quotes'      => 'imagint_quote', // Imagint_Quote::POST_TYPE, which is only loaded with WooCommerce.
+			'size-charts' => 'eaddon_sizechart',
+			'quotes'      => 'eaddon_quote', // Eaddon_Quote::POST_TYPE, which is only loaded with WooCommerce.
 		);
 	}
 
-	/** Keeps Imagint Addons open in the sidebar on the size chart and quote screens. */
+	/** Keeps Elementor Addon open in the sidebar on the size chart and quote screens. */
 	public static function menu_parent( $parent ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		return $screen && in_array( $screen->post_type, self::post_tabs(), true ) ? Admin_Menu::MENU_SLUG : $parent;
 	}
 
-	/** Highlights WooCommerce under Imagint Addons on those screens. */
+	/** Highlights WooCommerce under Elementor Addon on those screens. */
 	public static function menu_current( $file ) {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		return $screen && in_array( $screen->post_type, self::post_tabs(), true ) ? self::slug() : $file;
@@ -206,7 +206,7 @@ class Imagint_Woo_Settings {
 			),
 			'size-chart'      => array(
 				'title'   => __( 'Size charts', 'elementor-addon' ),
-				'text'    => __( 'Write a chart under Imagint Addons > WooCommerce > Size charts and give it to categories or products. A "Size chart" button then shows above the product options.', 'elementor-addon' ),
+				'text'    => __( 'Write a chart under Elementor Addon > WooCommerce > Size charts and give it to categories or products. A "Size chart" button then shows above the product options.', 'elementor-addon' ),
 				'where'   => __( 'A “Size chart” button on the product page.', 'elementor-addon' ),
 				'icon'    => 'dashicons-editor-table',
 				'widgets' => array(),
@@ -398,16 +398,16 @@ class Imagint_Woo_Settings {
 			$templates = array();
 			$drafts    = 0;
 
-			if ( class_exists( 'Imagint_Theme_Builder' ) ) {
+			if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
 				$posts = get_posts(
 					array(
-						'post_type'      => Imagint_Theme_Builder::CPT,
+						'post_type'      => Eaddon_Theme_Builder::CPT,
 						'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
 						'posts_per_page' => 100,
 						'orderby'        => 'ID',
 						'order'          => 'DESC',
 						'no_found_rows'  => true,
-						'meta_key'       => Imagint_Theme_Builder::META_TYPE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+						'meta_key'       => Eaddon_Theme_Builder::META_TYPE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 						'meta_value'     => $type, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 					)
 				);
@@ -420,8 +420,8 @@ class Imagint_Woo_Settings {
 					$templates[] = array(
 						'id'      => (int) $post->ID,
 						'title'   => '' !== $title ? $title : sprintf( /* translators: %d: template ID */ __( 'Template #%d', 'elementor-addon' ), (int) $post->ID ),
-						'problem' => Imagint_Theme_Builder::template_problem( $post->ID, $type ),
-						'prio'    => (int) ( '' === get_post_meta( $post->ID, Imagint_Theme_Builder::META_PRIORITY, true ) ? 10 : get_post_meta( $post->ID, Imagint_Theme_Builder::META_PRIORITY, true ) ),
+						'problem' => Eaddon_Theme_Builder::template_problem( $post->ID, $type ),
+						'prio'    => (int) ( '' === get_post_meta( $post->ID, Eaddon_Theme_Builder::META_PRIORITY, true ) ? 10 : get_post_meta( $post->ID, Eaddon_Theme_Builder::META_PRIORITY, true ) ),
 					);
 				}
 			}
@@ -480,14 +480,14 @@ class Imagint_Woo_Settings {
 
 	/** True when $id is a published template of this type (so a forged form value is ignored). */
 	private static function is_template_of_type( $id, $type ) {
-		if ( ! class_exists( 'Imagint_Theme_Builder' ) ) {
+		if ( ! class_exists( 'Eaddon_Theme_Builder' ) ) {
 			return false;
 		}
 		$post = get_post( $id );
 		return $post
-			&& Imagint_Theme_Builder::CPT === $post->post_type
+			&& Eaddon_Theme_Builder::CPT === $post->post_type
 			&& 'publish' === $post->post_status
-			&& $type === get_post_meta( $id, Imagint_Theme_Builder::META_TYPE, true );
+			&& $type === get_post_meta( $id, Eaddon_Theme_Builder::META_TYPE, true );
 	}
 
 	/* ------------------------------------------------------------
@@ -572,10 +572,10 @@ class Imagint_Woo_Settings {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ) );
 		}
-		check_admin_referer( 'imagint_woo_starter' );
+		check_admin_referer( 'eaddon_woo_starter' );
 
 		$slug = isset( $_POST['starter'] ) ? sanitize_key( wp_unslash( $_POST['starter'] ) ) : '';
-		$id   = class_exists( 'Imagint_Theme_Builder' ) ? (int) Imagint_Theme_Builder::install_starter( $slug ) : 0;
+		$id   = class_exists( 'Eaddon_Theme_Builder' ) ? (int) Eaddon_Theme_Builder::install_starter( $slug ) : 0;
 
 		wp_safe_redirect( self::page_url( $id ? array( 'tab' => 'templates', 'created' => $id ) : array( 'tab' => 'templates', 'starterfail' => '1' ) ) );
 		exit;
@@ -583,10 +583,10 @@ class Imagint_Woo_Settings {
 
 	/** The starter slug that fits a page type ('' when there is none). */
 	public static function starter_for( $type ) {
-		if ( ! class_exists( 'Imagint_Theme_Builder' ) ) {
+		if ( ! class_exists( 'Eaddon_Theme_Builder' ) ) {
 			return '';
 		}
-		foreach ( Imagint_Theme_Builder::starters() as $slug => $starter ) {
+		foreach ( Eaddon_Theme_Builder::starters() as $slug => $starter ) {
 			if ( $starter['type'] === $type ) {
 				return $slug;
 			}

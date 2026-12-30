@@ -173,7 +173,7 @@
 	}
 
 	function boot() {
-		elementorFrontend.hooks.addAction('frontend/element_ready/imagint_project_showcase.default', function ($scope) {
+		elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_project_showcase.default', function ($scope) {
 			initShowcase($scope[0].querySelector('.ps-showcase'));
 		});
 	}

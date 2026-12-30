@@ -80,7 +80,7 @@ for (const src of both('progress-bar', 'progress-bar')) {
 
 	test(`progress bar (${label}): starts empty, then fills and counts up when seen`, async () => {
 		const win = boot(src, bars());
-		const root = start(win, 'imagint_progress_bar', '.ipb');
+		const root = start(win, 'eaddon_progress_bar', '.ipb');
 		const [a] = root.querySelectorAll('.ipb-item');
 
 		assert.ok(root.classList.contains('ipb--ready'));
@@ -95,7 +95,7 @@ for (const src of both('progress-bar', 'progress-bar')) {
 
 	test(`progress bar (${label}): decimals are kept and items that appear together are staggered`, async () => {
 		const win = boot(src, bars());
-		const root = start(win, 'imagint_progress_bar', '.ipb');
+		const root = start(win, 'eaddon_progress_bar', '.ipb');
 		const [a, b] = root.querySelectorAll('.ipb-item');
 
 		assert.equal(b.querySelector('.ipb-num').textContent, '0.0');
@@ -108,7 +108,7 @@ for (const src of both('progress-bar', 'progress-bar')) {
 
 	test(`progress bar (${label}): an item is only animated once unless repeat is on`, async () => {
 		const win = boot(src, bars());
-		const root = start(win, 'imagint_progress_bar', '.ipb');
+		const root = start(win, 'eaddon_progress_bar', '.ipb');
 		const [a] = root.querySelectorAll('.ipb-item');
 		see(win, [a]);
 		assert.ok(!win.__observers[0].targets.has(a), 'no longer observed');
@@ -116,7 +116,7 @@ for (const src of both('progress-bar', 'progress-bar')) {
 
 	test(`progress bar (${label}): with repeat on, an item empties again once it has left the screen`, async () => {
 		const win = boot(src, bars().replace('data-repeat="false"', 'data-repeat="true"'));
-		const root = start(win, 'imagint_progress_bar', '.ipb');
+		const root = start(win, 'eaddon_progress_bar', '.ipb');
 		const [a] = root.querySelectorAll('.ipb-item');
 		see(win, [a]);
 		await wait(150);
@@ -135,7 +135,7 @@ for (const src of both('progress-bar', 'progress-bar')) {
 			[bars(), { io: false }],
 		]) {
 			const win = boot(src, html, opts);
-			const root = start(win, 'imagint_progress_bar', '.ipb');
+			const root = start(win, 'eaddon_progress_bar', '.ipb');
 			assert.ok(!root.classList.contains('ipb--ready'));
 			assert.equal(root.querySelector('.ipb-num').textContent, '80');
 		}
@@ -143,7 +143,7 @@ for (const src of both('progress-bar', 'progress-bar')) {
 
 	test(`progress bar (${label}): counting can be switched off while the bar still fills`, () => {
 		const win = boot(src, bars().replace('data-count="true"', 'data-count="false"'));
-		const root = start(win, 'imagint_progress_bar', '.ipb');
+		const root = start(win, 'eaddon_progress_bar', '.ipb');
 		const [a] = root.querySelectorAll('.ipb-item');
 		assert.ok(root.classList.contains('ipb--ready'));
 		assert.equal(a.querySelector('.ipb-num').textContent, '80', 'number is left alone');
@@ -170,7 +170,7 @@ for (const src of both('process-steps', 'process-steps')) {
 
 	test(`process steps (${label}): steps appear in order with a growing delay`, () => {
 		const win = boot(src, steps());
-		const root = start(win, 'imagint_process_steps', '.ips');
+		const root = start(win, 'eaddon_process_steps', '.ips');
 		const list = Array.from(root.querySelectorAll('.ips-step'));
 
 		assert.ok(root.classList.contains('ips--ready'));
@@ -184,7 +184,7 @@ for (const src of both('process-steps', 'process-steps')) {
 
 	test(`process steps (${label}): a step that comes into view later starts without delay`, () => {
 		const win = boot(src, steps());
-		const root = start(win, 'imagint_process_steps', '.ips');
+		const root = start(win, 'eaddon_process_steps', '.ips');
 		const list = Array.from(root.querySelectorAll('.ips-step'));
 		see(win, [list[0]]);
 		see(win, [list[1]]);
@@ -198,7 +198,7 @@ for (const src of both('process-steps', 'process-steps')) {
 			[steps(), { io: false }],
 		]) {
 			const win = boot(src, html, opts);
-			const root = start(win, 'imagint_process_steps', '.ips');
+			const root = start(win, 'eaddon_process_steps', '.ips');
 			assert.ok(!root.classList.contains('ips--ready'));
 		}
 	});
@@ -251,7 +251,7 @@ for (const src of both('stack-cards', 'stack-cards')) {
 	test(`stack cards (${label}): a covered card gets a 0 to 1 progress as the next card slides over it`, async () => {
 		const win = boot(src, cards());
 		stubLayout(win);
-		const root = start(win, 'imagint_stack_cards', '.isc');
+		const root = start(win, 'eaddon_stack_cards', '.isc');
 		const [c0, c1] = root.querySelectorAll('.isc-card');
 		await flush();
 		assert.equal(c0.style.getPropertyValue('--isc-p'), '0.000', 'next card has not reached it yet');
@@ -273,7 +273,7 @@ for (const src of both('stack-cards', 'stack-cards')) {
 	test(`stack cards (${label}): the last card is never covered, so it gets no progress`, async () => {
 		const win = boot(src, cards());
 		stubLayout(win);
-		const root = start(win, 'imagint_stack_cards', '.isc');
+		const root = start(win, 'eaddon_stack_cards', '.isc');
 		const last = root.querySelectorAll('.isc-card')[2];
 		win.__nextTops = [100, 124, 148];
 		win.dispatchEvent(new win.Event('scroll'));
@@ -284,7 +284,7 @@ for (const src of both('stack-cards', 'stack-cards')) {
 	test(`stack cards (${label}): with stacking switched off on this screen size nothing is animated`, async () => {
 		const win = boot(src, cards());
 		stubLayout(win, { sticky: false });
-		const root = start(win, 'imagint_stack_cards', '.isc');
+		const root = start(win, 'eaddon_stack_cards', '.isc');
 		win.__nextTops = [100, 124, 148];
 		win.dispatchEvent(new win.Event('scroll'));
 		await flush();
@@ -294,7 +294,7 @@ for (const src of both('stack-cards', 'stack-cards')) {
 	test(`stack cards (${label}): reduced motion keeps the pile but skips the effects`, async () => {
 		const win = boot(src, cards(), { reduced: true });
 		stubLayout(win);
-		const root = start(win, 'imagint_stack_cards', '.isc');
+		const root = start(win, 'eaddon_stack_cards', '.isc');
 		win.__nextTops = [100, 124, 148];
 		win.dispatchEvent(new win.Event('scroll'));
 		await flush();
@@ -304,7 +304,7 @@ for (const src of both('stack-cards', 'stack-cards')) {
 	test(`stack cards (${label}): no shrink and no darken means no scroll work at all`, async () => {
 		const win = boot(src, cards('data-repair="true"', 'isc'));
 		stubLayout(win);
-		const root = start(win, 'imagint_stack_cards', '.isc');
+		const root = start(win, 'eaddon_stack_cards', '.isc');
 		win.__nextTops = [100, 124, 148];
 		win.dispatchEvent(new win.Event('scroll'));
 		await flush();
@@ -314,14 +314,14 @@ for (const src of both('stack-cards', 'stack-cards')) {
 	test(`stack cards (${label}): a parent with overflow hidden is changed to clip, unless repair is off`, () => {
 		let win = boot(src, cards());
 		stubLayout(win);
-		start(win, 'imagint_stack_cards', '.isc');
+		start(win, 'eaddon_stack_cards', '.isc');
 		const clip = win.document.getElementById('clip');
 		assert.equal(clip.style.getPropertyValue('overflow-x'), 'clip');
 		assert.equal(clip.style.getPropertyValue('overflow-y'), 'clip');
 
 		win = boot(src, cards('data-repair="false"'));
 		stubLayout(win);
-		start(win, 'imagint_stack_cards', '.isc');
+		start(win, 'eaddon_stack_cards', '.isc');
 		assert.equal(win.document.getElementById('clip').style.getPropertyValue('overflow-x'), '');
 	});
 }

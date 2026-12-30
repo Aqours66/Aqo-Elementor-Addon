@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Form_Submit_Trait {
+trait Eaddon_Form_Submit_Trait {
 
 	/** The widget settings of the submitted form, read from the saved page (never from the browser). */
 	private function form_settings_from_request( $level, $post_id, $widget_id ) {
@@ -35,7 +35,7 @@ trait Imagint_Form_Submit_Trait {
 		}
 
 		$data = $this->find_element( (array) $document->get_elements_data(), $widget_id );
-		if ( ! $data || ( $data['elType'] ?? '' ) !== 'widget' || ( $data['widgetType'] ?? '' ) !== 'imagint_form' ) {
+		if ( ! $data || ( $data['elType'] ?? '' ) !== 'widget' || ( $data['widgetType'] ?? '' ) !== 'eaddon_form' ) {
 			$this->fail( $level, __( 'This form is no longer available.', 'elementor-addon' ), 404 );
 		}
 
@@ -107,7 +107,7 @@ trait Imagint_Form_Submit_Trait {
 
 			case 'signature':
 				// The pad is sent as a small PNG file; it goes through the same checks as an upload.
-				$res = Imagint_Form_Uploads::check( $f, $msg_required );
+				$res = Eaddon_Form_Uploads::check( $f, $msg_required );
 				if ( '' !== $res['error'] ) {
 					$errors[ $f['name'] ] = $res['error'];
 					break;
@@ -221,7 +221,7 @@ trait Imagint_Form_Submit_Trait {
 					}
 					break;
 				}
-				$country = preg_match( '/^[A-Z]{2}$/', $cc ) ? Imagint_Form_Countries::get( $cc ) : null;
+				$country = preg_match( '/^[A-Z]{2}$/', $cc ) ? Eaddon_Form_Countries::get( $cc ) : null;
 				if ( ! $country || ( ! empty( $f['cc_only'] ) && ! in_array( $cc, $f['cc_only'], true ) ) ) {
 					$errors[ $f['name'] ] = $msg_invalid;
 					break;
@@ -230,7 +230,7 @@ trait Imagint_Form_Submit_Trait {
 					$value = $country['name'];
 					break;
 				}
-				$phone = preg_match( '/^[\d\s+().\-#*]{3,30}$/', $one ) ? Imagint_Form_Countries::format_phone( $cc, $one ) : '';
+				$phone = preg_match( '/^[\d\s+().\-#*]{3,30}$/', $one ) ? Eaddon_Form_Countries::format_phone( $cc, $one ) : '';
 				if ( '' === $phone ) {
 					$errors[ $f['name'] ] = $msg_invalid;
 					break;
@@ -239,7 +239,7 @@ trait Imagint_Form_Submit_Trait {
 				break;
 
 			case 'file':
-				$res = Imagint_Form_Uploads::check( $f, $msg_required );
+				$res = Eaddon_Form_Uploads::check( $f, $msg_required );
 				if ( '' !== $res['error'] ) {
 					$errors[ $f['name'] ] = $res['error'];
 					break;
@@ -345,11 +345,11 @@ trait Imagint_Form_Submit_Trait {
 	private function check_captcha( $level, array $settings ) {
 		/* ---------- Captcha: reCAPTCHA, Turnstile or hCaptcha (after the field checks, so the visitor sees field errors first) ---------- */
 		$captcha = isset( $settings['captcha'] ) ? $settings['captcha'] : '';
-		if ( Imagint_Form_Captcha::is_provider( $captcha ) && Imagint_Form_Captcha::is_configured( $captcha ) ) {
+		if ( Eaddon_Form_Captcha::is_provider( $captcha ) && Eaddon_Form_Captcha::is_configured( $captcha ) ) {
 			$token     = isset( $_POST['captcha_token'] ) ? wp_unslash( $_POST['captcha_token'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sent to the captcha provider as is, never output.
 			$min_score = ( isset( $settings['captcha_score'] ) && is_numeric( $settings['captcha_score'] ) ) ? (float) $settings['captcha_score'] : 0.5;
 
-			if ( ! Imagint_Form_Captcha::verify( $captcha, $token, $min_score ) ) {
+			if ( ! Eaddon_Form_Captcha::verify( $captcha, $token, $min_score ) ) {
 				$msg_captcha = ! empty( $settings['captcha_message'] ) ? $settings['captcha_message'] : __( 'Please confirm that you are not a robot and try again.', 'elementor-addon' );
 				$this->fail( $level, $msg_captcha, 400, array( 'errors' => array( 'captcha' => $msg_captcha ) ) );
 			}
@@ -359,10 +359,10 @@ trait Imagint_Form_Submit_Trait {
 	/** Stops the request after too many messages, otherwise counts this one. */
 	private function check_rate_limit( $level, $post_id, $widget_id ) {
 		/* ---------- rate limit (only valid submissions count) ---------- */
-		$ip     = Imagint_Client_IP::get();
-		// Older per-form filter, still honoured. New code: `imagint_client_ip`.
-		$ip     = (string) apply_filters( 'imagint_form_client_ip', $ip, $post_id, $widget_id );
-		$rl_key = 'imagint_form_rl_' . md5( $ip . '|' . $post_id . '|' . $widget_id );
+		$ip     = Eaddon_Client_IP::get();
+		// Older per-form filter, still honoured. New code: `eaddon_client_ip`.
+		$ip     = (string) apply_filters( 'eaddon_form_client_ip', $ip, $post_id, $widget_id );
+		$rl_key = 'eaddon_form_rl_' . md5( $ip . '|' . $post_id . '|' . $widget_id );
 		$count  = (int) get_transient( $rl_key );
 		if ( $count >= self::RATE_LIMIT ) {
 			$this->fail( $level, __( 'You have sent several messages in a short time. Please wait a few minutes and try again.', 'elementor-addon' ), 429 );

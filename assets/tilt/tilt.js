@@ -1,6 +1,6 @@
 /**
- * Imagint 3D Tilt Hover: elements with data-imagint-tilt tip toward the mouse, and,
- * with data-imagint-tilt-gyro="yes", follow the motion sensor on phones.
+ * Addon 3D Tilt Hover: elements with data-eaddon-tilt tip toward the mouse, and,
+ * with data-eaddon-tilt-gyro="yes", follow the motion sensor on phones.
  * The tilt is put in front of the element's own transform and removed on rest.
  */
 (function () {
@@ -16,7 +16,7 @@
 	}
 
 	function num(el, name) {
-		return parseFloat(el.getAttribute('data-imagint-tilt-' + name)) || 0;
+		return parseFloat(el.getAttribute('data-eaddon-tilt-' + name)) || 0;
 	}
 
 	function start(el) {
@@ -38,24 +38,24 @@
 		if (depth) {
 			el.style.transformStyle = 'preserve-3d';
 			Array.prototype.forEach.call(el.children, function (child) {
-				if (!child.classList.contains('imagint-tilt-glare')) {
+				if (!child.classList.contains('eaddon-tilt-glare')) {
 					state.layers.push({ node: child, old: child.style.transform, depth: depth });
 				}
 			});
 		}
 
-		if (el.getAttribute('data-imagint-tilt-glare') === 'yes') {
+		if (el.getAttribute('data-eaddon-tilt-glare') === 'yes') {
 			if (style.position === 'static') {
 				el.style.position = 'relative';
 			}
 			var glare = document.createElement('span');
-			glare.className = 'imagint-tilt-glare';
+			glare.className = 'eaddon-tilt-glare';
 			glare.setAttribute('aria-hidden', 'true');
 			glare.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:9;border-radius:inherit;opacity:0;margin:0;';
 			el.appendChild(glare);
 			state.glare = glare;
 		}
-		el.__imagintTilt = state;
+		el.__eaddonTilt = state;
 		return state;
 	}
 
@@ -70,11 +70,11 @@
 		if (state.glare) {
 			state.glare.remove();
 		}
-		delete el.__imagintTilt;
+		delete el.__eaddonTilt;
 	}
 
 	function frame(el) {
-		var s = el.__imagintTilt;
+		var s = el.__eaddonTilt;
 		if (!s) {
 			return;
 		}
@@ -90,7 +90,7 @@
 			return;
 		}
 
-		var max = num(el, 'max') * (el.getAttribute('data-imagint-tilt-reverse') === 'yes' ? -1 : 1);
+		var max = num(el, 'max') * (el.getAttribute('data-eaddon-tilt-reverse') === 'yes' ? -1 : 1);
 		// No zoom with the gyroscope: it would leave every card on screen enlarged.
 		var scale = s.gyro ? 1 : 1 + (num(el, 'scale') / 100 - 1) * s.on;
 		el.style.transform = 'perspective(' + num(el, 'perspective') + 'px) rotateX(' + (s.y * max * 2).toFixed(2) + 'deg) rotateY(' + (-s.x * max * 2).toFixed(2) + 'deg) scale(' + scale.toFixed(4) + ')' + s.base;
@@ -105,7 +105,7 @@
 	}
 
 	function wake(el) {
-		var s = el.__imagintTilt;
+		var s = el.__eaddonTilt;
 		if (s && !s.raf) {
 			s.raf = window.requestAnimationFrame(function () {
 				s.raf = 0;
@@ -124,11 +124,11 @@
 			if (e.pointerType === 'touch' || document.body.classList.contains('elementor-editor-active')) {
 				return;
 			}
-			var el = e.target.closest && e.target.closest('[data-imagint-tilt]');
+			var el = e.target.closest && e.target.closest('[data-eaddon-tilt]');
 			if (!el) {
 				return;
 			}
-			var s = el.__imagintTilt || start(el);
+			var s = el.__eaddonTilt || start(el);
 			s.target = 1;
 			s.tx = clamp((e.pageX - s.left) / s.width - 0.5);
 			s.ty = clamp((e.pageY - s.top) / s.height - 0.5);
@@ -136,16 +136,16 @@
 		}, { passive: true });
 
 		document.addEventListener('pointerout', function (e) {
-			var el = e.target.closest && e.target.closest('[data-imagint-tilt]');
+			var el = e.target.closest && e.target.closest('[data-eaddon-tilt]');
 			// Nested tilt elements: leave every one the pointer is no longer inside.
 			while (el) {
-				if (el.__imagintTilt && !el.contains(e.relatedTarget)) {
-					el.__imagintTilt.target = 0;
-					el.__imagintTilt.tx = 0;
-					el.__imagintTilt.ty = 0;
+				if (el.__eaddonTilt && !el.contains(e.relatedTarget)) {
+					el.__eaddonTilt.target = 0;
+					el.__eaddonTilt.tx = 0;
+					el.__eaddonTilt.ty = 0;
 					wake(el);
 				}
-				el = el.parentElement && el.parentElement.closest('[data-imagint-tilt]');
+				el = el.parentElement && el.parentElement.closest('[data-eaddon-tilt]');
 			}
 		});
 		return;
@@ -153,9 +153,9 @@
 
 	// ---- Gyroscope (phones and tablets) -------------------------------------------------
 
-	var GYRO = '[data-imagint-tilt-gyro="yes"]';
+	var GYRO = '[data-eaddon-tilt-gyro="yes"]';
 	var RANGE = 40; // Degrees of phone movement from one edge of the effect to the other.
-	var STORE = 'imagint-tilt-motion';
+	var STORE = 'eaddon-tilt-motion';
 	var zero = null; // The way the phone is being held: the flat position of the effect.
 	var reading = null;
 	var queued = false;
@@ -200,7 +200,7 @@
 		Array.prototype.forEach.call(document.querySelectorAll(GYRO), function (el) {
 			var r = el.getBoundingClientRect();
 			var seen = r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
-			var s = el.__imagintTilt;
+			var s = el.__eaddonTilt;
 			if (!seen && !s) {
 				return;
 			}
@@ -254,7 +254,7 @@
 
 	function button(text) {
 		var box = document.createElement('div');
-		box.className = 'imagint-tilt-prompt';
+		box.className = 'eaddon-tilt-prompt';
 		box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:99999;display:flex;align-items:center;background:#111827;color:#fff;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap;';
 		var yes = document.createElement('button');
 		yes.type = 'button';
@@ -292,7 +292,7 @@
 			// Already allowed on an earlier page: the next tap switches it on without a dialog.
 			document.addEventListener('click', ask, { once: true });
 		} else if (!before) {
-			button(first.getAttribute('data-imagint-tilt-gyro-label') || 'Enable motion effect');
+			button(first.getAttribute('data-eaddon-tilt-gyro-label') || 'Enable motion effect');
 		}
 	}
 

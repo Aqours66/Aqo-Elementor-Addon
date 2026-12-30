@@ -493,7 +493,7 @@
 	}
 
 	// lottie-web is not a script dependency of this file. It is fetched the first time a player
-	// is close to the screen (URL from window.imagintVendors.lottie, printed by the plugin), so a
+	// is close to the screen (URL from window.eaddonVendors.lottie, printed by the plugin), so a
 	// page that only has an animation far below the fold never downloads it. One request is
 	// shared by every player on the page.
 	var lottieLib = null;
@@ -529,7 +529,7 @@
 	 * cannot be loaded, run() is still called: Player() reveals the box and gives up quietly.
 	 */
 	function whenLottie( root, run ) {
-		var url = window.imagintVendors && window.imagintVendors.lottie;
+		var url = window.eaddonVendors && window.eaddonVendors.lottie;
 		if ( window.lottie || ! url ) {
 			run();
 			return;

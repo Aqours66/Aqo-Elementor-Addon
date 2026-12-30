@@ -15,12 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Excerpt_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Excerpt_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_post_excerpt';
+		return 'eaddon_post_excerpt';
 	}
 
 	public function get_title() {
@@ -145,7 +145,7 @@ class Elementor_Post_Excerpt_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-excerpt' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-excerpt' => 'text-align: {{VALUE}};',
 				),
 			)
 		);
@@ -154,7 +154,7 @@ class Elementor_Post_Excerpt_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'excerpt_typography',
-				'selector' => '{{WRAPPER}} .imagint-post-excerpt',
+				'selector' => '{{WRAPPER}} .eaddon-post-excerpt',
 			)
 		);
 
@@ -164,7 +164,7 @@ class Elementor_Post_Excerpt_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-excerpt' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-excerpt' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -178,7 +178,7 @@ class Elementor_Post_Excerpt_Widget extends Imagint_Base_Widget {
 				'max'         => 20,
 				'description' => __( 'Cuts the text after this many lines. 0 = no limit.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}} .imagint-post-excerpt' => 'display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: {{VALUE}}; overflow: hidden;',
+					'{{WRAPPER}} .eaddon-post-excerpt' => 'display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: {{VALUE}}; overflow: hidden;',
 				),
 			)
 		);
@@ -232,6 +232,6 @@ class Elementor_Post_Excerpt_Widget extends Imagint_Base_Widget {
 
 		$tag = in_array( $settings['html_tag'], array( 'p', 'div', 'span' ), true ) ? $settings['html_tag'] : 'p';
 
-		echo '<' . tag_escape( $tag ) . ' class="imagint-post-excerpt">' . esc_html( $excerpt ) . '</' . tag_escape( $tag ) . '>';
+		echo '<' . tag_escape( $tag ) . ' class="eaddon-post-excerpt">' . esc_html( $excerpt ) . '</' . tag_escape( $tag ) . '>';
 	}
 }

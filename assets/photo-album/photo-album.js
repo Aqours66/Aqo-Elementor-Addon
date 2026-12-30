@@ -33,7 +33,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction('frontend/element_ready/imagint_photo_album.default', init);
+		elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_photo_album.default', init);
 	}
 
 	if (window.elementorFrontend && window.elementorFrontend.hooks) {

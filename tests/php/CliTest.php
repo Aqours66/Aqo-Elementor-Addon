@@ -22,12 +22,12 @@ class CliTest extends TestCase {
 	}
 
 	public function test_every_command_is_registered_and_the_parent_comes_first() {
-		imagint_register_cli_commands();
+		eaddon_register_cli_commands();
 		$names = array_keys( WP_CLI::$commands );
 
-		$this->assertSame( 'imagint', $names[0] );
+		$this->assertSame( 'eaddon', $names[0] );
 		foreach ( array( 'widget', 'extension', 'settings', 'cache', 'usage' ) as $sub ) {
-			$this->assertContains( 'imagint ' . $sub, $names, $sub );
+			$this->assertContains( 'eaddon ' . $sub, $names, $sub );
 		}
 		foreach ( WP_CLI::$commands as $class ) {
 			$this->assertTrue( class_exists( $class ), $class );
@@ -35,7 +35,7 @@ class CliTest extends TestCase {
 	}
 
 	public function test_status_lists_the_counts() {
-		( new Imagint_CLI_Root() )->status( array(), array() );
+		( new Eaddon_CLI_Root() )->status( array(), array() );
 		list( $format, $rows ) = $GLOBALS['eaa_cli']['table'];
 		$by                    = array_column( $rows, 'value', 'item' );
 
@@ -45,13 +45,13 @@ class CliTest extends TestCase {
 	}
 
 	public function test_status_can_be_printed_as_json() {
-		( new Imagint_CLI_Root() )->status( array(), array( 'format' => 'json' ) );
+		( new Eaddon_CLI_Root() )->status( array(), array( 'format' => 'json' ) );
 		$this->assertSame( ELEMENTOR_ADDON_VERSION, json_decode( $GLOBALS['eaa_cli']['out'][0], true )['version'] );
 	}
 
 	public function test_widgets_can_be_listed_filtered_and_switched() {
 		$GLOBALS['eaa_stub']['disabled'] = array( 'beta-widget' );
-		$cmd                             = new Imagint_CLI_Widget();
+		$cmd                             = new Eaddon_CLI_Widget();
 
 		$cmd->list_( array(), array( 'disabled' => true ) );
 		$this->assertSame( array( 'beta-widget' ), array_column( $GLOBALS['eaa_cli']['table'][1], 'slug' ) );
@@ -62,7 +62,7 @@ class CliTest extends TestCase {
 	}
 
 	public function test_all_switches_everything_and_no_slug_is_an_error() {
-		$cmd = new Imagint_CLI_Widget();
+		$cmd = new Eaddon_CLI_Widget();
 		$cmd->disable( array(), array( 'all' => true ) );
 		$this->assertSame( array( 'alpha-widget', 'beta-widget' ), $GLOBALS['eaa_stub']['options'][ Admin_Menu::OPTION_DISABLED_WIDGETS ] );
 
@@ -74,17 +74,17 @@ class CliTest extends TestCase {
 	public function test_an_unknown_slug_stops_with_the_message() {
 		$this->expectException( EaaCliError::class );
 		$this->expectExceptionMessage( 'There is no such widget.' );
-		( new Imagint_CLI_Widget() )->enable( array( 'nope-widget' ), array() );
+		( new Eaddon_CLI_Widget() )->enable( array( 'nope-widget' ), array() );
 	}
 
 	public function test_extensions_use_their_own_list() {
-		( new Imagint_CLI_Extension() )->disable( array( 'extend-preloader' ), array() );
+		( new Eaddon_CLI_Extension() )->disable( array( 'extend-preloader' ), array() );
 		$this->assertSame( array( 'extend-preloader' ), $GLOBALS['eaa_stub']['options'][ Admin_Menu::OPTION_DISABLED_EXTENSIONS ] );
 	}
 
 	public function test_a_setting_is_changed_and_a_wrong_value_stops_with_an_error() {
 		$GLOBALS['eaa_stub']['settings'] = array();
-		$cmd                             = new Imagint_CLI_Settings();
+		$cmd                             = new Eaddon_CLI_Settings();
 
 		$cmd->set( array( 'pl_enabled', 'yes' ) );
 		$this->assertSame( 'yes', $GLOBALS['eaa_stub']['options'][ Admin_Menu::OPTION_SETTINGS ]['pl_enabled'] );
@@ -97,7 +97,7 @@ class CliTest extends TestCase {
 
 	public function test_reading_a_secret_needs_the_flag() {
 		$GLOBALS['eaa_stub']['settings'] = array( 'turnstile_secret' => 'S3', 'pt_enabled' => 'yes' );
-		$cmd                             = new Imagint_CLI_Settings();
+		$cmd                             = new Eaddon_CLI_Settings();
 
 		$cmd->get( array( 'pt_enabled' ), array() );
 		$this->assertSame( 'yes', $GLOBALS['eaa_cli']['out'][0] );
@@ -112,12 +112,12 @@ class CliTest extends TestCase {
 
 	public function test_export_writes_a_file_that_import_reads_back() {
 		$GLOBALS['eaa_stub']['settings'] = array( 'pt_enabled' => 'yes' );
-		$file                            = sys_get_temp_dir() . '/imagint-cli-' . getmypid() . '.json';
-		$cmd                             = new Imagint_CLI_Settings();
+		$file                            = sys_get_temp_dir() . '/eaddon-cli-' . getmypid() . '.json';
+		$cmd                             = new Eaddon_CLI_Settings();
 
 		$cmd->export( array( $file ), array() );
 		$doc = json_decode( file_get_contents( $file ), true );
-		$this->assertSame( 'imagint-addons', $doc['plugin'] );
+		$this->assertSame( 'eaddon-addons', $doc['plugin'] );
 		$this->assertSame( 'yes', $doc['data']['settings']['pt_enabled'] );
 
 		$GLOBALS['eaa_stub']['options'] = array();
@@ -127,7 +127,7 @@ class CliTest extends TestCase {
 	}
 
 	public function test_importing_a_missing_or_wrong_file_stops_with_an_error() {
-		$cmd = new Imagint_CLI_Settings();
+		$cmd = new Eaddon_CLI_Settings();
 		try {
 			$cmd->import( array( '/no/such/file.json' ), array() );
 			$this->fail( 'no error' );
@@ -135,10 +135,10 @@ class CliTest extends TestCase {
 			$this->assertStringContainsString( 'Cannot read', $e->getMessage() );
 		}
 
-		$file = sys_get_temp_dir() . '/imagint-cli-bad-' . getmypid() . '.json';
+		$file = sys_get_temp_dir() . '/eaddon-cli-bad-' . getmypid() . '.json';
 		file_put_contents( $file, '{"hello":1}' );
 		$this->expectException( EaaCliError::class );
-		$this->expectExceptionMessage( 'not a valid Imagint Addons settings export' );
+		$this->expectExceptionMessage( 'not a valid Elementor Addon settings export' );
 		try {
 			$cmd->import( array( $file ), array() );
 		} finally {

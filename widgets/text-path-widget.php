@@ -22,13 +22,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Text_Path_Widget extends Imagint_Base_Widget {
+class Elementor_Text_Path_Widget extends Eaddon_Base_Widget {
 
 	/** Counts the widgets printed in this request, so every path id is unique. */
 	private static $printed = 0;
 
 	public function get_name() {
-		return 'imagint_text_path';
+		return 'eaddon_text_path';
 	}
 
 	public function get_title() {

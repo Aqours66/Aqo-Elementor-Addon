@@ -31,12 +31,12 @@ const norm = (css) => css
 test('Plain Tabs and Pull Quote are registered with their own name, stylesheet and minified build', () => {
 	const loader = read('includes/class-assets-loader.php');
 	const cases = [
-		{ file: 'plain-tabs', cls: 'Elementor_Plain_Tabs_Widget', name: 'imagint_plain_tabs', handle: 'plain-tabs-style', css: 'assets/plain-tabs/plain-tabs.css' },
-		{ file: 'pull-quote', cls: 'Elementor_Pull_Quote_Widget', name: 'imagint_pull_quote', handle: 'pull-quote-style', css: 'assets/pull-quote/pull-quote.css' },
+		{ file: 'plain-tabs', cls: 'Elementor_Plain_Tabs_Widget', name: 'eaddon_plain_tabs', handle: 'plain-tabs-style', css: 'assets/plain-tabs/plain-tabs.css' },
+		{ file: 'pull-quote', cls: 'Elementor_Pull_Quote_Widget', name: 'eaddon_pull_quote', handle: 'pull-quote-style', css: 'assets/pull-quote/pull-quote.css' },
 	];
 	for (const c of cases) {
 		const php = read(`widgets/${c.file}-widget.php`);
-		assert.match(php, new RegExp(`class ${c.cls} extends Imagint_Base_Widget`), c.cls);
+		assert.match(php, new RegExp(`class ${c.cls} extends Eaddon_Base_Widget`), c.cls);
 		assert.match(php, new RegExp(`return '${c.name}';`), `${c.file} widget name`);
 		assert.match(php, new RegExp(`return array\\( '${c.handle}' \\);`), `${c.file} style dependency`);
 		assert.match(loader, new RegExp(`'${c.handle}'\\s*=>\\s*array\\(\\s*'src'\\s*=>\\s*'${c.css.replace(/[/.]/g, '\\$&')}'`), `${c.handle} in the assets loader`);
@@ -67,7 +67,7 @@ test('Plain Tabs and Pull Quote are listed on the Widgets page, in the Content f
 test('Plain Tabs: tab buttons, tablist, tabpanel roles, an unused panel is hidden and keys are wired', () => {
 	const php = read('widgets/plain-tabs-widget.php');
 	assert.match(php, /role="tablist"/);
-	assert.match(php, /<button type="button" class="imagint-ptabs__tab/);
+	assert.match(php, /<button type="button" class="eaddon-ptabs__tab/);
 	assert.match(php, /role="tab"/);
 	assert.match(php, /role="tabpanel"/);
 	assert.match(php, /aria-selected=/);
@@ -87,20 +87,20 @@ test('Plain Tabs: tab buttons, tablist, tabpanel roles, an unused panel is hidde
 test('Plain Tabs: every tab colour is a variable, so a colour you choose beats the look and the theme', () => {
 	const php = read('widgets/plain-tabs-widget.php');
 	for (const v of ['color', 'bg', 'border', 'color-h', 'bg-h', 'border-h', 'color-a', 'bg-a', 'border-a']) {
-		assert.match(php, new RegExp(`--imagint-ptabs-${v}: \\{\\{VALUE\\}\\};`), `variable ${v} is set by a control`);
+		assert.match(php, new RegExp(`--eaddon-ptabs-${v}: \\{\\{VALUE\\}\\};`), `variable ${v} is set by a control`);
 	}
 	for (const file of both('plain-tabs', 'plain-tabs', 'css')) {
 		const css = norm(read(file));
-		assert.match(css, /\.imagint-ptabs \.imagint-ptabs__tab\{[^}]*background:var\(--imagint-ptabs-bg\)/, `${file}: normal`);
-		assert.match(css, /\.imagint-ptabs \.imagint-ptabs__tab\[aria-selected="?true"?\]\{[^}]*color:var\(--imagint-ptabs-color-a\)/, `${file}: active`);
-		assert.match(css, /\.imagint-ptabs--underline \.imagint-ptabs__tab\[aria-selected="?true"?\]:after\{transform:scaleX\(1\)\}/, `${file}: underline grows`);
-		assert.match(css, /\.imagint-ptabs__panel\[hidden\]\{display:none\}/, `${file}: hidden panel`);
-		assert.match(css, /\.imagint-ptabs\.is-ready\.imagint-ptabs--anim-fade \.imagint-ptabs__panel\.is-active\{animation:/, `${file}: fade waits for the script`);
+		assert.match(css, /\.eaddon-ptabs \.eaddon-ptabs__tab\{[^}]*background:var\(--eaddon-ptabs-bg\)/, `${file}: normal`);
+		assert.match(css, /\.eaddon-ptabs \.eaddon-ptabs__tab\[aria-selected="?true"?\]\{[^}]*color:var\(--eaddon-ptabs-color-a\)/, `${file}: active`);
+		assert.match(css, /\.eaddon-ptabs--underline \.eaddon-ptabs__tab\[aria-selected="?true"?\]:after\{transform:scaleX\(1\)\}/, `${file}: underline grows`);
+		assert.match(css, /\.eaddon-ptabs__panel\[hidden\]\{display:none\}/, `${file}: hidden panel`);
+		assert.match(css, /\.eaddon-ptabs\.is-ready\.eaddon-ptabs--anim-fade \.eaddon-ptabs__panel\.is-active\{animation:/, `${file}: fade waits for the script`);
 		assert.match(css, /@media ?\(prefers-reduced-motion:reduce\)/, `${file}: reduced motion`);
 	}
 	// The hover rule must come before the active rule, so the open tab keeps its colours under the pointer.
 	const css = norm(read('assets/plain-tabs/plain-tabs.css'));
-	assert.ok(css.indexOf('.imagint-ptabs .imagint-ptabs__tab:hover') < css.indexOf('.imagint-ptabs .imagint-ptabs__tab[aria-selected="true"]{'), 'hover before active');
+	assert.ok(css.indexOf('.eaddon-ptabs .eaddon-ptabs__tab:hover') < css.indexOf('.eaddon-ptabs .eaddon-ptabs__tab[aria-selected="true"]{'), 'hover before active');
 });
 
 /* ------------------------------------------------------------------ */
@@ -109,16 +109,16 @@ test('Plain Tabs: every tab colour is a variable, so a colour you choose beats t
 
 const TABS = (opts = {}) => `
 <div class="elementor-widget" id="w">
-<div class="imagint-ptabs imagint-ptabs--underline" data-trigger="${opts.trigger || 'click'}" data-hash="${opts.hash || 'no'}">
-  <div class="imagint-ptabs__nav" role="tablist">
-    <button type="button" class="imagint-ptabs__tab is-active" role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" data-anchor="one">One</button>
-    <button type="button" class="imagint-ptabs__tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" data-anchor="two">Two</button>
-    <button type="button" class="imagint-ptabs__tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Three</button>
+<div class="eaddon-ptabs eaddon-ptabs--underline" data-trigger="${opts.trigger || 'click'}" data-hash="${opts.hash || 'no'}">
+  <div class="eaddon-ptabs__nav" role="tablist">
+    <button type="button" class="eaddon-ptabs__tab is-active" role="tab" id="t1" aria-selected="true" aria-controls="p1" tabindex="0" data-anchor="one">One</button>
+    <button type="button" class="eaddon-ptabs__tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1" data-anchor="two">Two</button>
+    <button type="button" class="eaddon-ptabs__tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Three</button>
   </div>
-  <div class="imagint-ptabs__panels">
-    <div class="imagint-ptabs__panel is-active" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><div class="imagint-ptabs__body">A</div></div>
-    <div class="imagint-ptabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><div class="imagint-ptabs__body">B</div></div>
-    <div class="imagint-ptabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden><div class="imagint-ptabs__body">C</div></div>
+  <div class="eaddon-ptabs__panels">
+    <div class="eaddon-ptabs__panel is-active" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><div class="eaddon-ptabs__body">A</div></div>
+    <div class="eaddon-ptabs__panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><div class="eaddon-ptabs__body">B</div></div>
+    <div class="eaddon-ptabs__panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden><div class="eaddon-ptabs__body">C</div></div>
   </div>
 </div>
 </div>`;
@@ -131,15 +131,15 @@ function boot(src, html, hash) {
 	const actions = {};
 	win.elementorFrontend = { hooks: { addAction: (name, cb) => { actions[name] = cb; } } };
 	win.eval(read(src));
-	const run = () => actions['frontend/element_ready/imagint_plain_tabs.default'](win.jQuery(win.document.getElementById('w')));
+	const run = () => actions['frontend/element_ready/eaddon_plain_tabs.default'](win.jQuery(win.document.getElementById('w')));
 	run();
 	return new Promise((resolve) => setTimeout(() => resolve({ win, run }), 30));
 }
 
 const click = (win, el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true }));
 const key = (win, el, k) => el.dispatchEvent(new win.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
-const state = (win) => [...win.document.querySelectorAll('.imagint-ptabs__tab')].map((t) => t.getAttribute('aria-selected') + ':' + t.getAttribute('tabindex'));
-const hiddenFlags = (win) => [...win.document.querySelectorAll('.imagint-ptabs__panel')].map((p) => p.hasAttribute('hidden'));
+const state = (win) => [...win.document.querySelectorAll('.eaddon-ptabs__tab')].map((t) => t.getAttribute('aria-selected') + ':' + t.getAttribute('tabindex'));
+const hiddenFlags = (win) => [...win.document.querySelectorAll('.eaddon-ptabs__panel')].map((p) => p.hasAttribute('hidden'));
 
 for (const src of both('plain-tabs', 'plain-tabs', 'js')) {
 	const label = src.endsWith('.min.js') ? 'min' : 'source';
@@ -148,9 +148,9 @@ for (const src of both('plain-tabs', 'plain-tabs', 'js')) {
 		const { win } = await boot(src, TABS());
 		assert.deepEqual(state(win), ['true:0', 'false:-1', 'false:-1']);
 		assert.deepEqual(hiddenFlags(win), [false, true, true]);
-		assert.ok(win.document.querySelector('.imagint-ptabs').classList.contains('is-ready'), 'ready class lets the animation run');
+		assert.ok(win.document.querySelector('.eaddon-ptabs').classList.contains('is-ready'), 'ready class lets the animation run');
 
-		const tabs = win.document.querySelectorAll('.imagint-ptabs__tab');
+		const tabs = win.document.querySelectorAll('.eaddon-ptabs__tab');
 		click(win, tabs[2]);
 		assert.deepEqual(state(win), ['false:-1', 'false:-1', 'true:0']);
 		assert.deepEqual(hiddenFlags(win), [true, true, false]);
@@ -161,7 +161,7 @@ for (const src of both('plain-tabs', 'plain-tabs', 'js')) {
 
 	test(`plain tabs: arrow keys wrap round, Home and End jump, and focus follows (${label})`, async () => {
 		const { win } = await boot(src, TABS());
-		const tabs = win.document.querySelectorAll('.imagint-ptabs__tab');
+		const tabs = win.document.querySelectorAll('.eaddon-ptabs__tab');
 
 		key(win, tabs[0], 'ArrowRight');
 		assert.deepEqual(state(win), ['false:-1', 'true:0', 'false:-1']);
@@ -200,21 +200,21 @@ for (const src of both('plain-tabs', 'plain-tabs', 'js')) {
 
 	test(`plain tabs: on hover the tab opens, and it is only started once (${label})`, async () => {
 		const { win, run } = await boot(src, TABS({ trigger: 'hover' }));
-		const tabs = win.document.querySelectorAll('.imagint-ptabs__tab');
+		const tabs = win.document.querySelectorAll('.eaddon-ptabs__tab');
 		tabs[1].dispatchEvent(new win.MouseEvent('mouseenter', { bubbles: false }));
 		assert.equal(tabs[1].getAttribute('aria-selected'), 'true');
 
 		// Starting the same widget again must not add a second set of listeners.
 		run();
 		let shown = 0;
-		win.jQuery(win.document.getElementById('p3')).on('imagint:tab-shown', () => { shown += 1; });
+		win.jQuery(win.document.getElementById('p3')).on('eaddon:tab-shown', () => { shown += 1; });
 		click(win, tabs[2]);
 		assert.equal(shown, 1);
 	});
 
 	test(`plain tabs: a click does not open anything on a click-only widget when hovering (${label})`, async () => {
 		const { win } = await boot(src, TABS({ trigger: 'click' }));
-		const tabs = win.document.querySelectorAll('.imagint-ptabs__tab');
+		const tabs = win.document.querySelectorAll('.eaddon-ptabs__tab');
 		tabs[1].dispatchEvent(new win.MouseEvent('mouseenter', { bubbles: false }));
 		assert.equal(tabs[0].getAttribute('aria-selected'), 'true');
 	});
@@ -227,9 +227,9 @@ for (const src of both('plain-tabs', 'plain-tabs', 'js')) {
 test('Pull Quote: a real figure, blockquote and figcaption, the name is a <cite> and the source goes in cite=', () => {
 	const php = read('widgets/pull-quote-widget.php');
 	assert.match(php, /<figure class="/);
-	assert.match(php, /<blockquote class="imagint-pquote__quote"/);
-	assert.match(php, /<figcaption class="imagint-pquote__author">/);
-	assert.match(php, /<cite class="imagint-pquote__name/);
+	assert.match(php, /<blockquote class="eaddon-pquote__quote"/);
+	assert.match(php, /<figcaption class="eaddon-pquote__author">/);
+	assert.match(php, /<cite class="eaddon-pquote__name/);
 	assert.match(php, /' cite="' \. esc_url\( \$settings\['source_url'\]\['url'\] \)/);
 	assert.match(php, /aria-hidden="true">&ldquo;<\/div>/, 'the typographic mark is hidden from screen readers');
 	for (const key of ['quote', 'source_url', 'show_author', 'author_name', 'author_role', 'author_link', 'author_image', 'author_position', 'dash', 'look', 'bar_side', 'align', 'max_width', 'mark_type', 'mark_icon', 'mark_position', 'quote_tag', 'accent_color', 'box_bg', 'box_padding']) {
@@ -252,12 +252,12 @@ test('Pull Quote: the quote text is cleaned, and an empty quote prints nothing',
 test('Pull Quote: the styles and their rules are in the source and the minified build', () => {
 	for (const file of both('pull-quote', 'pull-quote', 'css')) {
 		const css = norm(read(file));
-		assert.match(css, /\.imagint-pquote--bar\{[^}]*border-left:var\(--imagint-pquote-rule\) solid var\(--imagint-pquote-accent\)/, `${file}: bar`);
-		assert.match(css, /\.imagint-pquote--bar\.imagint-pquote--bar-right\{[^}]*border-right:/, `${file}: bar on the right`);
-		assert.match(css, /\.imagint-pquote--display\{[^}]*border-top:[^}]*border-bottom:/, `${file}: two lines`);
-		assert.match(css, /\.imagint-pquote--author-above \.imagint-pquote__author\{order:-1/, `${file}: author above`);
-		assert.match(css, /\.imagint-pquote--mark-behind \.imagint-pquote__mark\{[^}]*height:0/, `${file}: faint mark takes no room`);
-		assert.match(css, /\.imagint-pquote__quote\{[^}]*quotes:none/, `${file}: the theme's own quote marks are switched off`);
-		assert.match(css, /\.imagint-pquote__name--dash:before\{content:"(\\+2014|\u2014)/, `${file}: dash`);
+		assert.match(css, /\.eaddon-pquote--bar\{[^}]*border-left:var\(--eaddon-pquote-rule\) solid var\(--eaddon-pquote-accent\)/, `${file}: bar`);
+		assert.match(css, /\.eaddon-pquote--bar\.eaddon-pquote--bar-right\{[^}]*border-right:/, `${file}: bar on the right`);
+		assert.match(css, /\.eaddon-pquote--display\{[^}]*border-top:[^}]*border-bottom:/, `${file}: two lines`);
+		assert.match(css, /\.eaddon-pquote--author-above \.eaddon-pquote__author\{order:-1/, `${file}: author above`);
+		assert.match(css, /\.eaddon-pquote--mark-behind \.eaddon-pquote__mark\{[^}]*height:0/, `${file}: faint mark takes no room`);
+		assert.match(css, /\.eaddon-pquote__quote\{[^}]*quotes:none/, `${file}: the theme's own quote marks are switched off`);
+		assert.match(css, /\.eaddon-pquote__name--dash:before\{content:"(\\+2014|\u2014)/, `${file}: dash`);
 	}
 });

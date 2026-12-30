@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Form_Countries {
+class Eaddon_Form_Countries {
 
 	/** One country per line: ISO|Name|Dial code. */
 	const DATA = <<<'LIST'

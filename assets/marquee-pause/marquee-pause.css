@@ -1,10 +1,10 @@
 /* Marquee pause button (Logo Marquee + Text Marquee) */
-.imagint-mq-wrap {
+.eaddon-mq-wrap {
 	position: relative;
 }
 
-.imagint-mq-pause,
-.imagint-mq-pause[type]:where(:hover, :focus) {
+.eaddon-mq-pause,
+.eaddon-mq-pause[type]:where(:hover, :focus) {
 	position: absolute;
 	right: 8px;
 	bottom: 8px;
@@ -28,27 +28,27 @@
 	appearance: none;
 }
 
-.imagint-mq-pause:hover,
-.imagint-mq-pause:focus-visible,
-.imagint-mq-wrap:focus-within .imagint-mq-pause {
+.eaddon-mq-pause:hover,
+.eaddon-mq-pause:focus-visible,
+.eaddon-mq-wrap:focus-within .eaddon-mq-pause {
 	opacity: 1;
 }
 
 /* Beat theme button hover/focus colours (e.g. Hello Elementor). */
-.imagint-mq-pause:hover,
-.imagint-mq-pause:focus,
-.imagint-mq-pause:active {
+.eaddon-mq-pause:hover,
+.eaddon-mq-pause:focus,
+.eaddon-mq-pause:active {
 	background: rgba(0, 0, 0, .85);
 	color: #fff;
 }
 
-.imagint-mq-pause:focus-visible {
+.eaddon-mq-pause:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: 2px;
 	box-shadow: 0 0 0 4px rgba(0, 0, 0, .85);
 }
 
-.imagint-mq-pause svg {
+.eaddon-mq-pause svg {
 	display: block;
 	width: 14px;
 	height: 14px;
@@ -56,18 +56,18 @@
 }
 
 /* Pause icon while running, play icon while paused. */
-.imagint-mq-pause .imagint-mq-icon-play { display: none; }
-.imagint-mq-pause[aria-pressed="true"] .imagint-mq-icon-play { display: block; }
-.imagint-mq-pause[aria-pressed="true"] .imagint-mq-icon-pause { display: none; }
+.eaddon-mq-pause .eaddon-mq-icon-play { display: none; }
+.eaddon-mq-pause[aria-pressed="true"] .eaddon-mq-icon-play { display: block; }
+.eaddon-mq-pause[aria-pressed="true"] .eaddon-mq-icon-pause { display: none; }
 
-.imagint-mq-paused .lmq-track,
-.imagint-mq-paused .tmq-track {
+.eaddon-mq-paused .lmq-track,
+.eaddon-mq-paused .tmq-track {
 	animation-play-state: paused !important;
 }
 
 /* With reduced motion the marquee does not move, so the button has no job. */
 @media (prefers-reduced-motion: reduce) {
-	.imagint-mq-pause {
+	.eaddon-mq-pause {
 		display: none;
 	}
 }
@@ -76,9 +76,9 @@
    Themes such as Hello Elementor style button:hover / :focus / :active (red
    #c36 background + white text). These rules (button.class + state) outrank
    the theme but stay below Elementor's style controls, so user colours still win. */
-button.imagint-mq-pause:hover,
-button.imagint-mq-pause:focus,
-button.imagint-mq-pause:active {
+button.eaddon-mq-pause:hover,
+button.eaddon-mq-pause:focus,
+button.eaddon-mq-pause:active {
 	background: rgba(0, 0, 0, .85);
 	color: #fff;
 	box-shadow: none;

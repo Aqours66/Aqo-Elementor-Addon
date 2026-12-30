@@ -13,8 +13,8 @@ const { ROOT, read } = require('./helpers');
 test('Star Rating is registered with its own name, stylesheet and minified build', () => {
 	const php = read('widgets/star-rating-widget.php');
 	const loader = read('includes/class-assets-loader.php');
-	assert.match(php, /class Elementor_Star_Rating_Widget extends Imagint_Base_Widget/);
-	assert.match(php, /return 'imagint_star_rating';/);
+	assert.match(php, /class Elementor_Star_Rating_Widget extends Eaddon_Base_Widget/);
+	assert.match(php, /return 'eaddon_star_rating';/);
 	assert.match(php, /return array\( 'star-rating-style' \);/);
 	assert.match(loader, /'star-rating-style'\s*=>\s*array\(\s*'src'\s*=>\s*'assets\/star-rating\/star-rating\.css'/);
 	assert.doesNotMatch(php, /get_script_depends/);
@@ -39,8 +39,8 @@ test('Star Rating keeps the rating in range and describes it for screen readers'
 test('Star Rating CSS fills a fraction exactly, whatever the gap', () => {
 	const css = read('assets/star-rating/star-rating.css');
 	assert.match(css, /--sr-full, 0\) \* \(var\(--sr-size\) \+ var\(--sr-gap\)\) \+ var\(--sr-frac, 0\) \* var\(--sr-size\)/);
-	for (const shape of ['heart', 'circle', 'diamond']) assert.match(css, new RegExp(`\\.imagint-sr--${shape}\\s*\\{`), shape);
-	assert.match(css, /\[dir="rtl"\] \.imagint-sr__stars/);
+	for (const shape of ['heart', 'circle', 'diamond']) assert.match(css, new RegExp(`\\.eaddon-sr--${shape}\\s*\\{`), shape);
+	assert.match(css, /\[dir="rtl"\] \.eaddon-sr__stars/);
 });
 
 test('the Age verification preset cannot be closed and waits for a confirmation', () => {
@@ -63,10 +63,10 @@ test('the Age verification preset cannot be closed and waits for a confirmation'
 function boot(file, storage) {
 	const cfg = { id: 7, trigger: 'load', delay: 0, scroll: 50, inactive: 30, selector: '', viewSel: '', minViews: 0, param: '', referrer: '', stats: '', freq: 'confirm', days: 30, devices: ['desktop', 'tablet', 'mobile'], start: 0, end: 0, closeOverlay: false, closeEsc: false, lock: true, modal: true, autoclose: 0, v: 1 };
 	const html = `<!doctype html><body><p>page</p>
-		<div class="imagint-popup" data-imagint-popup="7" data-config='${JSON.stringify(cfg)}'>
-			<div class="imagint-popup__overlay"></div>
-			<div class="imagint-popup__box" tabindex="-1"><div class="imagint-popup__content">
-				<a id="yes" href="#imagint-popup-confirm">I am 18 or older</a>
+		<div class="eaddon-popup" data-eaddon-popup="7" data-config='${JSON.stringify(cfg)}'>
+			<div class="eaddon-popup__overlay"></div>
+			<div class="eaddon-popup__box" tabindex="-1"><div class="eaddon-popup__content">
+				<a id="yes" href="#eaddon-popup-confirm">I am 18 or older</a>
 				<a id="no" href="https://example.com/">Leave</a>
 			</div></div></div></body>`;
 	const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://site.test/', pretendToBeVisual: true });
@@ -74,7 +74,7 @@ function boot(file, storage) {
 	const store = storage || {};
 	Object.defineProperty(w, 'localStorage', { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } } });
 	w.eval(read(file));
-	return { w, store, popup: () => w.document.querySelector('.imagint-popup') };
+	return { w, store, popup: () => w.document.querySelector('.eaddon-popup') };
 }
 
 for (const file of ['assets/popup/popup.js', 'assets/popup/popup.min.js']) {

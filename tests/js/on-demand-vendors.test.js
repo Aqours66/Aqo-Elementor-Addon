@@ -3,7 +3,7 @@
 /**
  * Heavy vendor libraries (Chart.js, lottie-web) are not script dependencies.
  * The widget script fetches them the first time a widget is close to the screen,
- * using the URL the plugin prints in window.imagintVendors.
+ * using the URL the plugin prints in window.eaddonVendors.
  *
  * Runs the readable source and the minified build the same way.
  */
@@ -57,7 +57,7 @@ for (const src of both('charts', 'charts')) {
 	test(`chart: Chart.js is not requested until a chart is near the screen (${label(src)})`, async () => {
 		const win = await boot(src, chartHtml(), (w) => {
 			ioStub(w);
-			w.imagintVendors = { chart: CHART_URL };
+			w.eaddonVendors = { chart: CHART_URL };
 			w.HTMLCanvasElement.prototype.getContext = () => ({});
 		});
 		assert.equal(vendorScripts(win, 'chart.umd').length, 0, 'nothing is fetched while the charts are far away');
@@ -67,7 +67,7 @@ for (const src of both('charts', 'charts')) {
 		const made = [];
 		const win = await boot(src, chartHtml(), (w) => {
 			ioStub(w);
-			w.imagintVendors = { chart: CHART_URL };
+			w.eaddonVendors = { chart: CHART_URL };
 			w.HTMLCanvasElement.prototype.getContext = () => ({});
 		});
 
@@ -92,7 +92,7 @@ for (const src of both('charts', 'charts')) {
 	test(`chart: a failed download leaves the chart retryable and does not throw (${label(src)})`, async () => {
 		const win = await boot(src, chartHtml(), (w) => {
 			ioStub(w);
-			w.imagintVendors = { chart: CHART_URL };
+			w.eaddonVendors = { chart: CHART_URL };
 			w.HTMLCanvasElement.prototype.getContext = () => ({});
 		});
 		win.__fire('400px');
@@ -108,7 +108,7 @@ for (const src of both('charts', 'charts')) {
 		const made = [];
 		const win = await boot(src, chartHtml(), (w) => {
 			ioStub(w);
-			w.imagintVendors = { chart: CHART_URL };
+			w.eaddonVendors = { chart: CHART_URL };
 			w.HTMLCanvasElement.prototype.getContext = () => ({});
 			w.Chart = function (ctx, built) { made.push(built); this.destroy = () => {}; };
 		});
@@ -142,7 +142,7 @@ function bootLottie(src, setup) {
 			isEditMode: () => false,
 			hooks: { addAction: (name, cb) => hooks.push(cb) },
 		};
-		w.imagintVendors = { lottie: LOTTIE_URL };
+		w.eaddonVendors = { lottie: LOTTIE_URL };
 		if (setup) setup(w);
 	}).then((win) => {
 		win.__render = () => win.document.querySelectorAll('.lotp-root').forEach((el) => hooks.forEach((cb) => cb([el.parentNode])));

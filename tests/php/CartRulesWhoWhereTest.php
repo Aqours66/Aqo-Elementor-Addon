@@ -20,24 +20,24 @@ class CartRulesWhoWhereTest extends TestCase {
 	}
 
 	private static function call( $method, ...$args ) {
-		$m = new ReflectionMethod( 'Imagint_Cart_Rules', $method );
+		$m = new ReflectionMethod( 'Eaddon_Cart_Rules', $method );
 		$m->setAccessible( true );
 		return $m->invokeArgs( null, $args );
 	}
 
 	private static function rule( array $over ) {
-		return array_merge( Imagint_Cart_Rules::blank_rule(), array( 'uid' => 'r1', 'amount' => '10' ), $over );
+		return array_merge( Eaddon_Cart_Rules::blank_rule(), array( 'uid' => 'r1', 'amount' => '10' ), $over );
 	}
 
 	private static function save( array ...$rules ) {
-		$GLOBALS['eaa_stub']['options'][ Imagint_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $rules );
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $rules );
 	}
 
 	/** Does a rule with these conditions match right now? */
 	private static function fits( array $over ) {
 		$rule = self::rule( $over );
 		self::save( $rule );
-		$p = new ReflectionProperty( 'Imagint_Cart_Rules', 'history_cache' );
+		$p = new ReflectionProperty( 'Eaddon_Cart_Rules', 'history_cache' );
 		$p->setAccessible( true );
 		$p->setValue( null, array() );
 		return self::call( 'matches', $rule, self::call( 'context' ) );
@@ -204,7 +204,7 @@ class CartRulesWhoWhereTest extends TestCase {
 	/* ---------------- saving ---------------- */
 
 	private static function saved( array $raw ) {
-		return Imagint_Cart_Rules::clean_rule( $raw + array( 'name' => 'A', 'amount' => '10' ) );
+		return Eaddon_Cart_Rules::clean_rule( $raw + array( 'name' => 'A', 'amount' => '10' ) );
 	}
 
 	public function test_saving_reads_typed_postcodes_and_coupon_codes() {

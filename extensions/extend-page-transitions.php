@@ -4,10 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Page Transitions
+ * Addon Page Transitions
  *
  * A short effect (fade, slide up or curtain) when a visitor clicks a link to another
- * page of the site. Switched on and tuned in Imagint Addons > Settings > Page transitions.
+ * page of the site. Switched on and tuned in Elementor Addon > Settings > Page transitions.
  *
  * How it works
  *  - The cover is drawn by the <html> element's own ::before / ::after, so no markup is
@@ -27,12 +27,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * not for visitors who ask their device for reduced motion.
  *
  * Filters:
- *   imagint_page_transitions_enabled ( bool ) return false to switch it off on a given page.
+ *   eaddon_page_transitions_enabled ( bool ) return false to switch it off on a given page.
  */
-class Imagint_Extend_Page_Transitions {
+class Eaddon_Extend_Page_Transitions {
 
-	const STYLE_HANDLE  = 'imagint-page-transitions-style';
-	const SCRIPT_HANDLE = 'imagint-page-transitions';
+	const STYLE_HANDLE  = 'eaddon-page-transitions-style';
+	const SCRIPT_HANDLE = 'eaddon-page-transitions';
 
 	/** Seconds a click flag stays valid, and the longest a cover may stay (head script). */
 	const FLAG_SECONDS = 6;
@@ -58,7 +58,7 @@ class Imagint_Extend_Page_Transitions {
 		if ( 'yes' !== $o['pt_enabled'] || is_admin() || is_customize_preview() || is_embed() || is_feed() || $this->in_editor() ) {
 			return false;
 		}
-		return (bool) apply_filters( 'imagint_page_transitions_enabled', true );
+		return (bool) apply_filters( 'eaddon_page_transitions_enabled', true );
 	}
 
 	private function style() {
@@ -76,12 +76,12 @@ class Imagint_Extend_Page_Transitions {
 		$dur   = max( 150, min( 1500, (int) $o['pt_duration'] ) );
 
 		wp_enqueue_style( self::STYLE_HANDLE, Assets_Loader::url( 'assets/page-transitions/page-transitions.css' ), array(), Assets_Loader::version( 'assets/page-transitions/page-transitions.css' ) );
-		wp_add_inline_style( self::STYLE_HANDLE, sprintf( 'html{--imagint-pt-color:%1$s;--imagint-pt-dur:%2$dms}', $color, $dur ) );
+		wp_add_inline_style( self::STYLE_HANDLE, sprintf( 'html{--eaddon-pt-color:%1$s;--eaddon-pt-dur:%2$dms}', $color, $dur ) );
 
 		wp_enqueue_script( self::SCRIPT_HANDLE, Assets_Loader::url( 'assets/page-transitions/page-transitions.js' ), array(), Assets_Loader::version( 'assets/page-transitions/page-transitions.js' ), true );
 		wp_add_inline_script(
 			self::SCRIPT_HANDLE,
-			'window.imagintPageTransitions=' . wp_json_encode(
+			'window.eaddonPageTransitions=' . wp_json_encode(
 				array(
 					'duration' => $dur,
 					'exclude'  => (string) $o['pt_exclude'],
@@ -104,10 +104,10 @@ class Imagint_Extend_Page_Transitions {
 	/** Loads the morph script in <head> and switches cross-document view transitions on. */
 	private function enqueue_morph( $o, $dur ) {
 		$src = 'assets/page-transitions/page-morph.js';
-		wp_enqueue_script( 'imagint-page-morph', Assets_Loader::url( $src ), array(), Assets_Loader::version( $src ), false );
+		wp_enqueue_script( 'eaddon-page-morph', Assets_Loader::url( $src ), array(), Assets_Loader::version( $src ), false );
 		wp_add_inline_script(
-			'imagint-page-morph',
-			'window.imagintPageMorph=' . wp_json_encode(
+			'eaddon-page-morph',
+			'window.eaddonPageMorph=' . wp_json_encode(
 				array(
 					'main'    => isset( $o['pt_morph_selector'] ) ? (string) $o['pt_morph_selector'] : '',
 					'exclude' => (string) $o['pt_exclude'],
@@ -122,13 +122,13 @@ class Imagint_Extend_Page_Transitions {
 		$dur = (int) $dur;
 		return '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'
 			. '::view-transition-group(*){animation-duration:' . $dur . 'ms}'
-			. '::view-transition-old(imagint-morph),::view-transition-new(imagint-morph){height:100%;object-fit:cover}';
+			. '::view-transition-old(eaddon-morph),::view-transition-new(eaddon-morph){height:100%;object-fit:cover}';
 	}
 
 	/** Holds the first paint until the page body is read, so the main image can be found. */
 	public function print_morph_marker() {
 		if ( $this->should_run() && $this->morph_on() ) {
-			echo '<span id="imagint-vt-ready" hidden></span>';
+			echo '<span id="eaddon-vt-ready" hidden></span>';
 		}
 	}
 
@@ -144,19 +144,19 @@ class Imagint_Extend_Page_Transitions {
 		$style = $this->style();
 
 		if ( $this->morph_on() ) {
-			echo '<link rel="expect" blocking="render" href="#imagint-vt-ready">' . "\n";
+			echo '<link rel="expect" blocking="render" href="#eaddon-vt-ready">' . "\n";
 		}
 
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<script>(function(){try{var d=document.documentElement;'
 			. 'if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){return;}'
-			. 'd.classList.add("imagint-pt","imagint-pt--' . $style . '");'
-			. 'var t=sessionStorage.getItem("imagint_pt");sessionStorage.removeItem("imagint_pt");'
-			. 'if(t&&Date.now()-parseInt(t,10)<' . (int) ( self::FLAG_SECONDS * 1000 ) . '){d.classList.add("imagint-pt-in");'
-			. 'setTimeout(function(){d.classList.remove("imagint-pt-in");},' . (int) self::FAILSAFE_MS . ');}'
+			. 'd.classList.add("eaddon-pt","eaddon-pt--' . $style . '");'
+			. 'var t=sessionStorage.getItem("eaddon_pt");sessionStorage.removeItem("eaddon_pt");'
+			. 'if(t&&Date.now()-parseInt(t,10)<' . (int) ( self::FLAG_SECONDS * 1000 ) . '){d.classList.add("eaddon-pt-in");'
+			. 'setTimeout(function(){d.classList.remove("eaddon-pt-in");},' . (int) self::FAILSAFE_MS . ');}'
 			. '}catch(e){}})();</script>' . "\n";
 		// phpcs:enable
 	}
 }
 
-new Imagint_Extend_Page_Transitions();
+new Eaddon_Extend_Page_Transitions();

@@ -22,10 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Product_Tag_Trait {
+trait Eaddon_Product_Tag_Trait {
 
 	public function get_group() {
-		return 'imagint-product';
+		return 'eaddon-product';
 	}
 
 	protected function register_controls() {
@@ -50,7 +50,7 @@ trait Imagint_Product_Tag_Trait {
 	 * @return WC_Product|null
 	 */
 	protected function tag_product() {
-		if ( ! Imagint_Product_Data::has_woocommerce() ) {
+		if ( ! Eaddon_Product_Data::has_woocommerce() ) {
 			return null;
 		}
 
@@ -62,12 +62,12 @@ trait Imagint_Product_Tag_Trait {
 
 		$post = get_post();
 		if ( $post && 'product' === $post->post_type ) {
-			return Imagint_Product_Data::product_for_post( $post->ID );
+			return Eaddon_Product_Data::product_for_post( $post->ID );
 		}
 
 		// A template, or the editor: preview with the newest product. Visitors never get this.
-		$is_tpl = $post && in_array( $post->post_type, array( 'elementor_library', 'imagint_template' ), true );
-		if ( $is_tpl || Imagint_Product_Data::editing() ) {
+		$is_tpl = $post && in_array( $post->post_type, array( 'elementor_library', 'eaddon_template' ), true );
+		if ( $is_tpl || Eaddon_Product_Data::editing() ) {
 			static $latest = null;
 			if ( null === $latest ) {
 				$latest = false;
@@ -87,7 +87,7 @@ trait Imagint_Product_Tag_Trait {
 		if ( '' !== $typed ) {
 			return taxonomy_exists( $typed ) ? $typed : '';
 		}
-		$candidates = (array) apply_filters( 'imagint_product_brand_taxonomies', array( 'product_brand', 'pwb-brand', 'yith_product_brand' ) );
+		$candidates = (array) apply_filters( 'eaddon_product_brand_taxonomies', array( 'product_brand', 'pwb-brand', 'yith_product_brand' ) );
 		foreach ( $candidates as $taxonomy ) {
 			if ( taxonomy_exists( $taxonomy ) ) {
 				return $taxonomy;
@@ -101,7 +101,7 @@ trait Imagint_Product_Tag_Trait {
 		if ( '' === $taxonomy ) {
 			return '';
 		}
-		return implode( esc_html( (string) $separator ), Imagint_Product_Data::term_items( $p, $taxonomy, $link ) );
+		return implode( esc_html( (string) $separator ), Eaddon_Product_Data::term_items( $p, $taxonomy, $link ) );
 	}
 
 	/** A variable product shows the lowest price of its options. */
@@ -119,11 +119,11 @@ trait Imagint_Product_Tag_Trait {
 
 /* ---------------- Text tags ---------------- */
 
-class Imagint_Product_Tag_Price extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Price extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-price';
+		return 'eaddon-product-price';
 	}
 
 	public function get_title() {
@@ -142,11 +142,11 @@ class Imagint_Product_Tag_Price extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Regular_Price extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Regular_Price extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-regular-price';
+		return 'eaddon-product-regular-price';
 	}
 
 	public function get_title() {
@@ -166,11 +166,11 @@ class Imagint_Product_Tag_Regular_Price extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Sale_Price extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Sale_Price extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-sale-price';
+		return 'eaddon-product-sale-price';
 	}
 
 	public function get_title() {
@@ -190,11 +190,11 @@ class Imagint_Product_Tag_Sale_Price extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Discount extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Discount extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-discount';
+		return 'eaddon-product-discount';
 	}
 
 	public function get_title() {
@@ -207,18 +207,18 @@ class Imagint_Product_Tag_Discount extends Tag {
 
 	public function render() {
 		$p       = $this->tag_product();
-		$percent = $p ? (int) Imagint_Product_Data::sale_percentage( $p ) : 0;
+		$percent = $p ? (int) Eaddon_Product_Data::sale_percentage( $p ) : 0;
 		if ( $percent > 0 ) {
 			echo esc_html( $percent . '%' );
 		}
 	}
 }
 
-class Imagint_Product_Tag_SKU extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_SKU extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-sku';
+		return 'eaddon-product-sku';
 	}
 
 	public function get_title() {
@@ -237,11 +237,11 @@ class Imagint_Product_Tag_SKU extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Stock_Status extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Stock_Status extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-stock-status';
+		return 'eaddon-product-stock-status';
 	}
 
 	public function get_title() {
@@ -271,11 +271,11 @@ class Imagint_Product_Tag_Stock_Status extends Tag {
 
 /* ---------------- Number tags (also usable in text controls) ---------------- */
 
-class Imagint_Product_Tag_Price_Number extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Price_Number extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-price-number';
+		return 'eaddon-product-price-number';
 	}
 
 	public function get_title() {
@@ -293,11 +293,11 @@ class Imagint_Product_Tag_Price_Number extends Data_Tag {
 	}
 }
 
-class Imagint_Product_Tag_Stock_Qty extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Stock_Qty extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-stock-qty';
+		return 'eaddon-product-stock-qty';
 	}
 
 	public function get_title() {
@@ -315,11 +315,11 @@ class Imagint_Product_Tag_Stock_Qty extends Data_Tag {
 	}
 }
 
-class Imagint_Product_Tag_Rating extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Rating extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-rating';
+		return 'eaddon-product-rating';
 	}
 
 	public function get_title() {
@@ -336,11 +336,11 @@ class Imagint_Product_Tag_Rating extends Data_Tag {
 	}
 }
 
-class Imagint_Product_Tag_Review_Count extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Review_Count extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-review-count';
+		return 'eaddon-product-review-count';
 	}
 
 	public function get_title() {
@@ -359,11 +359,11 @@ class Imagint_Product_Tag_Review_Count extends Data_Tag {
 
 /* ---------------- URL ---------------- */
 
-class Imagint_Product_Tag_Add_To_Cart_URL extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Add_To_Cart_URL extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-add-to-cart-url';
+		return 'eaddon-product-add-to-cart-url';
 	}
 
 	public function get_title() {
@@ -382,11 +382,11 @@ class Imagint_Product_Tag_Add_To_Cart_URL extends Data_Tag {
 
 /* ---------------- Descriptions, terms and attributes ---------------- */
 
-class Imagint_Product_Tag_Short_Description extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Short_Description extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-short-description';
+		return 'eaddon-product-short-description';
 	}
 
 	public function get_title() {
@@ -422,11 +422,11 @@ class Imagint_Product_Tag_Short_Description extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Categories extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Categories extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-categories';
+		return 'eaddon-product-categories';
 	}
 
 	public function get_title() {
@@ -450,11 +450,11 @@ class Imagint_Product_Tag_Categories extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Tags extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Tags extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-tags';
+		return 'eaddon-product-tags';
 	}
 
 	public function get_title() {
@@ -478,11 +478,11 @@ class Imagint_Product_Tag_Tags extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Brand extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Brand extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-brand';
+		return 'eaddon-product-brand';
 	}
 
 	public function get_title() {
@@ -515,11 +515,11 @@ class Imagint_Product_Tag_Brand extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Attribute extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Attribute extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-attribute';
+		return 'eaddon-product-attribute';
 	}
 
 	public function get_title() {
@@ -571,11 +571,11 @@ class Imagint_Product_Tag_Attribute extends Tag {
 	}
 }
 
-class Imagint_Product_Tag_Sale_End extends Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Sale_End extends Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-sale-end';
+		return 'eaddon-product-sale-end';
 	}
 
 	public function get_title() {
@@ -604,7 +604,7 @@ class Imagint_Product_Tag_Sale_End extends Tag {
 			return;
 		}
 		// Empty when the product is not on sale, has no end date or the sale is over.
-		$end = Imagint_Product_Data::sale_end_timestamp( $p );
+		$end = Eaddon_Product_Data::sale_end_timestamp( $p );
 		if ( $end <= 0 ) {
 			return;
 		}
@@ -615,11 +615,11 @@ class Imagint_Product_Tag_Sale_End extends Tag {
 
 /* ---------------- Number: units sold ---------------- */
 
-class Imagint_Product_Tag_Units_Sold extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Units_Sold extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-units-sold';
+		return 'eaddon-product-units-sold';
 	}
 
 	public function get_title() {
@@ -638,11 +638,11 @@ class Imagint_Product_Tag_Units_Sold extends Data_Tag {
 
 /* ---------------- Gallery ---------------- */
 
-class Imagint_Product_Tag_Gallery extends Data_Tag {
-	use Imagint_Product_Tag_Trait;
+class Eaddon_Product_Tag_Gallery extends Data_Tag {
+	use Eaddon_Product_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-product-gallery';
+		return 'eaddon-product-gallery';
 	}
 
 	public function get_title() {
@@ -685,26 +685,26 @@ class Imagint_Product_Tag_Gallery extends Data_Tag {
 	}
 }
 
-function imagint_product_tag_classes() {
+function eaddon_product_tag_classes() {
 	return array(
-		'Imagint_Product_Tag_Price',
-		'Imagint_Product_Tag_Regular_Price',
-		'Imagint_Product_Tag_Sale_Price',
-		'Imagint_Product_Tag_Discount',
-		'Imagint_Product_Tag_SKU',
-		'Imagint_Product_Tag_Stock_Status',
-		'Imagint_Product_Tag_Price_Number',
-		'Imagint_Product_Tag_Stock_Qty',
-		'Imagint_Product_Tag_Rating',
-		'Imagint_Product_Tag_Review_Count',
-		'Imagint_Product_Tag_Add_To_Cart_URL',
-		'Imagint_Product_Tag_Short_Description',
-		'Imagint_Product_Tag_Categories',
-		'Imagint_Product_Tag_Tags',
-		'Imagint_Product_Tag_Brand',
-		'Imagint_Product_Tag_Attribute',
-		'Imagint_Product_Tag_Sale_End',
-		'Imagint_Product_Tag_Units_Sold',
-		'Imagint_Product_Tag_Gallery',
+		'Eaddon_Product_Tag_Price',
+		'Eaddon_Product_Tag_Regular_Price',
+		'Eaddon_Product_Tag_Sale_Price',
+		'Eaddon_Product_Tag_Discount',
+		'Eaddon_Product_Tag_SKU',
+		'Eaddon_Product_Tag_Stock_Status',
+		'Eaddon_Product_Tag_Price_Number',
+		'Eaddon_Product_Tag_Stock_Qty',
+		'Eaddon_Product_Tag_Rating',
+		'Eaddon_Product_Tag_Review_Count',
+		'Eaddon_Product_Tag_Add_To_Cart_URL',
+		'Eaddon_Product_Tag_Short_Description',
+		'Eaddon_Product_Tag_Categories',
+		'Eaddon_Product_Tag_Tags',
+		'Eaddon_Product_Tag_Brand',
+		'Eaddon_Product_Tag_Attribute',
+		'Eaddon_Product_Tag_Sale_End',
+		'Eaddon_Product_Tag_Units_Sold',
+		'Eaddon_Product_Tag_Gallery',
 	);
 }

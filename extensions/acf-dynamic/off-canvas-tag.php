@@ -12,10 +12,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Off_Canvas_Close_Tag extends Data_Tag {
+class Eaddon_Off_Canvas_Close_Tag extends Data_Tag {
 
 	public function get_name() {
-		return 'imagint-off-canvas-close';
+		return 'eaddon-off-canvas-close';
 	}
 
 	public function get_title() {
@@ -23,7 +23,7 @@ class Imagint_Off_Canvas_Close_Tag extends Data_Tag {
 	}
 
 	public function get_group() {
-		return Imagint_Extend_ACF_Dynamic::GROUP;
+		return Eaddon_Extend_ACF_Dynamic::GROUP;
 	}
 
 	public function get_categories() {
@@ -32,6 +32,6 @@ class Imagint_Off_Canvas_Close_Tag extends Data_Tag {
 
 	protected function get_value( array $options = array() ) {
 		// off-canvas.js closes the panel this link sits in.
-		return '#imagint-oc-close';
+		return '#eaddon-oc-close';
 	}
 }

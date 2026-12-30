@@ -25,10 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Tabs_Image_Widget extends Imagint_Base_Widget {
+class Elementor_Tabs_Image_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_tabs_image';
+		return 'eaddon_tabs_image';
 	}
 
 	public function get_title() {

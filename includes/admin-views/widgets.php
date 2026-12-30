@@ -221,7 +221,7 @@ $w_on   = count( $widgets ) - count( array_intersect( $disabled, array_keys( $wi
 								<span class="dashicons <?php echo esc_attr( $meta['icon'] ); ?> eaa-row-icon" aria-hidden="true"></span>
 								<div class="eaa-row-main">
 <label class="eaa-row-name" for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_html( $meta['title'] ); ?></label>
-<?php $blocked = class_exists( 'Imagint_Woo_Settings' ) && Imagint_Woo_Settings::widget_blocked( $slug ); ?>
+<?php $blocked = class_exists( 'Eaddon_Woo_Settings' ) && Eaddon_Woo_Settings::widget_blocked( $slug ); ?>
 <span class="eaa-row-use">
 <?php
 if ( $blocked ) {
@@ -235,7 +235,7 @@ if ( $blocked ) {
 <span class="eaa-row-cat"><?php echo esc_html( $filter_cats[ $row_cat ][0] ); ?></span>
 <p class="eaa-row-desc"><?php echo esc_html( Widget_Help::summary( 'widget', $slug, $meta['description'] ) ); ?></p>
 <?php if ( $blocked ) : ?>
-<p class="eaa-row-desc"><strong><?php esc_html_e( 'Switched off on the WooCommerce screen, so it is not available in Elementor.', 'elementor-addon' ); ?></strong> <a href="<?php echo esc_url( Imagint_Woo_Settings::page_url() ); ?>"><?php esc_html_e( 'Open WooCommerce', 'elementor-addon' ); ?></a></p>
+<p class="eaa-row-desc"><strong><?php esc_html_e( 'Switched off on the WooCommerce screen, so it is not available in Elementor.', 'elementor-addon' ); ?></strong> <a href="<?php echo esc_url( Eaddon_Woo_Settings::page_url() ); ?>"><?php esc_html_e( 'Open WooCommerce', 'elementor-addon' ); ?></a></p>
 <?php endif; ?>
 <?php echo Widget_Help::admin_more( 'widget', $slug ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 <div class="eaa-row-usage"><?php $render_usage( $slug ); ?></div>
@@ -263,7 +263,7 @@ if ( $blocked ) {
 					<h2><?php esc_html_e( 'Extensions', 'elementor-addon' ); ?></h2>
 					<span class="eaa-count" data-group-count><?php echo esc_html( $ext_on . '/' . count( $extensions ) ); ?></span>
 				</header>
-				<p class="eaa-list-note"><?php esc_html_e( 'Extensions are extras that add new options to the widgets and containers you already use. You will find them in the Advanced tab when you click an element in Elementor, or on the Imagint Addons pages. Switch off the ones you do not need.', 'elementor-addon' ); ?></p>
+				<p class="eaa-list-note"><?php esc_html_e( 'Extensions are extras that add new options to the widgets and containers you already use. You will find them in the Advanced tab when you click an element in Elementor, or on the Elementor Addon pages. Switch off the ones you do not need.', 'elementor-addon' ); ?></p>
 				<div class="eaa-rows">
 					<?php foreach ( $extensions as $slug => $meta ) :
 						$is_enabled = ! in_array( $slug, $disabled_extensions, true );

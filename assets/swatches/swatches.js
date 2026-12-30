@@ -1,5 +1,5 @@
 /**
- * Imagint Variation Swatches.
+ * Addon Variation Swatches.
  *
  * PHP prints swatches next to WooCommerce's own dropdown of each attribute.
  * This script makes them work: a click sets the dropdown and tells WooCommerce
@@ -14,7 +14,7 @@
 ( function ( $ ) {
 	'use strict';
 
-	var SELECTOR = '.imagint-sw';
+	var SELECTOR = '.eaddon-sw';
 
 	function fire( select ) {
 		if ( $ ) {
@@ -25,16 +25,16 @@
 	}
 
 	function setup( wrap ) {
-		if ( wrap.__imagintSw ) {
+		if ( wrap.__eaddonSw ) {
 			return;
 		}
 		var select = wrap.querySelector( 'select' );
 		if ( ! select ) {
 			return;
 		}
-		wrap.__imagintSw = true;
+		wrap.__eaddonSw = true;
 
-		var items = Array.prototype.slice.call( wrap.querySelectorAll( '.imagint-sw__item' ) );
+		var items = Array.prototype.slice.call( wrap.querySelectorAll( '.eaddon-sw__item' ) );
 
 		// The dropdown stays for WooCommerce, but nobody sees or tabs to it.
 		select.setAttribute( 'tabindex', '-1' );
@@ -45,10 +45,10 @@
 		if ( '1' === wrap.getAttribute( 'data-show-value' ) && select.id ) {
 			var label = document.querySelector( 'label[for="' + select.id.replace( /"/g, '\\"' ) + '"]' );
 			if ( label ) {
-				valueEl = label.querySelector( '.imagint-sw__value' );
+				valueEl = label.querySelector( '.eaddon-sw__value' );
 				if ( ! valueEl ) {
 					valueEl = document.createElement( 'span' );
-					valueEl.className = 'imagint-sw__value';
+					valueEl.className = 'eaddon-sw__value';
 					label.appendChild( valueEl );
 				}
 			}
@@ -90,7 +90,7 @@
 		}
 
 		wrap.addEventListener( 'click', function ( e ) {
-			var item = e.target.closest ? e.target.closest( '.imagint-sw__item' ) : null;
+			var item = e.target.closest ? e.target.closest( '.eaddon-sw__item' ) : null;
 			if ( ! item || ! wrap.contains( item ) ) {
 				return;
 			}

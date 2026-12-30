@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$gc_on     = Imagint_Shop_Tools::is_on( 'giftcard' );
-$gc_rows   = Imagint_Gift_Card::recent( 100 );
+$gc_on     = Eaddon_Shop_Tools::is_on( 'giftcard' );
+$gc_rows   = Eaddon_Gift_Card::recent( 100 );
 $gc_notice = isset( $_GET['gc_notice'] ) ? sanitize_key( wp_unslash( $_GET['gc_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $gc_notes  = array(
 	'created' => __( 'The gift card was created.', 'elementor-addon' ),
@@ -35,8 +35,8 @@ $gc_notes  = array(
 	<section class="eaa-card eaa-corners">
 		<header class="eaa-card-head"><h2><?php esc_html_e( 'Make a gift card', 'elementor-addon' ); ?></h2></header>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="eaa-gc-form">
-			<?php wp_nonce_field( Imagint_Gift_Card::ADMIN_NONCE ); ?>
-			<input type="hidden" name="action" value="imagint_gc_create" />
+			<?php wp_nonce_field( Eaddon_Gift_Card::ADMIN_NONCE ); ?>
+			<input type="hidden" name="action" value="eaddon_gc_create" />
 			<p><label><?php esc_html_e( 'Amount', 'elementor-addon' ); ?><input type="number" name="amount" min="0.01" step="0.01" required /></label></p>
 			<p><label><?php esc_html_e( 'Recipient name', 'elementor-addon' ); ?><input type="text" name="to_name" maxlength="100" /></label></p>
 			<p><label><?php esc_html_e( 'Recipient email (optional)', 'elementor-addon' ); ?><input type="email" name="to_email" maxlength="190" /></label></p>
@@ -53,7 +53,7 @@ $gc_notes  = array(
 			<ul class="eaa-gc-list">
 				<?php foreach ( $gc_rows as $gc ) : ?>
 					<?php
-					$gc_usable = Imagint_Gift_Card::is_usable( $gc, time() );
+					$gc_usable = Eaddon_Gift_Card::is_usable( $gc, time() );
 					$gc_off    = 'disabled' === $gc['status'];
 					$gc_status = $gc_off ? __( 'Switched off', 'elementor-addon' ) : ( (float) $gc['balance'] <= 0 ? __( 'Used up', 'elementor-addon' ) : ( $gc_usable ? __( 'Active', 'elementor-addon' ) : __( 'Expired', 'elementor-addon' ) ) );
 					$gc_pill   = $gc_off ? 'is-error' : ( $gc_usable ? 'is-ok' : 'is-warn' );
@@ -90,13 +90,13 @@ $gc_notes  = array(
 							</div>
 						</dl>
 						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="eaa-gc-manage">
-							<?php wp_nonce_field( Imagint_Gift_Card::ADMIN_NONCE ); ?>
+							<?php wp_nonce_field( Eaddon_Gift_Card::ADMIN_NONCE ); ?>
 							<input type="hidden" name="id" value="<?php echo (int) $gc['id']; ?>" />
 							<input type="number" name="change" step="0.01" placeholder="+/-" aria-label="<?php esc_attr_e( 'Add or remove an amount', 'elementor-addon' ); ?>" />
-							<button type="submit" name="action" value="imagint_gc_adjust" class="button"><?php esc_html_e( 'Change balance', 'elementor-addon' ); ?></button>
-							<button type="submit" name="action" value="imagint_gc_toggle" class="button"><?php echo esc_html( 'disabled' === $gc['status'] ? __( 'Switch on', 'elementor-addon' ) : __( 'Switch off', 'elementor-addon' ) ); ?></button>
+							<button type="submit" name="action" value="eaddon_gc_adjust" class="button"><?php esc_html_e( 'Change balance', 'elementor-addon' ); ?></button>
+							<button type="submit" name="action" value="eaddon_gc_toggle" class="button"><?php echo esc_html( 'disabled' === $gc['status'] ? __( 'Switch on', 'elementor-addon' ) : __( 'Switch off', 'elementor-addon' ) ); ?></button>
 							<?php if ( is_email( $gc['recipient_email'] ) ) : ?>
-								<button type="submit" name="action" value="imagint_gc_resend" class="button"><?php esc_html_e( 'Resend', 'elementor-addon' ); ?></button>
+								<button type="submit" name="action" value="eaddon_gc_resend" class="button"><?php esc_html_e( 'Resend', 'elementor-addon' ); ?></button>
 							<?php endif; ?>
 						</form>
 					</li>

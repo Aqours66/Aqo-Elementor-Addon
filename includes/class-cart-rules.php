@@ -2,7 +2,7 @@
 /**
  * Cart Rules
  *
- * Imagint Addons > WooCommerce > Cart rules.
+ * Elementor Addon > WooCommerce > Cart rules.
  *
  * "If the cart is RM500 or more, give 10% off", "add RM10 when the cart is under RM100",
  * "free shipping for Peninsular Malaysia over RM200". The shop owner builds a list of rules;
@@ -31,7 +31,7 @@
  * Conditions: the customer's history (first order only, at least N previous orders, lifetime spend over RM X: the
  * base for welcome and loyalty rules; paid orders of the logged-in customer, a guest counts as new), the payment method picked at checkout (2% off for bank transfer, a fee for cash on delivery;
  * classic checkout, where the totals refresh when the method changes), a user meta value / customer group (wholesale or membership level kept in user meta, for example
- * membership = gold; other plugins can supply a value with the imagint_cart_rules_user_meta filter), coupons in the cart (apply the rule only when a given coupon is used, or never when it is;
+ * membership = gold; other plugins can supply a value with the eaddon_cart_rules_user_meta filter), coupons in the cart (apply the rule only when a given coupon is used, or never when it is;
  * "*" means any coupon), cart subtotal (min / max), number of items (min / max), who is buying (anyone,
  * guests, logged in, certain roles), what is in the cart (specific products, categories, tags,
  * brands, attribute values, shipping classes: \"if the cart has product X, then...\"), shipping
@@ -41,7 +41,7 @@
  *
  * A rule can also have usage limits: a most number of uses for the whole rule and / or a most number of uses
  * per customer. A use is an order that had the rule applied (Processing, On hold or Completed); the order
- * remembers it in the _imagint_cart_rule_use meta, so cancelled, failed and refunded orders free the use again.
+ * remembers it in the _eaddon_cart_rule_use meta, so cancelled, failed and refunded orders free the use again.
  *
  * cart_tiers is one rule with several cart total levels ("200 = 5, 500 = 10": 5% off from RM200, 10% off from RM500).
  *
@@ -64,7 +64,7 @@
  * Stats: each rule shows how often it was used, the discount it gave and the revenue of the orders it
  * was used on, added up from the order log (see cart-rules/trait-stats.php).
  *
- * Storage: one option, imagint_cart_rules, not autoloaded, so nothing is read on pages that do
+ * Storage: one option, eaddon_cart_rules, not autoloaded, so nothing is read on pages that do
  * not need it. Nothing changes on a site with no rules.
  *
  * @package Elementor_Addon
@@ -90,52 +90,52 @@ require_once __DIR__ . '/cart-rules/trait-notices.php';
 require_once __DIR__ . '/cart-rules/trait-priority.php';
 require_once __DIR__ . '/cart-rules/trait-payments.php';
 
-class Imagint_Cart_Rules {
-	use Imagint_Cart_Rules_Settings;
-	use Imagint_Cart_Rules_Admin;
-	use Imagint_Cart_Rules_Conditions;
-	use Imagint_Cart_Rules_Limits;
-	use Imagint_Cart_Rules_Discounts;
-	use Imagint_Cart_Rules_Shipping_Tax;
-	use Imagint_Cart_Rules_Gifts;
-	use Imagint_Cart_Rules_Minimum;
-	use Imagint_Cart_Rules_Coupons;
-	use Imagint_Cart_Rules_Log;
-	use Imagint_Cart_Rules_Stats;
-	use Imagint_Cart_Rules_Notices;
-	use Imagint_Cart_Rules_Priority;
-	use Imagint_Cart_Rules_Bump;
-	use Imagint_Cart_Rules_Payments;
+class Eaddon_Cart_Rules {
+	use Eaddon_Cart_Rules_Settings;
+	use Eaddon_Cart_Rules_Admin;
+	use Eaddon_Cart_Rules_Conditions;
+	use Eaddon_Cart_Rules_Limits;
+	use Eaddon_Cart_Rules_Discounts;
+	use Eaddon_Cart_Rules_Shipping_Tax;
+	use Eaddon_Cart_Rules_Gifts;
+	use Eaddon_Cart_Rules_Minimum;
+	use Eaddon_Cart_Rules_Coupons;
+	use Eaddon_Cart_Rules_Log;
+	use Eaddon_Cart_Rules_Stats;
+	use Eaddon_Cart_Rules_Notices;
+	use Eaddon_Cart_Rules_Priority;
+	use Eaddon_Cart_Rules_Bump;
+	use Eaddon_Cart_Rules_Payments;
 
 	/** Option holding array( 'stack' => 'best'|'all', 'nudge' => 'yes'|'no', 'ver' => int, 'rules' => array ). */
-	const OPTION = 'imagint_cart_rules';
+	const OPTION = 'eaddon_cart_rules';
 
 	/** Nonce action of the admin form. */
-	const NONCE = 'imagint_cart_rules_save';
+	const NONCE = 'eaddon_cart_rules_save';
 
 	/** Most rules that can be saved. */
 	const MAX_RULES = 50;
 
 	/** Nonce action of the admin "Test a cart" tool. */
-	const TEST_NONCE = 'imagint_cart_rules_test';
+	const TEST_NONCE = 'eaddon_cart_rules_test';
 
 	/** Order meta: the rules that were applied to the order (for the shop owner, shown on the order screen). */
-	const META_APPLIED = '_imagint_cart_rules_applied';
+	const META_APPLIED = '_eaddon_cart_rules_applied';
 
 	/** Order meta: the id (uid) of a rule that was applied to the order, one row per rule. The usage limits count these. */
-	const META_USE = '_imagint_cart_rule_use';
+	const META_USE = '_eaddon_cart_rule_use';
 
 	/** Order meta: the coupon rules this order qualified for (a copy, so editing a rule later changes nothing). */
-	const META_RULES = '_imagint_coupon_rules';
+	const META_RULES = '_eaddon_coupon_rules';
 
 	/** Transient holding the per-rule stats (times used, discount given, revenue influenced). */
-	const STATS_CACHE = 'imagint_cr_stats';
+	const STATS_CACHE = 'eaddon_cr_stats';
 
 	/** Most orders read when the stats are worked out (the newest ones; keeps the admin screen quick on big shops). */
 	const STATS_MAX_ORDERS = 3000;
 
 	/** Order meta: coupons already created for this order, rule id => coupon code. */
-	const META_ISSUED = '_imagint_coupons_issued';
+	const META_ISSUED = '_eaddon_coupons_issued';
 
 	/**
 	 * Set while the admin "Test a cart" tool runs, so a made-up customer and date can be used instead of
@@ -150,8 +150,8 @@ class Imagint_Cart_Rules {
 	 * ---------------------------------------------------------- */
 
 	public static function init() {
-		add_action( 'admin_post_imagint_cart_rules_save', array( __CLASS__, 'handle_save' ) );
-		add_action( 'wp_ajax_imagint_cart_rules_test', array( __CLASS__, 'ajax_test' ) );
+		add_action( 'admin_post_eaddon_cart_rules_save', array( __CLASS__, 'handle_save' ) );
+		add_action( 'wp_ajax_eaddon_cart_rules_test', array( __CLASS__, 'ajax_test' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_assets' ), 20 );
 
 		// Storefront. These only do work when a rule is switched on.

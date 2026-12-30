@@ -14,7 +14,7 @@ for (const file of ['whatsapp-order.js', 'whatsapp-order.min.js']) {
 				<select id="size" name="attribute_pa_size"><option value="">Choose</option><option value="l">Large</option></select>
 				<input name="quantity" value="3">
 			</form>
-			<div><a class="imagint-wao__btn" href="https://wa.me/6012?text=old" data-product-id="7" data-choose="Choose first"></a><p class="imagint-wao__msg" hidden></p></div>
+			<div><a class="eaddon-wao__btn" href="https://wa.me/6012?text=old" data-product-id="7" data-choose="Choose first"></a><p class="eaddon-wao__msg" hidden></p></div>
 		`, { runScripts: 'outside-only' });
 		const { window } = dom;
 		const btn = window.document.querySelector('a');

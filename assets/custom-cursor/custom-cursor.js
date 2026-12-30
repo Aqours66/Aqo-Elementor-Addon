@@ -2,7 +2,7 @@
 (function () {
     'use strict';
 
-    const root = document.querySelector('.imagint-cursor');
+    const root = document.querySelector('.eaddon-cursor');
     if (!root) return;
 
     // Only for a real mouse. Touch screens and pens keep their normal behaviour.
@@ -13,10 +13,10 @@
     }
 
     const html = document.documentElement;
-    const dot = root.querySelector('.imagint-cursor__dot');
-    const follower = root.querySelector('.imagint-cursor__follower');
-    const label = root.querySelector('.imagint-cursor__label');
-    const media = root.querySelector('.imagint-cursor__media');
+    const dot = root.querySelector('.eaddon-cursor__dot');
+    const follower = root.querySelector('.eaddon-cursor__follower');
+    const label = root.querySelector('.eaddon-cursor__label');
+    const media = root.querySelector('.eaddon-cursor__media');
     let mediaTimer = 0;
 
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +53,7 @@
     }
 
     function num(el, fallback) {
-        const v = el ? parseFloat(el.getAttribute('data-imagint-cursor-scale')) : NaN;
+        const v = el ? parseFloat(el.getAttribute('data-eaddon-cursor-scale')) : NaN;
         return isNaN(v) ? fallback : v;
     }
 
@@ -67,9 +67,9 @@
             return;
         }
         media.textContent = '';
-        const size = parseFloat(el.getAttribute('data-imagint-cursor-size')) || 32;
-        const img = el.getAttribute('data-imagint-cursor-image');
-        const icon = el.getAttribute('data-imagint-cursor-icon');
+        const size = parseFloat(el.getAttribute('data-eaddon-cursor-size')) || 32;
+        const img = el.getAttribute('data-eaddon-cursor-image');
+        const icon = el.getAttribute('data-eaddon-cursor-icon');
         if (img) {
             const i = document.createElement('img');
             i.src = img;
@@ -83,7 +83,7 @@
             media.appendChild(i);
         }
         root.style.setProperty('--cc-media-size', size + 'px');
-        const c = el.getAttribute('data-imagint-cursor-icon-color');
+        const c = el.getAttribute('data-eaddon-cursor-icon-color');
         if (c) root.style.setProperty('--cc-media-color', c);
         else root.style.removeProperty('--cc-media-color');
     }
@@ -100,8 +100,8 @@
         };
 
         const ringStyle = ['ring', 'filled', 'none'].indexOf(g('ring-style', 'ring')) > -1 ? g('ring-style', 'ring') : 'ring';
-        root.classList.remove('imagint-cursor--ring', 'imagint-cursor--filled', 'imagint-cursor--none');
-        root.classList.add('imagint-cursor--' + ringStyle);
+        root.classList.remove('eaddon-cursor--ring', 'eaddon-cursor--filled', 'eaddon-cursor--none');
+        root.classList.add('eaddon-cursor--' + ringStyle);
 
         const ringColor = g('ring-color', '#ffffff');
         root.style.setProperty('--cc-dot', (parseInt(g('dot', '8'), 10) || 0) + 'px');
@@ -122,7 +122,7 @@
 
     // The system cursor is hidden only while the mouse is inside an element that turned the cursor on.
     function syncNative() {
-        html.classList.toggle('imagint-cursor-on', started && !!zone && hideNative);
+        html.classList.toggle('eaddon-cursor-on', started && !!zone && hideNative);
     }
 
     /* ---------- movement ---------- */
@@ -169,8 +169,8 @@
     function resolve(target, z) {
         const native = target.closest(NATIVE_SEL);
         if (native && z.contains(native)) return { name: 'native', el: null };
-        const own = target.closest('[data-imagint-cursor]');
-        if (own && z.contains(own)) return { name: own.getAttribute('data-imagint-cursor') || '', el: own };
+        const own = target.closest('[data-eaddon-cursor]');
+        if (own && z.contains(own)) return { name: own.getAttribute('data-eaddon-cursor') || '', el: own };
         if (hoverOn) {
             try {
                 const hit = target.closest(HOVER_SEL);
@@ -199,17 +199,17 @@
             case 'text':
                 ringScale = num(st.el, 2.6);
                 dotScale = 0;
-                text = (st.el && st.el.getAttribute('data-imagint-cursor-text')) || '';
+                text = (st.el && st.el.getAttribute('data-eaddon-cursor-text')) || '';
                 break;
             case 'media':
                 dotScale = 0;
-                ringScale = st.el && st.el.getAttribute('data-imagint-cursor-ring') === 'yes' ? num(st.el, 1.6) : 1;
+                ringScale = st.el && st.el.getAttribute('data-eaddon-cursor-ring') === 'yes' ? num(st.el, 1.6) : 1;
                 break;
             default:
                 break;
         }
 
-        const keepRing = st.name === 'media' && st.el && st.el.getAttribute('data-imagint-cursor-ring') === 'yes';
+        const keepRing = st.name === 'media' && st.el && st.el.getAttribute('data-eaddon-cursor-ring') === 'yes';
         setMedia(st.name === 'media' ? st.el : null);
         root.setAttribute('data-media-ring', keepRing ? 'yes' : 'no');
         root.setAttribute('data-state', st.name || 'default');
@@ -217,7 +217,7 @@
         root.style.setProperty('--cc-dot-scale', String(dotScale));
         label.textContent = text;
 
-        const color = st.el ? st.el.getAttribute('data-imagint-cursor-color') : '';
+        const color = st.el ? st.el.getAttribute('data-eaddon-cursor-color') : '';
         if (color) {
             root.style.setProperty('--cc-ring-over', color);
             root.style.setProperty('--cc-dot-over', color);
@@ -230,12 +230,12 @@
         }
 
         root.classList.toggle('is-off', st.name === 'hide' || st.name === 'native' || st.name === 'outside');
-        html.classList.toggle('imagint-cursor-native', st.name === 'native');
+        html.classList.toggle('eaddon-cursor-native', st.name === 'native');
     }
 
     // Works out which element's cursor applies under the mouse (or none) and updates the cursor.
     function refresh(target) {
-        const z = target && target.closest ? target.closest('[data-imagint-cursor-on]') : null;
+        const z = target && target.closest ? target.closest('[data-eaddon-cursor-on]') : null;
         if (z !== zone) {
             const wasOutside = !zone;
             applyZone(z);
@@ -277,7 +277,7 @@
     function onFineChange() {
         const on = fine.matches;
         root.classList.toggle('is-active', on && started);
-        if (!on) html.classList.remove('imagint-cursor-on', 'imagint-cursor-native');
+        if (!on) html.classList.remove('eaddon-cursor-on', 'eaddon-cursor-native');
         else syncNative();
     }
     if (fine.addEventListener) fine.addEventListener('change', onFineChange);

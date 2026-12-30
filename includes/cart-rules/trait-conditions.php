@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Conditions: the cart facts a rule looks at and whether all conditions of a rule match.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Conditions {
+trait Eaddon_Cart_Rules_Conditions {
 
 	/** Which cart facts the switched-on rules ask for, so nothing else is looked up. */
 	private static function needs() {
@@ -141,7 +141,7 @@ trait Imagint_Cart_Rules_Conditions {
 				continue;
 			}
 			// A free gift or an order bump never counts: it must not help a rule that gives it, or any other rule, to match.
-			if ( ! empty( $item['imagint_gift'] ) || ! empty( $item['imagint_bump'] ) ) {
+			if ( ! empty( $item['eaddon_gift'] ) || ! empty( $item['eaddon_bump'] ) ) {
 				continue;
 			}
 			$qty        = max( 1, (int) $item['quantity'] );
@@ -455,7 +455,7 @@ trait Imagint_Cart_Rules_Conditions {
 
 	/**
 	 * The user meta values of the visitor for a key, lower case, as a list (a membership plugin may keep an array).
-	 * Empty for a guest. Other plugins can change or supply the value with the imagint_cart_rules_user_meta filter
+	 * Empty for a guest. Other plugins can change or supply the value with the eaddon_cart_rules_user_meta filter
 	 * (value, meta key, user id). The admin test tool uses the values typed in its form.
 	 *
 	 * @param string $key User meta key.
@@ -469,7 +469,7 @@ trait Imagint_Cart_Rules_Conditions {
 			} else {
 				$uid = get_current_user_id();
 				$raw = get_user_meta( $uid, $key, true );
-				$raw = apply_filters( 'imagint_cart_rules_user_meta', $raw, $key, $uid );
+				$raw = apply_filters( 'eaddon_cart_rules_user_meta', $raw, $key, $uid );
 			}
 		}
 		$list = array();

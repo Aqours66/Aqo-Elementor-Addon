@@ -14,11 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Sets up the global post so the post widgets and dynamic tags read the real post.
 // Search, 404, archive and shop pages have no single post: their loop is left untouched for the Loop Grid.
-if ( is_singular() && have_posts() && ! in_array( Imagint_Theme_Builder::page_type(), array( 'product-archive', 'product-category' ), true ) ) {
+if ( is_singular() && have_posts() && ! in_array( Eaddon_Theme_Builder::page_type(), array( 'product-archive', 'product-category' ), true ) ) {
 	the_post();
 }
 
-$imagint_single = Imagint_Theme_Builder::page_markup();
+$eaddon_single = Eaddon_Theme_Builder::page_markup();
 
 if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 	?>
@@ -33,7 +33,7 @@ if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 	<?php
 	wp_body_open();
 	echo do_blocks( '<!-- wp:template-part {"slug":"header","area":"header","tagName":"header"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	echo $imagint_single; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor output.
+	echo $eaddon_single; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor output.
 	echo do_blocks( '<!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	wp_footer();
 	?>
@@ -44,5 +44,5 @@ if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 }
 
 get_header();
-echo $imagint_single; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor output.
+echo $eaddon_single; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor output.
 get_footer();

@@ -1,5 +1,5 @@
 /**
- * Imagint Timeline
+ * Addon Timeline
  *
  * 1. Sizes the line so it runs from the first marker's centre to the last
  *    marker's centre (CSS falls back to the full height without JS).
@@ -166,7 +166,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_timeline.default', function ( $scope ) {
+		elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_timeline.default', function ( $scope ) {
 			var root = $scope[ 0 ].querySelector( '.imt' );
 			if ( root ) {
 				Timeline( root );

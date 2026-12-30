@@ -17,14 +17,14 @@
  * Every change of a balance is one row in the log table, and a given order can use a card once and give
  * it back once (a unique key), so a repeated hook or a page reload can never spend a card twice.
  *
- * Tables:  {prefix}imagint_gift_cards (the cards), {prefix}imagint_gift_card_log (every change).
- * Product meta:  _imagint_gift_card yes, _imagint_gc_custom yes (the buyer types the amount),
- *                _imagint_gc_min, _imagint_gc_max.
- * Order item meta (hidden):  _imagint_gc_data (what the buyer typed), _imagint_gc_card (the card made).
+ * Tables:  {prefix}eaddon_gift_cards (the cards), {prefix}eaddon_gift_card_log (every change).
+ * Product meta:  _eaddon_gift_card yes, _eaddon_gc_custom yes (the buyer types the amount),
+ *                _eaddon_gc_min, _eaddon_gc_max.
+ * Order item meta (hidden):  _eaddon_gc_data (what the buyer typed), _eaddon_gc_card (the card made).
  *
- * Shortcode [imagint_gift_card_balance]: a box where anyone with a code can check its balance.
+ * Shortcode [eaddon_gift_card_balance]: a box where anyone with a code can check its balance.
  *
- * Settings: gc_* in Imagint_Shop_Tools.
+ * Settings: gc_* in Eaddon_Shop_Tools.
  *
  * @package Elementor_Addon
  */
@@ -33,37 +33,37 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Gift_Card {
+class Eaddon_Gift_Card {
 
-	const DB_OPTION  = 'imagint_gc_db';
+	const DB_OPTION  = 'eaddon_gc_db';
 	const DB_VERSION = '1';
 
-	const META_FLAG   = '_imagint_gift_card';
-	const META_CUSTOM = '_imagint_gc_custom';
-	const META_MIN    = '_imagint_gc_min';
-	const META_MAX    = '_imagint_gc_max';
+	const META_FLAG   = '_eaddon_gift_card';
+	const META_CUSTOM = '_eaddon_gc_custom';
+	const META_MIN    = '_eaddon_gc_min';
+	const META_MAX    = '_eaddon_gc_max';
 
-	const ITEM_DATA = '_imagint_gc_data';
-	const ITEM_CARD = '_imagint_gc_card';
+	const ITEM_DATA = '_eaddon_gc_data';
+	const ITEM_CARD = '_eaddon_gc_card';
 
 	/** Id given to the made-up coupon a card becomes (WooCommerce needs one). */
 	const VIRTUAL_COUPON_ID = 9999999999;
 
-	const ADMIN_NONCE = 'imagint_gc_admin';
-	const AJAX_NONCE  = 'imagint_gc_balance';
+	const ADMIN_NONCE = 'eaddon_gc_admin';
+	const AJAX_NONCE  = 'eaddon_gc_balance';
 
 	/** Letters and digits for codes, without the ones that look alike (0 O 1 I L). */
 	const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 	public static function init() {
 		if ( is_admin() ) {
-			add_action( 'admin_post_imagint_gc_create', array( __CLASS__, 'handle_create' ) );
-			add_action( 'admin_post_imagint_gc_toggle', array( __CLASS__, 'handle_toggle' ) );
-			add_action( 'admin_post_imagint_gc_adjust', array( __CLASS__, 'handle_adjust' ) );
-			add_action( 'admin_post_imagint_gc_resend', array( __CLASS__, 'handle_resend' ) );
+			add_action( 'admin_post_eaddon_gc_create', array( __CLASS__, 'handle_create' ) );
+			add_action( 'admin_post_eaddon_gc_toggle', array( __CLASS__, 'handle_toggle' ) );
+			add_action( 'admin_post_eaddon_gc_adjust', array( __CLASS__, 'handle_adjust' ) );
+			add_action( 'admin_post_eaddon_gc_resend', array( __CLASS__, 'handle_resend' ) );
 		}
 
-		if ( ! Imagint_Shop_Tools::is_on( 'giftcard' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'giftcard' ) ) {
 			return;
 		}
 
@@ -100,11 +100,11 @@ class Imagint_Gift_Card {
 		add_action( 'woocommerce_before_pay_action', array( __CLASS__, 'reserve_for_pay_page' ), 20, 1 );
 
 		// Balance check.
-		add_shortcode( 'imagint_gift_card_balance', array( __CLASS__, 'balance_shortcode' ) );
-		add_action( 'wp_ajax_nopriv_imagint_gc_balance', array( __CLASS__, 'ajax_balance' ) );
-		add_action( 'wp_ajax_imagint_gc_balance', array( __CLASS__, 'ajax_balance' ) );
+		add_shortcode( 'eaddon_gift_card_balance', array( __CLASS__, 'balance_shortcode' ) );
+		add_action( 'wp_ajax_nopriv_eaddon_gc_balance', array( __CLASS__, 'ajax_balance' ) );
+		add_action( 'wp_ajax_eaddon_gc_balance', array( __CLASS__, 'ajax_balance' ) );
 
-		add_action( 'wp_enqueue_scripts', array( 'Imagint_Shop_Assets', 'enqueue' ) );
+		add_action( 'wp_enqueue_scripts', array( 'Eaddon_Shop_Assets', 'enqueue' ) );
 	}
 
 	/* ---------------------------------------------------------------
@@ -209,7 +209,7 @@ class Imagint_Gift_Card {
 
 	/** Fills {placeholders} of the email. */
 	public static function render( $template, array $vars ) {
-		return Imagint_Cart_Recovery::render( $template, $vars );
+		return Eaddon_Cart_Recovery::render( $template, $vars );
 	}
 
 	/* ---------------------------------------------------------------
@@ -218,12 +218,12 @@ class Imagint_Gift_Card {
 
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'imagint_gift_cards';
+		return $wpdb->prefix . 'eaddon_gift_cards';
 	}
 
 	public static function log_table() {
 		global $wpdb;
-		return $wpdb->prefix . 'imagint_gift_card_log';
+		return $wpdb->prefix . 'eaddon_gift_card_log';
 	}
 
 	public static function ensure_tables() {
@@ -354,12 +354,12 @@ class Imagint_Gift_Card {
 		self::ensure_tables();
 		global $wpdb;
 
-		$days    = Imagint_Shop_Tools::number( 'gc_expiry_days', 0, 3650 );
+		$days    = Eaddon_Shop_Tools::number( 'gc_expiry_days', 0, 3650 );
 		$expires = $days > 0 ? gmdate( 'Y-m-d H:i:s', time() + $days * DAY_IN_SECONDS ) : null;
 		if ( isset( $args['expires'] ) ) {
 			$expires = $args['expires'];
 		}
-		$prefix = (string) Imagint_Shop_Tools::get( 'gc_prefix' );
+		$prefix = (string) Eaddon_Shop_Tools::get( 'gc_prefix' );
 
 		for ( $try = 0; $try < 8; $try++ ) {
 			$code = self::generate_code( $prefix );
@@ -463,7 +463,7 @@ class Imagint_Gift_Card {
 			'custom'        => 'yes' === $src->get_meta( self::META_CUSTOM ),
 			'min'           => (float) $src->get_meta( self::META_MIN ),
 			'max'           => (float) $src->get_meta( self::META_MAX ),
-			'allow_message' => 'yes' === Imagint_Shop_Tools::get( 'gc_message' ),
+			'allow_message' => 'yes' === Eaddon_Shop_Tools::get( 'gc_message' ),
 			'price'         => (float) $product->get_price(),
 		);
 	}
@@ -480,30 +480,30 @@ class Imagint_Gift_Card {
 		$cfg  = self::product_cfg( $product );
 		$user = wp_get_current_user();
 		?>
-		<div class="imagint-gc-fields">
+		<div class="eaddon-gc-fields">
 			<?php if ( $cfg['custom'] ) : ?>
 				<p>
-					<label for="imagint-gc-amount"><?php esc_html_e( 'Amount', 'elementor-addon' ); ?></label>
-					<input type="number" id="imagint-gc-amount" name="imagint_gc[amount]" min="<?php echo esc_attr( $cfg['min'] > 0 ? $cfg['min'] : 1 ); ?>"<?php echo $cfg['max'] > 0 ? ' max="' . esc_attr( $cfg['max'] ) . '"' : ''; ?> step="0.01" value="<?php echo esc_attr( $cfg['price'] ); ?>" required />
+					<label for="eaddon-gc-amount"><?php esc_html_e( 'Amount', 'elementor-addon' ); ?></label>
+					<input type="number" id="eaddon-gc-amount" name="eaddon_gc[amount]" min="<?php echo esc_attr( $cfg['min'] > 0 ? $cfg['min'] : 1 ); ?>"<?php echo $cfg['max'] > 0 ? ' max="' . esc_attr( $cfg['max'] ) . '"' : ''; ?> step="0.01" value="<?php echo esc_attr( $cfg['price'] ); ?>" required />
 				</p>
 			<?php endif; ?>
 			<p>
-				<label for="imagint-gc-to-name"><?php esc_html_e( 'Recipient name', 'elementor-addon' ); ?></label>
-				<input type="text" id="imagint-gc-to-name" name="imagint_gc[to_name]" maxlength="100" />
+				<label for="eaddon-gc-to-name"><?php esc_html_e( 'Recipient name', 'elementor-addon' ); ?></label>
+				<input type="text" id="eaddon-gc-to-name" name="eaddon_gc[to_name]" maxlength="100" />
 			</p>
 			<p>
-				<label for="imagint-gc-to-email"><?php esc_html_e( 'Recipient email', 'elementor-addon' ); ?> *</label>
-				<input type="email" id="imagint-gc-to-email" name="imagint_gc[to_email]" maxlength="190" required />
+				<label for="eaddon-gc-to-email"><?php esc_html_e( 'Recipient email', 'elementor-addon' ); ?> *</label>
+				<input type="email" id="eaddon-gc-to-email" name="eaddon_gc[to_email]" maxlength="190" required />
 				<small><?php esc_html_e( 'The gift card is emailed here.', 'elementor-addon' ); ?></small>
 			</p>
 			<p>
-				<label for="imagint-gc-from"><?php esc_html_e( 'Your name', 'elementor-addon' ); ?></label>
-				<input type="text" id="imagint-gc-from" name="imagint_gc[from_name]" maxlength="100" value="<?php echo esc_attr( trim( $user->first_name . ' ' . $user->last_name ) ); ?>" />
+				<label for="eaddon-gc-from"><?php esc_html_e( 'Your name', 'elementor-addon' ); ?></label>
+				<input type="text" id="eaddon-gc-from" name="eaddon_gc[from_name]" maxlength="100" value="<?php echo esc_attr( trim( $user->first_name . ' ' . $user->last_name ) ); ?>" />
 			</p>
 			<?php if ( $cfg['allow_message'] ) : ?>
 				<p>
-					<label for="imagint-gc-message"><?php esc_html_e( 'Message (optional)', 'elementor-addon' ); ?></label>
-					<textarea id="imagint-gc-message" name="imagint_gc[message]" rows="3" maxlength="500"></textarea>
+					<label for="eaddon-gc-message"><?php esc_html_e( 'Message (optional)', 'elementor-addon' ); ?></label>
+					<textarea id="eaddon-gc-message" name="eaddon_gc[message]" rows="3" maxlength="500"></textarea>
 				</p>
 			<?php endif; ?>
 		</div>
@@ -513,7 +513,7 @@ class Imagint_Gift_Card {
 	/** What the buyer posted, as an array (empty when nothing). */
 	private static function posted() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- WooCommerce checks the add-to-cart nonce; clean_buyer() cleans every field.
-		return isset( $_POST['imagint_gc'] ) && is_array( $_POST['imagint_gc'] ) ? wp_unslash( $_POST['imagint_gc'] ) : array();
+		return isset( $_POST['eaddon_gc'] ) && is_array( $_POST['eaddon_gc'] ) ? wp_unslash( $_POST['eaddon_gc'] ) : array();
 	}
 
 	public static function validate_add_to_cart( $passed, $product_id, $quantity ) {
@@ -536,16 +536,16 @@ class Imagint_Gift_Card {
 		}
 		$result = self::clean_buyer( self::posted(), self::product_cfg( $product ) );
 		if ( $result['data'] ) {
-			$data['imagint_gc'] = $result['data'];
+			$data['eaddon_gc'] = $result['data'];
 		}
 		return $data;
 	}
 
 	public static function cart_item_data( $item_data, $cart_item ) {
-		if ( empty( $cart_item['imagint_gc'] ) ) {
+		if ( empty( $cart_item['eaddon_gc'] ) ) {
 			return $item_data;
 		}
-		$gc = $cart_item['imagint_gc'];
+		$gc = $cart_item['eaddon_gc'];
 		$item_data[] = array( 'key' => __( 'Recipient', 'elementor-addon' ), 'value' => trim( $gc['to_name'] . ' <' . $gc['to_email'] . '>' ) );
 		if ( '' !== $gc['from_name'] ) {
 			$item_data[] = array( 'key' => __( 'From', 'elementor-addon' ), 'value' => $gc['from_name'] );
@@ -562,14 +562,14 @@ class Imagint_Gift_Card {
 			return;
 		}
 		foreach ( $cart->get_cart() as $item ) {
-			if ( empty( $item['imagint_gc'] ) || empty( $item['data'] ) ) {
+			if ( empty( $item['eaddon_gc'] ) || empty( $item['data'] ) ) {
 				continue;
 			}
 			$cfg = self::product_cfg( $item['data'] );
 			if ( ! $cfg['custom'] ) {
 				continue;
 			}
-			$amount = (float) $item['imagint_gc']['amount'];
+			$amount = (float) $item['eaddon_gc']['amount'];
 			$ok     = $amount > 0 && ( $cfg['min'] <= 0 || $amount >= $cfg['min'] ) && ( $cfg['max'] <= 0 || $amount <= $cfg['max'] );
 			if ( $ok ) {
 				$item['data']->set_price( $amount );
@@ -582,11 +582,11 @@ class Imagint_Gift_Card {
 	}
 
 	public static function save_item_meta( $item, $cart_item_key, $values ) {
-		if ( empty( $values['imagint_gc'] ) ) {
+		if ( empty( $values['eaddon_gc'] ) ) {
 			return;
 		}
-		$item->add_meta_data( self::ITEM_DATA, wp_json_encode( $values['imagint_gc'] ), true );
-		$gc = $values['imagint_gc'];
+		$item->add_meta_data( self::ITEM_DATA, wp_json_encode( $values['eaddon_gc'] ), true );
+		$gc = $values['eaddon_gc'];
 		$item->add_meta_data( __( 'Recipient', 'elementor-addon' ), trim( $gc['to_name'] . ' <' . $gc['to_email'] . '>' ), true );
 	}
 
@@ -599,7 +599,7 @@ class Imagint_Gift_Card {
 	}
 
 	public static function on_processing( $order_id ) {
-		if ( 'processing' === Imagint_Shop_Tools::get( 'gc_issue_on' ) ) {
+		if ( 'processing' === Eaddon_Shop_Tools::get( 'gc_issue_on' ) ) {
 			self::issue_for_order( $order_id );
 		}
 	}
@@ -669,21 +669,21 @@ class Imagint_Gift_Card {
 			'shop_name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 		);
 
-		$subject = wp_strip_all_tags( self::render( Imagint_Shop_Tools::get( 'gc_subject' ), $vars ) );
-		$body    = self::render( Imagint_Shop_Tools::get( 'gc_body' ), $vars );
+		$subject = wp_strip_all_tags( self::render( Eaddon_Shop_Tools::get( 'gc_subject' ), $vars ) );
+		$body    = self::render( Eaddon_Shop_Tools::get( 'gc_body' ), $vars );
 		if ( '' !== $vars['expires'] ) {
 			$body .= "\n\n" . sprintf( /* translators: %s: date */ __( 'Valid until %s.', 'elementor-addon' ), $vars['expires'] );
 		}
 		$body .= "\n\n" . home_url( '/' );
 
 		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-		$from    = (string) Imagint_Shop_Tools::get( 'gc_from_email' );
+		$from    = (string) Eaddon_Shop_Tools::get( 'gc_from_email' );
 		if ( '' !== $from ) {
-			$name      = (string) Imagint_Shop_Tools::get( 'gc_from_name' );
+			$name      = (string) Eaddon_Shop_Tools::get( 'gc_from_name' );
 			$headers[] = 'From: ' . ( '' !== $name ? str_replace( array( "\r", "\n", '<', '>' ), '', $name ) . ' ' : '' ) . '<' . $from . '>';
 		}
 
-		$sent = wp_mail( $card['recipient_email'], $subject, '<div>' . Imagint_Cart_Recovery::to_html( $body ) . '</div>', $headers );
+		$sent = wp_mail( $card['recipient_email'], $subject, '<div>' . Eaddon_Cart_Recovery::to_html( $body ) . '</div>', $headers );
 		if ( $sent ) {
 			$wpdb->update( self::table(), array( 'sent' => gmdate( 'Y-m-d H:i:s' ) ), array( 'id' => (int) $card['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
@@ -854,11 +854,11 @@ class Imagint_Gift_Card {
 	 * ------------------------------------------------------------- */
 
 	public static function balance_shortcode() {
-		Imagint_Shop_Assets::enqueue();
-		wp_enqueue_script( 'imagint-gift-card-script' );
+		Eaddon_Shop_Assets::enqueue();
+		wp_enqueue_script( 'eaddon-gift-card-script' );
 		wp_add_inline_script(
-			'imagint-gift-card-script',
-			'window.imagintGiftCard=' . wp_json_encode(
+			'eaddon-gift-card-script',
+			'window.eaddonGiftCard=' . wp_json_encode(
 				array(
 					'url'     => admin_url( 'admin-ajax.php' ),
 					'nonce'   => wp_create_nonce( self::AJAX_NONCE ),
@@ -868,18 +868,18 @@ class Imagint_Gift_Card {
 			'before'
 		);
 
-		return '<form class="imagint-gc-balance" data-imagint-gc-balance><label class="screen-reader-text" for="imagint-gc-code">' . esc_html__( 'Gift card code', 'elementor-addon' ) . '</label>'
-			. '<input type="text" id="imagint-gc-code" name="code" maxlength="40" autocomplete="off" placeholder="' . esc_attr__( 'Gift card code', 'elementor-addon' ) . '" required />'
+		return '<form class="eaddon-gc-balance" data-eaddon-gc-balance><label class="screen-reader-text" for="eaddon-gc-code">' . esc_html__( 'Gift card code', 'elementor-addon' ) . '</label>'
+			. '<input type="text" id="eaddon-gc-code" name="code" maxlength="40" autocomplete="off" placeholder="' . esc_attr__( 'Gift card code', 'elementor-addon' ) . '" required />'
 			. '<button type="submit" class="button">' . esc_html__( 'Check balance', 'elementor-addon' ) . '</button>'
-			. '<p class="imagint-gc-balance-result" role="status" aria-live="polite"></p></form>';
+			. '<p class="eaddon-gc-balance-result" role="status" aria-live="polite"></p></form>';
 	}
 
 	public static function ajax_balance() {
 		check_ajax_referer( self::AJAX_NONCE, 'nonce' );
 
 		// Checking a code is a guessing game for anyone who wants to try: a short limit per address.
-		$ip   = Imagint_Client_IP::get();
-		$key  = 'imagint_gc_rl_' . md5( $ip );
+		$ip   = Eaddon_Client_IP::get();
+		$key  = 'eaddon_gc_rl_' . md5( $ip );
 		$used = (int) get_transient( $key );
 		if ( $used >= 10 ) {
 			wp_send_json_error( array( 'message' => __( 'Too many tries. Please wait a few minutes.', 'elementor-addon' ) ), 429 );
@@ -918,7 +918,7 @@ class Imagint_Gift_Card {
 	}
 
 	private static function back( $notice ) {
-		wp_safe_redirect( Imagint_Woo_Settings::page_url( array( 'tab' => 'gift-cards', 'gc_notice' => $notice ) ) );
+		wp_safe_redirect( Eaddon_Woo_Settings::page_url( array( 'tab' => 'gift-cards', 'gc_notice' => $notice ) ) );
 		exit;
 	}
 

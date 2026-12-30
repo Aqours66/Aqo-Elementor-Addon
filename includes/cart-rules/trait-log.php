@@ -2,7 +2,7 @@
 /**
  * Cart Rules: What the rules do to a cart (used by the admin test), and the log of rules applied to an order.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Log {
+trait Eaddon_Cart_Rules_Log {
 
 	/**
 	 * Go through every saved rule and say what it does to this cart, or why it does nothing.
@@ -332,7 +332,7 @@ trait Imagint_Cart_Rules_Log {
 		if ( ! is_array( $log ) || empty( $log['rules'] ) ) {
 			return;
 		}
-		echo '<div class="form-field form-field-wide imagint-order-rules"><strong>' . esc_html__( 'Cart rules applied', 'elementor-addon' ) . '</strong><ul style="margin:4px 0 0 18px;list-style:disc">';
+		echo '<div class="form-field form-field-wide eaddon-order-rules"><strong>' . esc_html__( 'Cart rules applied', 'elementor-addon' ) . '</strong><ul style="margin:4px 0 0 18px;list-style:disc">';
 		foreach ( (array) $log['rules'] as $row ) {
 			if ( ! is_array( $row ) || empty( $row['name'] ) ) {
 				continue;

@@ -39,7 +39,7 @@ class Widgets_Loader {
 				continue;
 			}
 			// Its shop feature is switched off on the WooCommerce screen.
-			if ( class_exists( 'Imagint_Woo_Settings' ) && Imagint_Woo_Settings::widget_blocked( $widget ) ) {
+			if ( class_exists( 'Eaddon_Woo_Settings' ) && Eaddon_Woo_Settings::widget_blocked( $widget ) ) {
 				continue;
 			}
 			$this->load_widget( $widget, $widgets_manager );

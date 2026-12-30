@@ -8,7 +8,7 @@
  *  - Works inside a Loop Item template (Loop Grid / Loop Carousel), on a product
  *    page and on a Single Product template: it saves the post of the loop.
  *  - Saved in a cookie for visitors, and in the user meta of logged-in
- *    visitors (see Imagint_Wishlist).
+ *    visitors (see Eaddon_Wishlist).
  *  - The page only holds a neutral button; wishlist.js paints the saved state
  *    after load, so it also works on cached pages.
  *
@@ -25,12 +25,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
+class Elementor_Wishlist_Button_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_wishlist_button';
+		return 'eaddon_wishlist_button';
 	}
 
 	public function get_title() {
@@ -55,7 +55,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 
 	/** Selector of the button. */
 	private function btn( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-wl-btn' . $suffix;
+		return '{{WRAPPER}} .eaddon-wl-btn' . $suffix;
 	}
 
 	protected function register_controls() {
@@ -109,7 +109,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 			'bis_enable',
 			array(
 				'label'        => __( 'Offer An Email Alert', 'elementor-addon' ),
-				'description'  => __( 'When a product that is out of stock is saved, a small "Notify me when it is back" form shows under the button (the visitor\'s own email is filled in when it is known). It uses the Back In Stock list: see who waits under Imagint Addons > Back In Stock. Needs the Back In Stock feature to be on in Imagint Addons > WooCommerce.', 'elementor-addon' ),
+				'description'  => __( 'When a product that is out of stock is saved, a small "Notify me when it is back" form shows under the button (the visitor\'s own email is filled in when it is known). It uses the Back In Stock list: see who waits under Elementor Addon > Back In Stock. Needs the Back In Stock feature to be on in Elementor Addon > WooCommerce.', 'elementor-addon' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			)
@@ -297,7 +297,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 					'center' => 'center',
 					'right'  => 'flex-end',
 				),
-				'selectors'            => array( '{{WRAPPER}} .imagint-wl' => '--imagint-wl-align: {{VALUE}};' ),
+				'selectors'            => array( '{{WRAPPER}} .eaddon-wl' => '--eaddon-wl-align: {{VALUE}};' ),
 			)
 		);
 
@@ -311,7 +311,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 10, 'max' => 80 ),
 					'em' => array( 'min' => 0.5, 'max' => 5, 'step' => 0.1 ),
 				),
-				'selectors'  => array( $this->btn() => '--imagint-wl-icon: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->btn() => '--eaddon-wl-icon: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -323,7 +323,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'condition'  => array( 'show_text' => 'yes' ),
-				'selectors'  => array( $this->btn() => '--imagint-wl-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->btn() => '--eaddon-wl-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -331,7 +331,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'text_typography',
-				'selector'  => '{{WRAPPER}} .imagint-wl-btn__text',
+				'selector'  => '{{WRAPPER}} .eaddon-wl-btn__text',
 				'condition' => array( 'show_text' => 'yes' ),
 			)
 		);
@@ -435,7 +435,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 		}
 
 		// Heart shape from the Feather icon set (MIT licence).
-		return '<svg class="imagint-wl-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+		return '<svg class="eaddon-wl-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
 	}
 
 	protected function render() {
@@ -455,18 +455,18 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		Imagint_Wishlist::print_config();
+		Eaddon_Wishlist::print_config();
 
 		$show_text = 'yes' === $settings['show_text'];
 		$text_add  = (string) $settings['text_add'];
 		$text_on   = (string) $settings['text_added'];
 
-		$classes = array( 'imagint-wl-btn' );
+		$classes = array( 'eaddon-wl-btn' );
 		if ( 'yes' === $settings['pop'] ) {
-			$classes[] = 'imagint-wl-btn--pop';
+			$classes[] = 'eaddon-wl-btn--pop';
 		}
 		if ( $show_text && 'before' === $settings['icon_position'] ) {
-			$classes[] = 'imagint-wl-btn--text-after';
+			$classes[] = 'eaddon-wl-btn--text-after';
 		}
 
 		$attrs = array(
@@ -498,20 +498,20 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 			? $this->icon_html( $settings['icon_active'], true )
 			: ( ( is_array( $settings['icon'] ) && ! empty( $settings['icon']['value'] ) ) ? $icon_off : $this->icon_html( null, true ) );
 
-		echo '<div class="imagint-wl imagint-wl--button">';
+		echo '<div class="eaddon-wl eaddon-wl--button">';
 		echo '<button' . $html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped above.
-		echo '<span class="imagint-wl-btn__icon imagint-wl-btn__icon--off">' . $icon_off . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
-		echo '<span class="imagint-wl-btn__icon imagint-wl-btn__icon--on">' . $icon_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<span class="eaddon-wl-btn__icon eaddon-wl-btn__icon--off">' . $icon_off . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
+		echo '<span class="eaddon-wl-btn__icon eaddon-wl-btn__icon--on">' . $icon_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( $show_text ) {
-			echo '<span class="imagint-wl-btn__text">' . esc_html( $text_add ) . '</span>';
+			echo '<span class="eaddon-wl-btn__text">' . esc_html( $text_add ) . '</span>';
 		}
 		echo '</button>';
 
 		// Back In Stock: the "Notify me" form of an out of stock product. wishlist.js shows it while the product is saved.
-		if ( 'yes' === ( isset( $settings['bis_enable'] ) ? $settings['bis_enable'] : '' ) && $post_id && class_exists( 'Imagint_Back_In_Stock' ) && function_exists( 'wc_get_product' ) ) {
+		if ( 'yes' === ( isset( $settings['bis_enable'] ) ? $settings['bis_enable'] : '' ) && $post_id && class_exists( 'Eaddon_Back_In_Stock' ) && function_exists( 'wc_get_product' ) ) {
 			$product = 'product' === get_post_type( $post_id ) ? wc_get_product( $post_id ) : null;
 			if ( $product instanceof WC_Product && ! $product->is_in_stock() ) {
-				$form = Imagint_Back_In_Stock::form_html(
+				$form = Eaddon_Back_In_Stock::form_html(
 					$product,
 					array(
 						'heading' => isset( $settings['bis_heading'] ) ? (string) $settings['bis_heading'] : '',
@@ -522,7 +522,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 				);
 				if ( '' !== $form ) {
 					// Hidden until the product is saved. In the editor it stays open so it can be styled.
-					echo '<div class="imagint-wl-bis"' . ( $editing ? '' : ' hidden' ) . '>' . $form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside form_html().
+					echo '<div class="eaddon-wl-bis"' . ( $editing ? '' : ' hidden' ) . '>' . $form . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside form_html().
 				}
 			}
 		}
@@ -530,7 +530,7 @@ class Elementor_Wishlist_Button_Widget extends Imagint_Base_Widget {
 		echo '</div>';
 
 		if ( $editing && ! $post_id ) {
-			echo '<div class="imagint-wl-notice">' . esc_html__( 'Preview only. No post was found to save yet: the button works on a product page, in a Loop Item template or when you type a Post / Product ID.', 'elementor-addon' ) . '</div>';
+			echo '<div class="eaddon-wl-notice">' . esc_html__( 'Preview only. No post was found to save yet: the button works on a product page, in a Loop Item template or when you type a Post / Product ID.', 'elementor-addon' ) . '</div>';
 		}
 	}
 }

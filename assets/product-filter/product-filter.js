@@ -6,7 +6,7 @@
  * option counts ("Red (12)") and an Active Filters bar (chips + Clear all). A change
  * replaces the linked loop widget, over AJAX, by the same widget with the
  * filter applied. The server reads the loop widget's saved settings (see
- * Imagint_Loop_Ajax); only the chosen values come from the browser, as JSON:
+ * Eaddon_Loop_Ajax); only the chosen values come from the browser, as JSON:
  *
  *   { "min": 20, "max": 150, "stock": 1, "sale": 1, "attrs": { "pa_color": [ "red" ] } }
  *
@@ -104,11 +104,11 @@
 	}
 
 	function skeleton( target, on ) {
-		if ( window.ImagintLoop && target.root.classList.contains( 'ilg' ) ) {
+		if ( window.EaddonLoop && target.root.classList.contains( 'ilg' ) ) {
 			if ( on ) {
-				window.ImagintLoop.skeletonOn( target.root, true );
+				window.EaddonLoop.skeletonOn( target.root, true );
 			} else {
-				window.ImagintLoop.skeletonOff( target.root );
+				window.EaddonLoop.skeletonOff( target.root );
 			}
 		}
 	}
@@ -629,7 +629,7 @@
 		/** Ask the server (the same endpoint as the Loop Taxonomy Filter). The answer is JSON, even when PHP printed a notice first. */
 		function post( cfg, mode, json ) {
 			var body = new FormData();
-			body.append( 'action', 'imagint_loop_page' );
+			body.append( 'action', 'eaddon_loop_page' );
 			body.append( 'mode', mode );
 			body.append( 'post_id', cfg.doc );
 			body.append( 'widget_id', cfg.widgetId );
@@ -820,7 +820,7 @@
 	}
 
 	function register() {
-		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_product_filter.default', init );
+		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_product_filter.default', init );
 	}
 
 	if ( window.elementorFrontend && window.elementorFrontend.hooks ) {

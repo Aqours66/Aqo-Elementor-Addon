@@ -1,14 +1,14 @@
 /* Request a quote: the button and the form (a dialog over the page). */
-.imagint-quote-btn {
+.eaddon-quote-btn {
 	margin-top: 8px;
 	cursor: pointer;
 }
 
-html.imagint-quote-open {
+html.eaddon-quote-open {
 	overflow: hidden;
 }
 
-.imagint-quote-modal {
+.eaddon-quote-modal {
 	position: fixed;
 	inset: 0;
 	z-index: 100000;
@@ -19,30 +19,30 @@ html.imagint-quote-open {
 	background: rgba(15, 15, 25, 0.55);
 }
 
-.imagint-quote-modal[hidden] {
+.eaddon-quote-modal[hidden] {
 	display: none;
 }
 
-.imagint-quote-box {
+.eaddon-quote-box {
 	position: relative;
 	width: 100%;
 	max-width: 480px;
 	max-height: 92vh;
 	overflow: auto;
 	padding: 28px 24px 20px;
-	border-radius: var(--imagint-radius, 12px);
+	border-radius: var(--eaddon-radius, 12px);
 	background: #fff;
 	color: #1d2327;
 	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
 }
 
-.imagint-quote-box h2 {
+.eaddon-quote-box h2 {
 	margin: 0 0 16px;
 	font-size: 22px;
 }
 
-.imagint-quote-close,
-.imagint-quote-close[type]:where(:hover, :focus) {
+.eaddon-quote-close,
+.eaddon-quote-close[type]:where(:hover, :focus) {
 	position: absolute;
 	top: 8px;
 	right: 10px;
@@ -56,21 +56,21 @@ html.imagint-quote-open {
 	cursor: pointer;
 }
 
-.imagint-quote-form p {
+.eaddon-quote-form p {
 	margin: 0 0 12px;
 }
 
-.imagint-quote-form label {
+.eaddon-quote-form label {
 	display: block;
 	margin: 0 0 4px;
 	font-weight: 600;
 	font-size: 14px;
 }
 
-.imagint-quote-form input[type="text"],
-.imagint-quote-form input[type="email"],
-.imagint-quote-form input[type="tel"],
-.imagint-quote-form textarea {
+.eaddon-quote-form input[type="text"],
+.eaddon-quote-form input[type="email"],
+.eaddon-quote-form input[type="tel"],
+.eaddon-quote-form textarea {
 	width: 100%;
 	box-sizing: border-box;
 	padding: 10px 12px;
@@ -80,7 +80,7 @@ html.imagint-quote-open {
 }
 
 /* The trap field: out of sight for people, in the form for bots. */
-.imagint-quote-trap {
+.eaddon-quote-trap {
 	position: absolute !important;
 	left: -9999px;
 	width: 1px;
@@ -88,20 +88,20 @@ html.imagint-quote-open {
 	overflow: hidden;
 }
 
-.imagint-quote-status {
+.eaddon-quote-status {
 	min-height: 1.4em;
 	font-size: 14px;
 }
 
-.imagint-quote-status.is-error {
+.eaddon-quote-status.is-error {
 	color: #b32d2e;
 }
 
-.imagint-quote-form.is-done > p:not(.imagint-quote-status) {
+.eaddon-quote-form.is-done > p:not(.eaddon-quote-status) {
 	display: none;
 }
 
-.imagint-quote-form.is-done .imagint-quote-status {
+.eaddon-quote-form.is-done .eaddon-quote-status {
 	font-size: 16px;
 	color: #136b2b;
 }

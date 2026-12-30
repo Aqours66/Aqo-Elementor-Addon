@@ -17,7 +17,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 		eaa_tb_reset();
 
 		// The class remembers the template it picked for the request: forget it between tests.
-		$matched = new ReflectionProperty( 'Imagint_Theme_Builder', 'matched' );
+		$matched = new ReflectionProperty( 'Eaddon_Theme_Builder', 'matched' );
 		$matched->setAccessible( true );
 		$matched->setValue( null, array() );
 	}
@@ -39,7 +39,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 	}
 
 	private function call_private( $method, array $args = array() ) {
-		$ref = new ReflectionMethod( 'Imagint_Theme_Builder', $method );
+		$ref = new ReflectionMethod( 'Eaddon_Theme_Builder', $method );
 		$ref->setAccessible( true );
 		return $ref->invokeArgs( null, $args );
 	}
@@ -68,7 +68,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 	/* ---- the type list ---- */
 
 	public function test_the_new_types_are_registered() {
-		$types = Imagint_Theme_Builder::types();
+		$types = Eaddon_Theme_Builder::types();
 		foreach ( array( 'product-category', 'author-archive', 'date-archive' ) as $slug ) {
 			$this->assertArrayHasKey( $slug, $types );
 			$this->assertNotSame( '', $types[ $slug ] );
@@ -80,8 +80,8 @@ class ThemeBuilderPageTypeTest extends TestCase {
 	}
 
 	public function test_every_type_has_a_hint() {
-		$hints = Imagint_Theme_Builder::type_hints();
-		foreach ( array_keys( Imagint_Theme_Builder::types() ) as $slug ) {
+		$hints = Eaddon_Theme_Builder::type_hints();
+		foreach ( array_keys( Eaddon_Theme_Builder::types() ) as $slug ) {
 			$this->assertArrayHasKey( $slug, $hints, $slug );
 			$this->assertNotSame( '', $hints[ $slug ], $slug );
 		}
@@ -89,13 +89,13 @@ class ThemeBuilderPageTypeTest extends TestCase {
 
 	public function test_fixed_locations_belong_to_real_types_and_real_locations() {
 		$this->with_woocommerce(); // The shop pages are only offered as locations when WooCommerce is active.
-		$fixed = Imagint_Theme_Builder::fixed_locations();
+		$fixed = Eaddon_Theme_Builder::fixed_locations();
 		$this->assertSame( array( 'search', 'not-found', 'author-archive', 'date-archive', 'cart', 'checkout', 'my-account', 'order-received' ), array_keys( $fixed ) );
-		$this->assertArrayHasKey( 'author', Imagint_Theme_Builder::flat_locations() );
-		$this->assertArrayHasKey( 'date', Imagint_Theme_Builder::flat_locations() );
+		$this->assertArrayHasKey( 'author', Eaddon_Theme_Builder::flat_locations() );
+		$this->assertArrayHasKey( 'date', Eaddon_Theme_Builder::flat_locations() );
 		foreach ( $fixed as $type => $loc ) {
-			$this->assertArrayHasKey( $type, Imagint_Theme_Builder::types() );
-			$this->assertArrayHasKey( $loc, Imagint_Theme_Builder::flat_locations(), $type );
+			$this->assertArrayHasKey( $type, Eaddon_Theme_Builder::types() );
+			$this->assertArrayHasKey( $loc, Eaddon_Theme_Builder::flat_locations(), $type );
 		}
 	}
 
@@ -105,45 +105,45 @@ class ThemeBuilderPageTypeTest extends TestCase {
 		$this->author_page();
 		$this->templates( array( eaa_tb_template( 10, 'author-archive' ) ) );
 
-		$this->assertSame( 'author-archive', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 10, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'date-archive' ) );
+		$this->assertSame( 'author-archive', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 10, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'date-archive' ) );
 	}
 
 	public function test_author_page_without_a_template_keeps_the_theme() {
 		$this->author_page();
 		$this->templates( array( eaa_tb_template( 10, 'date-archive' ) ) );
 
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_author_template_is_not_used_on_other_pages() {
 		$this->templates( array( eaa_tb_template( 10, 'author-archive' ) ) );
 
 		$this->page( array() ); // a plain page of the site.
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 
 		$this->date_page();
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_author_template_ignores_whatever_conditions_were_saved() {
 		// Like Search Results, the page decides, so even an empty or odd saved condition still matches.
 		$this->author_page();
 		$this->templates( array( eaa_tb_template( 10, 'author-archive', array() ) ) );
-		$this->assertSame( 10, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 10, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 	}
 
 	public function test_newest_author_template_wins_then_priority() {
 		$this->author_page();
 		$this->templates( array( eaa_tb_template( 5, 'author-archive' ), eaa_tb_template( 9, 'author-archive' ) ) );
-		$this->assertSame( 9, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 9, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 
 		$this->setUp();
 		$this->author_page();
 		$this->templates( array( eaa_tb_template( 5, 'author-archive', array(), array( 'priority' => 20 ) ), eaa_tb_template( 9, 'author-archive' ) ) );
-		$this->assertSame( 5, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 5, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 	}
 
 	public function test_unbuilt_and_unpublished_author_templates_are_skipped() {
@@ -155,7 +155,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 				eaa_tb_template( 9, 'author-archive', array(), array( 'status' => 'draft' ) ),
 			)
 		);
-		$this->assertSame( 4, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 4, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 	}
 
 	/* ---- Date Archive ---- */
@@ -164,15 +164,15 @@ class ThemeBuilderPageTypeTest extends TestCase {
 		$this->date_page(); // WordPress sets is_date() for all three.
 		$this->templates( array( eaa_tb_template( 11, 'date-archive' ) ) );
 
-		$this->assertSame( 'date-archive', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 11, Imagint_Theme_Builder::get_active_id( 'date-archive' ) );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 'date-archive', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 11, Eaddon_Theme_Builder::get_active_id( 'date-archive' ) );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 	}
 
 	public function test_date_page_without_a_template_keeps_the_theme() {
 		$this->date_page();
 		$this->templates( array( eaa_tb_template( 10, 'author-archive' ) ) );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	/* ---- Search, 404 and the other types still win where they should ---- */
@@ -181,34 +181,34 @@ class ThemeBuilderPageTypeTest extends TestCase {
 		$this->page( array( 'search' => true, 'author' => true, 'archive' => true ) );
 		$this->templates( array( eaa_tb_template( 1, 'search' ), eaa_tb_template( 2, 'author-archive' ) ) );
 
-		$this->assertSame( 'search', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'author-archive' ) );
+		$this->assertSame( 'search', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'author-archive' ) );
 	}
 
 	public function test_a_search_filtered_by_date_does_not_borrow_the_date_template() {
 		$this->page( array( 'search' => true, 'date' => true, 'archive' => true ) );
 		$this->templates( array( eaa_tb_template( 2, 'date-archive' ) ) );
 
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'date-archive' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'date-archive' ) );
 	}
 
 	public function test_search_and_404_templates_still_work() {
 		$this->templates( array( eaa_tb_template( 1, 'search' ), eaa_tb_template( 2, 'not-found' ) ) );
 
 		$this->page( array( 'search' => true ) );
-		$this->assertSame( 'search', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'search', Eaddon_Theme_Builder::page_type() );
 
 		$this->setUp();
 		$this->templates( array( eaa_tb_template( 1, 'search' ), eaa_tb_template( 2, 'not-found' ) ) );
 		$this->page( array( '404' => true ) );
-		$this->assertSame( 'not-found', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'not-found', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_single_post_template_still_works() {
 		$this->page( array( 'singular' => true ) );
 		$this->templates( array( eaa_tb_template( 3, 'single', array( array( 'mode' => 'include', 'loc' => 'all', 'ids' => array() ) ) ) ) );
-		$this->assertSame( 'single', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'single', Eaddon_Theme_Builder::page_type() );
 	}
 
 	/* ---- Header / footer conditions for the two new locations ---- */
@@ -217,12 +217,12 @@ class ThemeBuilderPageTypeTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 20, 'header', array( array( 'mode' => 'include', 'loc' => 'author', 'ids' => array() ) ) ) ) );
 
 		$this->author_page();
-		$this->assertSame( 20, Imagint_Theme_Builder::get_active_id( 'header' ) );
+		$this->assertSame( 20, Eaddon_Theme_Builder::get_active_id( 'header' ) );
 
 		$this->setUp();
 		$this->templates( array( eaa_tb_template( 20, 'header', array( array( 'mode' => 'include', 'loc' => 'author', 'ids' => array() ) ) ) ) );
 		$this->date_page();
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'header' ) );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'header' ) );
 	}
 
 	public function test_a_header_for_date_pages_beats_one_for_all_archives() {
@@ -234,7 +234,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 			)
 		);
 		// 31 is newer, but "Date archives" is more specific than "All archives".
-		$this->assertSame( 30, Imagint_Theme_Builder::get_active_id( 'header' ) );
+		$this->assertSame( 30, Eaddon_Theme_Builder::get_active_id( 'header' ) );
 	}
 
 	/* ---- Product Category ---- */
@@ -249,8 +249,8 @@ class ThemeBuilderPageTypeTest extends TestCase {
 			)
 		);
 
-		$this->assertSame( 'product-category', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 41, Imagint_Theme_Builder::get_active_id( 'product-category' ) );
+		$this->assertSame( 'product-category', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 41, Eaddon_Theme_Builder::get_active_id( 'product-category' ) );
 	}
 
 	public function test_a_category_without_its_own_template_falls_back_to_the_shop_template() {
@@ -264,8 +264,8 @@ class ThemeBuilderPageTypeTest extends TestCase {
 			)
 		);
 
-		$this->assertSame( 'product-archive', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'product-category' ) );
+		$this->assertSame( 'product-archive', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'product-category' ) );
 	}
 
 	public function test_a_specific_category_template_matches_that_category() {
@@ -278,7 +278,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 			)
 		);
 		// "Specific categories" is more specific than "All product categories".
-		$this->assertSame( 41, Imagint_Theme_Builder::get_active_id( 'product-category' ) );
+		$this->assertSame( 41, Eaddon_Theme_Builder::get_active_id( 'product-category' ) );
 	}
 
 	public function test_the_shop_page_and_product_tags_keep_the_shop_template() {
@@ -290,13 +290,13 @@ class ThemeBuilderPageTypeTest extends TestCase {
 
 		$this->templates( $tpls );
 		$this->page( array( 'shop' => true, 'archive' => true ) );
-		$this->assertSame( 'product-archive', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'product-archive', Eaddon_Theme_Builder::page_type() );
 
 		$this->setUp();
 		$this->templates( $tpls );
 		$this->page( array( 'archive' => true, 'tax' => 'product_tag', 'term_id' => 3, 'product_tax' => true ) );
-		$this->assertSame( 'product-archive', Imagint_Theme_Builder::page_type() );
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'product-category' ) );
+		$this->assertSame( 'product-archive', Eaddon_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'product-category' ) );
 	}
 
 	public function test_a_product_search_is_still_a_search() {
@@ -308,7 +308,7 @@ class ThemeBuilderPageTypeTest extends TestCase {
 				eaa_tb_template( 41, 'product-category', array( array( 'mode' => 'include', 'loc' => 'tax:product_cat', 'ids' => array() ) ) ),
 			)
 		);
-		$this->assertSame( 'search', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'search', Eaddon_Theme_Builder::page_type() );
 	}
 
 	/**
@@ -320,8 +320,8 @@ class ThemeBuilderPageTypeTest extends TestCase {
 		$this->category_page();
 		$this->templates( array( eaa_tb_template( 41, 'product-category', array( array( 'mode' => 'include', 'loc' => 'all', 'ids' => array() ) ) ) ) );
 
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'product-category' ) );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'product-category' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	/* ---- Import and the admin-bar report ---- */

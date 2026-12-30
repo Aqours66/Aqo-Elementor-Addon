@@ -10,7 +10,7 @@
  *
  * The "Sale end date" type works on a product page, in a Single Product
  * template and inside a Loop Grid / Loop Carousel item (see
- * Imagint_Product_Context). Visitors see nothing for a product that is not on
+ * Eaddon_Product_Context). Visitors see nothing for a product that is not on
  * sale or whose sale has no end date.
  *
  * Screen readers get a plain-text "time remaining" sentence that updates once
@@ -29,12 +29,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Countdown_Timer_Widget extends Imagint_Base_Widget {
+class Elementor_Countdown_Timer_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_countdown_timer';
+		return 'eaddon_countdown_timer';
 	}
 
 	public function get_title() {
@@ -677,7 +677,7 @@ class Elementor_Countdown_Timer_Widget extends Imagint_Base_Widget {
 		$preview  = ''; // Editor-only hint, set when the sale type has nothing real to count to.
 		if ( 'sale' === $mode ) {
 			$product = $this->resolve_product_for_widget( $settings );
-			$end_ts  = $product ? Imagint_Product_Data::sale_end_timestamp( $product ) : 0;
+			$end_ts  = $product ? Eaddon_Product_Data::sale_end_timestamp( $product ) : 0;
 
 			if ( $end_ts <= 0 ) {
 				// Not on sale / no end date: visitors get nothing, no empty box.

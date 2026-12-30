@@ -19,12 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
+class Elementor_Share_Buttons_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_share_buttons';
+		return 'eaddon_share_buttons';
 	}
 
 	public function get_title() {
@@ -65,8 +65,8 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 
 	/** Inline SVG icon of a network. Brand glyphs are filled, utility icons are stroked. Brand paths: Simple Icons (CC0); LinkedIn: Font Awesome Free Brands (CC BY 4.0). */
 	private function svg( $network ) {
-		$fill   = '<svg class="imagint-share__svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">';
-		$stroke = '<svg class="imagint-share__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
+		$fill   = '<svg class="eaddon-share__svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">';
+		$stroke = '<svg class="eaddon-share__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">';
 
 		switch ( $network ) {
 			case 'facebook':
@@ -265,7 +265,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share, {{WRAPPER}} .imagint-share__list' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share, {{WRAPPER}} .eaddon-share__list' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -306,8 +306,8 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 24, 'max' => 90 ) ),
 				'default'   => array( 'size' => 42, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share__btn'                             => 'min-height: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-share--icon .imagint-share__btn' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-share__btn'                             => 'min-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-share--icon .eaddon-share__btn' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -320,8 +320,8 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 10, 'max' => 48 ) ),
 				'default'   => array( 'size' => 18, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share__icon'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-share__icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-share__icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-share__icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -334,7 +334,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'   => array( 'size' => 8, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share__list' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-share__list' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -343,7 +343,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'label_typography',
-				'selector'  => '{{WRAPPER}} .imagint-share__label',
+				'selector'  => '{{WRAPPER}} .eaddon-share__label',
 				'condition' => array( 'view!' => 'icon' ),
 			)
 		);
@@ -384,7 +384,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#1f2937',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share--custom .imagint-share__btn' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share--custom .eaddon-share__btn' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -396,7 +396,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share--custom .imagint-share__btn' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share--custom .eaddon-share__btn' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -407,7 +407,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share--custom .imagint-share__btn' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share--custom .eaddon-share__btn' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -423,7 +423,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#374151',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share--custom .imagint-share__btn:hover, {{WRAPPER}} .imagint-share--custom .imagint-share__btn:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share--custom .eaddon-share__btn:hover, {{WRAPPER}} .eaddon-share--custom .eaddon-share__btn:focus-visible' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -435,7 +435,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share--custom .imagint-share__btn:hover, {{WRAPPER}} .imagint-share--custom .imagint-share__btn:focus-visible' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share--custom .eaddon-share__btn:hover, {{WRAPPER}} .eaddon-share--custom .eaddon-share__btn:focus-visible' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -446,7 +446,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share--custom .imagint-share__btn:hover, {{WRAPPER}} .imagint-share--custom .imagint-share__btn:focus-visible' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share--custom .eaddon-share__btn:hover, {{WRAPPER}} .eaddon-share--custom .eaddon-share__btn:focus-visible' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -462,7 +462,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-share__heading' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-share__heading' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -472,7 +472,7 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'heading_typography',
 				'label'    => __( 'Heading Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-share__heading',
+				'selector' => '{{WRAPPER}} .eaddon-share__heading',
 			)
 		);
 
@@ -573,17 +573,17 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 				} else {
 					$glyph = $this->svg( $net );
 				}
-				$icon = '<span class="imagint-share__icon">' . $glyph . '</span>';
+				$icon = '<span class="eaddon-share__icon">' . $glyph . '</span>';
 			}
 
 			$text = '';
 			if ( 'icon' !== $view ) {
-				$text = '<span class="imagint-share__label">' . esc_html( $label ) . '</span>';
+				$text = '<span class="eaddon-share__label">' . esc_html( $label ) . '</span>';
 			}
 
 			// Icon-only buttons still need a name for screen readers.
 			$aria = ' aria-label="' . esc_attr( sprintf( /* translators: %s: network name */ __( 'Share on %s', 'elementor-addon' ), $label ) ) . '"';
-			$cls  = 'imagint-share__btn imagint-share__btn--' . esc_attr( $net );
+			$cls  = 'eaddon-share__btn eaddon-share__btn--' . esc_attr( $net );
 
 			if ( 'copy' === $net || 'native' === $net ) {
 				$aria = ' aria-label="' . esc_attr( $label ) . '"';
@@ -592,18 +592,18 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 					. ' data-share-title="' . esc_attr( $data['title'] ) . '"';
 
 				if ( 'copy' === $net ) {
-					$done = 'text' !== $view ? '<span class="imagint-share__icon imagint-share__icon--done">' . $this->svg( 'done' ) . '</span>' : '';
+					$done = 'text' !== $view ? '<span class="eaddon-share__icon eaddon-share__icon--done">' . $this->svg( 'done' ) . '</span>' : '';
 					$attr .= ' data-copied-text="' . esc_attr( $settings['copied_text'] ) . '"';
-					$list .= '<li class="imagint-share__item"><button class="' . $cls . '"' . $attr . $aria . '>' . $icon . $done . $text . '</button></li>';
+					$list .= '<li class="eaddon-share__item"><button class="' . $cls . '"' . $attr . $aria . '>' . $icon . $done . $text . '</button></li>';
 				} else {
 					// Shown by the script only where the browser has a share sheet (always shown in the editor).
 					$hidden = $editing ? '' : ' hidden';
-					$list  .= '<li class="imagint-share__item"><button class="' . $cls . '"' . $attr . $aria . $hidden . '>' . $icon . $text . '</button></li>';
+					$list  .= '<li class="eaddon-share__item"><button class="' . $cls . '"' . $attr . $aria . $hidden . '>' . $icon . $text . '</button></li>';
 				}
 				continue;
 			}
 
-			$list .= '<li class="imagint-share__item"><a class="' . $cls . '" href="' . esc_url( $this->network_url( $net, $data ), array( 'https', 'mailto' ) ) . '" target="_blank" rel="noopener noreferrer nofollow"' . $aria . '>' . $icon . $text . '</a></li>';
+			$list .= '<li class="eaddon-share__item"><a class="' . $cls . '" href="' . esc_url( $this->network_url( $net, $data ), array( 'https', 'mailto' ) ) . '" target="_blank" rel="noopener noreferrer nofollow"' . $aria . '>' . $icon . $text . '</a></li>';
 		}
 
 		if ( '' === $list ) {
@@ -612,15 +612,15 @@ class Elementor_Share_Buttons_Widget extends Imagint_Base_Widget {
 		}
 
 		$classes = array(
-			'imagint-share',
-			'imagint-share--' . ( 'custom' === $settings['color_mode'] ? 'custom' : 'official' ),
-			'imagint-share--' . ( 'icon' === $view ? 'icon' : ( 'text' === $view ? 'text' : 'icon-text' ) ),
+			'eaddon-share',
+			'eaddon-share--' . ( 'custom' === $settings['color_mode'] ? 'custom' : 'official' ),
+			'eaddon-share--' . ( 'icon' === $view ? 'icon' : ( 'text' === $view ? 'text' : 'icon-text' ) ),
 			'is-' . sanitize_html_class( $settings['button_style'] ),
 			'shape-' . sanitize_html_class( $settings['shape'] ),
 		);
 
-		$heading = ! empty( $settings['before_text'] ) ? '<span class="imagint-share__heading">' . esc_html( $settings['before_text'] ) . '</span>' : '';
+		$heading = ! empty( $settings['before_text'] ) ? '<span class="eaddon-share__heading">' . esc_html( $settings['before_text'] ) . '</span>' : '';
 
-		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">' . $heading . '<ul class="imagint-share__list">' . $list . '</ul><span class="imagint-share__status" role="status" aria-live="polite"></span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
+		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">' . $heading . '<ul class="eaddon-share__list">' . $list . '</ul><span class="eaddon-share__status" role="status" aria-live="polite"></span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
 	}
 }

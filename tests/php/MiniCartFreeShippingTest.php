@@ -152,7 +152,7 @@ class MiniCartFreeShippingTest extends TestCase {
 		foreach ( array( 'data-subtotal="120.5"', 'data-net="100.5"', 'data-auto="150"', 'data-count="3"', 'data-needs="1"', 'data-coupon="1"' ) as $part ) {
 			$this->assertStringContainsString( $part, $html );
 		}
-		$this->assertStringContainsString( 'class="imagint-mc__fs-data"', $html, 'the script and the fragment find it by this class' );
+		$this->assertStringContainsString( 'class="eaddon-mc__fs-data"', $html, 'the script and the fragment find it by this class' );
 	}
 
 	public function test_the_hidden_element_says_zero_when_a_flag_is_off() {
@@ -168,10 +168,10 @@ class MiniCartFreeShippingTest extends TestCase {
 		$out = Mini_Cart_Fragments::fragments( array( 'div.keep-me' => '<div>x</div>' ) );
 
 		$this->assertSame( '<div>x</div>', $out['div.keep-me'], 'other plugins\' fragments stay' );
-		$this->assertStringContainsString( 'data-count="2"', $out['span.imagint-mc__count'] );
-		$this->assertStringNotContainsString( 'is-empty', $out['span.imagint-mc__count'] );
-		$this->assertStringContainsString( 'RM 30', $out['span.imagint-mc__total'] );
-		$this->assertStringContainsString( 'data-subtotal="30"', $out['span.imagint-mc__fs-data'] );
+		$this->assertStringContainsString( 'data-count="2"', $out['span.eaddon-mc__count'] );
+		$this->assertStringNotContainsString( 'is-empty', $out['span.eaddon-mc__count'] );
+		$this->assertStringContainsString( 'RM 30', $out['span.eaddon-mc__total'] );
+		$this->assertStringContainsString( 'data-subtotal="30"', $out['span.eaddon-mc__fs-data'] );
 	}
 
 	public function test_an_empty_cart_marks_the_count_as_empty() {

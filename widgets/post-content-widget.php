@@ -18,15 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Content_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	/** @var array Post IDs whose content is being printed right now (recursion guard). */
 	private static $rendering = array();
 
 	public function get_name() {
-		return 'imagint_post_content';
+		return 'eaddon_post_content';
 	}
 
 	public function get_title() {
@@ -131,7 +131,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-content' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-content' => 'text-align: {{VALUE}};',
 				),
 			)
 		);
@@ -140,7 +140,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'content_typography',
-				'selector' => '{{WRAPPER}} .imagint-post-content',
+				'selector' => '{{WRAPPER}} .eaddon-post-content',
 			)
 		);
 
@@ -150,7 +150,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-content' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-content' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -161,7 +161,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-content a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-content a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -172,7 +172,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Hover Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-content a:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-content a:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -188,7 +188,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 5, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-content p' => 'margin-block: 0 {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-content p' => 'margin-block: 0 {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -204,7 +204,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 					'%'  => array( 'min' => 10, 'max' => 100 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-content' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-content' => 'max-width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -225,7 +225,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 	 * purpose, so that case is not a self-embed.
 	 */
 	private function is_self_embed( $post ) {
-		if ( ! empty( $GLOBALS['imagint_loop_item_depth'] ) ) {
+		if ( ! empty( $GLOBALS['eaddon_loop_item_depth'] ) ) {
 			return false;
 		}
 		$doc = Plugin::$instance->documents->get_current();
@@ -263,7 +263,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		echo '<div class="imagint-post-content">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output, filtered by WordPress.
+		echo '<div class="eaddon-post-content">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content output, filtered by WordPress.
 	}
 
 	/** The HTML for one post. */
@@ -308,7 +308,7 @@ class Elementor_Post_Content_Widget extends Imagint_Base_Widget {
 			if ( 'yes' === $settings['show_pages'] ) {
 				$html .= wp_link_pages(
 					array(
-						'before' => '<nav class="imagint-post-pages" aria-label="' . esc_attr__( 'Post pages', 'elementor-addon' ) . '">',
+						'before' => '<nav class="eaddon-post-pages" aria-label="' . esc_attr__( 'Post pages', 'elementor-addon' ) . '">',
 						'after'  => '</nav>',
 						'echo'   => false,
 					)

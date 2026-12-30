@@ -144,7 +144,7 @@ class SystemStatusTest extends TestCase {
 		$text = System_Status::to_text( System_Status::collect() );
 
 		$this->assertStringContainsString( 'Site: https://example.test', $text );
-		$this->assertStringContainsString( 'Imagint Addons version: ' . ELEMENTOR_ADDON_VERSION, $text );
+		$this->assertStringContainsString( 'Elementor Addon version: ' . ELEMENTOR_ADDON_VERSION, $text );
 		$this->assertMatchesRegularExpression( '/^HTTPS: No \[WARNING: /m', $text );
 		$this->assertDoesNotMatchRegularExpression( '/^Multisite: .*\[/m', $text, 'neutral rows carry no flag' );
 	}

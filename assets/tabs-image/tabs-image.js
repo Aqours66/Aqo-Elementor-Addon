@@ -234,7 +234,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_tabs_image.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_tabs_image.default', function ($scope) {
             initTabs($scope[0].querySelector('.ti-wrap'));
         });
     }

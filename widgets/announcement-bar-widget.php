@@ -25,13 +25,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
+class Elementor_Announcement_Bar_Widget extends Eaddon_Base_Widget {
 
 	/** Selector of the close button. "button.class" keeps it above theme styles such as button:hover. */
-	const CLOSE = '{{WRAPPER}} button.imagint-ab__close';
+	const CLOSE = '{{WRAPPER}} button.eaddon-ab__close';
 
 	public function get_name() {
-		return 'imagint_announcement_bar';
+		return 'eaddon_announcement_bar';
 	}
 
 	public function get_title() {
@@ -345,7 +345,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'name'           => 'bar_background',
 				'types'          => array( 'classic', 'gradient' ),
 				'exclude'        => array( 'image' ),
-				'selector'       => '{{WRAPPER}} .imagint-ab',
+				'selector'       => '{{WRAPPER}} .eaddon-ab',
 				'fields_options' => array(
 					'background' => array( 'default' => 'classic' ),
 					'color'      => array( 'default' => '#111827' ),
@@ -360,7 +360,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ab' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ab' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -369,7 +369,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'text_typography',
-				'selector' => '{{WRAPPER}} .imagint-ab__text',
+				'selector' => '{{WRAPPER}} .eaddon-ab__text',
 			)
 		);
 
@@ -385,7 +385,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				),
 				'default'   => 'center',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ab__item' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ab__item' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -405,7 +405,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 					'isLinked' => false,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ab__inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ab__inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -419,7 +419,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 10 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ab__item' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ab__item' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -428,7 +428,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'bar_border',
-				'selector' => '{{WRAPPER}} .imagint-ab',
+				'selector' => '{{WRAPPER}} .eaddon-ab',
 			)
 		);
 
@@ -436,7 +436,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'bar_shadow',
-				'selector' => '{{WRAPPER}} .imagint-ab',
+				'selector' => '{{WRAPPER}} .eaddon-ab',
 			)
 		);
 
@@ -447,7 +447,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 99970,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ab' => '--ab-z: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ab' => '--ab-z: {{VALUE}};',
 				),
 				'condition' => array( 'placement!' => 'inline' ),
 			)
@@ -473,7 +473,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 8, 'max' => 48 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 16 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ab__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ab__icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -484,7 +484,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-ab__icon' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-ab__icon' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -518,7 +518,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'link_typography',
-				'selector' => '{{WRAPPER}} a.imagint-ab__link',
+				'selector' => '{{WRAPPER}} a.eaddon-ab__link',
 			)
 		);
 
@@ -536,7 +536,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-ab__link' => 'color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-ab__link' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -548,7 +548,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#6a4df0',
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-ab__link--button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-ab__link--button' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array( 'link_style' => 'button' ),
 			)
@@ -567,7 +567,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-ab__link:hover, {{WRAPPER}} a.imagint-ab__link:focus-visible' => 'color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-ab__link:hover, {{WRAPPER}} a.eaddon-ab__link:focus-visible' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -578,7 +578,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Button background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-ab__link--button:hover, {{WRAPPER}} a.imagint-ab__link--button:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-ab__link--button:hover, {{WRAPPER}} a.eaddon-ab__link--button:focus-visible' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array( 'link_style' => 'button' ),
 			)
@@ -603,7 +603,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 					'isLinked' => false,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} a.imagint-ab__link--button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} a.eaddon-ab__link--button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array( 'link_style' => 'button' ),
 				'separator'  => 'before',
@@ -619,7 +619,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 999 ),
 				'selectors'  => array(
-					'{{WRAPPER}} a.imagint-ab__link--button' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} a.eaddon-ab__link--button' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'link_style' => 'button' ),
 			)
@@ -646,7 +646,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 8, 'max' => 36 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 14 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ab__close' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ab__close' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -660,7 +660,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 8 ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-ab' => '--ab-close-x: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-ab' => '--ab-close-x: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -761,7 +761,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 
 		if ( empty( $messages ) ) {
 			if ( $editing ) {
-				echo '<div class="imagint-ab-note">' . esc_html__( 'Announcement Bar: add a message in the Messages section.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-ab-note">' . esc_html__( 'Announcement Bar: add a message in the Messages section.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -788,9 +788,9 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 
 		// One storage key per widget and version: the same bar in a header template is closed on every page at once.
 		$version = isset( $s['version'] ) ? preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $s['version'] ) : '1';
-		$key     = 'imagint_ab_' . $this->get_id() . '_' . ( '' === $version ? '1' : $version );
+		$key     = 'eaddon_ab_' . $this->get_id() . '_' . ( '' === $version ? '1' : $version );
 
-		$classes = array( 'imagint-ab', 'imagint-ab--' . $placement, 'imagint-ab--' . $effect );
+		$classes = array( 'eaddon-ab', 'eaddon-ab--' . $placement, 'eaddon-ab--' . $effect );
 		if ( $can_close ) {
 			$classes[] = 'has-close';
 		}
@@ -819,7 +819,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 		);
 
 		if ( $editing && 'inline' !== $placement ) {
-			echo '<div class="imagint-ab-note"><i class="eicon-alert" aria-hidden="true"></i> ';
+			echo '<div class="eaddon-ab-note"><i class="eicon-alert" aria-hidden="true"></i> ';
 			echo esc_html(
 				'top' === $placement
 					? __( 'Announcement Bar: on the live site it is fixed to the top of the screen. Here it shows inline so you can style it.', 'elementor-addon' )
@@ -829,8 +829,8 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 		}
 		?>
 		<div <?php $this->print_render_attribute_string( 'bar' ); ?>>
-			<div class="imagint-ab__inner">
-				<div class="imagint-ab__viewport">
+			<div class="eaddon-ab__inner">
+				<div class="eaddon-ab__viewport">
 					<?php
 					foreach ( $messages as $i => $item ) :
 						$text      = wp_kses_post( $item['text'] );
@@ -843,19 +843,19 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 							$this->add_render_attribute(
 								$link_key,
 								'class',
-								'' === $link_text ? 'imagint-ab__link imagint-ab__link--text' : array( 'imagint-ab__link', 'imagint-ab__link--' . $link_cls )
+								'' === $link_text ? 'eaddon-ab__link eaddon-ab__link--text' : array( 'eaddon-ab__link', 'eaddon-ab__link--' . $link_cls )
 							);
 						}
 						?>
-						<div class="imagint-ab__item<?php echo 0 === $i ? ' is-active' : ''; ?>">
+						<div class="eaddon-ab__item<?php echo 0 === $i ? ' is-active' : ''; ?>">
 							<?php if ( ! empty( $item['icon']['value'] ) ) : ?>
-								<span class="imagint-ab__icon"><?php Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
+								<span class="eaddon-ab__icon"><?php Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
 							<?php endif; ?>
 
 							<?php if ( $has_url && '' === $link_text ) : ?>
-								<a <?php $this->print_render_attribute_string( $link_key ); ?>><span class="imagint-ab__text"><?php echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post above. ?></span></a>
+								<a <?php $this->print_render_attribute_string( $link_key ); ?>><span class="eaddon-ab__text"><?php echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post above. ?></span></a>
 							<?php else : ?>
-								<span class="imagint-ab__text"><?php echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post above. ?></span>
+								<span class="eaddon-ab__text"><?php echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post above. ?></span>
 								<?php if ( $has_url && '' !== $link_text ) : ?>
 									<a <?php $this->print_render_attribute_string( $link_key ); ?>><?php echo esc_html( $link_text ); ?></a>
 								<?php endif; ?>
@@ -866,7 +866,7 @@ class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget {
 			</div>
 
 			<?php if ( $can_close ) : ?>
-				<button type="button" class="imagint-ab__close" aria-label="<?php echo esc_attr( isset( $s['close_label'] ) && '' !== trim( (string) $s['close_label'] ) ? $s['close_label'] : __( 'Close announcement', 'elementor-addon' ) ); ?>">
+				<button type="button" class="eaddon-ab__close" aria-label="<?php echo esc_attr( isset( $s['close_label'] ) && '' !== trim( (string) $s['close_label'] ) ? $s['close_label'] : __( 'Close announcement', 'elementor-addon' ) ); ?>">
 					<?php
 					if ( ! empty( $s['close_icon']['value'] ) ) {
 						Icons_Manager::render_icon( $s['close_icon'], array( 'aria-hidden' => 'true' ) );

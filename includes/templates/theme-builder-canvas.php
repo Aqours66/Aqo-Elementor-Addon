@@ -18,31 +18,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php wp_head(); ?>
 </head>
 <?php
-$imagint_type = is_singular() ? get_post_meta( get_the_ID(), Imagint_Theme_Builder::META_TYPE, true ) : '';
-$imagint_w    = 'loop-item' === $imagint_type ? Imagint_Theme_Builder::preview_width( get_the_ID() ) : 0;
+$eaddon_type = is_singular() ? get_post_meta( get_the_ID(), Eaddon_Theme_Builder::META_TYPE, true ) : '';
+$eaddon_w    = 'loop-item' === $eaddon_type ? Eaddon_Theme_Builder::preview_width( get_the_ID() ) : 0;
 ?>
-<body <?php body_class( array( 'imagint-tb-canvas', $imagint_type ? 'imagint-tb-type-' . sanitize_html_class( $imagint_type ) : '' ) ); ?>>
+<body <?php body_class( array( 'eaddon-tb-canvas', $eaddon_type ? 'eaddon-tb-type-' . sanitize_html_class( $eaddon_type ) : '' ) ); ?>>
 <?php
 wp_body_open();
 
 // The Elementor editor looks for the_content() on this page, so it must be called here.
 // A loop item is shown at card width so it can be designed realistically.
-if ( $imagint_w > 0 ) {
-	echo '<div class="imagint-tb-canvas-wrap" style="max-width:' . (int) $imagint_w . 'px;margin:40px auto;">';
+if ( $eaddon_w > 0 ) {
+	echo '<div class="eaddon-tb-canvas-wrap" style="max-width:' . (int) $eaddon_w . 'px;margin:40px auto;">';
 }
-if ( 'popup' === $imagint_type ) {
+if ( 'popup' === $eaddon_type ) {
 	// A popup is shown as its box (same width, background and radius as on the site).
-	$imagint_attrs = Imagint_Theme_Builder::popup_preview_attrs( get_the_ID() );
-	echo '<div class="' . esc_attr( $imagint_attrs['class'] ) . '" style="' . esc_attr( $imagint_attrs['style'] ) . '"><div class="imagint-popup-preview__box">';
+	$eaddon_attrs = Eaddon_Theme_Builder::popup_preview_attrs( get_the_ID() );
+	echo '<div class="' . esc_attr( $eaddon_attrs['class'] ) . '" style="' . esc_attr( $eaddon_attrs['style'] ) . '"><div class="eaddon-popup-preview__box">';
 }
 while ( have_posts() ) {
 	the_post();
 	the_content();
 }
-if ( 'popup' === $imagint_type ) {
+if ( 'popup' === $eaddon_type ) {
 	echo '</div></div>';
 }
-if ( $imagint_w > 0 ) {
+if ( $eaddon_w > 0 ) {
 	echo '</div>';
 }
 

@@ -147,14 +147,14 @@
     }
 
     // Chart.js is not a script dependency of this file. It is fetched the first time a chart
-    // is close to the screen (URL from window.imagintVendors.chart, printed by the plugin), so a
+    // is close to the screen (URL from window.eaddonVendors.chart, printed by the plugin), so a
     // page that only has a chart far below the fold never downloads it. One request is shared
     // by every chart on the page.
     var chartLib = null;
 
     function loadChartLib() {
         if (root.Chart) return Promise.resolve();
-        var url = root.imagintVendors && root.imagintVendors.chart;
+        var url = root.eaddonVendors && root.eaddonVendors.chart;
         if (!url) return Promise.reject(new Error('Chart.js URL missing'));
         if (!chartLib) {
             chartLib = new Promise(function (resolve, reject) {
@@ -285,7 +285,7 @@
         }
         root.addEventListener('elementor/frontend/init', function () {
             if (root.elementorFrontend && root.elementorFrontend.hooks) {
-                root.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_chart.default', function ($scope) {
+                root.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_chart.default', function ($scope) {
                     var el = $scope && $scope[0] ? $scope[0].querySelector('.ich-wrap') : null;
                     if (el) {
                         init(el);

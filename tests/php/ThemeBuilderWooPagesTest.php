@@ -16,7 +16,7 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		eaa_stub_reset();
 		eaa_tb_reset();
 
-		$matched = new ReflectionProperty( 'Imagint_Theme_Builder', 'matched' );
+		$matched = new ReflectionProperty( 'Eaddon_Theme_Builder', 'matched' );
 		$matched->setAccessible( true );
 		$matched->setValue( null, array() );
 	}
@@ -36,7 +36,7 @@ class ThemeBuilderWooPagesTest extends TestCase {
 	}
 
 	private function call_private( $method, array $args = array() ) {
-		$ref = new ReflectionMethod( 'Imagint_Theme_Builder', $method );
+		$ref = new ReflectionMethod( 'Eaddon_Theme_Builder', $method );
 		$ref->setAccessible( true );
 		return $ref->invokeArgs( null, $args );
 	}
@@ -53,9 +53,9 @@ class ThemeBuilderWooPagesTest extends TestCase {
 	/* ---- the types ---- */
 
 	public function test_the_four_types_exist_with_a_hint_and_a_fixed_location() {
-		$types = Imagint_Theme_Builder::types();
-		$hints = Imagint_Theme_Builder::type_hints();
-		$fixed = Imagint_Theme_Builder::fixed_locations();
+		$types = Eaddon_Theme_Builder::types();
+		$hints = Eaddon_Theme_Builder::type_hints();
+		$fixed = Eaddon_Theme_Builder::fixed_locations();
 
 		foreach ( array( 'cart', 'checkout', 'my-account', 'order-received' ) as $slug ) {
 			$this->assertArrayHasKey( $slug, $types );
@@ -103,8 +103,8 @@ class ThemeBuilderWooPagesTest extends TestCase {
 				)
 			);
 			$this->shop_page( $case[0] );
-			$this->assertSame( $case[1], Imagint_Theme_Builder::page_type(), $case[1] );
-			$this->assertSame( $case[2], Imagint_Theme_Builder::get_active_id( $case[1] ), $case[1] );
+			$this->assertSame( $case[1], Eaddon_Theme_Builder::page_type(), $case[1] );
+			$this->assertSame( $case[2], Eaddon_Theme_Builder::get_active_id( $case[1] ), $case[1] );
 		}
 	}
 
@@ -113,8 +113,8 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 12, 'checkout' ) ) );
 		$this->shop_page( array( 'checkout' => true, 'order_received' => true ) );
 
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'checkout' ) );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'checkout' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_a_template_is_not_used_on_other_pages() {
@@ -122,13 +122,13 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 11, 'cart' ), eaa_tb_template( 12, 'checkout' ) ) );
 
 		$this->shop_page( 'account' );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 
 		$this->setUp();
 		$this->with_woocommerce();
 		$this->templates( array( eaa_tb_template( 11, 'cart' ) ) );
 		$this->page( array( 'singular' => true ) ); // An ordinary page.
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'cart' ) );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'cart' ) );
 	}
 
 	/* ---- safety ---- */
@@ -138,8 +138,8 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 11, 'checkout', array(), array( 'woo_widget' => false ) ) ) );
 		$this->shop_page( 'checkout' );
 
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'checkout' ) );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'checkout' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_an_ignored_template_leaves_the_page_to_what_it_used_before() {
@@ -148,7 +148,7 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 11, 'cart', array(), array( 'woo_widget' => false ) ), $this->single_for_all_pages() ) );
 		$this->shop_page( 'cart' );
 
-		$this->assertSame( 'single', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'single', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_a_working_template_wins_over_the_single_post_template() {
@@ -156,7 +156,7 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 11, 'cart' ), $this->single_for_all_pages() ) );
 		$this->shop_page( 'cart' );
 
-		$this->assertSame( 'cart', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'cart', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_the_newest_working_template_is_used_and_a_broken_newer_one_is_skipped() {
@@ -169,7 +169,7 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		);
 		$this->shop_page( 'cart' );
 
-		$this->assertSame( 11, Imagint_Theme_Builder::get_active_id( 'cart' ) );
+		$this->assertSame( 11, Eaddon_Theme_Builder::get_active_id( 'cart' ) );
 	}
 
 	public function test_a_draft_template_is_never_used() {
@@ -177,8 +177,8 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 11, 'cart', array(), array( 'status' => 'draft' ) ) ) );
 		$this->shop_page( 'cart' );
 
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'cart' ) );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'cart' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	public function test_a_site_without_these_templates_behaves_as_before() {
@@ -186,7 +186,7 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( $this->single_for_all_pages() ) );
 		$this->shop_page( 'checkout' );
 
-		$this->assertSame( 'single', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 'single', Eaddon_Theme_Builder::page_type() );
 	}
 
 	/**
@@ -198,8 +198,8 @@ class ThemeBuilderWooPagesTest extends TestCase {
 		$this->templates( array( eaa_tb_template( 11, 'cart' ) ) );
 		$this->shop_page( 'cart' );
 
-		$this->assertSame( 0, Imagint_Theme_Builder::get_active_id( 'cart' ) );
-		$this->assertSame( '', Imagint_Theme_Builder::page_type() );
+		$this->assertSame( 0, Eaddon_Theme_Builder::get_active_id( 'cart' ) );
+		$this->assertSame( '', Eaddon_Theme_Builder::page_type() );
 	}
 
 	/* ---- the admin-bar report ---- */

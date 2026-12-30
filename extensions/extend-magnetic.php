@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Magnetic Hover
+ * Addon Magnetic Hover
  *
  * Adds an Advanced > Magnetic Hover section to widgets and containers. The element
  * leans toward the mouse pointer while it is near, then settles back when the pointer
@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The effect only runs for visitors with a mouse (not touch screens), never for visitors
  * who ask for reduced motion, and never inside the Elementor editor.
  */
-class Imagint_Extend_Magnetic {
+class Eaddon_Extend_Magnetic {
 
-	const SCRIPT_HANDLE = 'imagint-magnetic-script';
+	const SCRIPT_HANDLE = 'eaddon-magnetic-script';
 
 	public function __construct() {
 		// Widgets.
@@ -61,15 +61,15 @@ class Imagint_Extend_Magnetic {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_mag_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_mag_enable' ) ) ) {
 			return;
 		}
 
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_mag_enable' => 'yes' );
+		$on      = array( 'eaddon_mag_enable' => 'yes' );
 
 		$element->start_controls_section(
-			'imagint_mag_section',
+			'eaddon_mag_section',
 			array(
 				'label' => __( 'Magnetic Hover', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -77,7 +77,7 @@ class Imagint_Extend_Magnetic {
 		);
 
 		$element->add_control(
-			'imagint_mag_enable',
+			'eaddon_mag_enable',
 			array(
 				'label'        => __( 'Enable Magnetic Hover', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -85,13 +85,13 @@ class Imagint_Extend_Magnetic {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-mag-',
+				'prefix_class' => 'eaddon-mag-',
 				'description'  => __( 'The element leans toward the mouse pointer when it comes near. Only for visitors with a mouse; it does nothing in the editor, so check it on the live page.', 'elementor-addon' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_mag_strength',
+			'eaddon_mag_strength',
 			array(
 				'label'      => __( 'Pull Strength', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -104,7 +104,7 @@ class Imagint_Extend_Magnetic {
 		);
 
 		$element->add_control(
-			'imagint_mag_max',
+			'eaddon_mag_max',
 			array(
 				'label'      => __( 'Furthest It Can Move', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -116,7 +116,7 @@ class Imagint_Extend_Magnetic {
 		);
 
 		$element->add_control(
-			'imagint_mag_reach',
+			'eaddon_mag_reach',
 			array(
 				'label'      => __( 'Reach Around the Element', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -129,7 +129,7 @@ class Imagint_Extend_Magnetic {
 		);
 
 		$element->add_control(
-			'imagint_mag_smooth',
+			'eaddon_mag_smooth',
 			array(
 				'label'      => __( 'Smoothness', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -141,7 +141,7 @@ class Imagint_Extend_Magnetic {
 		);
 
 		$element->add_control(
-			'imagint_mag_inner',
+			'eaddon_mag_inner',
 			array(
 				'label'        => __( 'Move The Content A Little More', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -158,7 +158,7 @@ class Imagint_Extend_Magnetic {
 	}
 
 	public function before_render( $element ) {
-		if ( 'yes' !== $element->get_settings( 'imagint_mag_enable' ) ) {
+		if ( 'yes' !== $element->get_settings( 'eaddon_mag_enable' ) ) {
 			return;
 		}
 
@@ -166,24 +166,24 @@ class Imagint_Extend_Magnetic {
 
 		$this->enqueue_assets();
 
-		$strength = isset( $settings['imagint_mag_strength']['size'] ) ? (int) $settings['imagint_mag_strength']['size'] : 35;
-		$max      = isset( $settings['imagint_mag_max']['size'] ) ? (int) $settings['imagint_mag_max']['size'] : 40;
-		$reach    = isset( $settings['imagint_mag_reach']['size'] ) ? (int) $settings['imagint_mag_reach']['size'] : 80;
-		$smooth   = isset( $settings['imagint_mag_smooth']['size'] ) ? (int) $settings['imagint_mag_smooth']['size'] : 5;
-		$inner    = ( isset( $settings['imagint_mag_inner'] ) && 'yes' === $settings['imagint_mag_inner'] ) ? 'yes' : 'no';
+		$strength = isset( $settings['eaddon_mag_strength']['size'] ) ? (int) $settings['eaddon_mag_strength']['size'] : 35;
+		$max      = isset( $settings['eaddon_mag_max']['size'] ) ? (int) $settings['eaddon_mag_max']['size'] : 40;
+		$reach    = isset( $settings['eaddon_mag_reach']['size'] ) ? (int) $settings['eaddon_mag_reach']['size'] : 80;
+		$smooth   = isset( $settings['eaddon_mag_smooth']['size'] ) ? (int) $settings['eaddon_mag_smooth']['size'] : 5;
+		$inner    = ( isset( $settings['eaddon_mag_inner'] ) && 'yes' === $settings['eaddon_mag_inner'] ) ? 'yes' : 'no';
 
 		$element->add_render_attribute(
 			'_wrapper',
 			array(
-				'data-imagint-mag'          => '1',
-				'data-imagint-mag-strength' => (string) max( 5, min( 100, $strength ) ),
-				'data-imagint-mag-max'      => (string) max( 5, min( 150, $max ) ),
-				'data-imagint-mag-reach'    => (string) max( 0, min( 300, $reach ) ),
-				'data-imagint-mag-smooth'   => (string) max( 1, min( 10, $smooth ) ),
-				'data-imagint-mag-inner'    => $inner,
+				'data-eaddon-mag'          => '1',
+				'data-eaddon-mag-strength' => (string) max( 5, min( 100, $strength ) ),
+				'data-eaddon-mag-max'      => (string) max( 5, min( 150, $max ) ),
+				'data-eaddon-mag-reach'    => (string) max( 0, min( 300, $reach ) ),
+				'data-eaddon-mag-smooth'   => (string) max( 1, min( 10, $smooth ) ),
+				'data-eaddon-mag-inner'    => $inner,
 			)
 		);
 	}
 }
 
-new Imagint_Extend_Magnetic();
+new Eaddon_Extend_Magnetic();

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Click Effects
+ * Addon Click Effects
  *
  * Adds Advanced > Click Effects to widgets and containers: a ripple where the
  * visitor clicks a button, and confetti on a click, a successful form send or an
@@ -13,9 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Switches add classes (prefix_class) and colours / sliders set CSS variables;
  * assets/click-fx/click-fx.js reads both. Off for reduced motion.
  */
-class Imagint_Extend_Click_Fx {
+class Eaddon_Extend_Click_Fx {
 
-	const HANDLE = 'imagint-click-fx';
+	const HANDLE = 'eaddon-click-fx';
 
 	public function __construct() {
 		add_action( 'elementor/element/common/section_custom_css_pro/after_section_end', array( $this, 'register_controls' ), 999, 2 );
@@ -30,7 +30,7 @@ class Imagint_Extend_Click_Fx {
 
 	public function maybe_enqueue( $element ) {
 		foreach ( array( 'ripple', 'on_click', 'on_form', 'on_cart' ) as $key ) {
-			if ( 'yes' === $element->get_settings( 'imagint_cfx_' . $key ) ) {
+			if ( 'yes' === $element->get_settings( 'eaddon_cfx_' . $key ) ) {
 				$this->enqueue_assets();
 				return;
 			}
@@ -44,13 +44,13 @@ class Imagint_Extend_Click_Fx {
 	}
 
 	public function register_controls( $element, $args ) {
-		if ( ! empty( $element->get_controls( 'imagint_cfx_ripple' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_cfx_ripple' ) ) ) {
 			return;
 		}
 		$manager  = \Elementor\Controls_Manager::class;
 		$switcher = function ( $id, $label, $class, $extra = array() ) use ( $element, $manager ) {
 			$element->add_control(
-				'imagint_cfx_' . $id,
+				'eaddon_cfx_' . $id,
 				array_merge(
 					array(
 						'label'        => $label,
@@ -65,17 +65,17 @@ class Imagint_Extend_Click_Fx {
 		$confetti = array(
 			'relation' => 'or',
 			'terms'    => array(
-				array( 'name' => 'imagint_cfx_on_click', 'operator' => '==', 'value' => 'yes' ),
-				array( 'name' => 'imagint_cfx_on_form', 'operator' => '==', 'value' => 'yes' ),
-				array( 'name' => 'imagint_cfx_on_cart', 'operator' => '==', 'value' => 'yes' ),
+				array( 'name' => 'eaddon_cfx_on_click', 'operator' => '==', 'value' => 'yes' ),
+				array( 'name' => 'eaddon_cfx_on_form', 'operator' => '==', 'value' => 'yes' ),
+				array( 'name' => 'eaddon_cfx_on_cart', 'operator' => '==', 'value' => 'yes' ),
 			),
 		);
 
-		$element->start_controls_section( 'imagint_cfx_section', array( 'label' => __( 'Click Effects', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
+		$element->start_controls_section( 'eaddon_cfx_section', array( 'label' => __( 'Click Effects', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
 
-		$switcher( 'ripple', __( 'Ripple', 'elementor-addon' ), 'imagint-cfx-ripple-' );
+		$switcher( 'ripple', __( 'Ripple', 'elementor-addon' ), 'eaddon-cfx-ripple-' );
 		$element->add_control(
-			'imagint_cfx_ripple_area',
+			'eaddon_cfx_ripple_area',
 			array(
 				'label'        => __( 'Ripple On', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -84,24 +84,24 @@ class Imagint_Extend_Click_Fx {
 					'buttons' => __( 'Buttons inside', 'elementor-addon' ),
 					'all'     => __( 'Anywhere on this element', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-cfx-area-',
-				'condition'    => array( 'imagint_cfx_ripple' => 'yes' ),
+				'prefix_class' => 'eaddon-cfx-area-',
+				'condition'    => array( 'eaddon_cfx_ripple' => 'yes' ),
 			)
 		);
 		$element->add_control(
-			'imagint_cfx_ripple_color',
+			'eaddon_cfx_ripple_color',
 			array(
 				'label'     => __( 'Ripple Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => 'rgba(255, 255, 255, 0.5)',
-				'selectors' => array( '{{WRAPPER}}' => '--imagint-ripple: {{VALUE}};' ),
-				'condition' => array( 'imagint_cfx_ripple' => 'yes' ),
+				'selectors' => array( '{{WRAPPER}}' => '--eaddon-ripple: {{VALUE}};' ),
+				'condition' => array( 'eaddon_cfx_ripple' => 'yes' ),
 			)
 		);
 
-		$switcher( 'on_click', __( 'Confetti On Button Click', 'elementor-addon' ), 'imagint-cfx-click-', array( 'separator' => 'before' ) );
-		$switcher( 'on_form', __( 'Confetti After Form Sent', 'elementor-addon' ), 'imagint-cfx-form-', array( 'description' => __( 'For a form inside this element. If the form redirects at once, the visitor will not see it.', 'elementor-addon' ) ) );
-		$switcher( 'on_cart', __( 'Confetti On Add To Cart', 'elementor-addon' ), 'imagint-cfx-cart-' );
+		$switcher( 'on_click', __( 'Confetti On Button Click', 'elementor-addon' ), 'eaddon-cfx-click-', array( 'separator' => 'before' ) );
+		$switcher( 'on_form', __( 'Confetti After Form Sent', 'elementor-addon' ), 'eaddon-cfx-form-', array( 'description' => __( 'For a form inside this element. If the form redirects at once, the visitor will not see it.', 'elementor-addon' ) ) );
+		$switcher( 'on_cart', __( 'Confetti On Add To Cart', 'elementor-addon' ), 'eaddon-cfx-cart-' );
 
 		foreach ( array(
 			'c1' => array( __( 'Confetti Colour 1', 'elementor-addon' ), '#F43F5E' ),
@@ -109,24 +109,24 @@ class Imagint_Extend_Click_Fx {
 			'c3' => array( __( 'Confetti Colour 3', 'elementor-addon' ), '#3B82F6' ),
 		) as $id => $c ) {
 			$element->add_control(
-				'imagint_cfx_' . $id,
+				'eaddon_cfx_' . $id,
 				array(
 					'label'      => $c[0],
 					'type'       => $manager::COLOR,
 					'default'    => $c[1],
-					'selectors'  => array( '{{WRAPPER}}' => '--imagint-confetti-' . $id . ': {{VALUE}};' ),
+					'selectors'  => array( '{{WRAPPER}}' => '--eaddon-confetti-' . $id . ': {{VALUE}};' ),
 					'conditions' => $confetti,
 				)
 			);
 		}
 		$element->add_control(
-			'imagint_cfx_amount',
+			'eaddon_cfx_amount',
 			array(
 				'label'      => __( 'Confetti Amount', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
 				'range'      => array( 'px' => array( 'min' => 20, 'max' => 250, 'step' => 10 ) ),
 				'default'    => array( 'size' => 90 ),
-				'selectors'  => array( '{{WRAPPER}}' => '--imagint-confetti-amount: {{SIZE}};' ),
+				'selectors'  => array( '{{WRAPPER}}' => '--eaddon-confetti-amount: {{SIZE}};' ),
 				'conditions' => $confetti,
 			)
 		);
@@ -134,4 +134,4 @@ class Imagint_Extend_Click_Fx {
 	}
 }
 
-new Imagint_Extend_Click_Fx();
+new Eaddon_Extend_Click_Fx();

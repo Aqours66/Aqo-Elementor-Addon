@@ -1,16 +1,16 @@
 /**
- * Imagint Stagger: the "Play" button in the Elementor editor.
+ * Addon Stagger: the "Play" button in the Elementor editor.
  *
  * The editor keeps every page still (stagger.js does nothing there), so the button in
  * Advanced > Stagger Children / Stagger Items runs the effect once on the element you are
  * editing, with the values currently set in the panel. Nothing is saved or left behind.
- * The animation itself is window.ImagintStagger.preview() inside the preview frame
+ * The animation itself is window.EaddonStagger.preview() inside the preview frame
  * (assets/stagger/stagger.js).
  */
 (function () {
 	'use strict';
 
-	var config = window.imagintStaggerEditor || {};
+	var config = window.eaddonStaggerEditor || {};
 	var ITEMS = config.items || {};
 	var t = config.i18n || {};
 
@@ -27,15 +27,15 @@
 		var settings = container.settings;
 		var type = container.model && container.model.get ? container.model.get('widgetType') : '';
 		return {
-			effect: settings.get('imagint_isg_effect') || 'fade_up',
-			order: settings.get('imagint_isg_order') || 'forward',
-			ease: settings.get('imagint_isg_easing') || 'smooth',
-			step: size(settings, 'imagint_isg_step', 100),
-			dur: size(settings, 'imagint_isg_duration', 700),
-			delay: size(settings, 'imagint_isg_delay', 0),
-			dist: size(settings, 'imagint_isg_distance', 40),
+			effect: settings.get('eaddon_isg_effect') || 'fade_up',
+			order: settings.get('eaddon_isg_order') || 'forward',
+			ease: settings.get('eaddon_isg_easing') || 'smooth',
+			step: size(settings, 'eaddon_isg_step', 100),
+			dur: size(settings, 'eaddon_isg_duration', 700),
+			delay: size(settings, 'eaddon_isg_delay', 0),
+			dist: size(settings, 'eaddon_isg_distance', 40),
 			// A widget animates its own items; a container may have a selector of its own.
-			selector: ITEMS[type] || String(settings.get('imagint_isg_selector') || '').trim()
+			selector: ITEMS[type] || String(settings.get('eaddon_isg_selector') || '').trim()
 		};
 	}
 
@@ -52,7 +52,7 @@
 		var view = container && container.view;
 		var host = view && view.el;
 		var frame = window.elementor && window.elementor.$preview && window.elementor.$preview[0];
-		var api = frame && frame.contentWindow && frame.contentWindow.ImagintStagger;
+		var api = frame && frame.contentWindow && frame.contentWindow.EaddonStagger;
 		if (!host || !api) return 0;
 
 		var count = api.preview(host, configFor(container));
@@ -63,11 +63,11 @@
 	function init() {
 		var el = window.elementor;
 		if (el && el.channels && el.channels.editor) {
-			el.channels.editor.on('imagint:stagger:play', play);
+			el.channels.editor.on('eaddon:stagger:play', play);
 		}
 	}
 
-	window.ImagintStaggerEditor = { configFor: configFor, play: play };
+	window.EaddonStaggerEditor = { configFor: configFor, play: play };
 
 	if (window.elementor && window.elementor.channels) {
 		init();

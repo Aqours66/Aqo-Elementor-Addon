@@ -539,7 +539,7 @@ if ( ! function_exists( 'update_user_meta' ) ) {
 /* ---------------- a very small $wpdb (only what the Back In Stock clean-up asks) ---------------- */
 
 /**
- * Understands the one query Imagint_Back_In_Stock::cleanup() sends: "meta ids of this key whose
+ * Understands the one query Eaddon_Back_In_Stock::cleanup() sends: "meta ids of this key whose
  * timestamp (the part before the |) is between 1 and the cut-off, at most 500". The cut-off the code
  * worked out is what is tested; the SQL text itself is not.
  */
@@ -580,7 +580,7 @@ if ( ! function_exists( 'delete_metadata_by_mid' ) ) {
 			return false;
 		}
 		list( $post_id, $value ) = $GLOBALS['eaa_s']['mids'][ $meta_id ];
-		return delete_post_meta( (int) $post_id, Imagint_Back_In_Stock::META, $value );
+		return delete_post_meta( (int) $post_id, Eaddon_Back_In_Stock::META, $value );
 	}
 }
 

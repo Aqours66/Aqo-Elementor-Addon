@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Product_Context {
+trait Eaddon_Product_Context {
 
 	/** True while the page is open in the Elementor editor or its preview frame. */
 	protected function product_ctx_editing() {
@@ -40,7 +40,7 @@ trait Imagint_Product_Context {
 	protected function product_ctx_template_types() {
 		return array(
 			'elementor_library',
-			class_exists( 'Imagint_Theme_Builder' ) ? Imagint_Theme_Builder::CPT : 'imagint_template',
+			class_exists( 'Eaddon_Theme_Builder' ) ? Eaddon_Theme_Builder::CPT : 'eaddon_template',
 		);
 	}
 

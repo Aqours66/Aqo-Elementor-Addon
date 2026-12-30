@@ -13,18 +13,18 @@
 
         // Direct children only, so tabs placed inside a panel are left alone
         const nav = Array.prototype.find.call(root.children, function (el) {
-            return el.classList.contains('imagint-ptabs__nav');
+            return el.classList.contains('eaddon-ptabs__nav');
         });
         const holder = Array.prototype.find.call(root.children, function (el) {
-            return el.classList.contains('imagint-ptabs__panels');
+            return el.classList.contains('eaddon-ptabs__panels');
         });
         if (!nav || !holder) return;
 
         const tabs = Array.prototype.filter.call(nav.children, function (el) {
-            return el.classList.contains('imagint-ptabs__tab');
+            return el.classList.contains('eaddon-ptabs__tab');
         });
         const panels = Array.prototype.filter.call(holder.children, function (el) {
-            return el.classList.contains('imagint-ptabs__panel');
+            return el.classList.contains('eaddon-ptabs__panel');
         });
         if (!tabs.length || tabs.length !== panels.length) return;
 
@@ -79,7 +79,7 @@
             if (index !== wasActive || opts.force) {
                 // Sliders, maps and charts inside a tab that was hidden need to measure themselves again
                 window.dispatchEvent(new Event('resize'));
-                $(panels[index]).trigger('imagint:tab-shown');
+                $(panels[index]).trigger('eaddon:tab-shown');
             }
 
             if (useHash && opts.updateHash && tabs[index].dataset.anchor && window.history && window.history.replaceState) {
@@ -148,8 +148,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_plain_tabs.default', function ($scope) {
-            initTabs($scope[0].querySelector('.imagint-ptabs'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_plain_tabs.default', function ($scope) {
+            initTabs($scope[0].querySelector('.eaddon-ptabs'));
         });
     }
 

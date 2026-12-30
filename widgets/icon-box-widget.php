@@ -17,10 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Icon_Box_Widget extends Imagint_Base_Widget {
+class Elementor_Icon_Box_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_icon_box';
+		return 'eaddon_icon_box';
 	}
 
 	public function get_title() {

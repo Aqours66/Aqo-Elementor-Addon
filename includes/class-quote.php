@@ -4,7 +4,7 @@
  *
  * A "Request a quote" button for a product or for the whole cart. It opens a form (name, email, and
  * optionally phone, company and a message). The request is saved as a private "Quote request" (menu
- * Imagint Addons > WooCommerce > Quotes) with the products and quantities, the shop is emailed, and (optionally) the
+ * Elementor Addon > WooCommerce > Quotes) with the products and quantities, the shop is emailed, and (optionally) the
  * customer gets a copy.
  *
  * Where the button shows:
@@ -19,10 +19,10 @@
  * against the shop and the cart items are read from the server's cart, not from the form. A hidden
  * field catches simple bots, and one address can send only a few requests an hour.
  *
- * Post type: imagint_quote. Meta (all prefixed _imagint_qt_): name, email, phone, company, message,
+ * Post type: eaddon_quote. Meta (all prefixed _eaddon_qt_): name, email, phone, company, message,
  * items (JSON: product_id, variation_id, qty), source (product|cart), status (new|replied|closed).
  *
- * Settings: qt_* in Imagint_Shop_Tools.
+ * Settings: qt_* in Eaddon_Shop_Tools.
  *
  * @package Elementor_Addon
  */
@@ -31,12 +31,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Quote {
+class Eaddon_Quote {
 
-	const POST_TYPE = 'imagint_quote';
-	const ACTION    = 'imagint_quote_submit';
-	const NONCE     = 'imagint_quote';
-	const META_ONLY = '_imagint_quote_only';
+	const POST_TYPE = 'eaddon_quote';
+	const ACTION    = 'eaddon_quote_submit';
+	const NONCE     = 'eaddon_quote';
+	const META_ONLY = '_eaddon_quote_only';
 
 	const RATE_LIMIT = 5;   // Requests per address per hour.
 	const MAX_ITEMS  = 20;
@@ -56,7 +56,7 @@ class Imagint_Quote {
 			add_action( 'manage_' . self::POST_TYPE . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 		}
 
-		if ( ! Imagint_Shop_Tools::is_on( 'quote' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'quote' ) ) {
 			return;
 		}
 
@@ -77,8 +77,8 @@ class Imagint_Quote {
 		add_action( 'wp_footer', array( __CLASS__, 'print_modal' ), 20 );
 		add_action( 'wp_ajax_nopriv_' . self::ACTION, array( __CLASS__, 'ajax_submit' ) );
 		add_action( 'wp_ajax_' . self::ACTION, array( __CLASS__, 'ajax_submit' ) );
-		add_action( 'wp_ajax_nopriv_imagint_quote_nonce', array( __CLASS__, 'ajax_nonce' ) );
-		add_action( 'wp_ajax_imagint_quote_nonce', array( __CLASS__, 'ajax_nonce' ) );
+		add_action( 'wp_ajax_nopriv_eaddon_quote_nonce', array( __CLASS__, 'ajax_nonce' ) );
+		add_action( 'wp_ajax_eaddon_quote_nonce', array( __CLASS__, 'ajax_nonce' ) );
 	}
 
 	/* ---------------------------------------------------------------
@@ -212,7 +212,7 @@ class Imagint_Quote {
 				),
 				'public'              => false,
 				'show_ui'             => true,
-				'show_in_menu'        => ! class_exists( 'Admin_Menu' ), // Reached from Imagint Addons > WooCommerce.
+				'show_in_menu'        => ! class_exists( 'Admin_Menu' ), // Reached from Elementor Addon > WooCommerce.
 				'show_in_rest'        => false,
 				'exclude_from_search' => true,
 				'supports'            => array( 'title' ),
@@ -224,12 +224,12 @@ class Imagint_Quote {
 	}
 
 	public static function add_meta_boxes() {
-		add_meta_box( 'imagint-quote-details', __( 'Request', 'elementor-addon' ), array( __CLASS__, 'render_details' ), self::POST_TYPE, 'normal', 'high' );
-		add_meta_box( 'imagint-quote-status', __( 'Status', 'elementor-addon' ), array( __CLASS__, 'render_status' ), self::POST_TYPE, 'side' );
+		add_meta_box( 'eaddon-quote-details', __( 'Request', 'elementor-addon' ), array( __CLASS__, 'render_details' ), self::POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'eaddon-quote-status', __( 'Status', 'elementor-addon' ), array( __CLASS__, 'render_status' ), self::POST_TYPE, 'side' );
 	}
 
 	private static function meta( $post_id, $key ) {
-		return get_post_meta( $post_id, '_imagint_qt_' . $key, true );
+		return get_post_meta( $post_id, '_eaddon_qt_' . $key, true );
 	}
 
 	public static function render_details( $post ) {
@@ -262,8 +262,8 @@ class Imagint_Quote {
 
 	public static function render_status( $post ) {
 		$status = (string) self::meta( $post->ID, 'status' );
-		wp_nonce_field( 'imagint_quote_status', 'imagint_quote_status_nonce' );
-		echo '<select name="imagint_quote_status">';
+		wp_nonce_field( 'eaddon_quote_status', 'eaddon_quote_status_nonce' );
+		echo '<select name="eaddon_quote_status">';
 		foreach ( array(
 			'new'     => __( 'New', 'elementor-addon' ),
 			'replied' => __( 'Replied', 'elementor-addon' ),
@@ -275,11 +275,11 @@ class Imagint_Quote {
 	}
 
 	public static function save_status( $post_id, $post ) {
-		if ( ! isset( $_POST['imagint_quote_status_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['imagint_quote_status_nonce'] ) ), 'imagint_quote_status' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		if ( ! isset( $_POST['eaddon_quote_status_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['eaddon_quote_status_nonce'] ) ), 'eaddon_quote_status' ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
-		$status = isset( $_POST['imagint_quote_status'] ) ? sanitize_key( wp_unslash( $_POST['imagint_quote_status'] ) ) : 'new';
-		update_post_meta( $post_id, '_imagint_qt_status', in_array( $status, self::STATUSES, true ) ? $status : 'new' );
+		$status = isset( $_POST['eaddon_quote_status'] ) ? sanitize_key( wp_unslash( $_POST['eaddon_quote_status'] ) ) : 'new';
+		update_post_meta( $post_id, '_eaddon_qt_status', in_array( $status, self::STATUSES, true ) ? $status : 'new' );
 	}
 
 	public static function columns( $columns ) {
@@ -356,7 +356,7 @@ class Imagint_Quote {
 	}
 
 	public static function price_html( $html, $product ) {
-		return self::is_quote_only( $product ) && 'yes' === Imagint_Shop_Tools::get( 'qt_hide_price' ) ? '' : $html;
+		return self::is_quote_only( $product ) && 'yes' === Eaddon_Shop_Tools::get( 'qt_hide_price' ) ? '' : $html;
 	}
 
 	/* ---------------------------------------------------------------
@@ -368,19 +368,19 @@ class Imagint_Quote {
 		self::$button_printed = true;
 		self::enqueue_assets();
 
-		$text = '' !== $text ? $text : (string) Imagint_Shop_Tools::get( 'qt_label' );
-		return '<button type="button" class="button imagint-quote-btn ' . esc_attr( $class ) . '" data-imagint-quote="' . esc_attr( 'cart' === $context ? 'cart' : 'product' ) . '" data-product="' . esc_attr( (int) $product_id ) . '">' . esc_html( $text ) . '</button>';
+		$text = '' !== $text ? $text : (string) Eaddon_Shop_Tools::get( 'qt_label' );
+		return '<button type="button" class="button eaddon-quote-btn ' . esc_attr( $class ) . '" data-eaddon-quote="' . esc_attr( 'cart' === $context ? 'cart' : 'product' ) . '" data-product="' . esc_attr( (int) $product_id ) . '">' . esc_html( $text ) . '</button>';
 	}
 
 	public static function enqueue_assets() {
-		wp_enqueue_style( 'imagint-quote-style' );
-		wp_enqueue_script( 'imagint-quote-script' );
+		wp_enqueue_style( 'eaddon-quote-style' );
+		wp_enqueue_script( 'eaddon-quote-script' );
 		static $localized = false;
 		if ( ! $localized ) {
 			$localized = true;
 			wp_add_inline_script(
-				'imagint-quote-script',
-				'window.imagintQuote=' . wp_json_encode(
+				'eaddon-quote-script',
+				'window.eaddonQuote=' . wp_json_encode(
 					array(
 						'url'   => admin_url( 'admin-ajax.php' ),
 						'nonce' => wp_create_nonce( self::NONCE ),
@@ -395,7 +395,7 @@ class Imagint_Quote {
 
 	public static function print_product_button() {
 		global $product;
-		if ( ! $product || 'yes' !== Imagint_Shop_Tools::get( 'qt_product_button' ) || self::is_quote_only( $product ) ) {
+		if ( ! $product || 'yes' !== Eaddon_Shop_Tools::get( 'qt_product_button' ) || self::is_quote_only( $product ) ) {
 			return;
 		}
 		echo self::button_html( 'product', $product->get_id() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built by button_html() from escaped parts.
@@ -409,7 +409,7 @@ class Imagint_Quote {
 	}
 
 	public static function print_cart_button() {
-		if ( 'yes' === Imagint_Shop_Tools::get( 'qt_cart_button' ) ) {
+		if ( 'yes' === Eaddon_Shop_Tools::get( 'qt_cart_button' ) ) {
 			echo self::button_html( 'cart', 0, '', 'alt' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 	}
@@ -419,45 +419,45 @@ class Imagint_Quote {
 		if ( ! self::$button_printed ) {
 			return;
 		}
-		$phone   = 'yes' === Imagint_Shop_Tools::get( 'qt_phone' );
-		$company = 'yes' === Imagint_Shop_Tools::get( 'qt_company' );
+		$phone   = 'yes' === Eaddon_Shop_Tools::get( 'qt_phone' );
+		$company = 'yes' === Eaddon_Shop_Tools::get( 'qt_company' );
 		$user    = wp_get_current_user();
 		?>
-		<div class="imagint-quote-modal" id="imagint-quote-modal" role="dialog" aria-modal="true" aria-labelledby="imagint-quote-title" hidden>
-			<div class="imagint-quote-box">
-				<button type="button" class="imagint-quote-close" data-imagint-quote-close aria-label="<?php esc_attr_e( 'Close', 'elementor-addon' ); ?>">&times;</button>
-				<h2 id="imagint-quote-title"><?php echo esc_html( Imagint_Shop_Tools::get( 'qt_label' ) ); ?></h2>
-				<form class="imagint-quote-form" novalidate>
+		<div class="eaddon-quote-modal" id="eaddon-quote-modal" role="dialog" aria-modal="true" aria-labelledby="eaddon-quote-title" hidden>
+			<div class="eaddon-quote-box">
+				<button type="button" class="eaddon-quote-close" data-eaddon-quote-close aria-label="<?php esc_attr_e( 'Close', 'elementor-addon' ); ?>">&times;</button>
+				<h2 id="eaddon-quote-title"><?php echo esc_html( Eaddon_Shop_Tools::get( 'qt_label' ) ); ?></h2>
+				<form class="eaddon-quote-form" novalidate>
 					<input type="hidden" name="source" value="product" />
 					<input type="hidden" name="product_id" value="0" />
 					<input type="hidden" name="qty" value="1" />
 					<p>
-						<label for="imagint-quote-name"><?php esc_html_e( 'Your name', 'elementor-addon' ); ?> *</label>
-						<input type="text" id="imagint-quote-name" name="name" maxlength="100" autocomplete="name" required value="<?php echo esc_attr( trim( $user->first_name . ' ' . $user->last_name ) ); ?>" />
+						<label for="eaddon-quote-name"><?php esc_html_e( 'Your name', 'elementor-addon' ); ?> *</label>
+						<input type="text" id="eaddon-quote-name" name="name" maxlength="100" autocomplete="name" required value="<?php echo esc_attr( trim( $user->first_name . ' ' . $user->last_name ) ); ?>" />
 					</p>
 					<p>
-						<label for="imagint-quote-email"><?php esc_html_e( 'Email', 'elementor-addon' ); ?> *</label>
-						<input type="email" id="imagint-quote-email" name="email" maxlength="190" autocomplete="email" required value="<?php echo esc_attr( $user->user_email ); ?>" />
+						<label for="eaddon-quote-email"><?php esc_html_e( 'Email', 'elementor-addon' ); ?> *</label>
+						<input type="email" id="eaddon-quote-email" name="email" maxlength="190" autocomplete="email" required value="<?php echo esc_attr( $user->user_email ); ?>" />
 					</p>
 					<?php if ( $phone ) : ?>
 						<p>
-							<label for="imagint-quote-phone"><?php esc_html_e( 'Phone (optional)', 'elementor-addon' ); ?></label>
-							<input type="tel" id="imagint-quote-phone" name="phone" maxlength="40" autocomplete="tel" />
+							<label for="eaddon-quote-phone"><?php esc_html_e( 'Phone (optional)', 'elementor-addon' ); ?></label>
+							<input type="tel" id="eaddon-quote-phone" name="phone" maxlength="40" autocomplete="tel" />
 						</p>
 					<?php endif; ?>
 					<?php if ( $company ) : ?>
 						<p>
-							<label for="imagint-quote-company"><?php esc_html_e( 'Company (optional)', 'elementor-addon' ); ?></label>
-							<input type="text" id="imagint-quote-company" name="company" maxlength="100" autocomplete="organization" />
+							<label for="eaddon-quote-company"><?php esc_html_e( 'Company (optional)', 'elementor-addon' ); ?></label>
+							<input type="text" id="eaddon-quote-company" name="company" maxlength="100" autocomplete="organization" />
 						</p>
 					<?php endif; ?>
 					<p>
-						<label for="imagint-quote-message"><?php esc_html_e( 'Message (optional)', 'elementor-addon' ); ?></label>
-						<textarea id="imagint-quote-message" name="message" rows="4" maxlength="2000"></textarea>
+						<label for="eaddon-quote-message"><?php esc_html_e( 'Message (optional)', 'elementor-addon' ); ?></label>
+						<textarea id="eaddon-quote-message" name="message" rows="4" maxlength="2000"></textarea>
 					</p>
-					<p class="imagint-quote-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
-					<p class="imagint-quote-status" role="status" aria-live="polite"></p>
-					<p><button type="submit" class="button imagint-quote-send"><?php esc_html_e( 'Send request', 'elementor-addon' ); ?></button></p>
+					<p class="eaddon-quote-trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></p>
+					<p class="eaddon-quote-status" role="status" aria-live="polite"></p>
+					<p><button type="submit" class="button eaddon-quote-send"><?php esc_html_e( 'Send request', 'elementor-addon' ); ?></button></p>
 				</form>
 			</div>
 		</div>
@@ -500,8 +500,8 @@ class Imagint_Quote {
 	}
 
 	private static function rate_limited() {
-		$ip   = Imagint_Client_IP::get();
-		$key  = 'imagint_qt_rl_' . md5( $ip );
+		$ip   = Eaddon_Client_IP::get();
+		$key  = 'eaddon_qt_rl_' . md5( $ip );
 		$used = (int) get_transient( $key );
 		if ( $used >= self::RATE_LIMIT ) {
 			return true;
@@ -518,7 +518,7 @@ class Imagint_Quote {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_request() cleans every field.
 		$raw = wp_unslash( $_POST );
 
-		$result = self::clean_request( is_array( $raw ) ? $raw : array(), Imagint_Shop_Tools::all() );
+		$result = self::clean_request( is_array( $raw ) ? $raw : array(), Eaddon_Shop_Tools::all() );
 		if ( $result['errors'] ) {
 			$key = isset( $result['errors']['spam'] ) ? 'spam' : reset( $result['errors'] );
 			wp_send_json_error( array( 'message' => self::error_text( $key ), 'field' => $key ), 400 );
@@ -549,19 +549,19 @@ class Imagint_Quote {
 		}
 
 		foreach ( $data as $key => $value ) {
-			update_post_meta( $id, '_imagint_qt_' . $key, $value );
+			update_post_meta( $id, '_eaddon_qt_' . $key, $value );
 		}
-		update_post_meta( $id, '_imagint_qt_items', wp_json_encode( $items ) );
-		update_post_meta( $id, '_imagint_qt_source', $source );
-		update_post_meta( $id, '_imagint_qt_status', 'new' );
+		update_post_meta( $id, '_eaddon_qt_items', wp_json_encode( $items ) );
+		update_post_meta( $id, '_eaddon_qt_source', $source );
+		update_post_meta( $id, '_eaddon_qt_status', 'new' );
 
 		self::notify( $id, $data, $items, $source );
 
-		wp_send_json_success( array( 'message' => (string) Imagint_Shop_Tools::get( 'qt_success' ) ) );
+		wp_send_json_success( array( 'message' => (string) Eaddon_Shop_Tools::get( 'qt_success' ) ) );
 	}
 
 	private static function notify( $id, array $data, array $items, $source ) {
-		$to = (string) Imagint_Shop_Tools::get( 'qt_notify' );
+		$to = (string) Eaddon_Shop_Tools::get( 'qt_notify' );
 		if ( '' === $to ) {
 			$to = get_option( 'admin_email' );
 		}
@@ -577,12 +577,12 @@ class Imagint_Quote {
 			array( 'Reply-To: ' . $name . ' <' . $data['email'] . '>' )
 		);
 
-		if ( 'yes' === Imagint_Shop_Tools::get( 'qt_copy' ) ) {
+		if ( 'yes' === Eaddon_Shop_Tools::get( 'qt_copy' ) ) {
 			wp_mail(
 				$data['email'],
 				/* translators: %s: shop name */
 				sprintf( __( 'We received your quote request (%s)', 'elementor-addon' ), $shop ),
-				implode( "\n", array_merge( array( (string) Imagint_Shop_Tools::get( 'qt_success' ), '', __( 'Your request:', 'elementor-addon' ) ), array_map( function ( $l ) {
+				implode( "\n", array_merge( array( (string) Eaddon_Shop_Tools::get( 'qt_success' ), '', __( 'Your request:', 'elementor-addon' ) ), array_map( function ( $l ) {
 					return '- ' . $l;
 				}, $lines ), '' !== $data['message'] ? array( '', $data['message'] ) : array() ) )
 			);

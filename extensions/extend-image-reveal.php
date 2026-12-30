@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Image Reveal
+ * Addon Image Reveal
  *
  * Adds Advanced > Image Reveal to widgets and containers: the images inside open
  * with a mask or a coloured curtain when they scroll into view.
@@ -12,9 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Switches add classes (prefix_class) and controls set CSS variables;
  * assets/image-reveal does the rest.
  */
-class Imagint_Extend_Image_Reveal {
+class Eaddon_Extend_Image_Reveal {
 
-	const HANDLE = 'imagint-image-reveal';
+	const HANDLE = 'eaddon-image-reveal';
 
 	public function __construct() {
 		add_action( 'elementor/element/common/section_custom_css_pro/after_section_end', array( $this, 'register_controls' ), 999, 2 );
@@ -30,7 +30,7 @@ class Imagint_Extend_Image_Reveal {
 	}
 
 	public function maybe_enqueue( $element ) {
-		if ( 'yes' === $element->get_settings( 'imagint_irv_enable' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_irv_enable' ) ) {
 			$this->enqueue_assets();
 		}
 	}
@@ -42,25 +42,25 @@ class Imagint_Extend_Image_Reveal {
 	}
 
 	public function register_controls( $element, $args ) {
-		if ( ! empty( $element->get_controls( 'imagint_irv_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_irv_enable' ) ) ) {
 			return;
 		}
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_irv_enable' => 'yes' );
+		$on      = array( 'eaddon_irv_enable' => 'yes' );
 
-		$element->start_controls_section( 'imagint_irv_section', array( 'label' => __( 'Image Reveal', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
+		$element->start_controls_section( 'eaddon_irv_section', array( 'label' => __( 'Image Reveal', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
 		$element->add_control(
-			'imagint_irv_enable',
+			'eaddon_irv_enable',
 			array(
 				'label'        => __( 'Reveal Images On Scroll', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'default'      => '',
-				'prefix_class' => 'imagint-irv-',
+				'prefix_class' => 'eaddon-irv-',
 				'description'  => __( 'Works on the images inside this element (not background images).', 'elementor-addon' ),
 			)
 		);
 		$element->add_control(
-			'imagint_irv_style',
+			'eaddon_irv_style',
 			array(
 				'label'        => __( 'Style', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -76,18 +76,18 @@ class Imagint_Extend_Image_Reveal {
 					'curtain' => __( 'Colour curtain that opens', 'elementor-addon' ),
 					'sweep'   => __( 'Colour block sweeps across', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-irv-style-',
+				'prefix_class' => 'eaddon-irv-style-',
 				'condition'    => $on,
 			)
 		);
 		$element->add_control(
-			'imagint_irv_color',
+			'eaddon_irv_color',
 			array(
 				'label'     => __( 'Curtain Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => '#111827',
 				'selectors' => array( '{{WRAPPER}}' => '--irv-color: {{VALUE}};' ),
-				'condition' => array( 'imagint_irv_enable' => 'yes', 'imagint_irv_style' => array( 'curtain', 'sweep' ) ),
+				'condition' => array( 'eaddon_irv_enable' => 'yes', 'eaddon_irv_style' => array( 'curtain', 'sweep' ) ),
 			)
 		);
 		foreach ( array(
@@ -96,7 +96,7 @@ class Imagint_Extend_Image_Reveal {
 			'delay'    => array( __( 'Delay (s)', 'elementor-addon' ), 0, 3, 0.1, 0, '--irv-delay: {{SIZE}}s;' ),
 		) as $id => $c ) {
 			$element->add_control(
-				'imagint_irv_' . $id,
+				'eaddon_irv_' . $id,
 				array(
 					'label'     => $c[0],
 					'type'      => $manager::SLIDER,
@@ -107,10 +107,10 @@ class Imagint_Extend_Image_Reveal {
 				)
 			);
 		}
-		$element->add_control( 'imagint_irv_zoom', array( 'label' => __( 'Zoom Out While Opening', 'elementor-addon' ), 'type' => $manager::SWITCHER, 'default' => 'yes', 'prefix_class' => 'imagint-irv-zoom-', 'condition' => $on ) );
-		$element->add_control( 'imagint_irv_replay', array( 'label' => __( 'Play Again Each Time', 'elementor-addon' ), 'type' => $manager::SWITCHER, 'default' => '', 'prefix_class' => 'imagint-irv-replay-', 'condition' => $on ) );
+		$element->add_control( 'eaddon_irv_zoom', array( 'label' => __( 'Zoom Out While Opening', 'elementor-addon' ), 'type' => $manager::SWITCHER, 'default' => 'yes', 'prefix_class' => 'eaddon-irv-zoom-', 'condition' => $on ) );
+		$element->add_control( 'eaddon_irv_replay', array( 'label' => __( 'Play Again Each Time', 'elementor-addon' ), 'type' => $manager::SWITCHER, 'default' => '', 'prefix_class' => 'eaddon-irv-replay-', 'condition' => $on ) );
 		$element->end_controls_section();
 	}
 }
 
-new Imagint_Extend_Image_Reveal();
+new Eaddon_Extend_Image_Reveal();

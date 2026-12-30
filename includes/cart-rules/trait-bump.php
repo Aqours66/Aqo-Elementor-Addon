@@ -10,7 +10,7 @@
  * Classic checkout: printed by PHP inside the payment box. Block checkout: placed by script above the
  * Place order button, and the cart is changed through the Store API.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  *
  * @package Elementor_Addon
  */
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Bump {
+trait Eaddon_Cart_Rules_Bump {
 
 	/** Most offers shown at once. */
 	private static $max_bumps = 3;
@@ -33,8 +33,8 @@ trait Imagint_Cart_Rules_Bump {
 		add_action( 'woocommerce_checkout_create_order_line_item', array( __CLASS__, 'bump_order_meta' ), 10, 3 );
 
 		add_action( 'woocommerce_review_order_before_submit', array( __CLASS__, 'print_bumps' ) );
-		add_action( 'wc_ajax_imagint_bump', array( __CLASS__, 'ajax_bump' ) );
-		add_action( 'wc_ajax_imagint_bump_state', array( __CLASS__, 'ajax_bump_state' ) );
+		add_action( 'wc_ajax_eaddon_bump', array( __CLASS__, 'ajax_bump' ) );
+		add_action( 'wc_ajax_eaddon_bump_state', array( __CLASS__, 'ajax_bump_state' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'bump_assets' ) );
 		add_action( 'init', array( __CLASS__, 'register_bump_store_api' ), 20 );
 	}
@@ -65,9 +65,9 @@ trait Imagint_Cart_Rules_Bump {
 		$ticked = array();
 		$normal = array();
 		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( ! empty( $item['imagint_bump'] ) ) {
-				$ticked[ (string) $item['imagint_bump'] ] = true;
-			} elseif ( empty( $item['imagint_gift'] ) ) {
+			if ( ! empty( $item['eaddon_bump'] ) ) {
+				$ticked[ (string) $item['eaddon_bump'] ] = true;
+			} elseif ( empty( $item['eaddon_gift'] ) ) {
 				$normal[ (int) ( ! empty( $item['variation_id'] ) ? $item['variation_id'] : $item['product_id'] ) ] = true;
 			}
 		}
@@ -103,7 +103,7 @@ trait Imagint_Cart_Rules_Bump {
 		}
 		$lines = array();
 		foreach ( $cart->get_cart() as $key => $item ) {
-			if ( ! empty( $item['imagint_bump'] ) ) {
+			if ( ! empty( $item['eaddon_bump'] ) ) {
 				$lines[ $key ] = $item;
 			}
 		}
@@ -113,7 +113,7 @@ trait Imagint_Cart_Rules_Bump {
 		self::$busy = true;
 		$offers     = self::bump_offers();
 		foreach ( $lines as $key => $item ) {
-			$uid = (string) $item['imagint_bump'];
+			$uid = (string) $item['eaddon_bump'];
 			$id  = (int) ( ! empty( $item['variation_id'] ) ? $item['variation_id'] : $item['product_id'] );
 			if ( ! isset( $offers[ $uid ] ) || (int) $offers[ $uid ]['product']->get_id() !== $id ) {
 				$cart->remove_cart_item( $key );
@@ -134,10 +134,10 @@ trait Imagint_Cart_Rules_Bump {
 			$prices[ (string) $rule['uid'] ] = $rule['bump_price'];
 		}
 		foreach ( $cart->get_cart() as $item ) {
-			if ( empty( $item['imagint_bump'] ) || empty( $item['data'] ) || ! is_object( $item['data'] ) ) {
+			if ( empty( $item['eaddon_bump'] ) || empty( $item['data'] ) || ! is_object( $item['data'] ) ) {
 				continue;
 			}
-			$uid = (string) $item['imagint_bump'];
+			$uid = (string) $item['eaddon_bump'];
 			if ( isset( $prices[ $uid ] ) && '' !== $prices[ $uid ] ) {
 				$item['data']->set_price( (float) $prices[ $uid ] );
 			}
@@ -145,23 +145,23 @@ trait Imagint_Cart_Rules_Bump {
 	}
 
 	public static function bump_quantity( $html, $cart_item_key, $cart_item = array() ) {
-		return ! empty( $cart_item['imagint_bump'] ) ? '<span class="eaa-bump-qty">1</span>' : $html;
+		return ! empty( $cart_item['eaddon_bump'] ) ? '<span class="eaa-bump-qty">1</span>' : $html;
 	}
 
 	public static function bump_editable( $editable, $product = null, $cart_item = array() ) {
-		return ! empty( $cart_item['imagint_bump'] ) ? false : $editable;
+		return ! empty( $cart_item['eaddon_bump'] ) ? false : $editable;
 	}
 
 	public static function bump_name( $name, $cart_item = array(), $cart_item_key = '' ) {
-		if ( ! empty( $cart_item['imagint_bump'] ) ) {
+		if ( ! empty( $cart_item['eaddon_bump'] ) ) {
 			$name .= ' <small class="eaa-bump-badge">(' . esc_html__( 'Special offer', 'elementor-addon' ) . ')</small>';
 		}
 		return $name;
 	}
 
 	public static function bump_order_meta( $item, $cart_item_key, $values ) {
-		if ( ! empty( $values['imagint_bump'] ) ) {
-			$item->add_meta_data( '_imagint_order_bump', (string) $values['imagint_bump'] );
+		if ( ! empty( $values['eaddon_bump'] ) ) {
+			$item->add_meta_data( '_eaddon_order_bump', (string) $values['eaddon_bump'] );
 		}
 	}
 
@@ -171,7 +171,7 @@ trait Imagint_Cart_Rules_Bump {
 			return false;
 		}
 		foreach ( WC()->cart->get_cart() as $item ) {
-			if ( ! empty( $item['imagint_bump'] ) && (string) $item['imagint_bump'] === (string) $uid ) {
+			if ( ! empty( $item['eaddon_bump'] ) && (string) $item['eaddon_bump'] === (string) $uid ) {
 				return true;
 			}
 		}
@@ -186,7 +186,7 @@ trait Imagint_Cart_Rules_Bump {
 			return false;
 		}
 		foreach ( $cart->get_cart() as $key => $item ) {
-			if ( ! empty( $item['imagint_bump'] ) && (string) $item['imagint_bump'] === $uid ) {
+			if ( ! empty( $item['eaddon_bump'] ) && (string) $item['eaddon_bump'] === $uid ) {
 				if ( ! $on ) {
 					$cart->remove_cart_item( $key );
 				}
@@ -207,7 +207,7 @@ trait Imagint_Cart_Rules_Bump {
 			1,
 			$variation ? (int) $product->get_id() : 0,
 			$variation ? (array) $product->get_variation_attributes() : array(),
-			array( 'imagint_bump' => $uid )
+			array( 'eaddon_bump' => $uid )
 		);
 	}
 
@@ -225,11 +225,11 @@ trait Imagint_Cart_Rules_Bump {
 				: sprintf( __( 'Add %s to my order', 'elementor-addon' ), wp_strip_all_tags( $product->get_name() ) );
 			$text  = str_replace( array( '{product}', '{price}' ), array( wp_strip_all_tags( $product->get_name() ), wp_strip_all_tags( wc_price( $price ) ) ), $text );
 			$cost  = $price < $regular ? '<del>' . wc_price( $regular ) . '</del> <ins>' . wc_price( $price ) . '</ins>' : wc_price( $price );
-			$out  .= '<label class="imagint-bump' . ( $offer['ticked'] ? ' is-ticked' : '' ) . '">'
-				. '<input type="checkbox" class="imagint-bump__box" value="' . esc_attr( $uid ) . '"' . ( $offer['ticked'] ? ' checked' : '' ) . ' />'
-				. $product->get_image( 'thumbnail', array( 'class' => 'imagint-bump__img' ) )
-				. '<span class="imagint-bump__text">' . esc_html( $text ) . '</span>'
-				. '<span class="imagint-bump__price">' . wp_kses_post( $cost ) . '</span>'
+			$out  .= '<label class="eaddon-bump' . ( $offer['ticked'] ? ' is-ticked' : '' ) . '">'
+				. '<input type="checkbox" class="eaddon-bump__box" value="' . esc_attr( $uid ) . '"' . ( $offer['ticked'] ? ' checked' : '' ) . ' />'
+				. $product->get_image( 'thumbnail', array( 'class' => 'eaddon-bump__img' ) )
+				. '<span class="eaddon-bump__text">' . esc_html( $text ) . '</span>'
+				. '<span class="eaddon-bump__price">' . wp_kses_post( $cost ) . '</span>'
 				. '</label>';
 		}
 		return $out;
@@ -239,12 +239,12 @@ trait Imagint_Cart_Rules_Bump {
 	public static function print_bumps() {
 		$html = self::bumps_html();
 		if ( '' !== $html ) {
-			echo '<div class="imagint-bumps">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in bumps_html().
+			echo '<div class="eaddon-bumps">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in bumps_html().
 		}
 	}
 
 	public static function ajax_bump() {
-		check_ajax_referer( 'imagint_bump', 'nonce' );
+		check_ajax_referer( 'eaddon_bump', 'nonce' );
 		$uid = isset( $_POST['rule'] ) ? sanitize_key( wp_unslash( $_POST['rule'] ) ) : '';
 		$on  = ! empty( $_POST['on'] );
 		if ( ! self::set_bump( $uid, $on ) ) {
@@ -265,7 +265,7 @@ trait Imagint_Cart_Rules_Bump {
 		if ( function_exists( 'woocommerce_store_api_register_update_callback' ) ) {
 			woocommerce_store_api_register_update_callback(
 				array(
-					'namespace' => 'imagint-order-bump',
+					'namespace' => 'eaddon-order-bump',
 					'callback'  => array( __CLASS__, 'store_api_bump' ),
 				)
 			);
@@ -283,14 +283,14 @@ trait Imagint_Cart_Rules_Bump {
 			return;
 		}
 		$block = function_exists( 'has_block' ) && has_block( 'woocommerce/checkout', wc_get_page_id( 'checkout' ) );
-		wp_enqueue_style( 'imagint-order-bump', Assets_Loader::url( 'assets/order-bump/order-bump.css' ), array(), Assets_Loader::version( 'assets/order-bump/order-bump.css' ) );
-		wp_enqueue_script( 'imagint-order-bump', Assets_Loader::url( 'assets/order-bump/order-bump.js' ), $block ? array( 'jquery', 'wc-blocks-checkout', 'wp-data' ) : array( 'jquery' ), Assets_Loader::version( 'assets/order-bump/order-bump.js' ), true );
+		wp_enqueue_style( 'eaddon-order-bump', Assets_Loader::url( 'assets/order-bump/order-bump.css' ), array(), Assets_Loader::version( 'assets/order-bump/order-bump.css' ) );
+		wp_enqueue_script( 'eaddon-order-bump', Assets_Loader::url( 'assets/order-bump/order-bump.js' ), $block ? array( 'jquery', 'wc-blocks-checkout', 'wp-data' ) : array( 'jquery' ), Assets_Loader::version( 'assets/order-bump/order-bump.js' ), true );
 		wp_localize_script(
-			'imagint-order-bump',
-			'imagintBump',
+			'eaddon-order-bump',
+			'eaddonBump',
 			array(
 				'url'   => WC_AJAX::get_endpoint( '%%endpoint%%' ),
-				'nonce' => wp_create_nonce( 'imagint_bump' ),
+				'nonce' => wp_create_nonce( 'eaddon_bump' ),
 				'error' => __( 'This offer could not be updated. Please try again.', 'elementor-addon' ),
 			)
 		);

@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Circular_Orbit_Widget extends \Imagint_Base_Widget {
-	use \Imagint_Lightbox_Support;
+class Elementor_Circular_Orbit_Widget extends \Eaddon_Base_Widget {
+	use \Eaddon_Lightbox_Support;
 
 
 	public function get_name() {
@@ -466,7 +466,7 @@ class Elementor_Circular_Orbit_Widget extends \Imagint_Base_Widget {
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.orbit-spotlight-image',
 			'exclude' => '.orbit-spotlight-image:has(a[href])',

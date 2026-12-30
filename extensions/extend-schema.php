@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Schema Markup
+ * Addon Schema Markup
  *
  * Search engine data (schema.org JSON-LD) for pages built in Elementor.
  *
@@ -23,9 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * All in One SEO), so a page never carries the same product twice.
  *
  * Filters:
- *   imagint_schema_product_fallback ( bool ) return false to switch the Product fallback off.
+ *   eaddon_schema_product_fallback ( bool ) return false to switch the Product fallback off.
  */
-class Imagint_Extend_Schema {
+class Eaddon_Extend_Schema {
 
 	public function __construct() {
 		// WooCommerce prints its collected data on wp_footer at priority 10; this runs just before.
@@ -44,7 +44,7 @@ class Imagint_Extend_Schema {
 		if ( ! function_exists( 'is_product' ) || ! function_exists( 'WC' ) || ! is_product() ) {
 			return;
 		}
-		if ( ! apply_filters( 'imagint_schema_product_fallback', ! $this->seo_plugin_handles_products() ) ) {
+		if ( ! apply_filters( 'eaddon_schema_product_fallback', ! $this->seo_plugin_handles_products() ) ) {
 			return;
 		}
 
@@ -78,4 +78,4 @@ class Imagint_Extend_Schema {
 	}
 }
 
-new Imagint_Extend_Schema();
+new Eaddon_Extend_Schema();

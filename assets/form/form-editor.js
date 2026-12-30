@@ -5,7 +5,7 @@
 (function ($) {
     'use strict';
 
-    var TEXT = window.ImagintFormEditor || {};
+    var TEXT = window.EaddonFormEditor || {};
 
     function clean(k) {
         return String(k || '').toLowerCase().replace(/-/g, '_').replace(/[^a-z0-9_]/g, '');
@@ -22,7 +22,7 @@
     }
 
     /* The fields of the form being edited, with the key each one gets on the server
-       (same steps as Imagint_Form_Handler::normalize_fields). */
+       (same steps as Eaddon_Form_Handler::normalize_fields). */
     function currentFields() {
         var list = [];
         try {
@@ -48,11 +48,11 @@
     }
 
     function enhance(input) {
-        if (input.getAttribute('data-imagint-cond')) return;
-        input.setAttribute('data-imagint-cond', '1');
+        if (input.getAttribute('data-eaddon-cond')) return;
+        input.setAttribute('data-eaddon-cond', '1');
 
         var select = document.createElement('select');
-        select.className = 'imagint-cond-select';
+        select.className = 'eaddon-cond-select';
         select.style.width = '100%';
         input.parentNode.insertBefore(select, input.nextSibling);
         input.style.display = 'none';
@@ -110,7 +110,7 @@
     }
 
     function scan() {
-        $('.imagint-cond-field input[data-setting]').each(function () {
+        $('.eaddon-cond-field input[data-setting]').each(function () {
             if (this.type === 'text') enhance(this);
         });
     }

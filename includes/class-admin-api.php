@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Admin_Api {
+class Eaddon_Admin_Api {
 
 	/** Settings keys that hold secrets or pasted code: never listed unless asked, never exported with the rest. */
 	private static function hidden_keys() {
@@ -100,7 +100,7 @@ class Imagint_Admin_Api {
 		$meta   = $is_ext ? Admin_Menu::extensions_meta() : Admin_Menu::widgets_meta();
 
 		if ( ! isset( $meta[ $slug ] ) ) {
-			return new WP_Error( 'imagint_unknown_slug', sprintf( /* translators: %s: slug */ __( 'There is no such %s.', 'elementor-addon' ), $is_ext ? 'extension' : 'widget' ), array( 'status' => 404 ) );
+			return new WP_Error( 'eaddon_unknown_slug', sprintf( /* translators: %s: slug */ __( 'There is no such %s.', 'elementor-addon' ), $is_ext ? 'extension' : 'widget' ), array( 'status' => 404 ) );
 		}
 
 		$disabled = $is_ext ? Admin_Menu::get_disabled_extensions() : Admin_Menu::get_disabled_widgets();
@@ -206,7 +206,7 @@ class Imagint_Admin_Api {
 		$result = Settings_Transfer::apply_document( $doc, $parts );
 		if ( '' !== $result['error'] ) {
 			$messages = Settings_Transfer::error_messages();
-			return new WP_Error( 'imagint_import_' . $result['error'], isset( $messages[ $result['error'] ] ) ? $messages[ $result['error'] ] : $messages['invalid'], array( 'status' => 400 ) );
+			return new WP_Error( 'eaddon_import_' . $result['error'], isset( $messages[ $result['error'] ] ) ? $messages[ $result['error'] ] : $messages['invalid'], array( 'status' => 400 ) );
 		}
 
 		return array(
@@ -221,14 +221,14 @@ class Imagint_Admin_Api {
 
 	/** Makes every cached Loop Grid response unreachable straight away. */
 	public static function clear_loop_cache() {
-		Imagint_Loop_Ajax::bump_cache_version();
+		Eaddon_Loop_Ajax::bump_cache_version();
 		return array( 'cleared' => 'loop' );
 	}
 
 	/** Clears Elementor's generated CSS; each page rebuilds its own the next time it is opened. */
 	public static function regenerate_css() {
 		if ( ! class_exists( '\Elementor\Plugin' ) || ! isset( \Elementor\Plugin::$instance->files_manager ) ) {
-			return new WP_Error( 'imagint_no_elementor', __( 'Elementor is not available, so its CSS could not be cleared.', 'elementor-addon' ), array( 'status' => 409 ) );
+			return new WP_Error( 'eaddon_no_elementor', __( 'Elementor is not available, so its CSS could not be cleared.', 'elementor-addon' ), array( 'status' => 409 ) );
 		}
 		\Elementor\Plugin::$instance->files_manager->clear_cache();
 		return array( 'cleared' => 'css' );
@@ -247,7 +247,7 @@ class Imagint_Admin_Api {
 	public static function usage( $rescan = false ) {
 		$scan = $rescan ? Widget_Usage::rescan() : Widget_Usage::get();
 		if ( null === $scan ) {
-			return new WP_Error( 'imagint_usage_not_scanned', __( 'This site has too many pages to scan by itself. Run it again with rescan.', 'elementor-addon' ), array( 'status' => 409 ) );
+			return new WP_Error( 'eaddon_usage_not_scanned', __( 'This site has too many pages to scan by itself. Run it again with rescan.', 'elementor-addon' ), array( 'status' => 409 ) );
 		}
 
 		$counts = array();

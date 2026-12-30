@@ -23,9 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Stack_Cards_Widget extends Imagint_Base_Widget {
+class Elementor_Stack_Cards_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -46,7 +46,7 @@ class Elementor_Stack_Cards_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_stack_cards';
+		return 'eaddon_stack_cards';
 	}
 
 	public function get_title() {

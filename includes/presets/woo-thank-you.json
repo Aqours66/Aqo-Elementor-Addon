@@ -1,5 +1,5 @@
 {
- "plugin": "imagint-addons",
+ "plugin": "eaddon-addons",
  "kind": "templates",
  "format": 1,
  "site": "",
@@ -160,7 +160,7 @@
            {
             "id": "e527729",
             "elType": "widget",
-            "widgetType": "imagint_woo_page",
+            "widgetType": "eaddon_woo_page",
             "settings": {
              "preview_as": "auto",
              "shop_style": "modern",

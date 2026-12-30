@@ -1,7 +1,7 @@
 /* Mobile Bottom Nav widget */
 
-.imagint-bn {
-	--imagint-bn-offset: 14px;
+.eaddon-bn {
+	--eaddon-bn-offset: 14px;
 	position: fixed;
 	left: 0;
 	right: 0;
@@ -14,33 +14,33 @@
 	transition: transform 0.25s ease;
 }
 
-.imagint-bn *,
-.imagint-bn *::before,
-.imagint-bn *::after {
+.eaddon-bn *,
+.eaddon-bn *::before,
+.eaddon-bn *::after {
 	box-sizing: border-box;
 }
 
-.imagint-bn--all { display: block; }
+.eaddon-bn--all { display: block; }
 
 @media (max-width: 1024px) {
-	.imagint-bn--tablet { display: block; }
+	.eaddon-bn--tablet { display: block; }
 }
 
 @media (max-width: 767px) {
-	.imagint-bn--mobile { display: block; }
+	.eaddon-bn--mobile { display: block; }
 }
 
-.imagint-bn--float {
-	left: var(--imagint-bn-offset);
-	right: var(--imagint-bn-offset);
-	bottom: calc(var(--imagint-bn-offset) + env(safe-area-inset-bottom, 0px));
+.eaddon-bn--float {
+	left: var(--eaddon-bn-offset);
+	right: var(--eaddon-bn-offset);
+	bottom: calc(var(--eaddon-bn-offset) + env(safe-area-inset-bottom, 0px));
 }
 
-.imagint-bn.is-hidden {
+.eaddon-bn.is-hidden {
 	transform: translateY(calc(100% + 40px));
 }
 
-.imagint-bn__nav {
+.eaddon-bn__nav {
 	display: flex;
 	align-items: stretch;
 	justify-content: space-around;
@@ -52,17 +52,17 @@
 	border-top-width: 1px;
 }
 
-.imagint-bn:not(.imagint-bn--float) .imagint-bn__nav {
+.eaddon-bn:not(.eaddon-bn--float) .eaddon-bn__nav {
 	padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.imagint-bn--float .imagint-bn__nav {
+.eaddon-bn--float .eaddon-bn__nav {
 	border-width: 1px;
 	border-radius: 30px;
 	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
 }
 
-.imagint-bn a.imagint-bn__item {
+.eaddon-bn a.eaddon-bn__item {
 	position: relative;
 	flex: 1 1 0;
 	min-width: 0;
@@ -84,18 +84,18 @@
 	transition: color 0.2s ease;
 }
 
-.imagint-bn a.imagint-bn__item:focus-visible {
+.eaddon-bn a.eaddon-bn__item:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -3px;
 	border-radius: 10px;
 }
 
-.imagint-bn a.imagint-bn__item.is-active,
-.imagint-bn a.imagint-bn__item:hover {
+.eaddon-bn a.eaddon-bn__item.is-active,
+.eaddon-bn a.eaddon-bn__item:hover {
 	color: #2563eb;
 }
 
-.imagint-bn__icon {
+.eaddon-bn__icon {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -109,19 +109,19 @@
 	transition: background-color 0.2s ease;
 }
 
-.imagint-bn__icon i,
-.imagint-bn__icon svg {
+.eaddon-bn__icon i,
+.eaddon-bn__icon svg {
 	display: block;
 	color: inherit;
 	fill: currentColor;
 }
 
-.imagint-bn__icon svg {
+.eaddon-bn__icon svg {
 	width: 1em;
 	height: 1em;
 }
 
-.imagint-bn__label {
+.eaddon-bn__label {
 	max-width: 100%;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -131,7 +131,7 @@
 }
 
 /* Active indicator: line on top. */
-.imagint-bn--ind-line .imagint-bn__item::before {
+.eaddon-bn--ind-line .eaddon-bn__item::before {
 	content: "";
 	position: absolute;
 	top: 0;
@@ -146,17 +146,17 @@
 	transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.imagint-bn--ind-line .imagint-bn__item.is-active::before {
+.eaddon-bn--ind-line .eaddon-bn__item.is-active::before {
 	opacity: 1;
 	transform: scaleX(1);
 }
 
-.imagint-bn--float.imagint-bn--ind-line .imagint-bn__item::before {
+.eaddon-bn--float.eaddon-bn--ind-line .eaddon-bn__item::before {
 	display: none;
 }
 
 /* Cart badge (same markup as the Mini Cart widget, so WooCommerce keeps it fresh). */
-.imagint-bn .imagint-mc__count {
+.eaddon-bn .eaddon-mc__count {
 	position: absolute;
 	top: -4px;
 	right: 4px;
@@ -174,12 +174,12 @@
 	line-height: 1;
 }
 
-.imagint-bn.hide-empty-badge .imagint-mc__count.is-empty {
+.eaddon-bn.hide-empty-badge .eaddon-mc__count.is-empty {
 	display: none;
 }
 
 /* Editor preview: a normal, inline bar so it can be selected and styled. */
-.imagint-bn.is-editor {
+.eaddon-bn.is-editor {
 	position: relative;
 	display: block;
 	left: auto;
@@ -190,7 +190,7 @@
 	transform: none;
 }
 
-.imagint-bn__note {
+.eaddon-bn__note {
 	margin-bottom: 8px;
 	padding: 8px 10px;
 	border: 1px dashed #9ca3af;
@@ -201,10 +201,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-bn,
-	.imagint-bn a.imagint-bn__item,
-	.imagint-bn__icon,
-	.imagint-bn--ind-line .imagint-bn__item::before {
+	.eaddon-bn,
+	.eaddon-bn a.eaddon-bn__item,
+	.eaddon-bn__icon,
+	.eaddon-bn--ind-line .eaddon-bn__item::before {
 		transition: none;
 	}
 }

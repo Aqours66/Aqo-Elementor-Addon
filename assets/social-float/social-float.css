@@ -2,11 +2,11 @@
 /* The widget itself takes no space, so Elementor's entrance animation (which hides it
    until it scrolls into view) would keep it hidden forever and its transform would break
    position: fixed. Ignore both on the widget wrapper. */
-.elementor-widget-imagint_social_float.elementor-invisible {
+.elementor-widget-eaddon_social_float.elementor-invisible {
     visibility: visible !important;
 }
 
-.elementor-widget-imagint_social_float {
+.elementor-widget-eaddon_social_float {
     animation: none !important;
     transform: none !important;
 }

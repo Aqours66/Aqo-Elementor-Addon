@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Admin_List {
+trait Eaddon_TB_Admin_List {
 
 	/* ---------------------------------------------------------------
 	 * Admin: list table + assets
@@ -22,16 +22,16 @@ trait Imagint_TB_Admin_List {
 		foreach ( $columns as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'title' === $key ) {
-				$new['imagint_tb_type']  = __( 'Type', 'elementor-addon' );
-				$new['imagint_tb_where'] = __( 'Shown on', 'elementor-addon' );
-				$new['imagint_tb_stats'] = __( 'Popup stats', 'elementor-addon' );
+				$new['eaddon_tb_type']  = __( 'Type', 'elementor-addon' );
+				$new['eaddon_tb_where'] = __( 'Shown on', 'elementor-addon' );
+				$new['eaddon_tb_stats'] = __( 'Popup stats', 'elementor-addon' );
 			}
 		}
 		return $new;
 	}
 
 	public function column_content( $column, $post_id ) {
-		if ( 'imagint_tb_type' === $column ) {
+		if ( 'eaddon_tb_type' === $column ) {
 			$types = self::types();
 			$type  = get_post_meta( $post_id, self::META_TYPE, true );
 			if ( isset( $types[ $type ] ) ) {
@@ -42,7 +42,7 @@ trait Imagint_TB_Admin_List {
 			return;
 		}
 
-		if ( 'imagint_tb_stats' === $column ) {
+		if ( 'eaddon_tb_stats' === $column ) {
 			if ( 'popup' !== get_post_meta( $post_id, self::META_TYPE, true ) ) {
 				return;
 			}
@@ -52,7 +52,7 @@ trait Imagint_TB_Admin_List {
 			return;
 		}
 
-		if ( 'imagint_tb_where' !== $column ) {
+		if ( 'eaddon_tb_where' !== $column ) {
 			return;
 		}
 
@@ -158,9 +158,9 @@ trait Imagint_TB_Admin_List {
 		return $counts;
 	}
 
-	/** Type shown in the list, from ?imagint_type= (empty = all). */
+	/** Type shown in the list, from ?eaddon_type= (empty = all). */
 	private static function requested_type() {
-		$type  = isset( $_GET['imagint_type'] ) ? sanitize_key( wp_unslash( $_GET['imagint_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$type  = isset( $_GET['eaddon_type'] ) ? sanitize_key( wp_unslash( $_GET['eaddon_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$types = self::types();
 		return isset( $types[ $type ] ) ? $type : '';
 	}
@@ -197,7 +197,7 @@ trait Imagint_TB_Admin_List {
 			$current = self::requested_type();
 			$new_url = admin_url( 'post-new.php?post_type=' . self::CPT );
 			if ( '' !== $current ) {
-				$new_url = add_query_arg( 'imagint_type', $current, $new_url );
+				$new_url = add_query_arg( 'eaddon_type', $current, $new_url );
 			}
 
 			echo '<div class="eaa-tb-masthead">';
@@ -235,7 +235,7 @@ trait Imagint_TB_Admin_List {
 				__( 'Pages', 'elementor-addon' )       => array( 'single', 'search', 'not-found', 'author-archive', 'date-archive' ),
 				__( 'WooCommerce', 'elementor-addon' ) => array( 'single-product', 'product-archive', 'product-category', 'cart', 'checkout', 'my-account', 'order-received' ),
 			);
-			// Types added by other code (the imagint_theme_builder_types filter) go in their own row.
+			// Types added by other code (the eaddon_theme_builder_types filter) go in their own row.
 			$eaa_known = call_user_func_array( 'array_merge', array_values( $eaa_groups ) );
 			$eaa_other = array_diff( array_keys( $eaa_all_types ), $eaa_known );
 			if ( $eaa_other ) {
@@ -261,7 +261,7 @@ trait Imagint_TB_Admin_List {
 						<div class="eaa-typegroup-links">
 							<?php foreach ( $eaa_group_types as $slug ) : ?>
 								<?php $label = isset( $eaa_short[ $slug ] ) ? $eaa_short[ $slug ] : $eaa_all_types[ $slug ]; ?>
-								<a href="<?php echo esc_url( add_query_arg( 'imagint_type', $slug, $base ) ); ?>" class="eaa-typebar-link<?php echo $slug === $current ? ' is-current' : ''; ?>" title="<?php echo esc_attr( $eaa_all_types[ $slug ] ); ?>"><?php echo esc_html( $label ); ?> <span><?php echo esc_html( isset( $counts[ $slug ] ) ? $counts[ $slug ] : 0 ); ?></span></a>
+								<a href="<?php echo esc_url( add_query_arg( 'eaddon_type', $slug, $base ) ); ?>" class="eaa-typebar-link<?php echo $slug === $current ? ' is-current' : ''; ?>" title="<?php echo esc_attr( $eaa_all_types[ $slug ] ); ?>"><?php echo esc_html( $label ); ?> <span><?php echo esc_html( isset( $counts[ $slug ] ) ? $counts[ $slug ] : 0 ); ?></span></a>
 							<?php endforeach; ?>
 						</div>
 					</div>
@@ -301,24 +301,24 @@ trait Imagint_TB_Admin_List {
 			Admin_Menu::enqueue_shared_style();
 		}
 		wp_enqueue_style(
-			'imagint-tb-admin',
+			'eaddon-tb-admin',
 			Assets_Loader::url( 'assets/theme-builder/admin.css' ),
 			class_exists( 'Admin_Menu' ) ? array( 'elementor-addon-admin' ) : array(),
 			Assets_Loader::version( 'assets/theme-builder/admin.css' )
 		);
 		wp_enqueue_script(
-			'imagint-tb-admin',
+			'eaddon-tb-admin',
 			Assets_Loader::url( 'assets/theme-builder/admin.js' ),
 			array(),
 			Assets_Loader::version( 'assets/theme-builder/admin.js' ),
 			true
 		);
 		wp_localize_script(
-			'imagint-tb-admin',
-			'ImagintTB',
+			'eaddon-tb-admin',
+			'EaddonTB',
 			array(
 				'ajax'    => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'imagint_tb_search' ),
+				'nonce'   => wp_create_nonce( 'eaddon_tb_search' ),
 				'noMatch' => __( 'No results', 'elementor-addon' ),
 			)
 		);

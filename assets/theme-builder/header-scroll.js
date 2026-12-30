@@ -2,7 +2,7 @@
 (function () {
 	'use strict';
 
-	var header = document.getElementById('imagint-tb-header');
+	var header = document.getElementById('eaddon-tb-header');
 	if (!header || !header.hasAttribute('data-scroll-at')) return;
 
 	var limit = parseInt(header.getAttribute('data-scroll-at'), 10);

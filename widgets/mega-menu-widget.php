@@ -22,10 +22,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
+class Elementor_Mega_Menu_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_mega_menu';
+		return 'eaddon_mega_menu';
 	}
 
 	public function get_title() {
@@ -289,7 +289,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'default'    => array( 'size' => 640, 'unit' => 'px' ),
 				'description' => __( 'Used by panels set to Custom width.', 'elementor-addon' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega__item[data-panel-width="custom"] > .imagint-mega__panel' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__item[data-panel-width="custom"] > .eaddon-mega__panel' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -372,7 +372,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				),
 				'default'    => array( 'size' => 340, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega__drawer' => '--imagint-mega-drawer-w: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__drawer' => '--eaddon-mega-drawer-w: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'breakpoint!' => 'none' ),
 			)
@@ -456,7 +456,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 					'space-between' => __( 'Space between', 'elementor-addon' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega:not(.is-mobile) .imagint-mega__list' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega:not(.is-mobile) .eaddon-mega__list' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -465,7 +465,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'item_typo',
-				'selector' => '{{WRAPPER}} .imagint-mega__link',
+				'selector' => '{{WRAPPER}} .eaddon-mega__link',
 			)
 		);
 
@@ -476,7 +476,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega:not(.is-mobile) .imagint-mega__list' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega:not(.is-mobile) .eaddon-mega__list' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -488,7 +488,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega__link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -500,7 +500,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega__link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -514,7 +514,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__link, {{WRAPPER}} .imagint-mega__sub-toggle' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__link, {{WRAPPER}} .eaddon-mega__sub-toggle' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -524,7 +524,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__link' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__link' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -537,7 +537,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__item:hover > .imagint-mega__row .imagint-mega__link, {{WRAPPER}} .imagint-mega__item.is-open > .imagint-mega__row .imagint-mega__link, {{WRAPPER}} .imagint-mega__link:focus-visible, {{WRAPPER}} .imagint-mega__item:hover > .imagint-mega__row .imagint-mega__sub-toggle, {{WRAPPER}} .imagint-mega__item.is-open > .imagint-mega__row .imagint-mega__sub-toggle' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__item:hover > .eaddon-mega__row .eaddon-mega__link, {{WRAPPER}} .eaddon-mega__item.is-open > .eaddon-mega__row .eaddon-mega__link, {{WRAPPER}} .eaddon-mega__link:focus-visible, {{WRAPPER}} .eaddon-mega__item:hover > .eaddon-mega__row .eaddon-mega__sub-toggle, {{WRAPPER}} .eaddon-mega__item.is-open > .eaddon-mega__row .eaddon-mega__sub-toggle' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -547,7 +547,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__item:hover > .imagint-mega__row .imagint-mega__link, {{WRAPPER}} .imagint-mega__item.is-open > .imagint-mega__row .imagint-mega__link, {{WRAPPER}} .imagint-mega__link:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__item:hover > .eaddon-mega__row .eaddon-mega__link, {{WRAPPER}} .eaddon-mega__item.is-open > .eaddon-mega__row .eaddon-mega__link, {{WRAPPER}} .eaddon-mega__link:focus-visible' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -560,7 +560,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__item.is-current > .imagint-mega__row .imagint-mega__link' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__item.is-current > .eaddon-mega__row .eaddon-mega__link' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -570,7 +570,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__item.is-current > .imagint-mega__row .imagint-mega__link' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__item.is-current > .eaddon-mega__row .eaddon-mega__link' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -586,8 +586,8 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 8, 'max' => 48 ) ),
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__item-icon' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-mega__item-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__item-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__item-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -613,7 +613,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'range'       => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
 				'description' => __( 'The gap is hover-safe: the panel stays open while the mouse crosses it.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}} .imagint-mega:not(.is-mobile) .imagint-mega__panel' => 'padding-top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega:not(.is-mobile) .eaddon-mega__panel' => 'padding-top: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -623,7 +623,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'panel_bg',
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .imagint-mega__panel-inner',
+				'selector' => '{{WRAPPER}} .eaddon-mega__panel-inner',
 			)
 		);
 
@@ -631,7 +631,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'panel_border',
-				'selector' => '{{WRAPPER}} .imagint-mega__panel-inner',
+				'selector' => '{{WRAPPER}} .eaddon-mega__panel-inner',
 			)
 		);
 
@@ -642,7 +642,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega__panel-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__panel-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -651,7 +651,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'panel_shadow',
-				'selector' => '{{WRAPPER}} .imagint-mega__panel-inner',
+				'selector' => '{{WRAPPER}} .eaddon-mega__panel-inner',
 			)
 		);
 
@@ -662,7 +662,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega__panel-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__panel-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -687,7 +687,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Menu Button Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__toggle' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__toggle' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -699,7 +699,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 14, 'max' => 60 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__toggle' => '--imagint-mega-toggle-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega__toggle' => '--eaddon-mega-toggle-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -709,7 +709,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'drawer_bg',
 				'types'     => array( 'classic', 'gradient' ),
-				'selector'  => '{{WRAPPER}} .imagint-mega__drawer',
+				'selector'  => '{{WRAPPER}} .eaddon-mega__drawer',
 				'separator' => 'before',
 			)
 		);
@@ -721,7 +721,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-mega.is-mobile .imagint-mega__drawer' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-mega.is-mobile .eaddon-mega__drawer' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -732,7 +732,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Divider Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega.is-mobile .imagint-mega__item' => 'border-bottom-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega.is-mobile .eaddon-mega__item' => 'border-bottom-color: {{VALUE}};',
 				),
 			)
 		);
@@ -743,7 +743,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Close Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__close' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__close' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -755,7 +755,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(0,0,0,0.5)',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-mega__overlay' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-mega__overlay' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -808,7 +808,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 
 		if ( empty( $items ) ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-mega-notice">' . esc_html__( 'Mega Menu: add at least one item in the widget settings.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-mega-notice">' . esc_html__( 'Mega Menu: add at least one item in the widget settings.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -829,14 +829,14 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			$bp = (string) $this->get_breakpoint_px( 'mobile' === $bp_set ? 'mobile' : 'tablet' );
 		}
 
-		$uid      = 'imagint-mega-' . $this->get_id();
+		$uid      = 'eaddon-mega-' . $this->get_id();
 		$drawer   = $uid . '-drawer';
 		$toggle_t = isset( $settings['toggle_text'] ) ? trim( (string) $settings['toggle_text'] ) : '';
 
 		$classes = array(
-			'imagint-mega',
-			'imagint-mega--anim-' . $anim,
-			'imagint-mega--side-' . $side,
+			'eaddon-mega',
+			'eaddon-mega--anim-' . $anim,
+			'eaddon-mega--side-' . $side,
 		);
 
 		echo '<nav class="' . esc_attr( implode( ' ', $classes ) ) . '"'
@@ -851,24 +851,24 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 		if ( 'none' !== $bp ) {
 			$tg_icon = $this->get_icon_html( isset( $settings['toggle_icon'] ) ? $settings['toggle_icon'] : array() );
 
-			echo '<button type="button" class="imagint-mega__toggle" aria-expanded="false" aria-controls="' . esc_attr( $drawer ) . '" aria-label="' . esc_attr( '' !== $toggle_t ? $toggle_t : __( 'Menu', 'elementor-addon' ) ) . '">';
+			echo '<button type="button" class="eaddon-mega__toggle" aria-expanded="false" aria-controls="' . esc_attr( $drawer ) . '" aria-label="' . esc_attr( '' !== $toggle_t ? $toggle_t : __( 'Menu', 'elementor-addon' ) ) . '">';
 			if ( '' !== $tg_icon ) {
-				echo '<span class="imagint-mega__toggle-icon" aria-hidden="true">' . $tg_icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<span class="eaddon-mega__toggle-icon" aria-hidden="true">' . $tg_icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			} else {
-				echo '<span class="imagint-mega__bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+				echo '<span class="eaddon-mega__bars" aria-hidden="true"><span></span><span></span><span></span></span>';
 			}
 			if ( '' !== $toggle_t ) {
-				echo '<span class="imagint-mega__toggle-text">' . esc_html( $toggle_t ) . '</span>';
+				echo '<span class="eaddon-mega__toggle-text">' . esc_html( $toggle_t ) . '</span>';
 			}
 			echo '</button>';
-			echo '<div class="imagint-mega__overlay" aria-hidden="true"></div>';
+			echo '<div class="eaddon-mega__overlay" aria-hidden="true"></div>';
 		}
 
-		echo '<div class="imagint-mega__drawer" id="' . esc_attr( $drawer ) . '">';
+		echo '<div class="eaddon-mega__drawer" id="' . esc_attr( $drawer ) . '">';
 
 		if ( 'none' !== $bp ) {
 			$close_html = $this->get_icon_html( isset( $settings['close_icon'] ) ? $settings['close_icon'] : array() );
-			echo '<div class="imagint-mega__drawer-head"><button type="button" class="imagint-mega__close" aria-label="' . esc_attr__( 'Close menu', 'elementor-addon' ) . '">';
+			echo '<div class="eaddon-mega__drawer-head"><button type="button" class="eaddon-mega__close" aria-label="' . esc_attr__( 'Close menu', 'elementor-addon' ) . '">';
 			if ( '' !== $close_html ) {
 				echo '<span aria-hidden="true">' . $close_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			} else {
@@ -877,14 +877,14 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			echo '</button></div>';
 		}
 
-		echo '<ul class="imagint-mega__list">';
+		echo '<ul class="eaddon-mega__list">';
 
 		foreach ( $items as $index => $item ) {
 			$title    = isset( $item['title'] ) ? $item['title'] : '';
 			$url      = ! empty( $item['link']['url'] ) ? $item['link']['url'] : '';
 			$has_tpl  = isset( $item['content_type'] ) && 'template' === $item['content_type'] && ! empty( $item['template_id'] );
 			$width    = ( ! empty( $item['panel_width'] ) && in_array( $item['panel_width'], array( 'nav', 'full', 'custom' ), true ) ) ? $item['panel_width'] : $def_width;
-			$li_class = 'imagint-mega__item elementor-repeater-item-' . $item['_id'];
+			$li_class = 'eaddon-mega__item elementor-repeater-item-' . $item['_id'];
 			$panel_id = $uid . '-panel-' . $index;
 
 			if ( $has_tpl ) {
@@ -895,7 +895,7 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			}
 
 			$link_key = 'link_' . $index;
-			$this->add_render_attribute( $link_key, 'class', 'imagint-mega__link' );
+			$this->add_render_attribute( $link_key, 'class', 'eaddon-mega__link' );
 			if ( ! empty( $item['link']['url'] ) ) {
 				$this->add_link_attributes( $link_key, $item['link'] );
 			} else {
@@ -903,27 +903,27 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 			}
 
 			echo '<li class="' . esc_attr( $li_class ) . '" data-panel-width="' . esc_attr( $width ) . '">';
-			echo '<div class="imagint-mega__row">';
+			echo '<div class="eaddon-mega__row">';
 			echo '<a ' . $this->get_render_attribute_string( $link_key ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput
 
 			$icon_html = $this->get_icon_html( isset( $item['icon'] ) ? $item['icon'] : array() );
 			if ( '' !== $icon_html ) {
-				echo '<span class="imagint-mega__item-icon">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				echo '<span class="eaddon-mega__item-icon">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			}
-			echo '<span class="imagint-mega__item-text">' . esc_html( $title ) . '</span>';
+			echo '<span class="eaddon-mega__item-text">' . esc_html( $title ) . '</span>';
 			echo '</a>';
 
 			if ( $has_tpl ) {
-				echo '<button type="button" class="imagint-mega__sub-toggle' . ( $indicator ? '' : ' is-hidden-indicator' ) . '" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: menu item title */ __( 'Toggle panel: %s', 'elementor-addon' ), wp_strip_all_tags( (string) $title ) ) ) . '">';
-				echo '<svg class="imagint-mega__chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4.2l4 4 4-4"/></svg>';
+				echo '<button type="button" class="eaddon-mega__sub-toggle' . ( $indicator ? '' : ' is-hidden-indicator' ) . '" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: menu item title */ __( 'Toggle panel: %s', 'elementor-addon' ), wp_strip_all_tags( (string) $title ) ) ) . '">';
+				echo '<svg class="eaddon-mega__chevron" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 4.2l4 4 4-4"/></svg>';
 				echo '</button>';
 			}
 
 			echo '</div>';
 
 			if ( $has_tpl ) {
-				echo '<div class="imagint-mega__panel" id="' . esc_attr( $panel_id ) . '" role="region" aria-label="' . esc_attr( wp_strip_all_tags( (string) $title ) ) . '">';
-				echo '<div class="imagint-mega__panel-inner">';
+				echo '<div class="eaddon-mega__panel" id="' . esc_attr( $panel_id ) . '" role="region" aria-label="' . esc_attr( wp_strip_all_tags( (string) $title ) ) . '">';
+				echo '<div class="eaddon-mega__panel-inner">';
 				$this->render_template_content( $item['template_id'] );
 				echo '</div></div>';
 			}
@@ -936,6 +936,6 @@ class Elementor_Mega_Menu_Widget extends Imagint_Base_Widget {
 		echo '</nav>';
 
 		// Without JavaScript keep the menu visible instead of the hidden state.
-		echo '<noscript><style>.elementor-element-' . esc_attr( $this->get_id() ) . ' .imagint-mega{visibility:visible!important}</style></noscript>';
+		echo '<noscript><style>.elementor-element-' . esc_attr( $this->get_id() ) . ' .eaddon-mega{visibility:visible!important}</style></noscript>';
 	}
 }

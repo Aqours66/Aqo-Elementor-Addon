@@ -26,12 +26,12 @@ const TYPES = [
 
 // Which help box (if any) belongs to which type.
 const BOXES = {
-	'single-product': 'imagint-tb-product-only',
-	'product-category': 'imagint-tb-prodcat-only',
-	'author-archive': 'imagint-tb-author-only',
-	'date-archive': 'imagint-tb-date-only',
-	search: 'imagint-tb-search-only',
-	'not-found': 'imagint-tb-notfound-only',
+	'single-product': 'eaddon-tb-product-only',
+	'product-category': 'eaddon-tb-prodcat-only',
+	'author-archive': 'eaddon-tb-author-only',
+	'date-archive': 'eaddon-tb-date-only',
+	search: 'eaddon-tb-search-only',
+	'not-found': 'eaddon-tb-notfound-only',
 };
 
 // Types whose "Where to show it" rows are hidden.
@@ -41,12 +41,12 @@ function boot(src) {
 	const options = TYPES.map((t) => `<option value="${t}" data-hint="hint for ${t}">${t}</option>`).join('');
 	const boxes = Object.values(BOXES).map((c) => `<section class="${c}"></section>`).join('');
 	const dom = new JSDOM(
-		'<div class="imagint-tb">' +
-			`<select id="imagint_tb_type">${options}</select>` +
-			'<p class="imagint-tb-type-hint"></p>' +
-			'<section class="imagint-tb-cond-only"><div class="imagint-tb-rows"></div></section>' +
+		'<div class="eaddon-tb">' +
+			`<select id="eaddon_tb_type">${options}</select>` +
+			'<p class="eaddon-tb-type-hint"></p>' +
+			'<section class="eaddon-tb-cond-only"><div class="eaddon-tb-rows"></div></section>' +
 			boxes +
-			'<button type="button" class="imagint-tb-add"></button>' +
+			'<button type="button" class="eaddon-tb-add"></button>' +
 			'</div>',
 		{ runScripts: 'outside-only' }
 	);
@@ -55,7 +55,7 @@ function boot(src) {
 	win.document.dispatchEvent(new win.Event('DOMContentLoaded'));
 
 	const doc = win.document;
-	const select = doc.getElementById('imagint_tb_type');
+	const select = doc.getElementById('eaddon_tb_type');
 	return {
 		choose(type) {
 			select.value = type;
@@ -65,7 +65,7 @@ function boot(src) {
 			return doc.querySelector('.' + cls).style.display !== 'none';
 		},
 		hint() {
-			return doc.querySelector('.imagint-tb-type-hint').textContent;
+			return doc.querySelector('.eaddon-tb-type-hint').textContent;
 		},
 	};
 }
@@ -76,7 +76,7 @@ for (const src of SOURCES) {
 		for (const type of TYPES) {
 			ui.choose(type);
 			assert.equal(
-				ui.shown('imagint-tb-cond-only'),
+				ui.shown('eaddon-tb-cond-only'),
 				!NO_CONDITIONS.includes(type),
 				`conditions for ${type}`
 			);

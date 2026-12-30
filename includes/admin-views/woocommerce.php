@@ -2,7 +2,7 @@
 /**
  * Admin view: WooCommerce
  *
- * Expects from Imagint_Woo_Settings::render_page(): $features, $rows, $settings.
+ * Expects from Eaddon_Woo_Settings::render_page(): $features, $rows, $settings.
  *
  * @package Elementor_Addon
  */
@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$has_builder = class_exists( 'Imagint_Theme_Builder' );
-$cpt         = $has_builder ? Imagint_Theme_Builder::CPT : 'imagint_template';
+$has_builder = class_exists( 'Eaddon_Theme_Builder' );
+$cpt         = $has_builder ? Eaddon_Theme_Builder::CPT : 'eaddon_template';
 
 $created = isset( $_GET['created'] ) ? absint( wp_unslash( $_GET['created'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a notice.
 if ( $created && ( ! $has_builder || $cpt !== get_post_type( $created ) ) ) {
@@ -79,26 +79,26 @@ $eaa_about = function ( $tab ) {
 		esc_html( $about[ $tab ][0] ),
 		esc_html__( 'Where you see it:', 'elementor-addon' ),
 		esc_html( $about[ $tab ][1] ),
-		Imagint_Woo_Status::badge( $tab ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
-		Imagint_Woo_Status::links( $tab ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		Eaddon_Woo_Status::badge( $tab ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		Eaddon_Woo_Status::links( $tab ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 	);
 };
 ?>
 <?php
-$woo_tab  = Imagint_Woo_Settings::current_tab();
-$woo_tabs = Imagint_Woo_Settings::tabs();
+$woo_tab  = Eaddon_Woo_Settings::current_tab();
+$woo_tabs = Eaddon_Woo_Settings::tabs();
 $woo_here = array();
 ?>
 	<div class="eaa-toolbar eaa-toolbar--tabs eaa-corners">
 		<nav class="eaa-tabs" aria-label="<?php esc_attr_e( 'WooCommerce groups', 'elementor-addon' ); ?>">
-			<?php foreach ( Imagint_Woo_Settings::tab_groups() as $woo_group ) : ?>
+			<?php foreach ( Eaddon_Woo_Settings::tab_groups() as $woo_group ) : ?>
 				<?php
 				$woo_on = in_array( $woo_tab, $woo_group[1], true );
 				if ( $woo_on ) {
 					$woo_here = $woo_group[1];
 				}
 				?>
-				<a href="<?php echo esc_url( Imagint_Woo_Settings::page_url( array( 'tab' => $woo_group[1][0] ) ) ); ?>" class="eaa-tab<?php echo $woo_on ? ' is-active' : ''; ?>"<?php echo $woo_on ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $woo_group[0] ); ?></a>
+				<a href="<?php echo esc_url( Eaddon_Woo_Settings::page_url( array( 'tab' => $woo_group[1][0] ) ) ); ?>" class="eaa-tab<?php echo $woo_on ? ' is-active' : ''; ?>"<?php echo $woo_on ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $woo_group[0] ); ?></a>
 			<?php endforeach; ?>
 		</nav>
 	</div>
@@ -106,7 +106,7 @@ $woo_here = array();
 		<div class="eaa-tabs" role="tablist" aria-label="<?php esc_attr_e( 'WooCommerce sections', 'elementor-addon' ); ?>">
 			<?php foreach ( $woo_here as $woo_key ) : ?>
 				<?php $woo_meta = $woo_tabs[ $woo_key ]; ?>
-				<a href="<?php echo esc_url( Imagint_Woo_Settings::page_url( array( 'tab' => $woo_key ) ) ); ?>" class="eaa-tab<?php echo $woo_tab === $woo_key ? ' is-active' : ''; ?>" data-tab="<?php echo esc_attr( $woo_key ); ?>"<?php echo $woo_meta[1] ? '' : ' data-nosave="1"'; ?> id="eaa-stab-<?php echo esc_attr( $woo_key ); ?>" role="tab" aria-controls="eaa-spane-<?php echo esc_attr( $woo_key ); ?>" aria-selected="<?php echo $woo_tab === $woo_key ? 'true' : 'false'; ?>">
+				<a href="<?php echo esc_url( Eaddon_Woo_Settings::page_url( array( 'tab' => $woo_key ) ) ); ?>" class="eaa-tab<?php echo $woo_tab === $woo_key ? ' is-active' : ''; ?>" data-tab="<?php echo esc_attr( $woo_key ); ?>"<?php echo $woo_meta[1] ? '' : ' data-nosave="1"'; ?> id="eaa-stab-<?php echo esc_attr( $woo_key ); ?>" role="tab" aria-controls="eaa-spane-<?php echo esc_attr( $woo_key ); ?>" aria-selected="<?php echo $woo_tab === $woo_key ? 'true' : 'false'; ?>">
 					<?php echo esc_html( $woo_meta[0] ); ?>
 				</a>
 			<?php endforeach; ?>
@@ -114,8 +114,8 @@ $woo_here = array();
 	</div>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="eaa-settings">
-		<input type="hidden" name="action" value="imagint_woo_save" />
-		<?php wp_nonce_field( Imagint_Woo_Settings::NONCE ); ?>
+		<input type="hidden" name="action" value="eaddon_woo_save" />
+		<?php wp_nonce_field( Eaddon_Woo_Settings::NONCE ); ?>
 		<input type="hidden" name="tab" value="<?php echo esc_attr( $woo_tab ); ?>" class="eaa-settings-tab-field" />
 
 		<div class="eaa-pane" data-pane="templates" id="eaa-spane-templates" role="tabpanel" aria-labelledby="eaa-stab-templates"<?php echo 'templates' === $woo_tab ? '' : ' hidden'; ?>>
@@ -139,7 +139,7 @@ $woo_here = array();
 					<?php foreach ( $rows as $type => $row ) : ?>
 						<?php
 						$field_id = 'eaa-woo-tpl-' . $type;
-						$starter  = Imagint_Woo_Settings::starter_for( $type );
+						$starter  = Eaddon_Woo_Settings::starter_for( $type );
 						$notes    = array();
 
 						// Published templates that can not be used, and why.
@@ -218,7 +218,7 @@ $woo_here = array();
 										<a href="<?php echo esc_url( admin_url( 'post.php?post=' . (int) $row['current'] . '&action=elementor' ) ); ?>"><?php esc_html_e( 'Edit with Elementor', 'elementor-addon' ); ?></a>
 										<span aria-hidden="true">&middot;</span>
 									<?php endif; ?>
-									<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . $cpt . '&imagint_type=' . $type ) ); ?>"><?php esc_html_e( 'Add a template', 'elementor-addon' ); ?></a>
+									<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . $cpt . '&eaddon_type=' . $type ) ); ?>"><?php esc_html_e( 'Add a template', 'elementor-addon' ); ?></a>
 									<?php if ( '' !== $row['view'] ) : ?>
 										<span aria-hidden="true">&middot;</span>
 										<a href="<?php echo esc_url( $row['view'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View the page', 'elementor-addon' ); ?></a>
@@ -251,19 +251,19 @@ $woo_here = array();
 			<div class="eaa-rows">
 				<?php foreach ( $features as $key => $feature ) : ?>
 					<?php
-					$on       = Imagint_Woo_Settings::is_enabled( $key );
+					$on       = Eaddon_Woo_Settings::is_enabled( $key );
 					$input_id = 'eaa-woo-f-' . $key;
 					?>
 					<div class="eaa-row<?php echo $on ? '' : ' is-off'; ?>">
 						<span class="dashicons <?php echo esc_attr( $feature['icon'] ); ?> eaa-row-icon" aria-hidden="true"></span>
 						<div class="eaa-row-main">
-							<label class="eaa-row-name" for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_html( $feature['title'] ); ?></label><?php echo Imagint_Woo_Status::badge( $key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+							<label class="eaa-row-name" for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_html( $feature['title'] ); ?></label><?php echo Eaddon_Woo_Status::badge( $key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 							<p class="eaa-row-desc">
 								<?php echo esc_html( $feature['text'] ); ?>
 								<br /><strong><?php esc_html_e( 'Where you see it:', 'elementor-addon' ); ?></strong> <?php echo esc_html( $feature['where'] ); ?>
-								<?php echo Imagint_Woo_Status::links( $key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-								<?php if ( 'back-in-stock' === $key && class_exists( 'Imagint_Back_In_Stock_Admin' ) ) : ?>
-									<a href="<?php echo esc_url( Imagint_Back_In_Stock_Admin::page_url() ); ?>"><?php esc_html_e( 'Open Back In Stock', 'elementor-addon' ); ?></a>
+								<?php echo Eaddon_Woo_Status::links( $key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
+								<?php if ( 'back-in-stock' === $key && class_exists( 'Eaddon_Back_In_Stock_Admin' ) ) : ?>
+									<a href="<?php echo esc_url( Eaddon_Back_In_Stock_Admin::page_url() ); ?>"><?php esc_html_e( 'Open Back In Stock', 'elementor-addon' ); ?></a>
 								<?php endif; ?>
 							</p>
 						</div>
@@ -362,7 +362,7 @@ $woo_here = array();
 
 		</div>
 
-		<div class="eaa-form-actions" id="eaa-main-actions"<?php echo Imagint_Woo_Settings::tabs()[ $woo_tab ][1] ? '' : ' hidden'; ?>>
+		<div class="eaa-form-actions" id="eaa-main-actions"<?php echo Eaddon_Woo_Settings::tabs()[ $woo_tab ][1] ? '' : ' hidden'; ?>>
 			<button type="submit" class="button button-primary"><?php esc_html_e( 'Save WooCommerce settings', 'elementor-addon' ); ?></button>
 		</div>
 	</form>
@@ -381,16 +381,16 @@ $woo_here = array();
 	<?php // Back In Stock moved here from its own menu item; its screen is a partial. ?>
 	<div class="eaa-pane" data-pane="back-in-stock" id="eaa-spane-back-in-stock" role="tabpanel" aria-labelledby="eaa-stab-back-in-stock"<?php echo 'back-in-stock' === $woo_tab ? '' : ' hidden'; ?>>
 		<?php $eaa_about( 'back-in-stock' ); ?>
-		<?php if ( class_exists( 'Imagint_Back_In_Stock_Admin' ) ) : ?>
-			<?php if ( ! Imagint_Woo_Settings::is_enabled( 'back-in-stock' ) ) : ?>
+		<?php if ( class_exists( 'Eaddon_Back_In_Stock_Admin' ) ) : ?>
+			<?php if ( ! Eaddon_Woo_Settings::is_enabled( 'back-in-stock' ) ) : ?>
 				<div class="notice notice-warning inline">
 					<p>
 						<?php esc_html_e( 'The Back In Stock feature is switched off, so no new sign-ups are collected and no emails are sent.', 'elementor-addon' ); ?>
-						<a href="<?php echo esc_url( Imagint_Woo_Settings::page_url( array( 'tab' => 'features' ) ) ); ?>"><?php esc_html_e( 'Open Shop features', 'elementor-addon' ); ?></a>
+						<a href="<?php echo esc_url( Eaddon_Woo_Settings::page_url( array( 'tab' => 'features' ) ) ); ?>"><?php esc_html_e( 'Open Shop features', 'elementor-addon' ); ?></a>
 					</p>
 				</div>
 			<?php endif; ?>
-			<?php Imagint_Back_In_Stock_Admin::render_panel(); ?>
+			<?php Eaddon_Back_In_Stock_Admin::render_panel(); ?>
 		<?php endif; ?>
 	</div>
 
@@ -409,8 +409,8 @@ $woo_here = array();
 
 	<?php // Separate form (forms can't be nested); the "Create from starter" buttons above point at it with the form attribute. ?>
 	<form method="post" id="eaa-woo-starter" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-		<input type="hidden" name="action" value="imagint_woo_starter" />
-		<?php wp_nonce_field( 'imagint_woo_starter' ); ?>
+		<input type="hidden" name="action" value="eaddon_woo_starter" />
+		<?php wp_nonce_field( 'eaddon_woo_starter' ); ?>
 	</form>
 
 </div>

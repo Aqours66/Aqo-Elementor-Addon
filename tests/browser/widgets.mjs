@@ -10,7 +10,7 @@ if (!WP_PATH || !CHROME_PATH) throw new Error('Set WP_PATH and CHROME_PATH.');
 const here = fileURLToPath(new URL('.', import.meta.url));
 const emptyOk = JSON.parse(readFileSync(here + 'empty-ok.json', 'utf8'));
 const seed = (mode) => execFileSync(WP_CLI, [`--path=${WP_PATH}`, 'eval-file', here + 'seed.php'], {
-	env: { ...process.env, IMAGINT_BT: mode }, encoding: 'utf8', maxBuffer: 1 << 26,
+	env: { ...process.env, EADDON_BT: mode }, encoding: 'utf8', maxBuffer: 1 << 26,
 });
 
 const failures = [];

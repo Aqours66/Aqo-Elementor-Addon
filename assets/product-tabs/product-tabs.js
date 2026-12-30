@@ -1,5 +1,5 @@
 /**
- * Imagint WooCommerce Product Tabs.
+ * Addon WooCommerce Product Tabs.
  *
  *  - Tabs (tab list with arrow-key navigation) or accordion, from the same markup.
  *  - Optional switch to an accordion on tablet / mobile (uses Elementor's own
@@ -24,17 +24,17 @@
 	}
 
 	function init($scope) {
-		var $root = $scope.find('.imagint-pt').first();
-		if (!$root.length || $root.data('imagintPt')) {
+		var $root = $scope.find('.eaddon-pt').first();
+		if (!$root.length || $root.data('eaddonPt')) {
 			return;
 		}
-		$root.data('imagintPt', true);
+		$root.data('eaddonPt', true);
 
 		var root = $root[0];
-		var tabs = Array.prototype.slice.call(root.querySelectorAll('.imagint-pt__tab'));
-		var accs = Array.prototype.slice.call(root.querySelectorAll('.imagint-pt__acc'));
-		var items = Array.prototype.slice.call(root.querySelectorAll('.imagint-pt__item'));
-		var panels = Array.prototype.slice.call(root.querySelectorAll('.imagint-pt__panel'));
+		var tabs = Array.prototype.slice.call(root.querySelectorAll('.eaddon-pt__tab'));
+		var accs = Array.prototype.slice.call(root.querySelectorAll('.eaddon-pt__acc'));
+		var items = Array.prototype.slice.call(root.querySelectorAll('.eaddon-pt__item'));
+		var panels = Array.prototype.slice.call(root.querySelectorAll('.eaddon-pt__panel'));
 
 		var keys = items.map(function (it) {
 			return it.getAttribute('data-tab');
@@ -47,12 +47,12 @@
 		var below = root.getAttribute('data-accordion-below') || 'none';
 		var multiple = root.getAttribute('data-multiple') === '1';
 		var firstOpen = root.getAttribute('data-first-open') === '1';
-		var more = root.querySelector('.imagint-pt__more');
-		var clamp = root.querySelector('.imagint-pt__clamp');
+		var more = root.querySelector('.eaddon-pt__more');
+		var clamp = root.querySelector('.eaddon-pt__clamp');
 		var expanded = false;
 		var vertical = layout === 'tabs-side';
 		var isRtl = window.getComputedStyle(root).direction === 'rtl';
-		var ns = '.imagintPt' + Math.floor(Math.random() * 1e9);
+		var ns = '.eaddonPt' + Math.floor(Math.random() * 1e9);
 
 		var mode = root.getAttribute('data-mode') === 'accordion' ? 'accordion' : 'tabs';
 		var activeKey = keys[0];
@@ -79,7 +79,7 @@
 
 		// Heights are only real while the panel is visible, so this runs after every paint.
 		function fit() {
-			if (!more || !clamp || clamp.closest('.imagint-pt__panel').hidden) {
+			if (!more || !clamp || clamp.closest('.eaddon-pt__panel').hidden) {
 				return;
 			}
 			var limit = parseInt(window.getComputedStyle(root).getPropertyValue('--pt-clamp'), 10) || 220;
@@ -195,7 +195,7 @@
 			tab.addEventListener('click', function () {
 				showTab(keys[i], false);
 				// Stuck tab bar: bring the new content back to its start.
-				if (root.closest('.imagint-pt-sticky-yes') && root.getBoundingClientRect().top < 0) {
+				if (root.closest('.eaddon-pt-sticky-yes') && root.getBoundingClientRect().top < 0) {
 					scrollTo(root);
 				}
 			});
@@ -255,11 +255,11 @@
 
 		// Returns the key of the tab that holds the element, or ''.
 		function keyOf(el) {
-			var panel = el && el.closest ? el.closest('.imagint-pt__panel') : null;
+			var panel = el && el.closest ? el.closest('.eaddon-pt__panel') : null;
 			if (!panel || !root.contains(panel)) {
 				return '';
 			}
-			var item = panel.closest('.imagint-pt__item');
+			var item = panel.closest('.eaddon-pt__item');
 			return item ? item.getAttribute('data-tab') || '' : '';
 		}
 
@@ -329,7 +329,7 @@
 				return;
 			}
 			// An element that is already visible: the browser's own jump works.
-			var panel = hit.slug ? null : hit.el.closest('.imagint-pt__panel');
+			var panel = hit.slug ? null : hit.el.closest('.eaddon-pt__panel');
 			if (panel && !panel.hidden && !(clamp && clamp.classList.contains('is-clamped') && clamp.contains(hit.el))) {
 				return;
 			}
@@ -387,11 +387,11 @@
 
 		// The opening animation is for clicks only, not for the first paint.
 		window.setTimeout(function () {
-			root.classList.add('imagint-pt--ready');
+			root.classList.add('eaddon-pt--ready');
 		}, 50);
 	}
 
 	$(window).on('elementor/frontend/init', function () {
-		window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_product_tabs.default', init);
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_product_tabs.default', init);
 	});
 })(jQuery);

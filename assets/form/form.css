@@ -1,18 +1,18 @@
 /* Form widget */
 
-.imagint-form {
-	--imagint-form-col-gap: 16px;
-	--imagint-form-row-gap: 18px;
+.eaddon-form {
+	--eaddon-form-col-gap: 16px;
+	--eaddon-form-row-gap: 18px;
 	width: 100%;
 }
 
-.imagint-form *,
-.imagint-form *::before,
-.imagint-form *::after {
+.eaddon-form *,
+.eaddon-form *::before,
+.eaddon-form *::after {
 	box-sizing: border-box;
 }
 
-.imagint-form-notice {
+.eaddon-form-notice {
 	padding: 12px 16px;
 	border: 1px dashed #c3c4c7;
 	color: #50575e;
@@ -21,37 +21,37 @@
 
 /* ---------- Layout: 12 column grid ---------- */
 
-.imagint-form__fields {
+.eaddon-form__fields {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
-	gap: var(--imagint-form-row-gap) var(--imagint-form-col-gap);
+	gap: var(--eaddon-form-row-gap) var(--eaddon-form-col-gap);
 }
 
-.imagint-form__field {
+.eaddon-form__field {
 	grid-column: span 12;
 	min-width: 0;
 }
 
-.imagint-form__w-75 { grid-column: span 9; }
-.imagint-form__w-66 { grid-column: span 8; }
-.imagint-form__w-50 { grid-column: span 6; }
-.imagint-form__w-33 { grid-column: span 4; }
-.imagint-form__w-25 { grid-column: span 3; }
+.eaddon-form__w-75 { grid-column: span 9; }
+.eaddon-form__w-66 { grid-column: span 8; }
+.eaddon-form__w-50 { grid-column: span 6; }
+.eaddon-form__w-33 { grid-column: span 4; }
+.eaddon-form__w-25 { grid-column: span 3; }
 
 @media (max-width: 767px) {
-	.imagint-form__field {
+	.eaddon-form__field {
 		grid-column: span 12;
 	}
 
-	.imagint-form__input {
+	.eaddon-form__input {
 		font-size: 16px;
 	}
 }
 
 /* ---------- Labels ---------- */
 
-.imagint-form__label,
-.imagint-form__legend {
+.eaddon-form__label,
+.eaddon-form__legend {
 	display: block;
 	margin: 0 0 6px;
 	padding: 0;
@@ -59,33 +59,33 @@
 	line-height: 1.3;
 }
 
-.imagint-form__group {
+.eaddon-form__group {
 	margin: 0;
 	padding: 0;
 	border: 0;
 	min-width: 0;
 }
 
-.imagint-form__req {
+.eaddon-form__req {
 	color: #d1344f;
 }
 
 /* ---------- Help text ---------- */
 
-.imagint-form__help {
+.eaddon-form__help {
 	margin-top: 6px;
 	color: #646970;
 	font-size: 0.875em;
 	line-height: 1.4;
 }
 
-.imagint-form__help a {
+.eaddon-form__help a {
 	color: inherit;
 	text-decoration: underline;
 }
 
 /* Visible to screen readers only. */
-.imagint-form__sr {
+.eaddon-form__sr {
 	position: absolute !important;
 	width: 1px;
 	height: 1px;
@@ -99,7 +99,7 @@
 
 /* ---------- Inputs ---------- */
 
-.imagint-form__input {
+.eaddon-form__input {
 	display: block;
 	width: 100%;
 	min-height: 48px;
@@ -114,40 +114,40 @@
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-textarea.imagint-form__input {
+textarea.eaddon-form__input {
 	min-height: 130px;
 	resize: vertical;
 }
 
-.imagint-form__input:focus {
+.eaddon-form__input:focus {
 	outline: none;
 	border-color: #6a4df0;
 	box-shadow: 0 0 0 3px rgba(106, 77, 240, 0.18);
 }
 
-.imagint-form__input:focus-visible,
-.imagint-form__submit:focus-visible {
+.eaddon-form__input:focus-visible,
+.eaddon-form__submit:focus-visible {
 	outline: 2px solid #6a4df0;
 	outline-offset: 2px;
 }
 
-.imagint-form__input:focus:not(:focus-visible) {
+.eaddon-form__input:focus:not(:focus-visible) {
 	outline: none;
 }
 
-.imagint-form__select {
+.eaddon-form__select {
 	position: relative;
 	display: block;
 }
 
-.imagint-form__select select {
+.eaddon-form__select select {
 	appearance: none;
 	-webkit-appearance: none;
 	padding-right: 40px;
 	cursor: pointer;
 }
 
-.imagint-form__select::after {
+.eaddon-form__select::after {
 	content: "";
 	position: absolute;
 	top: 50%;
@@ -162,19 +162,19 @@ textarea.imagint-form__input {
 	opacity: 0.6;
 }
 
-.imagint-form__options {
+.eaddon-form__options {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 }
 
-.imagint-form__options--inline {
+.eaddon-form__options--inline {
 	flex-direction: row;
 	flex-wrap: wrap;
 	gap: 8px 22px;
 }
 
-.imagint-form__option {
+.eaddon-form__option {
 	display: flex;
 	align-items: flex-start;
 	gap: 10px;
@@ -182,7 +182,7 @@ textarea.imagint-form__input {
 	line-height: 1.4;
 }
 
-.imagint-form__option input {
+.eaddon-form__option input {
 	flex: 0 0 auto;
 	width: 18px;
 	height: 18px;
@@ -190,25 +190,25 @@ textarea.imagint-form__input {
 	cursor: pointer;
 }
 
-.imagint-form__field.has-error .imagint-form__input {
+.eaddon-form__field.has-error .eaddon-form__input {
 	border-color: #d1344f;
 }
 
-.imagint-form__error {
+.eaddon-form__error {
 	margin-top: 6px;
 	color: #d1344f;
 	font-size: 0.875em;
 	line-height: 1.35;
 }
 
-.imagint-form__error[hidden],
-.imagint-form__message[hidden] {
+.eaddon-form__error[hidden],
+.eaddon-form__message[hidden] {
 	display: none;
 }
 
 /* ---------- Honeypot ---------- */
 
-.imagint-form__hp {
+.eaddon-form__hp {
 	position: absolute !important;
 	left: -9999px !important;
 	top: auto !important;
@@ -219,14 +219,14 @@ textarea.imagint-form__input {
 
 /* ---------- Button ---------- */
 
-.imagint-form__actions {
+.eaddon-form__actions {
 	display: flex;
 	justify-content: flex-start;
 	gap: 10px;
-	margin-top: var(--imagint-form-row-gap);
+	margin-top: var(--eaddon-form-row-gap);
 }
 
-.imagint-form__submit {
+.eaddon-form__submit {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -245,46 +245,46 @@ textarea.imagint-form__input {
 	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
-.imagint-form__submit:hover,
-.imagint-form__submit:focus {
+.eaddon-form__submit:hover,
+.eaddon-form__submit:focus {
 	box-shadow: none;
 }
 
-.imagint-form__submit-icon {
+.eaddon-form__submit-icon {
 	display: inline-flex;
 	align-items: center;
 	line-height: 1;
 }
 
-.imagint-form__submit-icon svg {
+.eaddon-form__submit-icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
-.imagint-form.is-loading .imagint-form__submit,
-.imagint-form__submit[aria-disabled="true"] {
+.eaddon-form.is-loading .eaddon-form__submit,
+.eaddon-form__submit[aria-disabled="true"] {
 	opacity: 0.75;
 	cursor: progress;
 }
 
-.imagint-form.is-loading button[type="submit"].imagint-form__submit::after {
+.eaddon-form.is-loading button[type="submit"].eaddon-form__submit::after {
 	content: "";
 	width: 14px;
 	height: 14px;
 	border: 2px solid currentColor;
 	border-right-color: transparent;
 	border-radius: 50%;
-	animation: imagint-form-spin 0.7s linear infinite;
+	animation: eaddon-form-spin 0.7s linear infinite;
 }
 
-@keyframes imagint-form-spin {
+@keyframes eaddon-form-spin {
 	to { transform: rotate(360deg); }
 }
 
 /* ---------- Result message ---------- */
 
-.imagint-form__message {
+.eaddon-form__message {
 	margin-top: 16px;
 	padding: 12px 16px;
 	border-radius: 6px;
@@ -293,7 +293,7 @@ textarea.imagint-form__input {
 
 /* ---------- File upload ---------- */
 
-.imagint-form__dropzone {
+.eaddon-form__dropzone {
 	position: relative;
 	display: flex;
 	align-items: center;
@@ -307,15 +307,15 @@ textarea.imagint-form__input {
 	transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.imagint-form__dropzone:hover,
-.imagint-form__dropzone:focus-within,
-.imagint-form__dropzone.is-dragover {
+.eaddon-form__dropzone:hover,
+.eaddon-form__dropzone:focus-within,
+.eaddon-form__dropzone.is-dragover {
 	border-color: #6a4df0;
 	background-color: rgba(106, 77, 240, 0.04);
 }
 
 /* The real input covers the whole box (invisible), so click, keyboard and drop all work natively. */
-.imagint-form__file {
+.eaddon-form__file {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -328,7 +328,7 @@ textarea.imagint-form__input {
 	font-size: 0;
 }
 
-.imagint-form__dropzone-ui {
+.eaddon-form__dropzone-ui {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -336,27 +336,27 @@ textarea.imagint-form__input {
 	pointer-events: none;
 }
 
-.imagint-form__dropzone-icon {
+.eaddon-form__dropzone-icon {
 	width: 38px;
 	height: 38px;
 	color: #7a808a;
 }
 
-.imagint-form__dropzone-title {
+.eaddon-form__dropzone-title {
 	font-size: 0.95em;
 	font-weight: 600;
 }
 
-.imagint-form__dropzone-hint {
+.eaddon-form__dropzone-hint {
 	color: #6b7280;
 	font-size: 0.8em;
 }
 
-.imagint-form__field.has-error .imagint-form__dropzone {
+.eaddon-form__field.has-error .eaddon-form__dropzone {
 	border-color: #d1344f;
 }
 
-.imagint-form__filelist {
+.eaddon-form__filelist {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
@@ -365,31 +365,31 @@ textarea.imagint-form__input {
 	list-style: none;
 }
 
-.imagint-form__filelist:empty {
+.eaddon-form__filelist:empty {
 	display: none;
 }
 
-.imagint-form__filelist li {
+.eaddon-form__filelist li {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 	font-size: 0.9em;
 }
 
-.imagint-form__file-name {
+.eaddon-form__file-name {
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
 
-.imagint-form__file-size {
+.eaddon-form__file-size {
 	color: #6b7280;
 	font-size: 0.85em;
 	white-space: nowrap;
 }
 
-.imagint-form__file-remove {
+.eaddon-form__file-remove {
 	margin-left: auto;
 	padding: 2px 8px;
 	border: 0;
@@ -401,19 +401,19 @@ textarea.imagint-form__input {
 	cursor: pointer;
 }
 
-.imagint-form__file-remove:hover,
-.imagint-form__file-remove:focus-visible {
+.eaddon-form__file-remove:hover,
+.eaddon-form__file-remove:focus-visible {
 	background: rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- reCAPTCHA / editor notice ---------- */
 
-.imagint-form__captcha {
+.eaddon-form__captcha {
 	max-width: 100%;
 	overflow-x: auto;
 }
 
-.imagint-form-notice {
+.eaddon-form-notice {
 	margin-bottom: 12px;
 	padding: 10px 14px;
 	border: 1px solid #f0d58a;
@@ -424,50 +424,50 @@ textarea.imagint-form__input {
 	line-height: 1.4;
 }
 
-.imagint-form__message:focus {
+.eaddon-form__message:focus {
 	outline: none;
 }
 
 /* "Hide Form After Success": only the message stays. */
-.imagint-form.is-sent .imagint-form__fields,
-.imagint-form.is-sent .imagint-form__step,
-.imagint-form.is-sent .imagint-form__progress,
-.imagint-form.is-sent .imagint-form__actions {
+.eaddon-form.is-sent .eaddon-form__fields,
+.eaddon-form.is-sent .eaddon-form__step,
+.eaddon-form.is-sent .eaddon-form__progress,
+.eaddon-form.is-sent .eaddon-form__actions {
 	display: none;
 }
 
-.imagint-form.is-sent .imagint-form__message {
+.eaddon-form.is-sent .eaddon-form__message {
 	margin-top: 0;
 }
 
-.imagint-form__message.is-success {
+.eaddon-form__message.is-success {
 	background-color: #e7f6ec;
 	color: #1a6b36;
 }
 
-.imagint-form__message.is-error {
+.eaddon-form__message.is-error {
 	background-color: #fcebeb;
 	color: #b32d2e;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-form__input,
-	.imagint-form__submit,
-	.imagint-form__progress-fill,
-	.imagint-form__stepper-dot,
-	.imagint-form__stepper-item::before {
+	.eaddon-form__input,
+	.eaddon-form__submit,
+	.eaddon-form__progress-fill,
+	.eaddon-form__stepper-dot,
+	.eaddon-form__stepper-item::before {
 		transition: none;
 	}
-	.imagint-form__step {
+	.eaddon-form__step {
 		animation: none !important;
 	}
-	.imagint-form.is-loading button[type="submit"].imagint-form__submit::after {
+	.eaddon-form.is-loading button[type="submit"].eaddon-form__submit::after {
 		animation-duration: 2s;
 	}
 }
 
 /* "Continue on WhatsApp" link under the success message */
-.imagint-form__wa {
+.eaddon-form__wa {
 	display: block;
 	width: fit-content;
 	margin-top: 12px;
@@ -479,8 +479,8 @@ textarea.imagint-form__input {
 	text-decoration: none;
 }
 
-.imagint-form__wa:hover,
-.imagint-form__wa:focus-visible {
+.eaddon-form__wa:hover,
+.eaddon-form__wa:focus-visible {
 	background: #1ebe5a;
 	color: #0b2e13;
 }
@@ -488,15 +488,15 @@ textarea.imagint-form__input {
 /* ---------- Conditional logic ---------- */
 
 /* Hidden by a rule: out of the layout, the tab order and the screen reader tree. */
-.imagint-form__field.is-cond-hidden {
+.eaddon-form__field.is-cond-hidden {
 	display: none !important;
 }
 
-.imagint-form__field.is-cond-shown {
-	animation: imagint-form-cond-in 0.22s ease both;
+.eaddon-form__field.is-cond-shown {
+	animation: eaddon-form-cond-in 0.22s ease both;
 }
 
-@keyframes imagint-form-cond-in {
+@keyframes eaddon-form-cond-in {
 	from {
 		opacity: 0;
 		transform: translateY(-6px);
@@ -508,19 +508,19 @@ textarea.imagint-form__input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-form__field.is-cond-shown {
+	.eaddon-form__field.is-cond-shown {
 		animation: none;
 	}
 }
 
 /* In the Elementor editor every field stays visible; the ones with rules get a small tag. */
-.elementor-editor-active .imagint-form__field--conditional {
+.elementor-editor-active .eaddon-form__field--conditional {
 	position: relative;
 	outline: 1px dashed #93003c;
 	outline-offset: 4px;
 }
 
-.elementor-editor-active .imagint-form__field--conditional::before {
+.elementor-editor-active .eaddon-form__field--conditional::before {
 	content: attr(data-logic-label);
 	position: absolute;
 	top: -9px;
@@ -540,77 +540,77 @@ textarea.imagint-form__input {
 /* ---------- Multi-step ---------- */
 
 /* Colours and sizes are variables so the Style tab can change them. */
-.imagint-form--multistep {
+.eaddon-form--multistep {
 	scroll-margin-top: 24px;
 }
 
-.imagint-form__step {
+.eaddon-form__step {
 	min-width: 0;
 }
 
-.imagint-form__step[hidden],
-.imagint-form__actions [hidden],
-.imagint-form__stepper [hidden] {
+.eaddon-form__step[hidden],
+.eaddon-form__actions [hidden],
+.eaddon-form__stepper [hidden] {
 	display: none !important;
 }
 
-.imagint-form__step:focus {
+.eaddon-form__step:focus {
 	outline: none;
 }
 
-.imagint-form__step-head {
-	margin: 0 0 var(--imagint-form-row-gap);
+.eaddon-form__step-head {
+	margin: 0 0 var(--eaddon-form-row-gap);
 }
 
-.imagint-form__step-title {
+.eaddon-form__step-title {
 	margin: 0;
 	font-size: 1.15em;
 	font-weight: 700;
 	line-height: 1.3;
 }
 
-.imagint-form__step-desc {
+.eaddon-form__step-desc {
 	margin: 4px 0 0;
 	line-height: 1.45;
 	opacity: 0.8;
 }
 
 /* Step change animation (class set by form.js) */
-@keyframes imagint-form-step-next {
+@keyframes eaddon-form-step-next {
 	from { opacity: 0; transform: translateX(16px); }
 	to { opacity: 1; transform: none; }
 }
 
-@keyframes imagint-form-step-prev {
+@keyframes eaddon-form-step-prev {
 	from { opacity: 0; transform: translateX(-16px); }
 	to { opacity: 1; transform: none; }
 }
 
-@keyframes imagint-form-step-fade {
+@keyframes eaddon-form-step-fade {
 	from { opacity: 0; }
 	to { opacity: 1; }
 }
 
-.imagint-form[data-ms-animation="slide"] .imagint-form__step.is-enter-next {
-	animation: imagint-form-step-next 0.3s ease both;
+.eaddon-form[data-ms-animation="slide"] .eaddon-form__step.is-enter-next {
+	animation: eaddon-form-step-next 0.3s ease both;
 }
 
-.imagint-form[data-ms-animation="slide"] .imagint-form__step.is-enter-prev {
-	animation: imagint-form-step-prev 0.3s ease both;
+.eaddon-form[data-ms-animation="slide"] .eaddon-form__step.is-enter-prev {
+	animation: eaddon-form-step-prev 0.3s ease both;
 }
 
-.imagint-form[data-ms-animation="fade"] .imagint-form__step.is-enter-next,
-.imagint-form[data-ms-animation="fade"] .imagint-form__step.is-enter-prev {
-	animation: imagint-form-step-fade 0.25s ease both;
+.eaddon-form[data-ms-animation="fade"] .eaddon-form__step.is-enter-next,
+.eaddon-form[data-ms-animation="fade"] .eaddon-form__step.is-enter-prev {
+	animation: eaddon-form-step-fade 0.25s ease both;
 }
 
 /* ----- Progress (above the fields) ----- */
 
-.imagint-form__progress {
-	margin-bottom: var(--imagint-ms-gap, 24px);
+.eaddon-form__progress {
+	margin-bottom: var(--eaddon-ms-gap, 24px);
 }
 
-.imagint-form__progress-meta {
+.eaddon-form__progress-meta {
 	display: flex;
 	justify-content: space-between;
 	align-items: baseline;
@@ -621,35 +621,35 @@ textarea.imagint-form__input {
 	line-height: 1.3;
 }
 
-.imagint-form__progress--steps .imagint-form__progress-meta {
+.eaddon-form__progress--steps .eaddon-form__progress-meta {
 	justify-content: center;
 }
 
-.imagint-form__progress-track {
-	height: var(--imagint-ms-bar-h, 8px);
-	border-radius: var(--imagint-ms-radius, 999px);
-	background-color: var(--imagint-ms-track, #e9e6f8);
+.eaddon-form__progress-track {
+	height: var(--eaddon-ms-bar-h, 8px);
+	border-radius: var(--eaddon-ms-radius, 999px);
+	background-color: var(--eaddon-ms-track, #e9e6f8);
 	overflow: hidden;
 }
 
-.imagint-form__progress-fill {
+.eaddon-form__progress-fill {
 	height: 100%;
 	width: 0;
 	border-radius: inherit;
-	background-color: var(--imagint-ms-accent, #6a4df0);
+	background-color: var(--eaddon-ms-accent, #6a4df0);
 	transition: width 0.35s ease;
 }
 
 /* ----- Numbered steps ----- */
 
-.imagint-form__stepper {
+.eaddon-form__stepper {
 	display: flex;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.imagint-form__stepper-item {
+.eaddon-form__stepper-item {
 	position: relative;
 	flex: 1 1 0;
 	min-width: 0;
@@ -658,36 +658,36 @@ textarea.imagint-form__input {
 	text-align: center;
 }
 
-.imagint-form__stepper-item.is-skipped {
+.eaddon-form__stepper-item.is-skipped {
 	display: none;
 }
 
 /* Line that joins this step to the one before it. */
-.imagint-form__stepper-item::before {
+.eaddon-form__stepper-item::before {
 	content: "";
 	position: absolute;
-	top: calc(var(--imagint-ms-dot, 34px) / 2 - 1px);
-	left: calc(-50% + var(--imagint-ms-dot, 34px) / 2 + 8px);
-	right: calc(50% + var(--imagint-ms-dot, 34px) / 2 + 8px);
+	top: calc(var(--eaddon-ms-dot, 34px) / 2 - 1px);
+	left: calc(-50% + var(--eaddon-ms-dot, 34px) / 2 + 8px);
+	right: calc(50% + var(--eaddon-ms-dot, 34px) / 2 + 8px);
 	height: 2px;
-	background-color: var(--imagint-ms-track, #e9e6f8);
+	background-color: var(--eaddon-ms-track, #e9e6f8);
 	transition: background-color 0.25s ease;
 }
 
-.imagint-form__stepper-item.is-first::before {
+.eaddon-form__stepper-item.is-first::before {
 	display: none;
 }
 
-.imagint-form__stepper-item.is-active::before,
-.imagint-form__stepper-item.is-done::before {
-	background-color: var(--imagint-ms-done, var(--imagint-ms-accent, #6a4df0));
+.eaddon-form__stepper-item.is-active::before,
+.eaddon-form__stepper-item.is-done::before {
+	background-color: var(--eaddon-ms-done, var(--eaddon-ms-accent, #6a4df0));
 }
 
 /* Reset the button so the theme's own button colours never leak in. */
-.imagint-form .imagint-form__stepper-btn,
-.imagint-form .imagint-form__stepper-btn:hover,
-.imagint-form .imagint-form__stepper-btn:focus,
-.imagint-form .imagint-form__stepper-btn:active {
+.eaddon-form .eaddon-form__stepper-btn,
+.eaddon-form .eaddon-form__stepper-btn:hover,
+.eaddon-form .eaddon-form__stepper-btn:focus,
+.eaddon-form .eaddon-form__stepper-btn:active {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -707,43 +707,43 @@ textarea.imagint-form__input {
 	cursor: pointer;
 }
 
-.imagint-form .imagint-form__stepper-btn:focus-visible {
-	outline: 2px solid var(--imagint-ms-accent, #6a4df0);
+.eaddon-form .eaddon-form__stepper-btn:focus-visible {
+	outline: 2px solid var(--eaddon-ms-accent, #6a4df0);
 	outline-offset: 4px;
 	border-radius: 4px;
 }
 
-.imagint-form__stepper-dot {
+.eaddon-form__stepper-dot {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: var(--imagint-ms-dot, 34px);
-	height: var(--imagint-ms-dot, 34px);
+	width: var(--eaddon-ms-dot, 34px);
+	height: var(--eaddon-ms-dot, 34px);
 	border-radius: 50%;
-	background-color: var(--imagint-ms-track, #e9e6f8);
-	color: var(--imagint-ms-idle-text, #50575e);
+	background-color: var(--eaddon-ms-track, #e9e6f8);
+	color: var(--eaddon-ms-idle-text, #50575e);
 	font-size: 14px;
 	font-weight: 700;
 	line-height: 1;
 	transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.imagint-form__stepper-item.is-active .imagint-form__stepper-dot {
-	background-color: var(--imagint-ms-accent, #6a4df0);
-	color: var(--imagint-ms-on-accent, #fff);
+.eaddon-form__stepper-item.is-active .eaddon-form__stepper-dot {
+	background-color: var(--eaddon-ms-accent, #6a4df0);
+	color: var(--eaddon-ms-on-accent, #fff);
 }
 
-.imagint-form__stepper-item.is-done .imagint-form__stepper-dot {
-	background-color: var(--imagint-ms-done, var(--imagint-ms-accent, #6a4df0));
-	color: var(--imagint-ms-on-accent, #fff);
+.eaddon-form__stepper-item.is-done .eaddon-form__stepper-dot {
+	background-color: var(--eaddon-ms-done, var(--eaddon-ms-accent, #6a4df0));
+	color: var(--eaddon-ms-on-accent, #fff);
 }
 
 /* A finished step shows a tick instead of its number. */
-.imagint-form__stepper-item.is-done .imagint-form__stepper-num {
+.eaddon-form__stepper-item.is-done .eaddon-form__stepper-num {
 	display: none;
 }
 
-.imagint-form__stepper-item.is-done .imagint-form__stepper-dot::after {
+.eaddon-form__stepper-item.is-done .eaddon-form__stepper-dot::after {
 	content: "";
 	width: 0.32em;
 	height: 0.6em;
@@ -753,89 +753,89 @@ textarea.imagint-form__input {
 	transform: rotate(45deg);
 }
 
-.imagint-form__stepper-label {
+.eaddon-form__stepper-label {
 	max-width: 100%;
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.3;
-	color: var(--imagint-ms-idle-text, #50575e);
+	color: var(--eaddon-ms-idle-text, #50575e);
 	overflow-wrap: anywhere;
 }
 
-.imagint-form__stepper-item.is-active .imagint-form__stepper-label,
-.imagint-form__stepper-item.is-done .imagint-form__stepper-label {
-	color: var(--imagint-ms-label-active, #1d1a36);
+.eaddon-form__stepper-item.is-active .eaddon-form__stepper-label,
+.eaddon-form__stepper-item.is-done .eaddon-form__stepper-label {
+	color: var(--eaddon-ms-label-active, #1d1a36);
 }
 
 /* Narrow screens: just the circles (the counter and step title say where you are). */
 @media (max-width: 767px) {
-	.imagint-form__stepper-label {
+	.eaddon-form__stepper-label {
 		display: none;
 	}
 }
 
 /* ----- Back button (Next and Send share the Submit Button styling) ----- */
 
-.imagint-form .imagint-form__actions .imagint-form__prev {
+.eaddon-form .eaddon-form__actions .eaddon-form__prev {
 	width: auto;
 	flex: 0 0 auto;
 }
 
-.imagint-form button.imagint-form__prev {
+.eaddon-form button.eaddon-form__prev {
 	background-color: transparent;
 	color: #1d1a36;
 	border-color: #c3c4c7;
 }
 
-.imagint-form button.imagint-form__prev:hover,
-.imagint-form button.imagint-form__prev:focus-visible {
+.eaddon-form button.eaddon-form__prev:hover,
+.eaddon-form button.eaddon-form__prev:focus-visible {
 	background-color: rgba(0, 0, 0, 0.05);
 	color: #1d1a36;
 	border-color: #8c8f94;
 }
 
-.imagint-form.is-loading .imagint-form__prev,
-.imagint-form.is-loading .imagint-form__stepper-btn {
+.eaddon-form.is-loading .eaddon-form__prev,
+.eaddon-form.is-loading .eaddon-form__stepper-btn {
 	pointer-events: none;
 	opacity: 0.6;
 }
 
 /* ---------- Special fields: rating, range, time, password, signature, image choice, country / phone ----------
-   Accent colour: --imagint-form-accent (Style > Special Fields). Each use has its own fallback, so
+   Accent colour: --eaddon-form-accent (Style > Special Fields). Each use has its own fallback, so
    nothing changes until it is set. */
 
 /* Rating */
-.imagint-form__rating {
+.eaddon-form__rating {
 	display: inline-flex;
 	flex-wrap: wrap;
 	gap: 4px;
 }
 
-.imagint-form__star {
+.eaddon-form__star {
 	position: relative;
 	display: inline-flex;
 	line-height: 0;
 	cursor: pointer;
-	color: var(--imagint-rating-off, #dcd8ee);
+	color: var(--eaddon-rating-off, #dcd8ee);
 	transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.imagint-form__star:hover {
+.eaddon-form__star:hover {
 	transform: scale(1.12);
 }
 
-.imagint-form__star.is-on {
-	color: var(--imagint-form-accent, #f5a623);
+.eaddon-form__star.is-on {
+	color: var(--eaddon-form-accent, #f5a623);
 }
 
-.imagint-form__star svg {
+.eaddon-form__star svg {
 	display: block;
 	width: 28px;
 	height: 28px;
 	border-radius: 4px;
 }
 
-.imagint-form__star-input {
+.eaddon-form__star-input {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -845,19 +845,19 @@ textarea.imagint-form__input {
 	cursor: pointer;
 }
 
-.imagint-form__star-input:focus-visible + svg {
-	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+.eaddon-form__star-input:focus-visible + svg {
+	outline: 2px solid var(--eaddon-form-accent, #6a4df0);
 	outline-offset: 2px;
 }
 
 /* Range slider */
-.imagint-form__range-wrap {
+.eaddon-form__range-wrap {
 	display: flex;
 	align-items: center;
 	gap: 14px;
 }
 
-.imagint-form__range {
+.eaddon-form__range {
 	flex: 1 1 auto;
 	min-width: 0;
 	height: 6px;
@@ -869,43 +869,43 @@ textarea.imagint-form__input {
 	cursor: pointer;
 	-webkit-appearance: none;
 	appearance: none;
-	background: linear-gradient(to right, var(--imagint-form-accent, #6a4df0) 0, var(--imagint-form-accent, #6a4df0) var(--imagint-range-pct, 50%), #dcdfe4 var(--imagint-range-pct, 50%), #dcdfe4 100%);
+	background: linear-gradient(to right, var(--eaddon-form-accent, #6a4df0) 0, var(--eaddon-form-accent, #6a4df0) var(--eaddon-range-pct, 50%), #dcdfe4 var(--eaddon-range-pct, 50%), #dcdfe4 100%);
 }
 
-.imagint-form__range::-webkit-slider-thumb {
+.eaddon-form__range::-webkit-slider-thumb {
 	-webkit-appearance: none;
 	width: 22px;
 	height: 22px;
-	border: 2px solid var(--imagint-form-accent, #6a4df0);
+	border: 2px solid var(--eaddon-form-accent, #6a4df0);
 	border-radius: 50%;
 	background: #fff;
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 	transition: transform 0.15s ease;
 }
 
-.imagint-form__range::-moz-range-thumb {
+.eaddon-form__range::-moz-range-thumb {
 	width: 18px;
 	height: 18px;
-	border: 2px solid var(--imagint-form-accent, #6a4df0);
+	border: 2px solid var(--eaddon-form-accent, #6a4df0);
 	border-radius: 50%;
 	background: #fff;
 	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-.imagint-form__range::-moz-range-track {
+.eaddon-form__range::-moz-range-track {
 	background: transparent;
 }
 
-.imagint-form__range:active::-webkit-slider-thumb {
+.eaddon-form__range:active::-webkit-slider-thumb {
 	transform: scale(1.12);
 }
 
-.imagint-form__range:focus-visible {
-	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+.eaddon-form__range:focus-visible {
+	outline: 2px solid var(--eaddon-form-accent, #6a4df0);
 	outline-offset: 6px;
 }
 
-.imagint-form__range-out {
+.eaddon-form__range-out {
 	flex: 0 0 auto;
 	min-width: 3.5em;
 	text-align: right;
@@ -913,7 +913,7 @@ textarea.imagint-form__input {
 	font-variant-numeric: tabular-nums;
 }
 
-.imagint-form__range-ends {
+.eaddon-form__range-ends {
 	display: flex;
 	justify-content: space-between;
 	margin-top: -4px;
@@ -922,19 +922,19 @@ textarea.imagint-form__input {
 }
 
 /* Password */
-.imagint-form__pw {
+.eaddon-form__pw {
 	position: relative;
 }
 
-.imagint-form__pw .imagint-form__input {
+.eaddon-form__pw .eaddon-form__input {
 	padding-right: 48px;
 }
 
-.imagint-form__pw--confirm {
+.eaddon-form__pw--confirm {
 	margin-top: 10px;
 }
 
-.imagint-form__pw-toggle {
+.eaddon-form__pw-toggle {
 	position: absolute;
 	top: 50%;
 	right: 6px;
@@ -954,24 +954,24 @@ textarea.imagint-form__input {
 	box-shadow: none;
 }
 
-.imagint-form__pw-toggle:hover,
-.imagint-form__pw-toggle:focus-visible,
-.imagint-form__pw-toggle[aria-pressed="true"] {
+.eaddon-form__pw-toggle:hover,
+.eaddon-form__pw-toggle:focus-visible,
+.eaddon-form__pw-toggle[aria-pressed="true"] {
 	opacity: 1;
 	background: transparent;
 	color: inherit;
 }
 
-.imagint-form__pw-toggle:focus-visible {
-	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+.eaddon-form__pw-toggle:focus-visible {
+	outline: 2px solid var(--eaddon-form-accent, #6a4df0);
 	outline-offset: 0;
 }
 
 /* Signature pad */
-.imagint-form__sign {
+.eaddon-form__sign {
 	position: relative;
 	width: 100%;
-	height: var(--imagint-sign-h, 180px);
+	height: var(--eaddon-sign-h, 180px);
 	overflow: hidden;
 	border: 1px solid #dcd8ee;
 	border-radius: 6px;
@@ -980,12 +980,12 @@ textarea.imagint-form__input {
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.imagint-form__sign:hover,
-.imagint-form__sign:focus-within {
-	border-color: var(--imagint-form-accent, #6a4df0);
+.eaddon-form__sign:hover,
+.eaddon-form__sign:focus-within {
+	border-color: var(--eaddon-form-accent, #6a4df0);
 }
 
-.imagint-form__sign::after {
+.eaddon-form__sign::after {
 	content: "";
 	position: absolute;
 	right: 6%;
@@ -995,7 +995,7 @@ textarea.imagint-form__input {
 	pointer-events: none;
 }
 
-.imagint-form__sign-canvas {
+.eaddon-form__sign-canvas {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -1005,7 +1005,7 @@ textarea.imagint-form__input {
 	user-select: none;
 }
 
-.imagint-form__sign-hint {
+.eaddon-form__sign-hint {
 	position: absolute;
 	inset: 0;
 	display: flex;
@@ -1016,12 +1016,12 @@ textarea.imagint-form__input {
 	pointer-events: none;
 }
 
-.imagint-form__sign-hint[hidden],
-.imagint-form__sign-clear[hidden] {
+.eaddon-form__sign-hint[hidden],
+.eaddon-form__sign-clear[hidden] {
 	display: none;
 }
 
-.imagint-form__sign-clear {
+.eaddon-form__sign-clear {
 	position: absolute;
 	top: 8px;
 	right: 8px;
@@ -1038,37 +1038,37 @@ textarea.imagint-form__input {
 	box-shadow: none;
 }
 
-.imagint-form__sign-clear:hover,
-.imagint-form__sign-clear:focus-visible {
+.eaddon-form__sign-clear:hover,
+.eaddon-form__sign-clear:focus-visible {
 	border-color: #8c8f94;
 	background: #f6f7f7;
 	color: #1d1a36;
 }
 
-.imagint-form__field.has-error .imagint-form__sign {
+.eaddon-form__field.has-error .eaddon-form__sign {
 	border-color: #d1344f;
 }
 
 /* Image choice */
-.imagint-form__images {
+.eaddon-form__images {
 	display: grid;
-	grid-template-columns: repeat(var(--imagint-img-cols, 3), minmax(0, 1fr));
+	grid-template-columns: repeat(var(--eaddon-img-cols, 3), minmax(0, 1fr));
 	gap: 12px;
 }
 
 @media (max-width: 600px) {
-	.imagint-form__images:not(.imagint-form__images--c1) {
+	.eaddon-form__images:not(.eaddon-form__images--c1) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-.imagint-form__image {
+.eaddon-form__image {
 	position: relative;
 	display: block;
 	cursor: pointer;
 }
 
-.imagint-form__image-input {
+.eaddon-form__image-input {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -1076,7 +1076,7 @@ textarea.imagint-form__input {
 	opacity: 0;
 }
 
-.imagint-form__image-card {
+.eaddon-form__image-card {
 	position: relative;
 	display: block;
 	overflow: hidden;
@@ -1086,7 +1086,7 @@ textarea.imagint-form__input {
 	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.imagint-form__image-card img {
+.eaddon-form__image-card img {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -1094,7 +1094,7 @@ textarea.imagint-form__input {
 	object-fit: cover;
 }
 
-.imagint-form__image-label {
+.eaddon-form__image-label {
 	display: block;
 	padding: 8px 10px;
 	color: #1d1a36;
@@ -1103,34 +1103,34 @@ textarea.imagint-form__input {
 	text-align: center;
 }
 
-.imagint-form__image:hover .imagint-form__image-card {
+.eaddon-form__image:hover .eaddon-form__image-card {
 	border-color: #8c8f94;
 }
 
-.imagint-form__image-input:checked + .imagint-form__image-card {
-	border-color: var(--imagint-form-accent, #6a4df0);
-	box-shadow: 0 0 0 1px var(--imagint-form-accent, #6a4df0);
+.eaddon-form__image-input:checked + .eaddon-form__image-card {
+	border-color: var(--eaddon-form-accent, #6a4df0);
+	box-shadow: 0 0 0 1px var(--eaddon-form-accent, #6a4df0);
 }
 
-.imagint-form__image-input:focus-visible + .imagint-form__image-card {
-	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+.eaddon-form__image-input:focus-visible + .eaddon-form__image-card {
+	outline: 2px solid var(--eaddon-form-accent, #6a4df0);
 	outline-offset: 2px;
 }
 
-.imagint-form__image-check {
+.eaddon-form__image-check {
 	position: absolute;
 	top: 8px;
 	right: 8px;
 	width: 24px;
 	height: 24px;
 	border-radius: 50%;
-	background: var(--imagint-form-accent, #6a4df0);
+	background: var(--eaddon-form-accent, #6a4df0);
 	opacity: 0;
 	transform: scale(0.6);
 	transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.imagint-form__image-check::after {
+.eaddon-form__image-check::after {
 	content: "";
 	position: absolute;
 	top: 5px;
@@ -1142,24 +1142,24 @@ textarea.imagint-form__input {
 	transform: rotate(45deg);
 }
 
-.imagint-form__image-input:checked + .imagint-form__image-card .imagint-form__image-check {
+.eaddon-form__image-input:checked + .eaddon-form__image-card .eaddon-form__image-check {
 	opacity: 1;
 	transform: scale(1);
 }
 
-.imagint-form__field.has-error .imagint-form__image-input:not(:checked) + .imagint-form__image-card {
+.eaddon-form__field.has-error .eaddon-form__image-input:not(:checked) + .eaddon-form__image-card {
 	border-color: #d1344f;
 }
 
 /* Country / phone with flag */
-.imagint-form__cc {
+.eaddon-form__cc {
 	position: relative;
 	display: flex;
 	align-items: stretch;
 	gap: 8px;
 }
 
-.imagint-form__cc-btn {
+.eaddon-form__cc-btn {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
@@ -1179,35 +1179,35 @@ textarea.imagint-form__input {
 	transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.imagint-form__cc--phone .imagint-form__cc-btn {
+.eaddon-form__cc--phone .eaddon-form__cc-btn {
 	flex: 0 0 auto;
 }
 
-.imagint-form__cc--country .imagint-form__cc-btn {
+.eaddon-form__cc--country .eaddon-form__cc-btn {
 	width: 100%;
 }
 
-.imagint-form__cc-btn:hover,
-.imagint-form__cc-btn[aria-expanded="true"] {
+.eaddon-form__cc-btn:hover,
+.eaddon-form__cc-btn[aria-expanded="true"] {
 	border-color: #8c8f94;
 }
 
-.imagint-form__cc-btn:focus {
+.eaddon-form__cc-btn:focus {
 	outline: none;
-	border-color: var(--imagint-form-accent, #6a4df0);
+	border-color: var(--eaddon-form-accent, #6a4df0);
 	box-shadow: 0 0 0 3px rgba(106, 77, 240, 0.18);
 }
 
-.imagint-form__cc-btn:focus-visible {
-	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+.eaddon-form__cc-btn:focus-visible {
+	outline: 2px solid var(--eaddon-form-accent, #6a4df0);
 	outline-offset: 2px;
 }
 
-.imagint-form__field.has-error .imagint-form__cc-btn {
+.eaddon-form__field.has-error .eaddon-form__cc-btn {
 	border-color: #d1344f;
 }
 
-.imagint-form__cc-flag {
+.eaddon-form__cc-flag {
 	flex: none;
 	width: 24px;
 	height: 16px;
@@ -1216,21 +1216,21 @@ textarea.imagint-form__input {
 	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
 
-.imagint-form__cc-flag[hidden] {
+.eaddon-form__cc-flag[hidden] {
 	display: none;
 }
 
-.imagint-form__cc-text {
+.eaddon-form__cc-text {
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-.imagint-form__cc--country .imagint-form__cc-text {
+.eaddon-form__cc--country .eaddon-form__cc-text {
 	flex: 1 1 auto;
 }
 
-.imagint-form__cc-caret {
+.eaddon-form__cc-caret {
 	flex: none;
 	width: 7px;
 	height: 7px;
@@ -1241,12 +1241,12 @@ textarea.imagint-form__input {
 	transform: rotate(45deg);
 }
 
-.imagint-form__cc-number {
+.eaddon-form__cc-number {
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-.imagint-form__cc-pop {
+.eaddon-form__cc-pop {
 	position: absolute;
 	top: calc(100% + 6px);
 	left: 0;
@@ -1261,16 +1261,16 @@ textarea.imagint-form__input {
 	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
 }
 
-.imagint-form__cc--country .imagint-form__cc-pop {
+.eaddon-form__cc--country .eaddon-form__cc-pop {
 	width: 100%;
 	min-width: 0;
 }
 
-.imagint-form__cc-pop[hidden] {
+.eaddon-form__cc-pop[hidden] {
 	display: none;
 }
 
-.imagint-form__cc-search {
+.eaddon-form__cc-search {
 	display: block;
 	width: 100%;
 	margin: 0;
@@ -1285,7 +1285,7 @@ textarea.imagint-form__input {
 	box-shadow: none;
 }
 
-.imagint-form__cc-list {
+.eaddon-form__cc-list {
 	max-height: 260px;
 	margin: 0;
 	padding: 4px 0;
@@ -1294,7 +1294,7 @@ textarea.imagint-form__input {
 	overscroll-behavior: contain;
 }
 
-.imagint-form__cc-item {
+.eaddon-form__cc-item {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -1305,22 +1305,22 @@ textarea.imagint-form__input {
 	cursor: pointer;
 }
 
-.imagint-form__cc-item.is-active {
+.eaddon-form__cc-item.is-active {
 	background: rgba(106, 77, 240, 0.12);
-	background: color-mix(in srgb, var(--imagint-form-accent, #6a4df0) 14%, transparent);
+	background: color-mix(in srgb, var(--eaddon-form-accent, #6a4df0) 14%, transparent);
 }
 
-.imagint-form__cc-item[aria-selected="true"] {
+.eaddon-form__cc-item[aria-selected="true"] {
 	font-weight: 600;
 }
 
-.imagint-form__cc-item.is-last-top {
+.eaddon-form__cc-item.is-last-top {
 	margin-bottom: 4px;
 	padding-bottom: 12px;
 	border-bottom: 1px solid #e3e6ea;
 }
 
-.imagint-form__cc-item img {
+.eaddon-form__cc-item img {
 	flex: none;
 	width: 22px;
 	height: 15px;
@@ -1329,7 +1329,7 @@ textarea.imagint-form__input {
 	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
 }
 
-.imagint-form__cc-name {
+.eaddon-form__cc-name {
 	flex: 1 1 auto;
 	min-width: 0;
 	overflow: hidden;
@@ -1337,19 +1337,19 @@ textarea.imagint-form__input {
 	white-space: nowrap;
 }
 
-.imagint-form__cc-dialcode {
+.eaddon-form__cc-dialcode {
 	flex: none;
 	opacity: 0.65;
 	font-variant-numeric: tabular-nums;
 }
 
-.imagint-form__cc-none {
+.eaddon-form__cc-none {
 	padding: 12px 14px;
 	opacity: 0.7;
 }
 
 @media (max-width: 480px) {
-	.imagint-form__cc--phone .imagint-form__cc-pop {
+	.eaddon-form__cc--phone .eaddon-form__cc-pop {
 		min-width: 0;
 		width: calc(100vw - 32px);
 		max-width: 100%;
@@ -1357,9 +1357,9 @@ textarea.imagint-form__input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-form__star,
-	.imagint-form__image-card,
-	.imagint-form__image-check {
+	.eaddon-form__star,
+	.eaddon-form__image-card,
+	.eaddon-form__image-check {
 		transition: none;
 	}
 }
@@ -1370,45 +1370,45 @@ textarea.imagint-form__input {
 /* still wins, because those rules are more specific).                     */
 /* ====================================================================== */
 
-.imagint-form {
-	--imagint-ms-accent: #6a4df0;
-	--imagint-ms-done: #16825d;
-	--imagint-ms-track: #e9e6f8;
-	--imagint-ms-idle-text: #6a6688;
-	--imagint-form-row-gap: 18px;
+.eaddon-form {
+	--eaddon-ms-accent: #6a4df0;
+	--eaddon-ms-done: #16825d;
+	--eaddon-ms-track: #e9e6f8;
+	--eaddon-ms-idle-text: #6a6688;
+	--eaddon-form-row-gap: 18px;
 }
 
-.imagint-form__label,
-.imagint-form__legend {
+.eaddon-form__label,
+.eaddon-form__legend {
 	margin-bottom: 7px;
 	font-size: 0.9em;
 	font-weight: 600;
 	color: #1d1a36;
 }
 
-.imagint-form__input::placeholder {
+.eaddon-form__input::placeholder {
 	color: #8d89a8;
 }
 
-.imagint-form__input:focus {
+.eaddon-form__input:focus {
 	box-shadow: 0 0 0 4px rgba(106, 77, 240, 0.18);
 }
 
-.imagint-form__help {
+.eaddon-form__help {
 	color: #6a6688;
 }
 
 /* Errors: icon-free but clear, with a soft red field. */
-.imagint-form__field.has-error .imagint-form__input {
+.eaddon-form__field.has-error .eaddon-form__input {
 	background-color: #fff6f8;
 }
 
-.imagint-form__error {
+.eaddon-form__error {
 	font-weight: 500;
 }
 
 /* Radio and checkbox lists become tappable cards. */
-.imagint-form__options .imagint-form__option {
+.eaddon-form__options .eaddon-form__option {
 	align-items: center;
 	padding: 12px 14px;
 	border: 1px solid #dcd8ee;
@@ -1417,66 +1417,66 @@ textarea.imagint-form__input {
 	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.imagint-form__options .imagint-form__option:hover {
+.eaddon-form__options .eaddon-form__option:hover {
 	border-color: #6a4df0;
 }
 
-.imagint-form__options .imagint-form__option input {
+.eaddon-form__options .eaddon-form__option input {
 	margin: 0;
 	accent-color: #6a4df0;
 }
 
-.imagint-form__options .imagint-form__option:has(input:checked) {
+.eaddon-form__options .eaddon-form__option:has(input:checked) {
 	border-color: #6a4df0;
 	background-color: #ece8ff;
 	box-shadow: 0 0 0 1px #6a4df0;
 }
 
-.imagint-form__options .imagint-form__option:has(input:focus-visible) {
+.eaddon-form__options .eaddon-form__option:has(input:focus-visible) {
 	outline: 2px solid #6a4df0;
 	outline-offset: 2px;
 }
 
-.imagint-form__options--inline .imagint-form__option {
+.eaddon-form__options--inline .eaddon-form__option {
 	gap: 8px;
 }
 
 /* Submit button: filled violet with a soft lift. */
-.imagint-form__submit {
+.eaddon-form__submit {
 	padding: 14px 28px;
 	box-shadow: 0 6px 16px rgba(106, 77, 240, 0.28);
 }
 
-.imagint-form__submit:hover,
-.imagint-form__submit:focus {
+.eaddon-form__submit:hover,
+.eaddon-form__submit:focus {
 	background-color: #5538d6;
 	box-shadow: 0 8px 20px rgba(106, 77, 240, 0.34);
 }
 
-.imagint-form__submit:active {
+.eaddon-form__submit:active {
 	transform: translateY(1px);
 }
 
 /* Multi-step: step title reads as a heading, stepper labels stay quiet. */
-.imagint-form__step-title {
+.eaddon-form__step-title {
 	letter-spacing: -0.01em;
 }
 
-.imagint-form__stepper-label {
+.eaddon-form__stepper-label {
 	color: #6a6688;
 }
 
 /* Success and error messages. */
-.imagint-form__message {
+.eaddon-form__message {
 	border-radius: 14px;
 }
 
-.imagint-form__dropzone-title {
+.eaddon-form__dropzone-title {
 	color: #1d1a36;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-form__submit:active {
+	.eaddon-form__submit:active {
 		transform: none;
 	}
 }
@@ -1485,10 +1485,10 @@ textarea.imagint-form__input {
    Themes such as Hello Elementor style button:hover / :focus / :active (red
    #c36 background + white text). These rules (button.class + state) outrank
    the theme but stay below Elementor's style controls, so user colours still win. */
-button.imagint-form__cc-btn,
-button.imagint-form__cc-btn:hover,
-button.imagint-form__cc-btn:focus,
-button.imagint-form__cc-btn:active {
+button.eaddon-form__cc-btn,
+button.eaddon-form__cc-btn:hover,
+button.eaddon-form__cc-btn:focus,
+button.eaddon-form__cc-btn:active {
 	background-color: #fff;
 	color: inherit;
 }

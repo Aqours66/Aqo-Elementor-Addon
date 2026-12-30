@@ -1,5 +1,5 @@
 /**
- * Imagint Stagger Children: the children of a container with data-imagint-stagger appear one
+ * Addon Stagger Children: the children of a container with data-eaddon-stagger appear one
  * after the other when the container scrolls into view.
  *
  * Steps for one container:
@@ -14,7 +14,7 @@
  *
  * Visitors who ask for reduced motion, browsers without IntersectionObserver, screen sizes that
  * are switched off (data-isg-media lists the sizes that are on) and the editor just see the content.
- * In the editor the Play button calls window.ImagintStagger.preview() instead (stagger-editor.js).
+ * In the editor the Play button calls window.EaddonStagger.preview() instead (stagger-editor.js).
  */
 (function () {
 	'use strict';
@@ -94,27 +94,27 @@
 	function waitForMarquee(host, list) {
 		var marquee = list.length && list[0].closest('.lmq-marquee');
 		if (!marquee || marquee.hasAttribute('data-lmq-built')) return false;
-		if (!host.__imagintStaggerWaiting) {
-			host.__imagintStaggerWaiting = true;
+		if (!host.__eaddonStaggerWaiting) {
+			host.__eaddonStaggerWaiting = true;
 			var timer;
 			var go = function () {
 				window.clearTimeout(timer);
-				marquee.removeEventListener('imagint:lmq-built', go);
+				marquee.removeEventListener('eaddon:lmq-built', go);
 				marquee.setAttribute('data-lmq-built', '');
 				setup(host);
 			};
-			marquee.addEventListener('imagint:lmq-built', go);
+			marquee.addEventListener('eaddon:lmq-built', go);
 			timer = window.setTimeout(go, 3000);
 		}
 		return true;
 	}
 
 	function reveal(host) {
-		host.classList.add('imagint-isg-ready');
+		host.classList.add('eaddon-isg-ready');
 	}
 
 	function setup(host) {
-		if (host.__imagintStagger) return;
+		if (host.__eaddonStagger) return;
 		var list = children(host);
 
 		// "Turn Off On Tablet / Mobile": this screen size is off, so just show the content.
@@ -190,7 +190,7 @@
 
 		arm();
 		reveal(host);
-		host.__imagintStagger = true;
+		host.__eaddonStagger = true;
 
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
@@ -223,11 +223,11 @@
 		var ease = EASING[cfg.ease] || EASING.smooth;
 		var order = placesFor(list, cfg.order || 'forward');
 
-		if (host.__imagintStaggerPreview) {
-			host.__imagintStaggerPreview.forEach(window.clearTimeout);
+		if (host.__eaddonStaggerPreview) {
+			host.__eaddonStaggerPreview.forEach(window.clearTimeout);
 		}
 		var timers = [];
-		host.__imagintStaggerPreview = timers;
+		host.__eaddonStaggerPreview = timers;
 
 		function clean(el) {
 			el.classList.remove('isg-c', 'isg-in', 'isg-reset');
@@ -265,11 +265,11 @@
 		return list.length;
 	}
 
-	window.ImagintStagger = { preview: preview };
+	window.EaddonStagger = { preview: preview };
 
 	function init() {
 		if (document.body.classList.contains('elementor-editor-active')) return;
-		Array.prototype.forEach.call(document.querySelectorAll('[data-imagint-stagger]'), setup);
+		Array.prototype.forEach.call(document.querySelectorAll('[data-eaddon-stagger]'), setup);
 	}
 
 	if (document.readyState === 'loading') {

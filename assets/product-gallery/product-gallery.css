@@ -1,6 +1,6 @@
 /* WooCommerce Product Gallery widget
  *
- * Layout is driven by CSS variables that the widget controls set on .imagint-pg:
+ * Layout is driven by CSS variables that the widget controls set on .eaddon-pg:
  *   --pg-dir      flex direction of the whole gallery (thumbnails position)
  *   --pg-tdir     direction of the thumbnail list
  *   --pg-thumb    thumbnail width        --pg-tratio  thumbnail shape
@@ -8,7 +8,7 @@
  *   --pg-zoom     hover zoom level
  */
 
-.imagint-pg {
+.eaddon-pg {
 	--pg-dir: column;
 	--pg-tdir: row;
 	--pg-contain: none;
@@ -33,15 +33,15 @@
 	box-sizing: border-box;
 }
 
-.imagint-pg *,
-.imagint-pg *::before,
-.imagint-pg *::after {
+.eaddon-pg *,
+.eaddon-pg *::before,
+.eaddon-pg *::after {
 	box-sizing: border-box;
 }
 
 /* ---------------- Large image ---------------- */
 
-.imagint-pg__stage {
+.eaddon-pg__stage {
 	position: relative;
 	flex: 1 1 auto;
 	min-width: 0;
@@ -49,17 +49,17 @@
 	touch-action: pan-y;
 }
 
-.imagint-pg__track {
+.eaddon-pg__track {
 	display: grid;
 }
 
-.imagint-pg--slide .imagint-pg__track {
+.eaddon-pg--slide .eaddon-pg__track {
 	display: flex;
 	transition: transform var(--pg-dur) cubic-bezier(0.22, 0.61, 0.36, 1);
 	will-change: transform;
 }
 
-.imagint-pg__slide {
+.eaddon-pg__slide {
 	position: relative;
 	grid-area: 1 / 1;
 	display: flex;
@@ -73,21 +73,21 @@
 	transition: opacity var(--pg-dur) ease, visibility 0s linear var(--pg-dur);
 }
 
-.imagint-pg__slide.is-active {
+.eaddon-pg__slide.is-active {
 	opacity: 1;
 	visibility: visible;
 	transition: opacity var(--pg-dur) ease, visibility 0s;
 }
 
 /* Slide mode: every slide stays in the row, the track moves. */
-.imagint-pg--slide .imagint-pg__slide {
+.eaddon-pg--slide .eaddon-pg__slide {
 	flex: 0 0 100%;
 	opacity: 1;
 	visibility: visible;
 	transition: none;
 }
 
-.imagint-pg__img {
+.eaddon-pg__img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -101,34 +101,34 @@
 
 /* Hover zoom (mouse only): the image grows around the pointer. */
 @media (hover: hover) and (pointer: fine) {
-	.imagint-pg--zoom .imagint-pg__slide.is-active .imagint-pg__img {
+	.eaddon-pg--zoom .eaddon-pg__slide.is-active .eaddon-pg__img {
 		transition: transform 0.25s ease;
 	}
 
-	.imagint-pg--zoom .imagint-pg__slide.is-zoomed .imagint-pg__img {
+	.eaddon-pg--zoom .eaddon-pg__slide.is-zoomed .eaddon-pg__img {
 		transform: scale(var(--pg-zoom));
 		transform-origin: var(--pg-zx, 50%) var(--pg-zy, 50%);
 	}
 
-	.imagint-pg--zoom .imagint-pg__slide {
+	.eaddon-pg--zoom .eaddon-pg__slide {
 		cursor: zoom-in;
 	}
 }
 
-.imagint-pg--lb .imagint-pg__slide {
+.eaddon-pg--lb .eaddon-pg__slide {
 	cursor: zoom-in;
 }
 
 /* The shared lightbox makes triggers focusable: keep the outline inside the frame. */
-.imagint-pg__slide:focus-visible {
+.eaddon-pg__slide:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -3px;
 }
 
 /* ---------------- Arrows ---------------- */
 
-button.imagint-pg__arrow,
-.imagint-pg__arrow[type]:where(:hover, :focus) {
+button.eaddon-pg__arrow,
+.eaddon-pg__arrow[type]:where(:hover, :focus) {
 	-webkit-appearance: none;
 	appearance: none;
 	position: absolute;
@@ -155,61 +155,61 @@ button.imagint-pg__arrow,
 	-webkit-tap-highlight-color: transparent;
 }
 
-button.imagint-pg__arrow:hover,
-button.imagint-pg__arrow:focus,
-button.imagint-pg__arrow:active {
+button.eaddon-pg__arrow:hover,
+button.eaddon-pg__arrow:focus,
+button.eaddon-pg__arrow:active {
 	background-color: #fff;
 	color: #111827;
 	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
-button.imagint-pg__arrow:focus-visible {
+button.eaddon-pg__arrow:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
 
-.imagint-pg__arrow--prev {
+.eaddon-pg__arrow--prev {
 	inset-inline-start: 12px;
 }
 
-.imagint-pg__arrow--next {
+.eaddon-pg__arrow--next {
 	inset-inline-end: 12px;
 }
 
-.imagint-pg__arrow svg {
+.eaddon-pg__arrow svg {
 	display: block;
 	width: 1em;
 	height: 1em;
 }
 
-.imagint-pg__arrow--prev svg {
+.eaddon-pg__arrow--prev svg {
 	transform: scaleX(-1);
 }
 
-[dir="rtl"] .imagint-pg__arrow--prev svg {
+[dir="rtl"] .eaddon-pg__arrow--prev svg {
 	transform: none;
 }
 
-[dir="rtl"] .imagint-pg__arrow--next svg {
+[dir="rtl"] .eaddon-pg__arrow--next svg {
 	transform: scaleX(-1);
 }
 
 /* Hover mode: hidden until the pointer is over the image or a button has focus.
    Touch screens (no hover) always show them. */
 @media (hover: hover) and (pointer: fine) {
-	.imagint-pg--arrows-hover .imagint-pg__arrow {
+	.eaddon-pg--arrows-hover .eaddon-pg__arrow {
 		opacity: 0;
 	}
 
-	.imagint-pg--arrows-hover .imagint-pg__stage:hover .imagint-pg__arrow,
-	.imagint-pg--arrows-hover .imagint-pg__arrow:focus-visible {
+	.eaddon-pg--arrows-hover .eaddon-pg__stage:hover .eaddon-pg__arrow,
+	.eaddon-pg--arrows-hover .eaddon-pg__arrow:focus-visible {
 		opacity: 1;
 	}
 }
 
 /* ---------------- Sale badge ---------------- */
 
-.imagint-pg__badge {
+.eaddon-pg__badge {
 	position: absolute;
 	inset-block-start: 12px;
 	inset-inline-start: 12px;
@@ -225,14 +225,14 @@ button.imagint-pg__arrow:focus-visible {
 	pointer-events: none;
 }
 
-.imagint-pg__badge--end {
+.eaddon-pg__badge--end {
 	inset-inline-start: auto;
 	inset-inline-end: 12px;
 }
 
 /* ---------------- Thumbnails ---------------- */
 
-.imagint-pg__thumbs {
+.eaddon-pg__thumbs {
 	position: relative;
 	display: var(--pg-tdisplay);
 	flex: 0 0 auto;
@@ -246,14 +246,14 @@ button.imagint-pg__arrow:focus-visible {
 	-webkit-overflow-scrolling: touch;
 }
 
-.imagint-pg__thumbs-list {
+.eaddon-pg__thumbs-list {
 	display: flex;
 	flex-direction: var(--pg-tdir);
 	gap: var(--pg-tgap);
 }
 
-button.imagint-pg__thumb,
-.imagint-pg__thumb[type]:where(:hover, :focus) {
+button.eaddon-pg__thumb,
+.eaddon-pg__thumb[type]:where(:hover, :focus) {
 	-webkit-appearance: none;
 	appearance: none;
 	flex: 0 0 auto;
@@ -274,27 +274,27 @@ button.imagint-pg__thumb,
 	-webkit-tap-highlight-color: transparent;
 }
 
-button.imagint-pg__thumb:hover,
-button.imagint-pg__thumb:focus,
-button.imagint-pg__thumb:active,
-button.imagint-pg__thumb.is-active {
+button.eaddon-pg__thumb:hover,
+button.eaddon-pg__thumb:focus,
+button.eaddon-pg__thumb:active,
+button.eaddon-pg__thumb.is-active {
 	background: transparent;
 	color: inherit;
 	opacity: 1;
 	box-shadow: none;
 }
 
-button.imagint-pg__thumb.is-active {
+button.eaddon-pg__thumb.is-active {
 	border-color: #111827;
 }
 
-button.imagint-pg__thumb:focus-visible {
+button.eaddon-pg__thumb:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 	opacity: 1;
 }
 
-.imagint-pg__thumb img {
+.eaddon-pg__thumb img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -303,14 +303,14 @@ button.imagint-pg__thumb:focus-visible {
 }
 
 /* One image (or none): nothing to browse. */
-.imagint-pg--single .imagint-pg__thumbs,
-.imagint-pg--single .imagint-pg__arrow {
+.eaddon-pg--single .eaddon-pg__thumbs,
+.eaddon-pg--single .eaddon-pg__arrow {
 	display: none;
 }
 
 /* ---------------- Editor notice ---------------- */
 
-.imagint-pg-notice {
+.eaddon-pg-notice {
 	padding: 14px 16px;
 	border: 1px dashed rgba(17, 24, 39, 0.3);
 	border-radius: 8px;
@@ -322,19 +322,19 @@ button.imagint-pg__thumb:focus-visible {
 /* ---------------- Reduced motion ---------------- */
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-pg {
+	.eaddon-pg {
 		--pg-dur: 1ms;
 	}
 
-	.imagint-pg__img,
-	.imagint-pg--zoom .imagint-pg__slide.is-active .imagint-pg__img,
-	.imagint-pg--slide .imagint-pg__track,
-	button.imagint-pg__arrow,
-	button.imagint-pg__thumb {
+	.eaddon-pg__img,
+	.eaddon-pg--zoom .eaddon-pg__slide.is-active .eaddon-pg__img,
+	.eaddon-pg--slide .eaddon-pg__track,
+	button.eaddon-pg__arrow,
+	button.eaddon-pg__thumb {
 		transition: none;
 	}
 
-	.imagint-pg--zoom .imagint-pg__slide.is-zoomed .imagint-pg__img {
+	.eaddon-pg--zoom .eaddon-pg__slide.is-zoomed .eaddon-pg__img {
 		transform: none;
 	}
 }

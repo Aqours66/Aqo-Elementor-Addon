@@ -9,7 +9,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-trait Imagint_Custom_JS_Transfer {
+trait Eaddon_Custom_JS_Transfer {
 
     /* ==================================================================
      * Export / Import
@@ -38,7 +38,7 @@ trait Imagint_Custom_JS_Transfer {
         if (!$s) wp_die(esc_html__('Script not found.', 'elementor-addon'));
 
         $payload = [
-            'generator' => 'imagint-custom-js',
+            'generator' => 'eaddon-custom-js',
             'version'   => 1,
             'scripts'   => [$this->export_row($s)],
         ];
@@ -57,7 +57,7 @@ trait Imagint_Custom_JS_Transfer {
         if (!self::can_edit()) {
             wp_die(esc_html__('You do not have permission to do this.', 'elementor-addon'));
         }
-        check_admin_referer('imagint_js_import');
+        check_admin_referer('eaddon_js_import');
 
         $fail = $this->url(['msg' => 'import_fail']);
 
@@ -89,7 +89,7 @@ trait Imagint_Custom_JS_Transfer {
     {
         $json = json_decode((string) $raw, true);
 
-        if (!is_array($json) || 'imagint-custom-js' !== ($json['generator'] ?? '') || empty($json['scripts']) || !is_array($json['scripts'])) {
+        if (!is_array($json) || 'eaddon-custom-js' !== ($json['generator'] ?? '') || empty($json['scripts']) || !is_array($json['scripts'])) {
             return false;
         }
 

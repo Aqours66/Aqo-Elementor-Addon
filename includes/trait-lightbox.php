@@ -2,16 +2,16 @@
 /**
  * Lightbox trait
  *
- * Lets a gallery-style widget open its images in the shared Imagint Lightbox
+ * Lets a gallery-style widget open its images in the shared Addon Lightbox
  * (assets/lightbox/). A widget needs three things:
  *
- *   1. `use \Imagint_Lightbox_Support;`
+ *   1. `use \Eaddon_Lightbox_Support;`
  *   2. `$this->register_lightbox_controls();` at the end of register_controls()
- *   3. (optional) override imagint_lightbox_selectors() to say which elements
+ *   3. (optional) override eaddon_lightbox_selectors() to say which elements
  *      are the gallery items — by default every <img> inside the widget.
  *
- * The widget's render() does not change: Imagint_Lightbox (class-lightbox.php)
- * adds the settings to the widget wrapper as data-imagint-lb, and
+ * The widget's render() does not change: Eaddon_Lightbox (class-lightbox.php)
+ * adds the settings to the widget wrapper as data-eaddon-lb, and
  * lightbox.js does the rest.
  *
  * @package Elementor_Addon
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Lightbox_Support {
+trait Eaddon_Lightbox_Support {
 
 	/**
 	 * Which elements are gallery items. Override in the widget.
@@ -41,7 +41,7 @@ trait Imagint_Lightbox_Support {
 	 *
 	 * @return array
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => 'img',
 		);
@@ -54,20 +54,20 @@ trait Imagint_Lightbox_Support {
 	 * @param array $settings Widget settings.
 	 * @return bool
 	 */
-	protected function imagint_lightbox_enabled( $settings ) {
-		return isset( $settings['imagint_lb'] ) && 'yes' === $settings['imagint_lb'];
+	protected function eaddon_lightbox_enabled( $settings ) {
+		return isset( $settings['eaddon_lb'] ) && 'yes' === $settings['eaddon_lb'];
 	}
 
 	/**
 	 * Settings handed to lightbox.js (null = lightbox is off).
-	 * Called by Imagint_Lightbox before the widget wrapper is printed.
+	 * Called by Eaddon_Lightbox before the widget wrapper is printed.
 	 *
 	 * @return array|null
 	 */
-	public function get_imagint_lightbox_config() {
+	public function get_eaddon_lightbox_config() {
 		$s = $this->get_settings_for_display();
 
-		if ( ! $this->imagint_lightbox_enabled( $s ) ) {
+		if ( ! $this->eaddon_lightbox_enabled( $s ) ) {
 			return null;
 		}
 
@@ -80,32 +80,32 @@ trait Imagint_Lightbox_Support {
 			return 'yes' === $default;
 		};
 
-		$effect = isset( $s['imagint_lb_effect'] ) ? $s['imagint_lb_effect'] : 'slide';
+		$effect = isset( $s['eaddon_lb_effect'] ) ? $s['eaddon_lb_effect'] : 'slide';
 		if ( ! in_array( $effect, array( 'slide', 'fade', 'zoom' ), true ) ) {
 			$effect = 'slide';
 		}
 
-		$interval = isset( $s['imagint_lb_interval'] ) && '' !== $s['imagint_lb_interval'] ? (float) $s['imagint_lb_interval'] : 4;
+		$interval = isset( $s['eaddon_lb_interval'] ) && '' !== $s['eaddon_lb_interval'] ? (float) $s['eaddon_lb_interval'] : 4;
 
 		$config = array(
-			'caption'       => $yes( 'imagint_lb_caption' ),
-			'counter'       => $yes( 'imagint_lb_counter' ),
-			'thumbs'        => $yes( 'imagint_lb_thumbs' ),
-			'zoom'          => $yes( 'imagint_lb_zoom' ),
-			'loop'          => $yes( 'imagint_lb_loop' ),
-			'fullscreen'    => $yes( 'imagint_lb_fullscreen' ),
-			'download'      => $yes( 'imagint_lb_download', 'no' ),
-			'slideshow'     => $yes( 'imagint_lb_slideshow', 'no' ),
+			'caption'       => $yes( 'eaddon_lb_caption' ),
+			'counter'       => $yes( 'eaddon_lb_counter' ),
+			'thumbs'        => $yes( 'eaddon_lb_thumbs' ),
+			'zoom'          => $yes( 'eaddon_lb_zoom' ),
+			'loop'          => $yes( 'eaddon_lb_loop' ),
+			'fullscreen'    => $yes( 'eaddon_lb_fullscreen' ),
+			'download'      => $yes( 'eaddon_lb_download', 'no' ),
+			'slideshow'     => $yes( 'eaddon_lb_slideshow', 'no' ),
 			'interval'      => max( 1, $interval ),
 			'effect'        => $effect,
-			'backdropClose' => $yes( 'imagint_lb_backdrop_close' ),
-			'bg'            => isset( $s['imagint_lb_bg'] ) ? (string) $s['imagint_lb_bg'] : '',
-			'ui'            => isset( $s['imagint_lb_ui'] ) ? (string) $s['imagint_lb_ui'] : '',
-			'accent'        => isset( $s['imagint_lb_accent'] ) ? (string) $s['imagint_lb_accent'] : '',
-			'blur'          => isset( $s['imagint_lb_blur']['size'] ) && '' !== $s['imagint_lb_blur']['size'] ? (float) $s['imagint_lb_blur']['size'] : null,
+			'backdropClose' => $yes( 'eaddon_lb_backdrop_close' ),
+			'bg'            => isset( $s['eaddon_lb_bg'] ) ? (string) $s['eaddon_lb_bg'] : '',
+			'ui'            => isset( $s['eaddon_lb_ui'] ) ? (string) $s['eaddon_lb_ui'] : '',
+			'accent'        => isset( $s['eaddon_lb_accent'] ) ? (string) $s['eaddon_lb_accent'] : '',
+			'blur'          => isset( $s['eaddon_lb_blur']['size'] ) && '' !== $s['eaddon_lb_blur']['size'] ? (float) $s['eaddon_lb_blur']['size'] : null,
 		);
 
-		return array_merge( $config, $this->imagint_lightbox_selectors() );
+		return array_merge( $config, $this->eaddon_lightbox_selectors() );
 	}
 
 	/**
@@ -132,21 +132,21 @@ trait Imagint_Lightbox_Support {
 			$args
 		);
 
-		$on = $args['toggle'] ? array( 'imagint_lb' => 'yes' ) : $args['condition'];
+		$on = $args['toggle'] ? array( 'eaddon_lb' => 'yes' ) : $args['condition'];
 
 		/* ---------------- Content tab ---------------- */
 		$this->start_controls_section(
-			'imagint_lb_section',
+			'eaddon_lb_section',
 			array(
 				'label'     => __( 'Lightbox', 'elementor-addon' ),
 				'tab'       => Controls_Manager::TAB_CONTENT,
 				'condition' => $args['toggle'] ? array() : $args['condition'],
-			) + $this->imagint_lightbox_section_conditions( $args )
+			) + $this->eaddon_lightbox_section_conditions( $args )
 		);
 
 		if ( $args['toggle'] ) {
 			$this->add_control(
-				'imagint_lb',
+				'eaddon_lb',
 				array(
 					'label'        => __( 'Open images in lightbox', 'elementor-addon' ),
 					'type'         => Controls_Manager::SWITCHER,
@@ -159,7 +159,7 @@ trait Imagint_Lightbox_Support {
 		}
 
 		$this->add_control(
-			'imagint_lb_effect',
+			'eaddon_lb_effect',
 			array(
 				'label'     => __( 'Transition', 'elementor-addon' ),
 				'type'      => Controls_Manager::SELECT,
@@ -174,15 +174,15 @@ trait Imagint_Lightbox_Support {
 		);
 
 		$switches = array(
-			'imagint_lb_caption'        => array( __( 'Show caption', 'elementor-addon' ), 'yes' ),
-			'imagint_lb_counter'        => array( __( 'Show counter (3 / 12)', 'elementor-addon' ), 'yes' ),
-			'imagint_lb_thumbs'         => array( __( 'Show thumbnail strip', 'elementor-addon' ), 'yes' ),
-			'imagint_lb_zoom'           => array( __( 'Zoom & pan', 'elementor-addon' ), 'yes' ),
-			'imagint_lb_loop'           => array( __( 'Loop around', 'elementor-addon' ), 'yes' ),
-			'imagint_lb_fullscreen'     => array( __( 'Fullscreen button', 'elementor-addon' ), 'yes' ),
-			'imagint_lb_download'       => array( __( 'Download button', 'elementor-addon' ), 'no' ),
-			'imagint_lb_slideshow'      => array( __( 'Slideshow button', 'elementor-addon' ), 'no' ),
-			'imagint_lb_backdrop_close' => array( __( 'Close on backdrop click', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_caption'        => array( __( 'Show caption', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_counter'        => array( __( 'Show counter (3 / 12)', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_thumbs'         => array( __( 'Show thumbnail strip', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_zoom'           => array( __( 'Zoom & pan', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_loop'           => array( __( 'Loop around', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_fullscreen'     => array( __( 'Fullscreen button', 'elementor-addon' ), 'yes' ),
+			'eaddon_lb_download'       => array( __( 'Download button', 'elementor-addon' ), 'no' ),
+			'eaddon_lb_slideshow'      => array( __( 'Slideshow button', 'elementor-addon' ), 'no' ),
+			'eaddon_lb_backdrop_close' => array( __( 'Close on backdrop click', 'elementor-addon' ), 'yes' ),
 		);
 
 		foreach ( $switches as $id => $info ) {
@@ -199,9 +199,9 @@ trait Imagint_Lightbox_Support {
 				)
 			);
 
-			if ( 'imagint_lb_slideshow' === $id ) {
+			if ( 'eaddon_lb_slideshow' === $id ) {
 				$this->add_control(
-					'imagint_lb_interval',
+					'eaddon_lb_interval',
 					array(
 						'label'     => __( 'Slideshow speed (seconds)', 'elementor-addon' ),
 						'type'      => Controls_Manager::NUMBER,
@@ -209,7 +209,7 @@ trait Imagint_Lightbox_Support {
 						'min'       => 1,
 						'max'       => 30,
 						'step'      => 0.5,
-						'condition' => array_merge( $args['toggle'] ? $on : array(), array( 'imagint_lb_slideshow' => 'yes' ) ),
+						'condition' => array_merge( $args['toggle'] ? $on : array(), array( 'eaddon_lb_slideshow' => 'yes' ) ),
 					)
 				);
 			}
@@ -221,16 +221,16 @@ trait Imagint_Lightbox_Support {
 		// The viewer lives in <body>, outside the widget, so these values are
 		// passed to it as settings instead of {{WRAPPER}} selectors.
 		$this->start_controls_section(
-			'imagint_lb_style_section',
+			'eaddon_lb_style_section',
 			array(
 				'label'     => __( 'Lightbox', 'elementor-addon' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => $args['toggle'] ? array() : $args['condition'],
-			) + $this->imagint_lightbox_section_conditions( $args )
+			) + $this->eaddon_lightbox_section_conditions( $args )
 		);
 
 		$this->add_control(
-			'imagint_lb_bg',
+			'eaddon_lb_bg',
 			array(
 				'label'     => __( 'Overlay color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
@@ -240,7 +240,7 @@ trait Imagint_Lightbox_Support {
 		);
 
 		$this->add_control(
-			'imagint_lb_ui',
+			'eaddon_lb_ui',
 			array(
 				'label'     => __( 'Buttons & text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
@@ -250,7 +250,7 @@ trait Imagint_Lightbox_Support {
 		);
 
 		$this->add_control(
-			'imagint_lb_accent',
+			'eaddon_lb_accent',
 			array(
 				'label'     => __( 'Accent color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
@@ -260,7 +260,7 @@ trait Imagint_Lightbox_Support {
 		);
 
 		$this->add_control(
-			'imagint_lb_blur',
+			'eaddon_lb_blur',
 			array(
 				'label'      => __( 'Background blur', 'elementor-addon' ),
 				'type'       => Controls_Manager::SLIDER,
@@ -277,7 +277,7 @@ trait Imagint_Lightbox_Support {
 	/**
 	 * Section-level 'conditions' key (empty array when not used).
 	 */
-	private function imagint_lightbox_section_conditions( array $args ) {
+	private function eaddon_lightbox_section_conditions( array $args ) {
 		return ! empty( $args['conditions'] ) ? array( 'conditions' => $args['conditions'] ) : array();
 	}
 }

@@ -5,7 +5,7 @@
  * One place that explains every widget and extension in plain words, for people
  * who have never used it (or never built a website). The same text is used in:
  *
- *  - Imagint Addons > Widgets (the description, "Good for" line and "How to use").
+ *  - Elementor Addon > Widgets (the description, "Good for" line and "How to use").
  *  - The Elementor editor: a short "What is this?" box at the top of each widget,
  *    and at the top of each extension's section in the Advanced tab.
  *
@@ -30,25 +30,25 @@ class Widget_Help {
 	 */
 	private static function section_map() {
 		return array(
-			'imagint_magic_scroll_section' => 'extend-container',
-			'imagint_floating_section'     => 'extend-floating',
-			'imagint_custom_css_section'   => 'extend-custom-css',
-			'imagint_element_js_section'   => 'extend-element-js',
-			'imagint_glass_section'        => 'extend-glass',
-			'imagint_shape_section'        => 'extend-shape-mask',
-			'imagint_split_text_section'   => 'extend-split-text',
-			'imagint_tt_section'           => 'extend-tooltip',
-			'imagint_lazy_section'         => 'extend-lazy-render',
-			'imagint_cursor_section'       => 'extend-custom-cursor',
-			'imagint_cv_section'           => 'extend-conditional-visibility',
-			'imagint_isg_section'          => 'extend-stagger',
-			'imagint_hfx_section'          => 'extend-hover-fx',
-			'imagint_iag_section'          => 'extend-animated-gradient',
-			'imagint_grain_section'        => 'extend-grain',
-			'imagint_cfx_section'          => 'extend-click-fx',
-			'imagint_irv_section'          => 'extend-image-reveal',
-			'imagint_gt_section'           => 'extend-gradient-text',
-			'imagint_mp_section'           => 'extend-mouse-parallax',
+			'eaddon_magic_scroll_section' => 'extend-container',
+			'eaddon_floating_section'     => 'extend-floating',
+			'eaddon_custom_css_section'   => 'extend-custom-css',
+			'eaddon_element_js_section'   => 'extend-element-js',
+			'eaddon_glass_section'        => 'extend-glass',
+			'eaddon_shape_section'        => 'extend-shape-mask',
+			'eaddon_split_text_section'   => 'extend-split-text',
+			'eaddon_tt_section'           => 'extend-tooltip',
+			'eaddon_lazy_section'         => 'extend-lazy-render',
+			'eaddon_cursor_section'       => 'extend-custom-cursor',
+			'eaddon_cv_section'           => 'extend-conditional-visibility',
+			'eaddon_isg_section'          => 'extend-stagger',
+			'eaddon_hfx_section'          => 'extend-hover-fx',
+			'eaddon_iag_section'          => 'extend-animated-gradient',
+			'eaddon_grain_section'        => 'extend-grain',
+			'eaddon_cfx_section'          => 'extend-click-fx',
+			'eaddon_irv_section'          => 'extend-image-reveal',
+			'eaddon_gt_section'           => 'extend-gradient-text',
+			'eaddon_mp_section'           => 'extend-mouse-parallax',
 		);
 	}
 
@@ -76,11 +76,11 @@ class Widget_Help {
 			return;
 		}
 		$element->add_control(
-			'imagint_help_' . $section_id,
+			'eaddon_help_' . $section_id,
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => $html,
-				'content_classes' => 'imagint-help elementor-panel-alert elementor-panel-alert-info',
+				'content_classes' => 'eaddon-help elementor-panel-alert elementor-panel-alert-info',
 			)
 		);
 	}
@@ -169,7 +169,7 @@ class Widget_Help {
 	 * @return array slug => { summary, good_for, steps[], tip }
 	 */
 	public static function widgets() {
-		$post_item_note = __( 'Place it inside a Single Post template or a Loop Item template (Imagint Addons > Templates). It then shows the details of the post it is on.', 'elementor-addon' );
+		$post_item_note = __( 'Place it inside a Single Post template or a Loop Item template (Elementor Addon > Templates). It then shows the details of the post it is on.', 'elementor-addon' );
 
 		return array(
 
@@ -719,9 +719,9 @@ class Widget_Help {
 				'summary'  => __( 'Shows a reusable block (a Section) that you designed once, anywhere on your site. Edit the section and every page that shows it changes.', 'elementor-addon' ),
 				'good_for' => __( 'Call-to-action strips, contact blocks, newsletter sign-ups, team rows, banners and anything you repeat on many pages.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'First create the section: Imagint Addons > Templates > Add New > type "Section". Design it with Elementor and publish it.', 'elementor-addon' ),
+					__( 'First create the section: Elementor Addon > Templates > Add New > type "Section". Design it with Elementor and publish it.', 'elementor-addon' ),
 					__( 'Back here, pick the section in the list. (If it is not listed, reload the editor.)', 'elementor-addon' ),
-					__( 'No Elementor on the page? Paste the shortcode from the section\'s edit screen, for example [imagint_section id="123"].', 'elementor-addon' ),
+					__( 'No Elementor on the page? Paste the shortcode from the section\'s edit screen, for example [eaddon_section id="123"].', 'elementor-addon' ),
 				),
 				'tip'      => __( 'A section cannot contain itself. Do not place a Section Template widget that points to its own section inside that section.', 'elementor-addon' ),
 			),
@@ -774,7 +774,7 @@ class Widget_Help {
 				'summary'  => __( 'Shows a list of your posts (or products, projects or any content type) as a grid of cards. You design the card once and it repeats for every item.', 'elementor-addon' ),
 				'good_for' => __( 'Blog lists, project lists, product lists, related posts, team directories.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'First create a card design: Imagint Addons > Templates > Add New > type "Loop Item". Design one card with the Post widgets (Title, Featured Image ...).', 'elementor-addon' ),
+					__( 'First create a card design: Elementor Addon > Templates > Add New > type "Loop Item". Design one card with the Post widgets (Title, Featured Image ...).', 'elementor-addon' ),
 					__( 'Back in this widget, choose that template as the Item Template and choose what to list in the Query section (post type, how many, order).', 'elementor-addon' ),
 					__( 'In Layout set the number of columns and gaps. Use Pagination to choose page numbers, a Load More button or endless scrolling.', 'elementor-addon' ),
 				),
@@ -839,7 +839,7 @@ class Widget_Help {
 				'good_for' => __( 'Store locators, branch lists, dealers, clinics and event venues.', 'elementor-addon' ),
 				'steps'    => array(
 					__( 'In Locations click Add Item. Type the Name, the Address, and the Coordinates (latitude, longitude). You can also add a phone number, opening hours and a photo.', 'elementor-addon' ),
-					__( 'In Map choose the Map Provider. OpenStreetMap needs no setup. Google Maps needs an API key (Imagint Addons > Settings).', 'elementor-addon' ),
+					__( 'In Map choose the Map Provider. OpenStreetMap needs no setup. Google Maps needs an API key (Elementor Addon > Settings).', 'elementor-addon' ),
 					__( 'In List Panel choose where the list sits, and turn on the search box and category chips if you have many places.', 'elementor-addon' ),
 					__( 'In Clusters, Near Me & Directions you can group nearby pins into numbered circles, show a "Near me" button that lists distances, and choose which app the Get Directions button opens.', 'elementor-addon' ),
 				),
@@ -993,10 +993,10 @@ class Widget_Help {
 				'tip'      => __( 'Options and quantity are read from the add to cart form of the same product on the page.', 'elementor-addon' ),
 			),
 			'quote-button-widget' => array(
-				'summary'  => __( 'A button that opens the Request a quote form, for one product or for everything in the cart. Requests are saved in Imagint Addons > WooCommerce > Quotes and emailed to the shop.', 'elementor-addon' ),
+				'summary'  => __( 'A button that opens the Request a quote form, for one product or for everything in the cart. Requests are saved in Elementor Addon > WooCommerce > Quotes and emailed to the shop.', 'elementor-addon' ),
 				'good_for' => __( 'Shops that sell by quote (wholesale, custom orders, B2B). Use it where the automatic buttons do not reach: block carts, Single Product templates with their own layout, Loop Items and landing pages.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Open Imagint Addons > WooCommerce > Sales tools and switch on Request a quote.', 'elementor-addon' ),
+					__( 'Open Elementor Addon > WooCommerce > Sales tools and switch on Request a quote.', 'elementor-addon' ),
 					__( 'Add this widget where you want the button. Choose Ask A Quote For: one product, or everything in the cart.', 'elementor-addon' ),
 					__( 'Optional: tick "Quote only" on a product (Product data > General) to remove its Add to cart button and price.', 'elementor-addon' ),
 				),
@@ -1079,7 +1079,7 @@ class Widget_Help {
 					__( 'In Products, choose the heading, how many products and which parts each card shows.', 'elementor-addon' ),
 					__( 'Use the Style tab for columns, spacing, colours and the button.', 'elementor-addon' ),
 				),
-				'tip'      => __( 'Products are remembered in a cookie when a visitor opens a product page, so a new visitor sees nothing yet and the widget hides itself. Needs "Recently viewed products" to be on in Imagint Addons > WooCommerce. For your own card design use a Loop Grid with the source "Recently viewed products".', 'elementor-addon' ),
+				'tip'      => __( 'Products are remembered in a cookie when a visitor opens a product page, so a new visitor sees nothing yet and the widget hides itself. Needs "Recently viewed products" to be on in Elementor Addon > WooCommerce. For your own card design use a Loop Grid with the source "Recently viewed products".', 'elementor-addon' ),
 			),
 			'cross-sells-widget'         => array(
 				'summary'  => __( 'Offers products that go with what is in the cart, as cards with an add to cart button. It changes by itself when the cart changes.', 'elementor-addon' ),
@@ -1121,7 +1121,7 @@ class Widget_Help {
 					__( 'Add a Compare Bar to your Footer template, so visitors see what they picked and can open the comparison.', 'elementor-addon' ),
 					__( 'Make a page called Compare and add the Compare Table widget to it.', 'elementor-addon' ),
 				),
-				'tip'      => __( 'The picked products are remembered in the visitor\'s browser (a cookie), so it works on cached pages and needs no account. Change how many products can be compared with the imagint_compare_max filter. In the editor the button only previews its look.', 'elementor-addon' ),
+				'tip'      => __( 'The picked products are remembered in the visitor\'s browser (a cookie), so it works on cached pages and needs no account. Change how many products can be compared with the eaddon_compare_max filter. In the editor the button only previews its look.', 'elementor-addon' ),
 			),
 			'compare-bar-widget'         => array(
 				'summary'  => __( 'A bar stuck to the bottom of the screen that shows the products the visitor picked, with a small picture of each, a remove button, a Clear all link and a Compare now button.', 'elementor-addon' ),
@@ -1286,7 +1286,7 @@ class Widget_Help {
 				'good_for' => __( 'Headings that slide in, images that grow, sections that fade away.', 'elementor-addon' ),
 				'steps'    => array(
 					__( 'Click any widget or container in the editor and open Advanced.', 'elementor-addon' ),
-					__( 'Open "Imagint Magic Scroll" and switch on Enable Magic Scroll.', 'elementor-addon' ),
+					__( 'Open "Addon Magic Scroll" and switch on Enable Magic Scroll.', 'elementor-addon' ),
 					__( 'Pick a preset effect, or set each effect yourself. Preview it by scrolling in the editor.', 'elementor-addon' ),
 					__( 'On a container, set Apply To > Its children, one by one to give every widget inside the same effect, each starting a little after the previous one.', 'elementor-addon' ),
 				),
@@ -1305,7 +1305,7 @@ class Widget_Help {
 				'summary'  => __( 'A box where you can write your own CSS (styling code) for one widget or container only.', 'elementor-addon' ),
 				'good_for' => __( 'Small design changes that the normal style options cannot do. It needs some CSS knowledge.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Click the widget and open Advanced > Imagint Custom CSS.', 'elementor-addon' ),
+					__( 'Click the widget and open Advanced > Addon Custom CSS.', 'elementor-addon' ),
 					__( 'Write your CSS in the box. Use the word "selector" to mean this element, for example: selector { border-radius: 20px; }', 'elementor-addon' ),
 					__( 'The change shows straight away in the editor.', 'elementor-addon' ),
 				),
@@ -1314,17 +1314,17 @@ class Widget_Help {
 				'summary'  => __( 'A box where you can write your own JavaScript (small scripts that add behaviour) for one widget or container only.', 'elementor-addon' ),
 				'good_for' => __( 'Small interactions the normal options cannot do, such as a click action or a tracking event on one button. It needs some JavaScript knowledge, and only users who may post unfiltered HTML (administrators) can see the box.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Click the widget and open Advanced > Imagint Custom JS.', 'elementor-addon' ),
+					__( 'Click the widget and open Advanced > Addon Custom JS.', 'elementor-addon' ),
 					__( 'Write your JavaScript in the box. Two variables are ready: element (this element) and $element (the same, with jQuery).', 'elementor-addon' ),
 					__( 'Click Preview to test it. It runs on the live site, not inside the editor.', 'elementor-addon' ),
 				),
-				'tip'      => __( 'Switch Run this script off if something breaks, no need to delete the code. For a script that runs on a whole page, use Imagint Addons > Custom JS & PHP.', 'elementor-addon' ),
+				'tip'      => __( 'Switch Run this script off if something breaks, no need to delete the code. For a script that runs on a whole page, use Elementor Addon > Custom JS & PHP.', 'elementor-addon' ),
 			),
 			'extend-custom-js'              => array(
 				'summary'  => __( 'A manager for your own JavaScript (small scripts that add behaviour to your site) and PHP snippets (small code pieces that run on the server). Each can be switched on or off and limited to certain pages.', 'elementor-addon' ),
 				'good_for' => __( 'Adding tracking codes, small tweaks or custom features without another plugin. It needs coding knowledge.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Open Imagint Addons > Custom JS & PHP.', 'elementor-addon' ),
+					__( 'Open Elementor Addon > Custom JS & PHP.', 'elementor-addon' ),
 					__( 'Add a new script or snippet, paste the code, and choose the pages it should run on.', 'elementor-addon' ),
 					__( 'Switch it on. Switch it off if something on the site breaks.', 'elementor-addon' ),
 				),
@@ -1374,8 +1374,8 @@ class Widget_Help {
 				'good_for' => __( 'Templates that must change for each post, such as a card whose button links to that post.', 'elementor-addon' ),
 				'steps'    => array(
 					__( 'In the editor, find a setting with a small stack (database) icon, such as a Link, Text or Image.', 'elementor-addon' ),
-					__( 'Click the icon and pick a tag, for example "Post URL" from the Imagint Post group, or an ACF field.', 'elementor-addon' ),
-					__( 'The value now changes automatically for each post. Product tags (Imagint Product group: price, sale price, discount, SKU, stock, rating) use the product of the page or Loop Grid card, or the Product ID you type in the tag settings.', 'elementor-addon' ),
+					__( 'Click the icon and pick a tag, for example "Post URL" from the Addon Post group, or an ACF field.', 'elementor-addon' ),
+					__( 'The value now changes automatically for each post. Product tags (Addon Product group: price, sale price, discount, SKU, stock, rating) use the product of the page or Loop Grid card, or the Product ID you type in the tag settings.', 'elementor-addon' ),
 				),
 			),
 			'extend-lazy-render'            => array(
@@ -1392,7 +1392,7 @@ class Widget_Help {
 				'good_for' => __( 'Long pages and blog posts.', 'elementor-addon' ),
 				'steps'    => array(
 					__( 'Keep this extension on.', 'elementor-addon' ),
-					__( 'Open Imagint Addons > Settings > Page helpers.', 'elementor-addon' ),
+					__( 'Open Elementor Addon > Settings > Page helpers.', 'elementor-addon' ),
 					__( 'Switch on the Back to top button and/or the reading progress bar, then choose colours and position.', 'elementor-addon' ),
 				),
 			),
@@ -1534,7 +1534,7 @@ class Widget_Help {
 				'summary'  => __( 'Replaces the browser\'s jumpy wheel scrolling with a soft, eased glide across the whole site.', 'elementor-addon' ),
 				'good_for' => __( 'Portfolio, agency and landing pages with scroll animations (it pairs well with Magic Scroll and Scrollytelling).', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Keep this extension on and open Imagint Addons > Settings > Smooth scroll.', 'elementor-addon' ),
+					__( 'Keep this extension on and open Elementor Addon > Settings > Smooth scroll.', 'elementor-addon' ),
 					__( 'Tick Turn on smooth scrolling, then adjust the glide time and wheel speed.', 'elementor-addon' ),
 					__( 'If you have a sticky header, type its height under Space above an anchor.', 'elementor-addon' ),
 				),
@@ -1544,7 +1544,7 @@ class Widget_Help {
 				'summary'  => __( 'Plays a short fade, slide or curtain effect when a visitor goes from one page of your site to another.', 'elementor-addon' ),
 				'good_for' => __( 'Portfolio, brochure and agency sites. For shops, test the checkout and cart pages before keeping it on.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Keep this extension on and open Imagint Addons > Settings > Page transitions.', 'elementor-addon' ),
+					__( 'Keep this extension on and open Elementor Addon > Settings > Page transitions.', 'elementor-addon' ),
 					__( 'Tick Turn on page transitions, then choose the effect, the cover color and the speed.', 'elementor-addon' ),
 					__( 'Click a link on the live site (not in the editor) to see it. The first page you open shows no effect.', 'elementor-addon' ),
 				),
@@ -1554,7 +1554,7 @@ class Widget_Help {
 				'summary'  => __( 'A loading cover (spinner, dots, progress bar, pulse or percentage counter, with your logo) that shows while the first page of a visit loads, then fades, slides or opens like a curtain.', 'elementor-addon' ),
 				'good_for' => __( 'Brand sites, portfolios and landing pages with big images or videos. Skip it on fast, text-heavy sites: a cover that is not needed only adds waiting.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Keep this extension on and open Imagint Addons > Settings > Page preloader.', 'elementor-addon' ),
+					__( 'Keep this extension on and open Elementor Addon > Settings > Page preloader.', 'elementor-addon' ),
 					__( 'Tick Show a preloader, pick the animation and how it leaves, and add your logo and colors.', 'elementor-addon' ),
 					__( 'Open the live site in a private window to see it. It shows once per visit, and never in the Elementor editor.', 'elementor-addon' ),
 				),
@@ -1564,12 +1564,12 @@ class Widget_Help {
 				'summary'  => __( 'A cookie notice for the whole site: Accept all, Reject all and a preferences dialog by category. It holds back the tracking scripts you choose until the visitor agrees.', 'elementor-addon' ),
 				'good_for' => __( 'Any site with visitors from the EU, the UK or other places with cookie rules, or that runs Google Analytics, Meta Pixel or Google Ads.', 'elementor-addon' ),
 				'steps'    => array(
-					__( 'Keep this extension on and open Imagint Addons > Settings > Cookie consent.', 'elementor-addon' ),
+					__( 'Keep this extension on and open Elementor Addon > Settings > Cookie consent.', 'elementor-addon' ),
 					__( 'Tick Show the cookie notice, choose the layout and the categories your site really uses, and set your policy page.', 'elementor-addon' ),
 					__( 'Paste each tracking snippet into its category box. They only run after the visitor agrees. Remove the same snippet from anywhere else (Site Kit, WPCode, the theme).', 'elementor-addon' ),
-					__( 'Add the shortcode [imagint_cookie_settings] to the footer so visitors can change their mind. Then open the live site in a private window to try Accept, Reject and Customize.', 'elementor-addon' ),
+					__( 'Add the shortcode [eaddon_cookie_settings] to the footer so visitors can change their mind. Then open the live site in a private window to try Accept, Reject and Customize.', 'elementor-addon' ),
 				),
-				'tip'      => __( 'For a YouTube or Google Maps embed, write the iframe with data-src instead of src and add data-imagint-consent="marketing": it shows an Allow button until the visitor agrees. After adding a new tracker, raise the Version so everyone is asked again.', 'elementor-addon' ),
+				'tip'      => __( 'For a YouTube or Google Maps embed, write the iframe with data-src instead of src and add data-eaddon-consent="marketing": it shows an Allow button until the visitor agrees. After adding a new tracker, raise the Version so everyone is asked again.', 'elementor-addon' ),
 			),
 		);
 	}

@@ -10,7 +10,7 @@
  * CSS ID (Advanced > CSS ID) and type the same ID here. With no ID it filters
  * the first loop widget on the page.
  *
- * The browser asks the server for the filtered widget (see Imagint_Loop_Ajax);
+ * The browser asks the server for the filtered widget (see Eaddon_Loop_Ajax);
  * the server reads the loop widget's saved settings and only adds the chosen
  * term on top of them.
  *
@@ -25,10 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Loop_Filter_Widget extends Imagint_Base_Widget {
+class Elementor_Loop_Filter_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_loop_filter';
+		return 'eaddon_loop_filter';
 	}
 
 	public function get_title() {
@@ -99,7 +99,7 @@ class Elementor_Loop_Filter_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$acf_fields = Imagint_Loop_Field_Filter::acf_field_choices();
+		$acf_fields = Eaddon_Loop_Field_Filter::acf_field_choices();
 
 		if ( $acf_fields ) {
 			$this->add_control(
@@ -484,7 +484,7 @@ class Elementor_Loop_Filter_Widget extends Imagint_Base_Widget {
 
 	/** The buttons for "ACF / custom field" mode. */
 	private function render_field_mode( array $s, $is_admin ) {
-		$definition = Imagint_Loop_Field_Filter::definition( $s );
+		$definition = Eaddon_Loop_Field_Filter::definition( $s );
 
 		if ( ! $definition || ! $definition['options'] ) {
 			if ( $is_admin ) {

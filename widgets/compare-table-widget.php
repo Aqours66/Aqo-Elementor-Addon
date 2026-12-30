@@ -25,10 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
+class Elementor_Compare_Table_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_compare_table';
+		return 'eaddon_compare_table';
 	}
 
 	public function get_title() {
@@ -53,7 +53,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 
 	/** Selector inside the widget. */
 	private function sel( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-cmp-table-wrap' . $suffix;
+		return '{{WRAPPER}} .eaddon-cmp-table-wrap' . $suffix;
 	}
 
 	/** A Yes / No switch. */
@@ -218,7 +218,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 80, 'max' => 320 ) ),
-				'selectors'  => array( $this->sel() => '--imagint-cmp-label-w: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel() => '--eaddon-cmp-label-w: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -229,7 +229,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'type'        => Controls_Manager::SLIDER,
 				'size_units'  => array( 'px' ),
 				'range'       => array( 'px' => array( 'min' => 120, 'max' => 400 ) ),
-				'selectors'   => array( $this->sel() => '--imagint-cmp-col-min: {{SIZE}}{{UNIT}};' ),
+				'selectors'   => array( $this->sel() => '--eaddon-cmp-col-min: {{SIZE}}{{UNIT}};' ),
 				'description' => __( 'On a small screen the table scrolls sideways when the columns do not fit.', 'elementor-addon' ),
 			)
 		);
@@ -241,8 +241,8 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					$this->sel( ' .imagint-cmp-table th' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					$this->sel( ' .imagint-cmp-table td' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$this->sel( ' .eaddon-cmp-table th' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$this->sel( ' .eaddon-cmp-table td' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -252,7 +252,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'cell_typography',
 				'label'    => __( 'Text Typography', 'elementor-addon' ),
-				'selector' => $this->sel( ' .imagint-cmp-cell' ),
+				'selector' => $this->sel( ' .eaddon-cmp-cell' ),
 			)
 		);
 
@@ -261,7 +261,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-cmp-table' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-table' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -270,7 +270,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Cell Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-cmp-table' ) => 'background-color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-table' ) => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -280,8 +280,8 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Line Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$this->sel( ' .imagint-cmp-table th' ) => 'border-bottom-color: {{VALUE}};',
-					$this->sel( ' .imagint-cmp-table td' ) => 'border-bottom-color: {{VALUE}};',
+					$this->sel( ' .eaddon-cmp-table th' ) => 'border-bottom-color: {{VALUE}};',
+					$this->sel( ' .eaddon-cmp-table td' ) => 'border-bottom-color: {{VALUE}};',
 				),
 			)
 		);
@@ -299,7 +299,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'label_typography',
-				'selector' => $this->sel( ' .imagint-cmp-label' ),
+				'selector' => $this->sel( ' .eaddon-cmp-label' ),
 			)
 		);
 
@@ -308,7 +308,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-cmp-label' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-label' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -318,8 +318,8 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'label'       => __( 'Background', 'elementor-addon' ),
 				'type'        => Controls_Manager::COLOR,
 				'selectors'   => array(
-					$this->sel() => '--imagint-cmp-label-bg: {{VALUE}};',
-					$this->sel( ' .imagint-cmp-label' ) => 'background-color: {{VALUE}};',
+					$this->sel() => '--eaddon-cmp-label-bg: {{VALUE}};',
+					$this->sel( ' .eaddon-cmp-label' ) => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -338,7 +338,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'       => __( 'Rows That Differ', 'elementor-addon' ),
 				'type'        => Controls_Manager::COLOR,
-				'selectors'   => array( $this->sel() => '--imagint-cmp-diff-bg: {{VALUE}};' ),
+				'selectors'   => array( $this->sel() => '--eaddon-cmp-diff-bg: {{VALUE}};' ),
 				'condition'   => array( 'highlight' => 'yes' ),
 			)
 		);
@@ -348,7 +348,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Striped Rows', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel() => '--imagint-cmp-zebra: {{VALUE}};' ),
+				'selectors' => array( $this->sel() => '--eaddon-cmp-zebra: {{VALUE}};' ),
 				'condition' => array( 'zebra' => 'yes' ),
 			)
 		);
@@ -375,7 +375,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 					'%'  => array( 'min' => 20, 'max' => 100 ),
 				),
 				'condition'  => array( 'show_image' => 'yes' ),
-				'selectors'  => array( $this->sel() => '--imagint-cmp-img: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel() => '--eaddon-cmp-img: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -386,7 +386,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'condition'  => array( 'show_image' => 'yes' ),
-				'selectors'  => array( $this->sel( ' .imagint-cmp-prod__img img' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel( ' .eaddon-cmp-prod__img img' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -395,7 +395,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'name_typography',
 				'label'     => __( 'Name Typography', 'elementor-addon' ),
-				'selector'  => $this->sel( ' .imagint-cmp-prod__name' ),
+				'selector'  => $this->sel( ' .eaddon-cmp-prod__name' ),
 				'separator' => 'before',
 			)
 		);
@@ -406,8 +406,8 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Name Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$this->sel( ' .imagint-cmp-prod__name' ) => 'color: {{VALUE}};',
-					$this->sel( ' .imagint-cmp-prod__name:hover' ) => 'color: {{VALUE}};',
+					$this->sel( ' .eaddon-cmp-prod__name' ) => 'color: {{VALUE}};',
+					$this->sel( ' .eaddon-cmp-prod__name:hover' ) => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -417,7 +417,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'price_typography',
 				'label'     => __( 'Price Typography', 'elementor-addon' ),
-				'selector'  => $this->sel( ' .imagint-cmp-row--price .imagint-cmp-cell' ),
+				'selector'  => $this->sel( ' .eaddon-cmp-row--price .eaddon-cmp-cell' ),
 				'condition' => array( 'show_price' => 'yes' ),
 				'separator' => 'before',
 			)
@@ -429,7 +429,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Price Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'show_price' => 'yes' ),
-				'selectors' => array( $this->sel( ' .imagint-cmp-row--price .imagint-cmp-cell' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-row--price .eaddon-cmp-cell' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -440,7 +440,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'show_remove' => 'yes' ),
 				'separator' => 'before',
-				'selectors' => array( $this->sel( ' .imagint-cmp-remove' ) => 'background-color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-remove' ) => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -450,7 +450,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Remove Button Icon', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'show_remove' => 'yes' ),
-				'selectors' => array( $this->sel( ' .imagint-cmp-remove' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-remove' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -470,7 +470,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'cart_typography',
-				'selector' => $this->sel( ' .imagint-cmp-table .button' ),
+				'selector' => $this->sel( ' .eaddon-cmp-table .button' ),
 			)
 		);
 
@@ -482,7 +482,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover' ),
 			) as $key => $state
 		) {
-			$sel = $this->sel( ' .imagint-cmp-table .button' . $state[1] );
+			$sel = $this->sel( ' .eaddon-cmp-table .button' . $state[1] );
 
 			$this->start_controls_tab( 'cart_tab_' . $key, array( 'label' => $state[0] ) );
 
@@ -516,7 +516,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'separator'  => 'before',
-				'selectors'  => array( $this->sel( ' .imagint-cmp-table .button' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel( ' .eaddon-cmp-table .button' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -526,7 +526,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( $this->sel( ' .imagint-cmp-table .button' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel( ' .eaddon-cmp-table .button' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -545,7 +545,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'empty_typography',
-				'selector' => $this->sel( ' .imagint-cmp-empty' ),
+				'selector' => $this->sel( ' .eaddon-cmp-empty' ),
 			)
 		);
 
@@ -554,7 +554,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-cmp-empty' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-empty' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -563,7 +563,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Shop Button Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-cmp-empty__btn' ) => 'background-color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-empty__btn' ) => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -572,7 +572,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Shop Button Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-cmp-empty__btn' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-cmp-empty__btn' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -589,12 +589,12 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 
 		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'wc_get_product' ) ) {
 			if ( $editing ) {
-				echo '<div class="imagint-cmp-notice">' . esc_html__( 'The Compare Table needs WooCommerce.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-cmp-notice">' . esc_html__( 'The Compare Table needs WooCommerce.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
 
-		Imagint_Compare::print_config();
+		Eaddon_Compare::print_config();
 
 		// The Add to cart buttons of the table work without reloading the page.
 		if ( wp_script_is( 'wc-add-to-cart', 'registered' ) ) {
@@ -615,7 +615,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 			'cart'   => 'show_cart',
 		);
 		$rows = array();
-		foreach ( Imagint_Compare::ROWS as $key ) {
+		foreach ( Eaddon_Compare::ROWS as $key ) {
 			if ( isset( $flags[ $key ] ) && 'yes' === $settings[ $flags[ $key ] ] ) {
 				$rows[] = $key;
 			}
@@ -624,7 +624,7 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 		$remove = 'yes' === $settings['show_remove'];
 		$words  = max( 5, min( 80, (int) $settings['desc_words'] ) );
 
-		$classes = array( 'imagint-cmp-table-wrap' );
+		$classes = array( 'eaddon-cmp-table-wrap' );
 		if ( 'yes' === $settings['highlight'] ) {
 			$classes[] = 'is-highlight';
 		}
@@ -667,31 +667,31 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 		$has_shop  = ! empty( $settings['shop_link']['url'] ) && '' !== trim( (string) $settings['shop_text'] );
 
 		if ( $has_shop ) {
-			$this->add_render_attribute( 'shop', 'class', 'imagint-cmp-empty__btn' );
+			$this->add_render_attribute( 'shop', 'class', 'eaddon-cmp-empty__btn' );
 			$this->add_link_attributes( 'shop', $settings['shop_link'] );
 		}
 
 		echo '<div' . $html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped above.
 
 		if ( $show_diff ) {
-			echo '<div class="imagint-cmp-toolbar"' . ( $editing ? '' : ' hidden' ) . '>';
-			echo '<label class="imagint-cmp-diff"><input type="checkbox" data-cmp-diff' . ( 'yes' === $settings['diff_default'] ? ' checked' : '' ) . '> <span>' . esc_html( $settings['diff_label'] ) . '</span></label>';
+			echo '<div class="eaddon-cmp-toolbar"' . ( $editing ? '' : ' hidden' ) . '>';
+			echo '<label class="eaddon-cmp-diff"><input type="checkbox" data-cmp-diff' . ( 'yes' === $settings['diff_default'] ? ' checked' : '' ) . '> <span>' . esc_html( $settings['diff_label'] ) . '</span></label>';
 			echo '</div>';
 		}
 
-		echo '<div class="imagint-cmp-empty imagint-cmp-empty--none" hidden>';
+		echo '<div class="eaddon-cmp-empty eaddon-cmp-empty--none" hidden>';
 		echo '<p>' . esc_html( $settings['text_none'] ) . '</p>';
 		if ( $has_shop ) {
 			echo '<a ' . $this->get_render_attribute_string( 'shop' ) . '>' . esc_html( $settings['shop_text'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the attribute string.
 		}
 		echo '</div>';
 
-		echo '<div class="imagint-cmp-empty imagint-cmp-empty--one" hidden><p>' . esc_html( $settings['text_one'] ) . '</p></div>';
+		echo '<div class="eaddon-cmp-empty eaddon-cmp-empty--one" hidden><p>' . esc_html( $settings['text_one'] ) . '</p></div>';
 
-		echo '<div class="imagint-cmp-table-body" aria-live="polite">';
+		echo '<div class="eaddon-cmp-table-body" aria-live="polite">';
 		if ( $editing ) {
 			if ( $products ) {
-				echo Imagint_Compare::render_table( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when the table is built.
+				echo Eaddon_Compare::render_table( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when the table is built.
 					$products,
 					array(
 						'rows'   => $rows,
@@ -700,14 +700,14 @@ class Elementor_Compare_Table_Widget extends Imagint_Base_Widget {
 					)
 				);
 			} else {
-				echo '<div class="imagint-cmp-empty"><p>' . esc_html__( 'Add some products to your shop to see a preview of the comparison table.', 'elementor-addon' ) . '</p></div>';
+				echo '<div class="eaddon-cmp-empty"><p>' . esc_html__( 'Add some products to your shop to see a preview of the comparison table.', 'elementor-addon' ) . '</p></div>';
 			}
 		}
 		echo '</div>';
 		echo '</div>';
 
 		if ( $editing ) {
-			echo '<div class="imagint-cmp-notice">' . esc_html__( 'Preview with your 3 newest products. Visitors see the products they picked with the Compare Button.', 'elementor-addon' ) . '</div>';
+			echo '<div class="eaddon-cmp-notice">' . esc_html__( 'Preview with your 3 newest products. Visitors see the products they picked with the Compare Button.', 'elementor-addon' ) . '</div>';
 		}
 	}
 }

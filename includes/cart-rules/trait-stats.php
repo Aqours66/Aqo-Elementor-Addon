@@ -2,7 +2,7 @@
 /**
  * Cart Rules: per-rule stats (times used, discount given, revenue influenced).
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * Built on the order log: every order remembers which rules were applied to it
  * (META_USE holds the rule ids, META_APPLIED holds the amount each rule took off).
  * The numbers are added up from those orders, so a cancelled, failed or refunded
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Stats {
+trait Eaddon_Cart_Rules_Stats {
 
 	/**
 	 * Per-request copy of the stats.
@@ -78,7 +78,7 @@ trait Imagint_Cart_Rules_Stats {
 	 * @return array
 	 */
 	private static function collect_stats( array $stats ) {
-		$statuses = (array) apply_filters( 'imagint_cart_rules_usage_statuses', array( 'processing', 'on-hold', 'completed' ) );
+		$statuses = (array) apply_filters( 'eaddon_cart_rules_usage_statuses', array( 'processing', 'on-hold', 'completed' ) );
 		$per_page = 200;
 		$max      = (int) self::STATS_MAX_ORDERS;
 		$paged    = 1;

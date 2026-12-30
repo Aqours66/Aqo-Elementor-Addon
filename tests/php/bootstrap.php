@@ -152,10 +152,10 @@ class Admin_Menu {
 // (FormLogicTest) can declare it without a clash.
 spl_autoload_register(
 	function ( $class ) {
-		if ( 'Imagint_Form_Handler' === $class ) {
-			class Imagint_Form_Handler {
-				const CPT          = 'imagint_submission';
-				const META_PROBLEM = '_imagint_form_problem';
+		if ( 'Eaddon_Form_Handler' === $class ) {
+			class Eaddon_Form_Handler {
+				const CPT          = 'eaddon_submission';
+				const META_PROBLEM = '_eaddon_form_problem';
 			}
 		}
 	}

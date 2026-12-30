@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Mouse Parallax
+ * Addon Mouse Parallax
  *
  * Adds Advanced > Mouse Parallax. On a container, the elements directly inside
  * it move by different amounts as the mouse moves. Each widget or container can
@@ -13,9 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * This class only prints data-* attributes; assets/mouse-parallax does the rest.
  * Mouse only. Off for reduced motion and inside the editor.
  */
-class Imagint_Extend_Mouse_Parallax {
+class Eaddon_Extend_Mouse_Parallax {
 
-	const SCRIPT = 'imagint-mouse-parallax-script';
+	const SCRIPT = 'eaddon-mouse-parallax-script';
 
 	public function __construct() {
 		add_action( 'elementor/element/common/section_custom_css_pro/after_section_end', array( $this, 'register_controls' ), 999, 2 );
@@ -37,17 +37,17 @@ class Imagint_Extend_Mouse_Parallax {
 	}
 
 	public function register_controls( $element, $args ) {
-		if ( ! empty( $element->get_controls( 'imagint_mp_depth' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_mp_depth' ) ) ) {
 			return;
 		}
 		$manager = \Elementor\Controls_Manager::class;
 
-		$element->start_controls_section( 'imagint_mp_section', array( 'label' => __( 'Mouse Parallax', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
+		$element->start_controls_section( 'eaddon_mp_section', array( 'label' => __( 'Mouse Parallax', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
 
 		if ( 'container' === $element->get_name() ) {
-			$on = array( 'imagint_mp_enable' => 'yes' );
+			$on = array( 'eaddon_mp_enable' => 'yes' );
 			$element->add_control(
-				'imagint_mp_enable',
+				'eaddon_mp_enable',
 				array(
 					'label'       => __( 'Move The Layers Inside', 'elementor-addon' ),
 					'type'        => $manager::SWITCHER,
@@ -61,7 +61,7 @@ class Imagint_Extend_Mouse_Parallax {
 				'speed'    => array( __( 'Smoothness', 'elementor-addon' ), 1, 10, 5 ),
 			) as $id => $c ) {
 				$element->add_control(
-					'imagint_mp_' . $id,
+					'eaddon_mp_' . $id,
 					array(
 						'label'     => $c[0],
 						'type'      => $manager::SLIDER,
@@ -72,7 +72,7 @@ class Imagint_Extend_Mouse_Parallax {
 				);
 			}
 			$element->add_control(
-				'imagint_mp_axis',
+				'eaddon_mp_axis',
 				array(
 					'label'     => __( 'Direction', 'elementor-addon' ),
 					'type'      => $manager::SELECT,
@@ -86,7 +86,7 @@ class Imagint_Extend_Mouse_Parallax {
 				)
 			);
 			$element->add_control(
-				'imagint_mp_area',
+				'eaddon_mp_area',
 				array(
 					'label'     => __( 'Follow The Mouse', 'elementor-addon' ),
 					'type'      => $manager::SELECT,
@@ -101,7 +101,7 @@ class Imagint_Extend_Mouse_Parallax {
 		}
 
 		$element->add_control(
-			'imagint_mp_depth',
+			'eaddon_mp_depth',
 			array(
 				'label'       => __( 'Depth As A Layer', 'elementor-addon' ),
 				'type'        => $manager::NUMBER,
@@ -119,22 +119,22 @@ class Imagint_Extend_Mouse_Parallax {
 		$s     = $element->get_settings_for_display();
 		$attrs = array();
 
-		if ( isset( $s['imagint_mp_depth'] ) && is_numeric( $s['imagint_mp_depth'] ) ) {
-			$attrs['data-imagint-mp-depth'] = (string) max( -10, min( 10, (float) $s['imagint_mp_depth'] ) );
+		if ( isset( $s['eaddon_mp_depth'] ) && is_numeric( $s['eaddon_mp_depth'] ) ) {
+			$attrs['data-eaddon-mp-depth'] = (string) max( -10, min( 10, (float) $s['eaddon_mp_depth'] ) );
 		}
 
-		if ( 'container' === $element->get_name() && ! empty( $s['imagint_mp_enable'] ) ) {
+		if ( 'container' === $element->get_name() && ! empty( $s['eaddon_mp_enable'] ) ) {
 			$this->register_assets();
 			wp_enqueue_script( self::SCRIPT );
 
-			$strength = isset( $s['imagint_mp_strength']['size'] ) && is_numeric( $s['imagint_mp_strength']['size'] ) ? (int) $s['imagint_mp_strength']['size'] : 30;
-			$speed    = isset( $s['imagint_mp_speed']['size'] ) && is_numeric( $s['imagint_mp_speed']['size'] ) ? (int) $s['imagint_mp_speed']['size'] : 5;
-			$axis     = isset( $s['imagint_mp_axis'] ) && in_array( $s['imagint_mp_axis'], array( 'x', 'y' ), true ) ? $s['imagint_mp_axis'] : 'both';
+			$strength = isset( $s['eaddon_mp_strength']['size'] ) && is_numeric( $s['eaddon_mp_strength']['size'] ) ? (int) $s['eaddon_mp_strength']['size'] : 30;
+			$speed    = isset( $s['eaddon_mp_speed']['size'] ) && is_numeric( $s['eaddon_mp_speed']['size'] ) ? (int) $s['eaddon_mp_speed']['size'] : 5;
+			$axis     = isset( $s['eaddon_mp_axis'] ) && in_array( $s['eaddon_mp_axis'], array( 'x', 'y' ), true ) ? $s['eaddon_mp_axis'] : 'both';
 
-			$attrs['data-imagint-mp']          = (string) max( 5, min( 150, $strength ) );
-			$attrs['data-imagint-mp-speed']    = (string) max( 1, min( 10, $speed ) );
-			$attrs['data-imagint-mp-axis']     = $axis;
-			$attrs['data-imagint-mp-area']     = isset( $s['imagint_mp_area'] ) && 'window' === $s['imagint_mp_area'] ? 'window' : 'container';
+			$attrs['data-eaddon-mp']          = (string) max( 5, min( 150, $strength ) );
+			$attrs['data-eaddon-mp-speed']    = (string) max( 1, min( 10, $speed ) );
+			$attrs['data-eaddon-mp-axis']     = $axis;
+			$attrs['data-eaddon-mp-area']     = isset( $s['eaddon_mp_area'] ) && 'window' === $s['eaddon_mp_area'] ? 'window' : 'container';
 		}
 
 		if ( $attrs ) {
@@ -143,4 +143,4 @@ class Imagint_Extend_Mouse_Parallax {
 	}
 }
 
-new Imagint_Extend_Mouse_Parallax();
+new Eaddon_Extend_Mouse_Parallax();

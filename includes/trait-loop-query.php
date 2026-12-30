@@ -14,7 +14,7 @@
  *
  * The code itself lives in includes/loop-query/ (filter state, controls, card
  * style, query builder, rendering); this trait only holds the shared state and
- * pulls those parts together, so the widgets still just `use Imagint_Loop_Query`.
+ * pulls those parts together, so the widgets still just `use Eaddon_Loop_Query`.
  *
  * @package Elementor_Addon
  */
@@ -37,13 +37,13 @@ require_once ELEMENTOR_ADDON_PATH . 'includes/loop-query/trait-loop-product-sour
 require_once ELEMENTOR_ADDON_PATH . 'includes/loop-query/trait-loop-builder.php';
 require_once ELEMENTOR_ADDON_PATH . 'includes/loop-query/trait-loop-render.php';
 
-trait Imagint_Loop_Query {
-	use Imagint_Loop_Query_Filter,
-	    Imagint_Loop_Query_Controls,
-	    Imagint_Loop_Query_Card_Style,
-	    Imagint_Loop_Query_Product_Sources,
-	    Imagint_Loop_Query_Builder,
-	    Imagint_Loop_Query_Render;
+trait Eaddon_Loop_Query {
+	use Eaddon_Loop_Query_Filter,
+	    Eaddon_Loop_Query_Controls,
+	    Eaddon_Loop_Query_Card_Style,
+	    Eaddon_Loop_Query_Product_Sources,
+	    Eaddon_Loop_Query_Builder,
+	    Eaddon_Loop_Query_Render;
 
 	/** Filled while answering an AJAX request: array( 'doc' => int, 'ctx' => int ). */
 	protected $loop_ajax = array();
@@ -65,10 +65,10 @@ trait Imagint_Loop_Query {
 	/** Which filter widget set it (array( doc, id, keys )), so "Load more" can ask for the same filter again. */
 	protected $loop_mf_ref = array();
 
-	/** Product Filters state (see Imagint_Product_Filter::normalize()), or an empty array. */
+	/** Product Filters state (see Eaddon_Product_Filter::normalize()), or an empty array. */
 	protected $loop_pf = array();
 
-	/** Sort key set by the Loop Dropdown Filter (see Imagint_Loop_Ajax::sort_options()), or ''. */
+	/** Sort key set by the Loop Dropdown Filter (see Eaddon_Loop_Ajax::sort_options()), or ''. */
 	protected $loop_sort = '';
 
 	/** True while the Product Filters counts are worked out: the query then returns every matching ID and nothing else. */

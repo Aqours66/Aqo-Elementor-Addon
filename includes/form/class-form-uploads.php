@@ -5,11 +5,11 @@
  * Validates, stores and serves the files sent through the Form widget's
  * "File upload" field.
  *
- * Files are saved in wp-content/uploads/imagint-forms/<random folder>/ with a
+ * Files are saved in wp-content/uploads/eaddon-forms/<random folder>/ with a
  * deny-all .htaccess, so nobody can open them by URL. Administrators download
  * them from the Form Submissions screen through a nonce-protected endpoint.
  * (On Nginx, .htaccess is ignored: the random folder name is then the only
- * protection, so add a "location ~ /imagint-forms/ { deny all; }" rule.)
+ * protection, so add a "location ~ /eaddon-forms/ { deny all; }" rule.)
  *
  * @package Elementor_Addon
  */
@@ -18,13 +18,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Form_Uploads {
+class Eaddon_Form_Uploads {
 
-	const DIR  = 'imagint-forms';
-	const META = '_imagint_form_files';
+	const DIR  = 'eaddon-forms';
+	const META = '_eaddon_form_files';
 
 	public static function init() {
-		add_action( 'admin_post_imagint_form_download', array( __CLASS__, 'download' ) );
+		add_action( 'admin_post_eaddon_form_download', array( __CLASS__, 'download' ) );
 		add_action( 'before_delete_post', array( __CLASS__, 'cleanup' ) );
 	}
 
@@ -119,7 +119,7 @@ class Imagint_Form_Uploads {
 	/**
 	 * Validate the files of one field.
 	 *
-	 * @param array  $f            Normalized field (see Imagint_Form_Handler::normalize_fields()).
+	 * @param array  $f            Normalized field (see Eaddon_Form_Handler::normalize_fields()).
 	 * @param string $msg_required "Required" message.
 	 * @return array { error: string (empty = fine), files: list of { name, tmp_name, size, type } }
 	 */
@@ -221,7 +221,7 @@ class Imagint_Form_Uploads {
 
 		$htaccess = $base . '/.htaccess';
 		if ( ! file_exists( $htaccess ) ) {
-			$rules  = "# Imagint form uploads: never serve these files directly.\n";
+			$rules  = "# Addon form uploads: never serve these files directly.\n";
 			$rules .= "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n";
 			$rules .= "<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n";
 			@file_put_contents( $htaccess, $rules ); // phpcs:ignore WordPress.PHP.NoSilencedErrors, WordPress.WP.AlternativeFunctions
@@ -330,13 +330,13 @@ class Imagint_Form_Uploads {
 		return wp_nonce_url(
 			add_query_arg(
 				array(
-					'action'     => 'imagint_form_download',
+					'action'     => 'eaddon_form_download',
 					'submission' => (int) $post_id,
 					'file'       => (int) $index,
 				),
 				admin_url( 'admin-post.php' )
 			),
-			'imagint_dl_' . (int) $post_id . '_' . (int) $index
+			'eaddon_dl_' . (int) $post_id . '_' . (int) $index
 		);
 	}
 
@@ -347,9 +347,9 @@ class Imagint_Form_Uploads {
 
 		$post_id = isset( $_GET['submission'] ) ? absint( $_GET['submission'] ) : 0;
 		$index   = isset( $_GET['file'] ) ? absint( $_GET['file'] ) : 0;
-		check_admin_referer( 'imagint_dl_' . $post_id . '_' . $index );
+		check_admin_referer( 'eaddon_dl_' . $post_id . '_' . $index );
 
-		$files = ( Imagint_Form_Handler::CPT === get_post_type( $post_id ) ) ? get_post_meta( $post_id, self::META, true ) : array();
+		$files = ( Eaddon_Form_Handler::CPT === get_post_type( $post_id ) ) ? get_post_meta( $post_id, self::META, true ) : array();
 		if ( ! is_array( $files ) || ! isset( $files[ $index ]['path'] ) ) {
 			wp_die( esc_html__( 'File not found.', 'elementor-addon' ), '', array( 'response' => 404 ) );
 		}
@@ -375,7 +375,7 @@ class Imagint_Form_Uploads {
 
 	/** Deleting a submission deletes its files. */
 	public static function cleanup( $post_id ) {
-		if ( Imagint_Form_Handler::CPT !== get_post_type( $post_id ) ) {
+		if ( Eaddon_Form_Handler::CPT !== get_post_type( $post_id ) ) {
 			return;
 		}
 		$files = get_post_meta( $post_id, self::META, true );

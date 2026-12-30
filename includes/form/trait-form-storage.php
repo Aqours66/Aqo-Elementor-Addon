@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Form_Storage_Trait {
+trait Eaddon_Form_Storage_Trait {
 
 	/** Valid addresses, each once (case-insensitive), in the order given. */
 	private static function clean_receivers( array $receivers ) {
@@ -54,12 +54,12 @@ trait Imagint_Form_Storage_Trait {
 			return 0;
 		}
 
-		update_post_meta( $id, '_imagint_form_data', wp_slash( $data ) );
-		update_post_meta( $id, '_imagint_form_name', wp_slash( $form_name ) );
-		update_post_meta( $id, '_imagint_form_page', (int) $post_id );
-		update_post_meta( $id, '_imagint_form_url', wp_slash( $page_url ) );
+		update_post_meta( $id, '_eaddon_form_data', wp_slash( $data ) );
+		update_post_meta( $id, '_eaddon_form_name', wp_slash( $form_name ) );
+		update_post_meta( $id, '_eaddon_form_page', (int) $post_id );
+		update_post_meta( $id, '_eaddon_form_url', wp_slash( $page_url ) );
 		if ( '' !== $sender ) {
-			update_post_meta( $id, '_imagint_form_email', wp_slash( $sender ) );
+			update_post_meta( $id, '_eaddon_form_email', wp_slash( $sender ) );
 		}
 
 		// Delivery tracking, so a failed email or webhook can be found and sent again.
@@ -77,7 +77,7 @@ trait Imagint_Form_Storage_Trait {
 		// Receivers: valid addresses, each once (case-insensitive), in the order they were mailed.
 		$clean = self::clean_receivers( $receivers );
 		if ( ! empty( $clean ) ) {
-			update_post_meta( $id, '_imagint_form_to', wp_slash( $clean ) );
+			update_post_meta( $id, '_eaddon_form_to', wp_slash( $clean ) );
 		}
 		if ( ! empty( $stored ) ) {
 			$files = array();
@@ -90,7 +90,7 @@ trait Imagint_Form_Storage_Trait {
 					'type'  => $file['type'],
 				);
 			}
-			update_post_meta( $id, Imagint_Form_Uploads::META, wp_slash( $files ) );
+			update_post_meta( $id, Eaddon_Form_Uploads::META, wp_slash( $files ) );
 		}
 
 		return (int) $id;

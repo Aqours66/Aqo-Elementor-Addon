@@ -6,7 +6,7 @@
  * stylesheet with only the pink button colours taken out. The theme files are
  * not edited, so theme updates keep working.
  *
- * Turn off with: add_filter( 'imagint_remove_hello_button_colors', '__return_false' );
+ * Turn off with: add_filter( 'eaddon_remove_hello_button_colors', '__return_false' );
  *
  * @package Elementor_Addon
  */
@@ -29,7 +29,7 @@ class Hello_Compat {
 	 * in the same place. Anything unexpected leaves the theme as it was.
 	 */
 	public static function replace_theme_css() {
-		if ( ! apply_filters( 'imagint_remove_hello_button_colors', true ) || ! wp_style_is( self::HANDLE, 'enqueued' ) ) {
+		if ( ! apply_filters( 'eaddon_remove_hello_button_colors', true ) || ! wp_style_is( self::HANDLE, 'enqueued' ) ) {
 			return;
 		}
 

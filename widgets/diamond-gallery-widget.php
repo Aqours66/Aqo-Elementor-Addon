@@ -9,11 +9,11 @@
 
 if (!defined('ABSPATH')) exit;
 
-class Elementor_Diamond_Gallery_Widget extends \Imagint_Base_Widget
+class Elementor_Diamond_Gallery_Widget extends \Eaddon_Base_Widget
 {
 
-	use \Imagint_Dynamic_Source;
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Dynamic_Source;
+	use \Eaddon_Lightbox_Support;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -453,7 +453,7 @@ class Elementor_Diamond_Gallery_Widget extends \Imagint_Base_Widget
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.dg-item',
 			'exclude' => 'a.dg-item',
@@ -481,7 +481,7 @@ class Elementor_Diamond_Gallery_Widget extends \Imagint_Base_Widget
         $group_label = (isset($settings['aria_label']) && '' !== trim((string) $settings['aria_label']))
             ? trim((string) $settings['aria_label'])
             : __('Image gallery', 'elementor-addon');
-        $has_lightbox = (null !== $this->get_imagint_lightbox_config());
+        $has_lightbox = (null !== $this->get_eaddon_lightbox_config());
 
         echo '<div class="dg-wrap"><div class="' . esc_attr($gallery_class) . '" role="group" aria-label="' . esc_attr($group_label) . '">';
 

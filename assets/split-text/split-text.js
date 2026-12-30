@@ -1,5 +1,5 @@
 /**
- * Imagint Split Text Reveal
+ * Addon Split Text Reveal
  *
  * Splits the text inside a widget or container into characters, words or lines
  * and animates the pieces in when the element scrolls into view.
@@ -16,7 +16,7 @@
     if (typeof module === 'object' && module.exports) {
         module.exports = api;
     }
-    root.ImagintSplitText = api;
+    root.EaddonSplitText = api;
     if (typeof window !== 'undefined' && typeof document !== 'undefined' && root.jQuery) {
         api.boot(root.jQuery);
     }
@@ -188,7 +188,7 @@
                 if (/\S/.test(c.nodeValue)) out.push(c);
             } else if (c.nodeType === 1) {
                 if (SKIP_TAGS[c.nodeName.toUpperCase()]) continue;
-                if (hasClass(c, 'imagint-st-group') || hasClass(c, 'imagint-st-sr')) continue;
+                if (hasClass(c, 'eaddon-st-group') || hasClass(c, 'eaddon-st-sr')) continue;
                 collectTextNodes(c, out);
             }
         }
@@ -197,9 +197,9 @@
 
     function unit(doc, text) {
         var u = doc.createElement('span');
-        u.className = 'imagint-st-u';
+        u.className = 'eaddon-st-u';
         var i = doc.createElement('span');
-        i.className = 'imagint-st-i';
+        i.className = 'eaddon-st-i';
         i.textContent = text;
         u.appendChild(i);
         return u;
@@ -211,12 +211,12 @@
         var frag = doc.createDocumentFragment();
 
         var sr = doc.createElement('span');
-        sr.className = 'imagint-st-sr';
+        sr.className = 'eaddon-st-sr';
         sr.textContent = text;
         frag.appendChild(sr);
 
         var group = doc.createElement('span');
-        group.className = 'imagint-st-group';
+        group.className = 'eaddon-st-group';
         group.setAttribute('aria-hidden', 'true');
 
         splitWords(text).forEach(function (w) {
@@ -226,7 +226,7 @@
             }
             if (by === 'chars') {
                 var word = doc.createElement('span');
-                word.className = 'imagint-st-w';
+                word.className = 'eaddon-st-w';
                 splitChars(w.t).forEach(function (ch) {
                     var u = unit(doc, ch);
                     units.push(u);
@@ -292,7 +292,7 @@
 
         var reduce = cfg.respectMotion && win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduce) {
-            el.classList.add('imagint-st-ready', 'imagint-st-in');
+            el.classList.add('eaddon-st-ready', 'eaddon-st-in');
             return;
         }
 
@@ -312,10 +312,10 @@
         el.style.setProperty('--st-dist', cfg.distance + 'em');
 
         applyDelays(state);
-        el.classList.add('imagint-st-ready');
+        el.classList.add('eaddon-st-ready');
 
         if (!units.length) {
-            el.classList.add('imagint-st-in');
+            el.classList.add('eaddon-st-in');
             return;
         }
 
@@ -339,18 +339,18 @@
 
         // Play when it scrolls into view.
         if (!('IntersectionObserver' in win)) {
-            el.classList.add('imagint-st-in');
+            el.classList.add('eaddon-st-in');
             return;
         }
         var margin = '0px 0px -' + (100 - cfg.start) + '% 0px';
         var io = new win.IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
-                    el.classList.add('imagint-st-in');
+                    el.classList.add('eaddon-st-in');
                     if (!cfg.repeat) io.disconnect();
                 } else if (cfg.repeat && entry.boundingClientRect.top > 0) {
                     // Below the screen again: get ready to play once more.
-                    el.classList.remove('imagint-st-in');
+                    el.classList.remove('eaddon-st-in');
                 }
             });
         }, { rootMargin: margin, threshold: 0 });

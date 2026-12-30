@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Loop_Field_Filter {
+class Eaddon_Loop_Field_Filter {
 
 	/** Most choices one filter offers. */
 	const MAX_OPTIONS = 60;
@@ -50,10 +50,10 @@ class Imagint_Loop_Field_Filter {
 		$allowed = ! is_protected_meta( $key, 'post' );
 
 		/**
-		 * Filter: imagint_loop_field_filter_allow_key( bool $allowed, string $key ).
+		 * Filter: eaddon_loop_field_filter_allow_key( bool $allowed, string $key ).
 		 * Lets a developer allow (or refuse) a particular meta key.
 		 */
-		return (bool) apply_filters( 'imagint_loop_field_filter_allow_key', $allowed, $key );
+		return (bool) apply_filters( 'eaddon_loop_field_filter_allow_key', $allowed, $key );
 	}
 
 	/**
@@ -210,8 +210,8 @@ class Imagint_Loop_Field_Filter {
 			return array();
 		}
 
-		$version   = get_option( 'imagint_loop_cache_ver', '0' );
-		$cache_key = 'imagint_ff_' . md5( wp_json_encode( array( $meta_key, $types, $version ) ) );
+		$version   = get_option( 'eaddon_loop_cache_ver', '0' );
+		$cache_key = 'eaddon_ff_' . md5( wp_json_encode( array( $meta_key, $types, $version ) ) );
 		$cached    = get_transient( $cache_key );
 		if ( is_array( $cached ) ) {
 			return $cached;

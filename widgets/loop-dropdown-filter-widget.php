@@ -12,7 +12,7 @@
  * the same ID here. With no ID it controls the first loop widget on the page.
  *
  * The browser only sends the chosen term and sort key. The server reads the
- * loop widget's saved settings and applies them on top (see Imagint_Loop_Ajax).
+ * loop widget's saved settings and applies them on top (see Eaddon_Loop_Ajax).
  *
  * @package Elementor_Addon
  */
@@ -25,10 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Loop_Dropdown_Filter_Widget extends Imagint_Base_Widget {
+class Elementor_Loop_Dropdown_Filter_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_loop_dropdown_filter';
+		return 'eaddon_loop_dropdown_filter';
 	}
 
 	public function get_title() {
@@ -64,7 +64,7 @@ class Elementor_Loop_Dropdown_Filter_Widget extends Imagint_Base_Widget {
 
 	private function sort_choice_labels() {
 		$labels = array();
-		foreach ( Imagint_Loop_Ajax::sort_options() as $key => $row ) {
+		foreach ( Eaddon_Loop_Ajax::sort_options() as $key => $row ) {
 			$labels[ $key ] = $row[0];
 		}
 		return $labels;
@@ -697,7 +697,7 @@ class Elementor_Loop_Dropdown_Filter_Widget extends Imagint_Base_Widget {
 		$shop_orderby  = ''; // What ?orderby= holds on this page (archive mode).
 		if ( $show_sort ) {
 			$wanted = isset( $s['sort_options'] ) ? (array) $s['sort_options'] : array();
-			$all    = Imagint_Loop_Ajax::sort_options();
+			$all    = Eaddon_Loop_Ajax::sort_options();
 
 			if ( $archive ) {
 				// Only choices that have a Shop ?orderby= value. None picked: the usual Shop list.

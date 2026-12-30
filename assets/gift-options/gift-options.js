@@ -11,12 +11,12 @@
 ( function () {
 	'use strict';
 
-	var cfg = window.imagintGift;
+	var cfg = window.eaddonGift;
 	if ( ! cfg ) {
 		return;
 	}
 
-	var BOX_ID = 'imagint-gift';
+	var BOX_ID = 'eaddon-gift';
 	var state = {
 		wrap: !! ( cfg.state && cfg.state.wrap ),
 		style: cfg.state && cfg.state.style ? +cfg.state.style : 0,
@@ -38,10 +38,10 @@
 	/* Classic checkout: a chosen style ticks the wrap box. */
 	document.addEventListener( 'change', function ( e ) {
 		var t = e.target;
-		if ( ! t || t.name !== 'imagint_gift_style' || isBlock() ) {
+		if ( ! t || t.name !== 'eaddon_gift_style' || isBlock() ) {
 			return;
 		}
-		var tick = document.querySelector( '#' + BOX_ID + ' input[name="imagint_gift_wrap"]' );
+		var tick = document.querySelector( '#' + BOX_ID + ' input[name="eaddon_gift_wrap"]' );
 		if ( tick && ! tick.checked ) {
 			tick.checked = true;
 		}
@@ -72,7 +72,7 @@
 			return;
 		}
 		var box = document.getElementById( BOX_ID );
-		var error = box ? box.querySelector( '.imagint-gift__error' ) : null;
+		var error = box ? box.querySelector( '.eaddon-gift__error' ) : null;
 		if ( error ) {
 			error.hidden = true;
 		}
@@ -100,17 +100,17 @@
 	}
 
 	function build() {
-		var box = el( 'div', { id: BOX_ID, class: 'imagint-gift imagint-gift--block' } );
-		box.appendChild( el( 'h3', { class: 'imagint-gift__title', text: cfg.title } ) );
+		var box = el( 'div', { id: BOX_ID, class: 'eaddon-gift eaddon-gift--block' } );
+		box.appendChild( el( 'h3', { class: 'eaddon-gift__title', text: cfg.title } ) );
 
 		if ( cfg.wrapOn ) {
 			var multi = cfg.styles.length > 1;
-			var tick = el( 'input', { type: 'checkbox', class: 'imagint-gift__tick', name: 'imagint_gift_wrap', value: '1', checked: state.wrap } );
+			var tick = el( 'input', { type: 'checkbox', class: 'eaddon-gift__tick', name: 'eaddon_gift_wrap', value: '1', checked: state.wrap } );
 			tick.checked = state.wrap;
-			box.appendChild( el( 'label', { class: 'imagint-gift__wrap' }, [
+			box.appendChild( el( 'label', { class: 'eaddon-gift__wrap' }, [
 				tick,
-				el( 'span', { class: 'imagint-gift__wrap-text', text: cfg.wrapText } ),
-				multi ? null : el( 'span', { class: 'imagint-gift__price', text: prices[ 0 ] || '' } )
+				el( 'span', { class: 'eaddon-gift__wrap-text', text: cfg.wrapText } ),
+				multi ? null : el( 'span', { class: 'eaddon-gift__price', text: prices[ 0 ] || '' } )
 			] ) );
 
 			tick.addEventListener( 'change', function () {
@@ -122,9 +122,9 @@
 			} );
 
 			if ( multi ) {
-				var list = el( 'div', { class: 'imagint-gift__styles' } );
+				var list = el( 'div', { class: 'eaddon-gift__styles' } );
 				cfg.styles.forEach( function ( name, i ) {
-					var radio = el( 'input', { type: 'radio', name: 'imagint_gift_style', value: String( i ) } );
+					var radio = el( 'input', { type: 'radio', name: 'eaddon_gift_style', value: String( i ) } );
 					radio.checked = state.style === i;
 					radio.addEventListener( 'change', function () {
 						state.style = i;
@@ -132,10 +132,10 @@
 						tick.checked = true;
 						send( { wrap: 1, style: i } );
 					} );
-					list.appendChild( el( 'label', { class: 'imagint-gift__style' }, [
+					list.appendChild( el( 'label', { class: 'eaddon-gift__style' }, [
 						radio,
 						el( 'span', { text: name } ),
-						el( 'span', { class: 'imagint-gift__price', text: prices[ i ] || '' } )
+						el( 'span', { class: 'eaddon-gift__price', text: prices[ i ] || '' } )
 					] ) );
 				} );
 				box.appendChild( list );
@@ -144,7 +144,7 @@
 
 		if ( cfg.messageOn ) {
 			if ( cfg.toOn ) {
-				var to = el( 'input', { type: 'text', id: 'imagint_gift_to', class: 'imagint-gift__input', maxlength: String( cfg.maxTo ), autocomplete: 'off' } );
+				var to = el( 'input', { type: 'text', id: 'eaddon_gift_to', class: 'eaddon-gift__input', maxlength: String( cfg.maxTo ), autocomplete: 'off' } );
 				to.value = state.to;
 				to.addEventListener( 'input', function () {
 					state.to = to.value;
@@ -153,12 +153,12 @@
 				to.addEventListener( 'change', function () {
 					send( { to: to.value } );
 				} );
-				box.appendChild( el( 'p', { class: 'imagint-gift__field' }, [
-					el( 'label', { for: 'imagint_gift_to', text: cfg.toLabel } ),
+				box.appendChild( el( 'p', { class: 'eaddon-gift__field' }, [
+					el( 'label', { for: 'eaddon_gift_to', text: cfg.toLabel } ),
 					to
 				] ) );
 			}
-			var msg = el( 'textarea', { id: 'imagint_gift_message', class: 'imagint-gift__input', rows: '3', maxlength: String( cfg.max ) } );
+			var msg = el( 'textarea', { id: 'eaddon_gift_message', class: 'eaddon-gift__input', rows: '3', maxlength: String( cfg.max ) } );
 			msg.value = state.message;
 			msg.addEventListener( 'input', function () {
 				state.message = msg.value;
@@ -167,13 +167,13 @@
 			msg.addEventListener( 'change', function () {
 				send( { message: msg.value } );
 			} );
-			box.appendChild( el( 'p', { class: 'imagint-gift__field' }, [
-				el( 'label', { for: 'imagint_gift_message', text: cfg.msgLabel } ),
+			box.appendChild( el( 'p', { class: 'eaddon-gift__field' }, [
+				el( 'label', { for: 'eaddon_gift_message', text: cfg.msgLabel } ),
 				msg
 			] ) );
 		}
 
-		box.appendChild( el( 'p', { class: 'imagint-gift__error', role: 'alert', hidden: true } ) );
+		box.appendChild( el( 'p', { class: 'eaddon-gift__error', role: 'alert', hidden: true } ) );
 		return box;
 	}
 
@@ -214,11 +214,11 @@
 		}
 		var box = document.getElementById( BOX_ID );
 		if ( box ) {
-			var spans = box.querySelectorAll( '.imagint-gift__price' );
+			var spans = box.querySelectorAll( '.eaddon-gift__price' );
 			for ( var i = 0; i < spans.length; i++ ) {
 				spans[ i ].textContent = prices[ i ] || '';
 			}
-			var tick = box.querySelector( 'input[name="imagint_gift_wrap"]' );
+			var tick = box.querySelector( 'input[name="eaddon_gift_wrap"]' );
 			if ( tick && typeof data.wrap === 'boolean' ) {
 				tick.checked = data.wrap;
 				state.wrap = data.wrap;

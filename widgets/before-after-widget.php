@@ -18,7 +18,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 
-class Elementor_Before_After_Widget extends \Imagint_Base_Widget {
+class Elementor_Before_After_Widget extends \Eaddon_Base_Widget {
 
 	public function get_name() {
 		return 'before_after_widget';

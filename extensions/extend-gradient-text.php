@@ -4,15 +4,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Gradient Text
+ * Addon Gradient Text
  *
  * Adds Advanced > Gradient Text to widgets and containers: the text is filled
  * with a two or three colour gradient, which can also move. CSS only, so it
  * previews live in the editor.
  */
-class Imagint_Extend_Gradient_Text {
+class Eaddon_Extend_Gradient_Text {
 
-	const STYLE = 'imagint-gradient-text-style';
+	const STYLE = 'eaddon-gradient-text-style';
 
 	public function __construct() {
 		add_action( 'elementor/element/common/section_custom_css_pro/after_section_end', array( $this, 'register_controls' ), 999, 2 );
@@ -34,7 +34,7 @@ class Imagint_Extend_Gradient_Text {
 	}
 
 	public function maybe_enqueue( $element ) {
-		if ( 'yes' === $element->get_settings( 'imagint_gt_enable' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_gt_enable' ) ) {
 			$this->enqueue_assets();
 		}
 	}
@@ -46,25 +46,25 @@ class Imagint_Extend_Gradient_Text {
 	}
 
 	public function register_controls( $element, $args ) {
-		if ( ! empty( $element->get_controls( 'imagint_gt_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_gt_enable' ) ) ) {
 			return;
 		}
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_gt_enable' => 'yes' );
-		$moving  = array( 'imagint_gt_enable' => 'yes', 'imagint_gt_animate' => 'yes' );
+		$on      = array( 'eaddon_gt_enable' => 'yes' );
+		$moving  = array( 'eaddon_gt_enable' => 'yes', 'eaddon_gt_animate' => 'yes' );
 
-		$element->start_controls_section( 'imagint_gt_section', array( 'label' => __( 'Gradient Text', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
+		$element->start_controls_section( 'eaddon_gt_section', array( 'label' => __( 'Gradient Text', 'elementor-addon' ), 'tab' => $manager::TAB_ADVANCED ) );
 		$element->add_control(
-			'imagint_gt_enable',
+			'eaddon_gt_enable',
 			array(
 				'label'        => __( 'Enable Gradient Text', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'default'      => '',
-				'prefix_class' => 'imagint-gt-',
+				'prefix_class' => 'eaddon-gt-',
 			)
 		);
 		$element->add_control(
-			'imagint_gt_target',
+			'eaddon_gt_target',
 			array(
 				'label'        => __( 'Apply To', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -73,19 +73,19 @@ class Imagint_Extend_Gradient_Text {
 					'all'      => __( 'Headings, titles and text', 'elementor-addon' ),
 					'headings' => __( 'Headings and titles only', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-gt-on-',
+				'prefix_class' => 'eaddon-gt-on-',
 				'condition'    => $on,
 			)
 		);
 		foreach ( array(
 			// id => label, default, CSS value.
-			'c1' => array( __( 'First Colour', 'elementor-addon' ), '#7C3AED', '--imagint-gt-c1: {{VALUE}};' ),
+			'c1' => array( __( 'First Colour', 'elementor-addon' ), '#7C3AED', '--eaddon-gt-c1: {{VALUE}};' ),
 			// The trailing comma lets the gradient skip this colour when it is empty.
-			'c2' => array( __( 'Middle Colour (optional)', 'elementor-addon' ), '', '--imagint-gt-mid: {{VALUE}},;' ),
-			'c3' => array( __( 'Last Colour', 'elementor-addon' ), '#06B6D4', '--imagint-gt-c2: {{VALUE}};' ),
+			'c2' => array( __( 'Middle Colour (optional)', 'elementor-addon' ), '', '--eaddon-gt-mid: {{VALUE}},;' ),
+			'c3' => array( __( 'Last Colour', 'elementor-addon' ), '#06B6D4', '--eaddon-gt-c2: {{VALUE}};' ),
 		) as $id => $c ) {
 			$element->add_control(
-				'imagint_gt_' . $id,
+				'eaddon_gt_' . $id,
 				array(
 					'label'     => $c[0],
 					'type'      => $manager::COLOR,
@@ -96,39 +96,39 @@ class Imagint_Extend_Gradient_Text {
 			);
 		}
 		$element->add_control(
-			'imagint_gt_angle',
+			'eaddon_gt_angle',
 			array(
 				'label'     => __( 'Angle (degrees)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 360 ) ),
 				'default'   => array( 'size' => 90 ),
-				'selectors' => array( '{{WRAPPER}}' => '--imagint-gt-angle: {{SIZE}}deg;' ),
-				'condition' => array( 'imagint_gt_enable' => 'yes', 'imagint_gt_animate!' => 'yes' ),
+				'selectors' => array( '{{WRAPPER}}' => '--eaddon-gt-angle: {{SIZE}}deg;' ),
+				'condition' => array( 'eaddon_gt_enable' => 'yes', 'eaddon_gt_animate!' => 'yes' ),
 			)
 		);
 		$element->add_control(
-			'imagint_gt_animate',
+			'eaddon_gt_animate',
 			array(
 				'label'        => __( 'Animate', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'default'      => '',
-				'prefix_class' => 'imagint-gt-move-',
+				'prefix_class' => 'eaddon-gt-move-',
 				'condition'    => $on,
 			)
 		);
 		$element->add_control(
-			'imagint_gt_duration',
+			'eaddon_gt_duration',
 			array(
 				'label'     => __( 'One Loop (seconds)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 1, 'max' => 20, 'step' => 0.5 ) ),
 				'default'   => array( 'size' => 5 ),
-				'selectors' => array( '{{WRAPPER}}' => '--imagint-gt-time: {{SIZE}}s;' ),
+				'selectors' => array( '{{WRAPPER}}' => '--eaddon-gt-time: {{SIZE}}s;' ),
 				'condition' => $moving,
 			)
 		);
 		$element->add_control(
-			'imagint_gt_direction',
+			'eaddon_gt_direction',
 			array(
 				'label'     => __( 'Direction', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -137,7 +137,7 @@ class Imagint_Extend_Gradient_Text {
 					'normal'  => __( 'Right', 'elementor-addon' ),
 					'reverse' => __( 'Left', 'elementor-addon' ),
 				),
-				'selectors' => array( '{{WRAPPER}}' => '--imagint-gt-dir: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}}' => '--eaddon-gt-dir: {{VALUE}};' ),
 				'condition' => $moving,
 			)
 		);
@@ -145,4 +145,4 @@ class Imagint_Extend_Gradient_Text {
 	}
 }
 
-new Imagint_Extend_Gradient_Text();
+new Eaddon_Extend_Gradient_Text();

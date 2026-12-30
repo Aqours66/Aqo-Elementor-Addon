@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Order_Tracking_Widget extends Imagint_Base_Widget {
+class Elementor_Order_Tracking_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_order_tracking';
+		return 'eaddon_order_tracking';
 	}
 
 	public function get_title() {
@@ -55,7 +55,7 @@ class Elementor_Order_Tracking_Widget extends Imagint_Base_Widget {
 			'text_colour' => array( __( 'Text Colour', 'elementor-addon' ), '--it-text' ),
 			'border'      => array( __( 'Line Colour', 'elementor-addon' ), '--it-border' ),
 		) as $id => $c ) {
-			$this->add_control( $id, array( 'label' => $c[0], 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .imagint-track' => $c[1] . ': {{VALUE}};' ) ) );
+			$this->add_control( $id, array( 'label' => $c[0], 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .eaddon-track' => $c[1] . ': {{VALUE}};' ) ) );
 		}
 		$this->add_responsive_control(
 			'radius',
@@ -64,10 +64,10 @@ class Elementor_Order_Tracking_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-track' => '--it-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-track' => '--it-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
-		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'typography', 'selector' => '{{WRAPPER}} .imagint-track, {{WRAPPER}} .imagint-track input, {{WRAPPER}} .imagint-track button' ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'typography', 'selector' => '{{WRAPPER}} .eaddon-track, {{WRAPPER}} .eaddon-track input, {{WRAPPER}} .eaddon-track button' ) );
 		$this->end_controls_section();
 	}
 
@@ -82,14 +82,14 @@ class Elementor_Order_Tracking_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$id = 'imagint-track-' . $this->get_id();
-		printf( '<div class="imagint-track" data-ajax="%s"%s>', esc_url( admin_url( 'admin-ajax.php', 'relative' ) ), $editing ? ' data-preview="1"' : '' );
-		echo '<form class="imagint-track__form" method="post">';
+		$id = 'eaddon-track-' . $this->get_id();
+		printf( '<div class="eaddon-track" data-ajax="%s"%s>', esc_url( admin_url( 'admin-ajax.php', 'relative' ) ), $editing ? ' data-preview="1"' : '' );
+		echo '<form class="eaddon-track__form" method="post">';
 		printf( '<input type="hidden" name="items" value="%s">', 'yes' === $s['show_items'] ? '1' : '0' );
 		printf( '<input type="hidden" name="notes" value="%s">', 'yes' === $s['show_notes'] ? '1' : '0' );
-		printf( '<p class="imagint-track__field"><label for="%1$s-order">%2$s</label><input type="text" id="%1$s-order" name="order" required></p>', esc_attr( $id ), esc_html__( 'Order number', 'elementor-addon' ) );
-		printf( '<p class="imagint-track__field"><label for="%1$s-email">%2$s</label><input type="email" id="%1$s-email" name="email" autocomplete="email" required></p>', esc_attr( $id ), esc_html__( 'Billing email', 'elementor-addon' ) );
-		printf( '<button type="submit" class="imagint-track__submit">%s</button></form>', esc_html( $s['button'] ) );
-		echo '<p class="imagint-track__message" role="alert"></p><div class="imagint-track__result" aria-live="polite"></div></div>';
+		printf( '<p class="eaddon-track__field"><label for="%1$s-order">%2$s</label><input type="text" id="%1$s-order" name="order" required></p>', esc_attr( $id ), esc_html__( 'Order number', 'elementor-addon' ) );
+		printf( '<p class="eaddon-track__field"><label for="%1$s-email">%2$s</label><input type="email" id="%1$s-email" name="email" autocomplete="email" required></p>', esc_attr( $id ), esc_html__( 'Billing email', 'elementor-addon' ) );
+		printf( '<button type="submit" class="eaddon-track__submit">%s</button></form>', esc_html( $s['button'] ) );
+		echo '<p class="eaddon-track__message" role="alert"></p><div class="eaddon-track__result" aria-live="polite"></div></div>';
 	}
 }

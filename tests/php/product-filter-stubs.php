@@ -69,9 +69,9 @@ eaa_pf_reset();
 if ( ! class_exists( 'WooCommerce' ) ) {
 	class WooCommerce {}
 }
-if ( ! class_exists( 'Imagint_Loop_Ajax' ) ) {
-	class Imagint_Loop_Ajax {
-		const CACHE_VERSION_OPTION = 'imagint_loop_cache_ver';
+if ( ! class_exists( 'Eaddon_Loop_Ajax' ) ) {
+	class Eaddon_Loop_Ajax {
+		const CACHE_VERSION_OPTION = 'eaddon_loop_cache_ver';
 	}
 }
 

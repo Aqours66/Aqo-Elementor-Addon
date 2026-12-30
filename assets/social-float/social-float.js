@@ -128,7 +128,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_social_float.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_social_float.default', function ($scope) {
             initSocialFloat($scope[0].querySelector('.sf-wrap'));
         });
     }

@@ -6,10 +6,10 @@
  * endpoints (they run through ?wc-ajax=..., the same fast route WooCommerce
  * uses for its own cart requests):
  *
- *   imagint_quick_view   GET   The product, ready to drop into the popup:
+ *   eaddon_quick_view   GET   The product, ready to drop into the popup:
  *                              gallery, title, rating, price, short text,
  *                              WooCommerce's own add to cart form, meta.
- *   imagint_qv_add       POST  Adds the product to the cart from that form
+ *   eaddon_qv_add       POST  Adds the product to the cart from that form
  *                              without leaving the page.
  *
  * The add to cart form is WooCommerce's own (the one a product page shows),
@@ -23,19 +23,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Quick_View {
+class Eaddon_Quick_View {
 
 	/** Product types whose WooCommerce form works inside a popup. */
 	const FORM_TYPES = array( 'simple', 'variable', 'grouped', 'external' );
 
 	public static function init() {
-		// Switched off on the Imagint Addons > WooCommerce screen.
-		if ( ! Imagint_Woo_Settings::is_enabled( 'quick-view' ) ) {
+		// Switched off on the Elementor Addon > WooCommerce screen.
+		if ( ! Eaddon_Woo_Settings::is_enabled( 'quick-view' ) ) {
 			return;
 		}
 
-		add_action( 'wc_ajax_imagint_quick_view', array( __CLASS__, 'ajax_view' ) );
-		add_action( 'wc_ajax_imagint_qv_add', array( __CLASS__, 'ajax_add' ) );
+		add_action( 'wc_ajax_eaddon_quick_view', array( __CLASS__, 'ajax_view' ) );
+		add_action( 'wc_ajax_eaddon_qv_add', array( __CLASS__, 'ajax_add' ) );
 	}
 
 	/** URL of one of the endpoints. */
@@ -169,7 +169,7 @@ class Imagint_Quick_View {
 
 	private static function output( $product, array $opts ) {
 		$id   = $product->get_id();
-		$size = apply_filters( 'imagint_quick_view_image_size', 'woocommerce_single', $product );
+		$size = apply_filters( 'eaddon_quick_view_image_size', 'woocommerce_single', $product );
 		$type = $product->get_type();
 
 		/* ---------------- Pictures ---------------- */

@@ -27,12 +27,12 @@ const norm = (css) => css
 test('Social Icons and Text Path are registered with their own name, stylesheet and no script', () => {
 	const loader = read('includes/class-assets-loader.php');
 	const cases = [
-		{ file: 'social-icons', cls: 'Elementor_Social_Icons_Widget', name: 'imagint_social_icons', handle: 'social-icons-style', css: 'assets/social-icons/social-icons.css' },
-		{ file: 'text-path', cls: 'Elementor_Text_Path_Widget', name: 'imagint_text_path', handle: 'text-path-style', css: 'assets/text-path/text-path.css' },
+		{ file: 'social-icons', cls: 'Elementor_Social_Icons_Widget', name: 'eaddon_social_icons', handle: 'social-icons-style', css: 'assets/social-icons/social-icons.css' },
+		{ file: 'text-path', cls: 'Elementor_Text_Path_Widget', name: 'eaddon_text_path', handle: 'text-path-style', css: 'assets/text-path/text-path.css' },
 	];
 	for (const c of cases) {
 		const php = read(`widgets/${c.file}-widget.php`);
-		assert.match(php, new RegExp(`class ${c.cls} extends Imagint_Base_Widget`), c.cls);
+		assert.match(php, new RegExp(`class ${c.cls} extends Eaddon_Base_Widget`), c.cls);
 		assert.match(php, new RegExp(`return '${c.name}';`), `${c.file} widget name`);
 		assert.match(php, new RegExp(`return array\\( '${c.handle}' \\);`), `${c.file} style dependency`);
 		assert.doesNotMatch(php, /get_script_depends/, `${c.file} should not load a script`);

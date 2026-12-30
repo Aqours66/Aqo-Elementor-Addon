@@ -13,22 +13,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Motion_Presets {
+class Eaddon_Motion_Presets {
 
-	const OPTION      = 'imagint_motion_presets';
-	const NONCE       = 'imagint_motion_presets';
+	const OPTION      = 'eaddon_motion_presets';
+	const NONCE       = 'eaddon_motion_presets';
 	const MAX_PRESETS = 100;
 
 	/** Preset type => the control name prefix it is allowed to store. */
 	const TYPES = array(
-		'stagger'  => 'imagint_isg_',
-		'hover'    => 'imagint_hfx_',
-		'gradient' => 'imagint_iag_',
+		'stagger'  => 'eaddon_isg_',
+		'hover'    => 'eaddon_hfx_',
+		'gradient' => 'eaddon_iag_',
 	);
 
 	public static function init() {
-		add_action( 'wp_ajax_imagint_preset_save', array( __CLASS__, 'ajax_save' ) );
-		add_action( 'wp_ajax_imagint_preset_delete', array( __CLASS__, 'ajax_delete' ) );
+		add_action( 'wp_ajax_eaddon_preset_save', array( __CLASS__, 'ajax_save' ) );
+		add_action( 'wp_ajax_eaddon_preset_delete', array( __CLASS__, 'ajax_delete' ) );
 		add_action( 'elementor/editor/after_enqueue_scripts', array( __CLASS__, 'enqueue_editor' ) );
 	}
 
@@ -38,7 +38,7 @@ class Imagint_Motion_Presets {
 			self::TYPES[ $type ] . 'presets',
 			array(
 				'type'        => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'         => '<div class="imagint-presets" data-type="' . esc_attr( $type ) . '"></div>',
+				'raw'         => '<div class="eaddon-presets" data-type="' . esc_attr( $type ) . '"></div>',
 				'render_type' => 'none',
 			)
 		);
@@ -159,11 +159,11 @@ class Imagint_Motion_Presets {
 	public static function enqueue_editor() {
 		$js  = 'assets/motion-presets/motion-presets.js';
 		$css = 'assets/motion-presets/motion-presets.css';
-		wp_enqueue_style( 'imagint-motion-presets', Assets_Loader::url( $css ), array(), Assets_Loader::version( $css ) );
-		wp_enqueue_script( 'imagint-motion-presets', Assets_Loader::url( $js ), array( 'jquery' ), Assets_Loader::version( $js ), true );
+		wp_enqueue_style( 'eaddon-motion-presets', Assets_Loader::url( $css ), array(), Assets_Loader::version( $css ) );
+		wp_enqueue_script( 'eaddon-motion-presets', Assets_Loader::url( $js ), array( 'jquery' ), Assets_Loader::version( $js ), true );
 		wp_localize_script(
-			'imagint-motion-presets',
-			'imagintPresets',
+			'eaddon-motion-presets',
+			'eaddonPresets',
 			array(
 				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 				'nonce'     => wp_create_nonce( self::NONCE ),

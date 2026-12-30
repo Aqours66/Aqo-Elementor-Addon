@@ -12,12 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Changelog {
+class Eaddon_Changelog {
 
 	/** User meta: the newest version this user has marked as read. */
-	const META = 'imagint_seen_version';
+	const META = 'eaddon_seen_version';
 
-	const ACTION = 'imagint_changelog_seen';
+	const ACTION = 'eaddon_changelog_seen';
 
 	public static function init() {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle_seen' ) );

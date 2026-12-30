@@ -23,10 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Animated_Counter_Widget extends Imagint_Base_Widget {
+class Elementor_Animated_Counter_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_animated_counter';
+		return 'eaddon_animated_counter';
 	}
 
 	public function get_title() {

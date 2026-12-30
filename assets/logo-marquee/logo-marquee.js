@@ -129,7 +129,7 @@
 
 			// Tells Stagger Items that the copies are in place.
 			root.setAttribute( 'data-lmq-built', '' );
-			root.dispatchEvent( new window.CustomEvent( 'imagint:lmq-built' ) );
+			root.dispatchEvent( new window.CustomEvent( 'eaddon:lmq-built' ) );
 		}
 
 		// Only rebuild when something that affects the layout actually changed.

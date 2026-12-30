@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Loop_Query_Builder {
+trait Eaddon_Loop_Query_Builder {
 
 	/* ------------------------------------------------------------
 	 * Query
@@ -61,7 +61,7 @@ trait Imagint_Loop_Query_Builder {
 
 			// WooCommerce sorts price / popularity / rating with temporary SQL clauses that are gone once the page's own query ran, so a copy of it has to ask for them again.
 			$wc_order = null;
-			if ( 'product_query' === $wp_query->get( 'wc_query' ) && isset( $args['orderby'] ) && is_string( $args['orderby'] ) && in_array( $args['orderby'], Imagint_Loop_Ajax::wc_order_keys(), true ) ) {
+			if ( 'product_query' === $wp_query->get( 'wc_query' ) && isset( $args['orderby'] ) && is_string( $args['orderby'] ) && in_array( $args['orderby'], Eaddon_Loop_Ajax::wc_order_keys(), true ) ) {
 				$wc_order        = array( $args['orderby'], ( isset( $args['order'] ) && 'DESC' === strtoupper( (string) $args['order'] ) ) ? 'DESC' : 'ASC' );
 				$args['orderby'] = 'date';
 			}
@@ -77,7 +77,7 @@ trait Imagint_Loop_Query_Builder {
 			'no_found_rows'       => ! $count,
 		);
 
-		$wc_keys = Imagint_Loop_Ajax::wc_order_keys();
+		$wc_keys = Eaddon_Loop_Ajax::wc_order_keys();
 		$orderby = isset( $s['loop_orderby'] ) ? $s['loop_orderby'] : 'date';
 		if ( ! in_array( $orderby, array_merge( array( 'date', 'modified', 'title', 'menu_order', 'comment_count', 'ID', 'rand' ), $wc_keys ), true ) ) {
 			$orderby = 'date';
@@ -183,9 +183,9 @@ trait Imagint_Loop_Query_Builder {
 					$types = array( 'post' );
 				}
 				// Designing a Product Archive / Product Category template: "Current query" has no shop page to read yet, so preview with products.
-				if ( 'current' === $source && $ctx && class_exists( 'Imagint_Theme_Builder' ) && post_type_exists( 'product' )
-					&& Imagint_Theme_Builder::CPT === get_post_type( $ctx )
-					&& in_array( get_post_meta( $ctx, Imagint_Theme_Builder::META_TYPE, true ), array( 'product-archive', 'product-category' ), true ) ) {
+				if ( 'current' === $source && $ctx && class_exists( 'Eaddon_Theme_Builder' ) && post_type_exists( 'product' )
+					&& Eaddon_Theme_Builder::CPT === get_post_type( $ctx )
+					&& in_array( get_post_meta( $ctx, Eaddon_Theme_Builder::META_TYPE, true ), array( 'product-archive', 'product-category' ), true ) ) {
 					$types = array( 'product' );
 				}
 				$args['post_type'] = $types;
@@ -228,7 +228,7 @@ trait Imagint_Loop_Query_Builder {
 
 		// The Loop Dropdown Filter's sort. ID is a tie-breaker so Load More never repeats or skips posts.
 		if ( '' !== $this->loop_sort ) {
-			$sorts = Imagint_Loop_Ajax::sort_options();
+			$sorts = Eaddon_Loop_Ajax::sort_options();
 			if ( isset( $sorts[ $this->loop_sort ] ) ) {
 				if ( in_array( $sorts[ $this->loop_sort ][1], $wc_keys, true ) ) {
 					$wc_order        = array( $sorts[ $this->loop_sort ][1], $sorts[ $this->loop_sort ][2] );
@@ -268,7 +268,7 @@ trait Imagint_Loop_Query_Builder {
 
 		// The Product Filters widget: attributes, stock, sale and price on top of whatever the widget already queries.
 		if ( $this->loop_pf ) {
-			$args = Imagint_Product_Filter::apply_to_args( $args, $this->loop_pf );
+			$args = Eaddon_Product_Filter::apply_to_args( $args, $this->loop_pf );
 		}
 
 		return $this->loop_run_query( $args, $wc_order );
@@ -307,22 +307,22 @@ trait Imagint_Loop_Query_Builder {
 		// Counting for the Product Filters widget: every matching product ID, no paging, no totals, no sticky handling.
 		if ( $this->loop_ids_only ) {
 			$args['fields']         = 'ids';
-			$args['posts_per_page'] = Imagint_Product_Filter::FACET_MAX_IDS + 1;
+			$args['posts_per_page'] = Eaddon_Product_Filter::FACET_MAX_IDS + 1;
 			$args['no_found_rows']  = true;
 			$args['paged']          = 1;
 			unset( $args['offset'] );
 		}
 
 		// A price range is added to the SQL for this one query only.
-		$priced = ! empty( $args['imagint_pf_price'] ) && class_exists( 'Imagint_Product_Filter' );
+		$priced = ! empty( $args['eaddon_pf_price'] ) && class_exists( 'Eaddon_Product_Filter' );
 		if ( $priced ) {
-			add_filter( 'posts_clauses', array( 'Imagint_Product_Filter', 'price_clauses' ), 10, 2 );
+			add_filter( 'posts_clauses', array( 'Eaddon_Product_Filter', 'price_clauses' ), 10, 2 );
 		}
 		try {
 			$query = new WP_Query( $args );
 		} finally {
 			if ( $priced ) {
-				remove_filter( 'posts_clauses', array( 'Imagint_Product_Filter', 'price_clauses' ), 10 );
+				remove_filter( 'posts_clauses', array( 'Eaddon_Product_Filter', 'price_clauses' ), 10 );
 			}
 		}
 

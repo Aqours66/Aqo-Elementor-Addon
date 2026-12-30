@@ -1,18 +1,18 @@
 /* Custom Cursor extension */
 
 /* Nothing shows until the script has seen a mouse. */
-.imagint-cursor {
+.eaddon-cursor {
 	display: none;
 }
 
-.imagint-cursor.is-active {
+.eaddon-cursor.is-active {
 	display: block;
 }
 
 /* The dot and the follower are fixed elements of their own (no wrapper with a
    z-index), so mix-blend-mode blends them with the page underneath. */
-.imagint-cursor__dot,
-.imagint-cursor__follower {
+.eaddon-cursor__dot,
+.eaddon-cursor__follower {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -28,13 +28,13 @@
 	will-change: transform;
 }
 
-.imagint-cursor.is-visible:not(.is-off) .imagint-cursor__dot,
-.imagint-cursor.is-visible:not(.is-off) .imagint-cursor__follower {
+.eaddon-cursor.is-visible:not(.is-off) .eaddon-cursor__dot,
+.eaddon-cursor.is-visible:not(.is-off) .eaddon-cursor__follower {
 	opacity: 1;
 }
 
 /* ---------- Dot ---------- */
-.imagint-cursor__dot > span {
+.eaddon-cursor__dot > span {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -47,7 +47,7 @@
 }
 
 /* ---------- Follower ---------- */
-.imagint-cursor__ring {
+.eaddon-cursor__ring {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -60,18 +60,18 @@
 	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
-.imagint-cursor--filled .imagint-cursor__ring {
+.eaddon-cursor--filled .eaddon-cursor__ring {
 	border-color: transparent;
 	background: var(--cc-ring-over, var(--cc-ring-color, #fff));
 	opacity: 0.35;
 }
 
-.imagint-cursor--none .imagint-cursor__follower {
+.eaddon-cursor--none .eaddon-cursor__follower {
 	display: none;
 }
 
 /* ---------- Text label state ---------- */
-.imagint-cursor__label {
+.eaddon-cursor__label {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -85,27 +85,27 @@
 }
 
 /* A label needs a solid circle and no blending, or the text would be inverted too. */
-.imagint-cursor[data-state="text"] .imagint-cursor__follower {
+.eaddon-cursor[data-state="text"] .eaddon-cursor__follower {
 	mix-blend-mode: normal;
 }
 
-.imagint-cursor[data-state="text"] .imagint-cursor__ring {
+.eaddon-cursor[data-state="text"] .eaddon-cursor__ring {
 	border-color: transparent;
 	background: var(--cc-ring-over, var(--cc-ring-color, #fff));
 	opacity: 1;
 }
 
-.imagint-cursor[data-state="text"] .imagint-cursor__label {
+.eaddon-cursor[data-state="text"] .eaddon-cursor__label {
 	opacity: 1;
 }
 
 /* The follower is hidden entirely when the ring style is "dot only", also for labels. */
-.imagint-cursor--none[data-state="text"] .imagint-cursor__follower {
+.eaddon-cursor--none[data-state="text"] .eaddon-cursor__follower {
 	display: block;
 }
 
 /* ---------- Image / icon state ---------- */
-.imagint-cursor__media {
+.eaddon-cursor__media {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -122,7 +122,7 @@
 	transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.imagint-cursor__media img {
+.eaddon-cursor__media img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -130,62 +130,62 @@
 	-webkit-user-drag: none;
 }
 
-.imagint-cursor__media i {
+.eaddon-cursor__media i {
 	display: block;
 	font-size: 1em;
 	line-height: 1;
 }
 
 /* No blending, or the image or icon would be inverted too. */
-.imagint-cursor[data-state="media"] .imagint-cursor__follower {
+.eaddon-cursor[data-state="media"] .eaddon-cursor__follower {
 	mix-blend-mode: normal;
 }
 
-.imagint-cursor[data-state="media"] .imagint-cursor__media {
+.eaddon-cursor[data-state="media"] .eaddon-cursor__media {
 	opacity: 1;
 	transform: translate(-50%, -50%) scale(var(--cc-down, 1));
 }
 
 /* The circle only stays when asked for; otherwise just the image or icon. */
-.imagint-cursor[data-state="media"][data-media-ring="no"] .imagint-cursor__ring {
+.eaddon-cursor[data-state="media"][data-media-ring="no"] .eaddon-cursor__ring {
 	opacity: 0;
 }
 
 /* Shown even when the ring style is "dot only"; the circle itself stays hidden then. */
-.imagint-cursor--none[data-state="media"] .imagint-cursor__follower {
+.eaddon-cursor--none[data-state="media"] .eaddon-cursor__follower {
 	display: block;
 }
 
-.imagint-cursor--none[data-state="media"] .imagint-cursor__ring {
+.eaddon-cursor--none[data-state="media"] .eaddon-cursor__ring {
 	display: none;
 }
 
 /* ---------- Hide the system cursor (only once the script is running) ---------- */
-html.imagint-cursor-on,
-html.imagint-cursor-on * {
+html.eaddon-cursor-on,
+html.eaddon-cursor-on * {
 	cursor: none !important;
 }
 
 /* Over text fields, video players and "Normal browser cursor" elements. */
-html.imagint-cursor-on.imagint-cursor-native,
-html.imagint-cursor-on.imagint-cursor-native * {
+html.eaddon-cursor-on.eaddon-cursor-native,
+html.eaddon-cursor-on.eaddon-cursor-native * {
 	cursor: auto !important;
 }
 
 /* ---------- Motion / print ---------- */
 @media (prefers-reduced-motion: reduce) {
-	.imagint-cursor__dot,
-	.imagint-cursor__follower,
-	.imagint-cursor__dot > span,
-	.imagint-cursor__ring,
-	.imagint-cursor__label,
-	.imagint-cursor__media {
+	.eaddon-cursor__dot,
+	.eaddon-cursor__follower,
+	.eaddon-cursor__dot > span,
+	.eaddon-cursor__ring,
+	.eaddon-cursor__label,
+	.eaddon-cursor__media {
 		transition: none;
 	}
 }
 
 @media print {
-	.imagint-cursor {
+	.eaddon-cursor {
 		display: none !important;
 	}
 }

@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Photo_Album_Widget extends Imagint_Base_Widget {
+class Elementor_Photo_Album_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Dynamic_Source;
+	use \Eaddon_Lightbox_Support;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -33,7 +33,7 @@ class Elementor_Photo_Album_Widget extends Imagint_Base_Widget {
 	}
 
 	public function get_name() {
-		return 'imagint_photo_album';
+		return 'eaddon_photo_album';
 	}
 
 	public function get_title() {
@@ -519,14 +519,14 @@ class Elementor_Photo_Album_Widget extends Imagint_Base_Widget {
 	/**
 	 * The lightbox follows this widget's own switch.
 	 */
-	protected function imagint_lightbox_enabled( $settings ) {
+	protected function eaddon_lightbox_enabled( $settings ) {
 		return isset( $settings['enable_lightbox'] ) && 'yes' === $settings['enable_lightbox'];
 	}
 
 	/**
 	 * The whole album is one item; the full image list is handed over as JSON.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item'      => '.pa-album',
 			'itemsAttr' => 'data-lb-items',

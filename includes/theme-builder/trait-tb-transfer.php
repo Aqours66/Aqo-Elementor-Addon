@@ -16,20 +16,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Transfer {
+trait Eaddon_TB_Transfer {
 
 	/* ---------------------------------------------------------------
 	 * Hooks
 	 * ------------------------------------------------------------- */
 
-	/** Registers the admin hooks of this trait (called from Imagint_Theme_Builder::init()). */
+	/** Registers the admin hooks of this trait (called from Eaddon_Theme_Builder::init()). */
 	private function init_transfer() {
 		add_filter( 'post_row_actions', array( $this, 'transfer_row_actions' ), 10, 2 );
 		add_filter( 'bulk_actions-edit-' . self::CPT, array( $this, 'transfer_bulk_actions' ) );
 		add_filter( 'handle_bulk_actions-edit-' . self::CPT, array( $this, 'transfer_handle_bulk' ), 10, 3 );
-		add_action( 'admin_post_imagint_tb_export', array( $this, 'handle_export' ) );
-		add_action( 'admin_post_imagint_tb_duplicate', array( $this, 'handle_duplicate' ) );
-		add_action( 'admin_post_imagint_tb_import', array( $this, 'handle_import' ) );
+		add_action( 'admin_post_eaddon_tb_export', array( $this, 'handle_export' ) );
+		add_action( 'admin_post_eaddon_tb_duplicate', array( $this, 'handle_duplicate' ) );
+		add_action( 'admin_post_eaddon_tb_import', array( $this, 'handle_import' ) );
 		add_action( 'admin_notices', array( $this, 'transfer_notices' ) );
 	}
 
@@ -83,7 +83,7 @@ trait Imagint_TB_Transfer {
 		$args = array_merge(
 			array(
 				'post_type'      => self::CPT,
-				'imagint_tb_msg' => $code,
+				'eaddon_tb_msg' => $code,
 			),
 			$args
 		);
@@ -103,13 +103,13 @@ trait Imagint_TB_Transfer {
 		$id        = (int) $post->ID;
 		$duplicate = sprintf(
 			'<a href="%s" aria-label="%s">%s</a>',
-			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=imagint_tb_duplicate&post=' . $id ), 'imagint_tb_duplicate_' . $id ) ),
+			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=eaddon_tb_duplicate&post=' . $id ), 'eaddon_tb_duplicate_' . $id ) ),
 			esc_attr__( 'Duplicate this template with its display conditions, as a draft', 'elementor-addon' ),
 			esc_html__( 'Duplicate', 'elementor-addon' )
 		);
 		$export    = sprintf(
 			'<a href="%s" aria-label="%s">%s</a>',
-			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=imagint_tb_export&post=' . $id ), 'imagint_tb_export' ) ),
+			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=eaddon_tb_export&post=' . $id ), 'eaddon_tb_export' ) ),
 			esc_attr__( 'Export this template to a JSON file', 'elementor-addon' ),
 			esc_html__( 'Export', 'elementor-addon' )
 		);
@@ -117,26 +117,26 @@ trait Imagint_TB_Transfer {
 		$new = array();
 		foreach ( $actions as $key => $link ) {
 			if ( 'trash' === $key ) {
-				$new['imagint_tb_duplicate'] = $duplicate;
-				$new['imagint_tb_export']    = $export;
+				$new['eaddon_tb_duplicate'] = $duplicate;
+				$new['eaddon_tb_export']    = $export;
 			}
 			$new[ $key ] = $link;
 		}
-		if ( ! isset( $new['imagint_tb_duplicate'] ) ) {
-			$new['imagint_tb_duplicate'] = $duplicate;
-			$new['imagint_tb_export']    = $export;
+		if ( ! isset( $new['eaddon_tb_duplicate'] ) ) {
+			$new['eaddon_tb_duplicate'] = $duplicate;
+			$new['eaddon_tb_export']    = $export;
 		}
 		return $new;
 	}
 
 	public function transfer_bulk_actions( $actions ) {
-		$actions['imagint_tb_duplicate'] = __( 'Duplicate (as drafts)', 'elementor-addon' );
-		$actions['imagint_tb_export']    = __( 'Export to JSON', 'elementor-addon' );
+		$actions['eaddon_tb_duplicate'] = __( 'Duplicate (as drafts)', 'elementor-addon' );
+		$actions['eaddon_tb_export']    = __( 'Export to JSON', 'elementor-addon' );
 		return $actions;
 	}
 
 	public function transfer_handle_bulk( $redirect_to, $action, $post_ids ) {
-		if ( ! in_array( $action, array( 'imagint_tb_duplicate', 'imagint_tb_export' ), true ) ) {
+		if ( ! in_array( $action, array( 'eaddon_tb_duplicate', 'eaddon_tb_export' ), true ) ) {
 			return $redirect_to;
 		}
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -145,7 +145,7 @@ trait Imagint_TB_Transfer {
 
 		$post_ids = array_filter( array_map( 'absint', (array) $post_ids ) );
 
-		if ( 'imagint_tb_export' === $action ) {
+		if ( 'eaddon_tb_export' === $action ) {
 			self::send_export( $post_ids ); // Streams the file and exits.
 			return $redirect_to;
 		}
@@ -158,10 +158,10 @@ trait Imagint_TB_Transfer {
 		}
 		return add_query_arg(
 			array(
-				'imagint_tb_msg' => $count ? 'duplicated' : 'dupfail',
-				'imagint_tb_n'   => $count,
+				'eaddon_tb_msg' => $count ? 'duplicated' : 'dupfail',
+				'eaddon_tb_n'   => $count,
 			),
-			remove_query_arg( array( 'imagint_tb_msg', 'imagint_tb_n', 'imagint_tb_s', 'imagint_tb_c', 'imagint_tb_draft' ), $redirect_to )
+			remove_query_arg( array( 'eaddon_tb_msg', 'eaddon_tb_n', 'eaddon_tb_s', 'eaddon_tb_c', 'eaddon_tb_draft' ), $redirect_to )
 		);
 	}
 
@@ -172,24 +172,24 @@ trait Imagint_TB_Transfer {
 		}
 
 		$types  = self::types();
-		$args   = array( 'action' => 'imagint_tb_export' );
+		$args   = array( 'action' => 'eaddon_tb_export' );
 		$label  = __( 'Export all', 'elementor-addon' );
 		if ( '' !== $current_type && isset( $types[ $current_type ] ) ) {
-			$args['imagint_type'] = $current_type;
+			$args['eaddon_type'] = $current_type;
 			/* translators: %s: template type, e.g. Header */
 			$label = sprintf( __( 'Export all: %s', 'elementor-addon' ), $types[ $current_type ] );
 		}
-		$export_url = wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), 'imagint_tb_export' );
+		$export_url = wp_nonce_url( add_query_arg( $args, admin_url( 'admin-post.php' ) ), 'eaddon_tb_export' );
 		?>
 		<div class="eaa-tb-tools">
 			<details class="eaa-tb-import">
 				<summary class="button button-secondary"><?php esc_html_e( 'Import templates', 'elementor-addon' ); ?></summary>
 				<form class="eaa-tb-import-form" method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="imagint_tb_import">
-					<?php wp_nonce_field( 'imagint_tb_import' ); ?>
+					<input type="hidden" name="action" value="eaddon_tb_import">
+					<?php wp_nonce_field( 'eaddon_tb_import' ); ?>
 					<p>
-						<label for="imagint-tb-import-file"><strong><?php esc_html_e( 'Templates file (.json)', 'elementor-addon' ); ?></strong></label><br>
-						<input type="file" id="imagint-tb-import-file" name="imagint_tb_file" accept=".json,application/json" required>
+						<label for="eaddon-tb-import-file"><strong><?php esc_html_e( 'Templates file (.json)', 'elementor-addon' ); ?></strong></label><br>
+						<input type="file" id="eaddon-tb-import-file" name="eaddon_tb_file" accept=".json,application/json" required>
 					</p>
 					<p>
 						<label><input type="checkbox" name="as_draft" value="1" checked> <?php esc_html_e( 'Import as drafts (recommended). Nothing goes live until you publish it.', 'elementor-addon' ); ?></label><br>
@@ -216,21 +216,21 @@ trait Imagint_TB_Transfer {
 			return;
 		}
 
-		$code = isset( $_GET['imagint_tb_msg'] ) ? sanitize_key( wp_unslash( $_GET['imagint_tb_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a fixed message.
+		$code = isset( $_GET['eaddon_tb_msg'] ) ? sanitize_key( wp_unslash( $_GET['eaddon_tb_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a fixed message.
 		if ( '' === $code ) {
 			return;
 		}
 
-		$n     = isset( $_GET['imagint_tb_n'] ) ? absint( wp_unslash( $_GET['imagint_tb_n'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$s     = isset( $_GET['imagint_tb_s'] ) ? absint( wp_unslash( $_GET['imagint_tb_s'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$c     = isset( $_GET['imagint_tb_c'] ) ? absint( wp_unslash( $_GET['imagint_tb_c'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$draft = isset( $_GET['imagint_tb_draft'] ) && '1' === $_GET['imagint_tb_draft']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$n     = isset( $_GET['eaddon_tb_n'] ) ? absint( wp_unslash( $_GET['eaddon_tb_n'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$s     = isset( $_GET['eaddon_tb_s'] ) ? absint( wp_unslash( $_GET['eaddon_tb_s'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$c     = isset( $_GET['eaddon_tb_c'] ) ? absint( wp_unslash( $_GET['eaddon_tb_c'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$draft = isset( $_GET['eaddon_tb_draft'] ) && '1' === $_GET['eaddon_tb_draft']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$errors = array(
 			'nofile'     => __( 'Choose a templates file (.json) first.', 'elementor-addon' ),
 			'upload'     => __( 'The file could not be uploaded. Try again.', 'elementor-addon' ),
 			'toolarge'   => __( 'That file is too large to be a templates export.', 'elementor-addon' ),
-			'invalid'    => __( 'That file is not a valid Imagint Addons templates export.', 'elementor-addon' ),
+			'invalid'    => __( 'That file is not a valid Elementor Addon templates export.', 'elementor-addon' ),
 			'newer'      => __( 'That file was made by a newer version of the plugin. Update this site first.', 'elementor-addon' ),
 			'unfiltered' => __( 'Importing templates needs the permission to post unfiltered HTML, because Elementor templates can contain scripts. Ask an administrator who has it.', 'elementor-addon' ),
 			'empty'      => __( 'Nothing was imported: the file has no usable templates.', 'elementor-addon' ),
@@ -337,12 +337,12 @@ trait Imagint_TB_Transfer {
 		}
 
 		$id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
-		check_admin_referer( 'imagint_tb_duplicate_' . $id );
+		check_admin_referer( 'eaddon_tb_duplicate_' . $id );
 
 		if ( ! self::duplicate_template( $id ) ) {
 			self::transfer_back( 'dupfail' );
 		}
-		self::transfer_back( 'duplicated', array( 'imagint_tb_n' => 1 ) );
+		self::transfer_back( 'duplicated', array( 'eaddon_tb_n' => 1 ) );
 	}
 
 	/* ---------------------------------------------------------------
@@ -423,7 +423,7 @@ trait Imagint_TB_Transfer {
 		}
 
 		$doc = array(
-			'plugin'            => 'imagint-addons',
+			'plugin'            => 'eaddon-addons',
 			'kind'              => 'templates',
 			'format'            => self::EXPORT_FORMAT,
 			'plugin_version'    => ELEMENTOR_ADDON_VERSION,
@@ -440,9 +440,9 @@ trait Imagint_TB_Transfer {
 
 		if ( 1 === count( $templates ) ) {
 			$slug = sanitize_title( $first );
-			$name = 'imagint-template-' . ( '' !== $slug ? $slug : 'untitled' ) . '-' . wp_date( 'Y-m-d' ) . '.json';
+			$name = 'eaddon-template-' . ( '' !== $slug ? $slug : 'untitled' ) . '-' . wp_date( 'Y-m-d' ) . '.json';
 		} else {
-			$name = 'imagint-templates-' . wp_date( 'Y-m-d' ) . '.json';
+			$name = 'eaddon-templates-' . wp_date( 'Y-m-d' ) . '.json';
 		}
 
 		nocache_headers();
@@ -459,12 +459,12 @@ trait Imagint_TB_Transfer {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ) );
 		}
 
-		check_admin_referer( 'imagint_tb_export' );
+		check_admin_referer( 'eaddon_tb_export' );
 
 		if ( isset( $_GET['post'] ) ) {
 			$ids = array( absint( wp_unslash( $_GET['post'] ) ) );
 		} else {
-			$type  = isset( $_GET['imagint_type'] ) ? sanitize_key( wp_unslash( $_GET['imagint_type'] ) ) : '';
+			$type  = isset( $_GET['eaddon_type'] ) ? sanitize_key( wp_unslash( $_GET['eaddon_type'] ) ) : '';
 			$types = self::types();
 			$ids   = self::template_ids( isset( $types[ $type ] ) ? $type : '' );
 		}
@@ -680,14 +680,14 @@ trait Imagint_TB_Transfer {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ) );
 		}
 
-		check_admin_referer( 'imagint_tb_import' );
+		check_admin_referer( 'eaddon_tb_import' );
 
 		// A template can hold raw HTML and scripts (HTML widget, custom CSS / JS), so the same permission as writing them by hand.
 		if ( ! current_user_can( 'unfiltered_html' ) ) {
 			self::transfer_back( 'unfiltered' );
 		}
 
-		$file = isset( $_FILES['imagint_tb_file'] ) && is_array( $_FILES['imagint_tb_file'] ) ? $_FILES['imagint_tb_file'] : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked below.
+		$file = isset( $_FILES['eaddon_tb_file'] ) && is_array( $_FILES['eaddon_tb_file'] ) ? $_FILES['eaddon_tb_file'] : null; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked below.
 		if ( ! $file || empty( $file['tmp_name'] ) || ( ! empty( $file['error'] ) && UPLOAD_ERR_NO_FILE === (int) $file['error'] ) ) {
 			self::transfer_back( 'nofile' );
 		}
@@ -700,7 +700,7 @@ trait Imagint_TB_Transfer {
 
 		$raw = file_get_contents( $file['tmp_name'] ); // phpcs:ignore WordPress.WP_SSRF -- a local upload, not a URL.
 		$doc = is_string( $raw ) ? json_decode( $raw, true ) : null;
-		if ( ! is_array( $doc ) || ! isset( $doc['plugin'], $doc['kind'], $doc['templates'] ) || 'imagint-addons' !== $doc['plugin'] || 'templates' !== $doc['kind'] || ! is_array( $doc['templates'] ) ) {
+		if ( ! is_array( $doc ) || ! isset( $doc['plugin'], $doc['kind'], $doc['templates'] ) || 'eaddon-addons' !== $doc['plugin'] || 'templates' !== $doc['kind'] || ! is_array( $doc['templates'] ) ) {
 			self::transfer_back( 'invalid' );
 		}
 		if ( isset( $doc['format'] ) && (int) $doc['format'] > self::EXPORT_FORMAT ) {
@@ -741,10 +741,10 @@ trait Imagint_TB_Transfer {
 		self::transfer_back(
 			'imported',
 			array(
-				'imagint_tb_n'     => $done,
-				'imagint_tb_s'     => $skipped,
-				'imagint_tb_c'     => $changed,
-				'imagint_tb_draft' => $as_draft ? '1' : '0',
+				'eaddon_tb_n'     => $done,
+				'eaddon_tb_s'     => $skipped,
+				'eaddon_tb_c'     => $changed,
+				'eaddon_tb_draft' => $as_draft ? '1' : '0',
 			)
 		);
 	}

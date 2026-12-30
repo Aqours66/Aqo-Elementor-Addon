@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Render {
+trait Eaddon_TB_Render {
 
 	/** The HTML of the Single Post template for the current page ('' when none). */
 	public static function single_markup() {
@@ -75,7 +75,7 @@ trait Imagint_TB_Render {
 		if ( 'not-found' === $type && ! is_404() ) {
 			return 0;
 		}
-		// A template chosen on the Imagint Addons > WooCommerce screen wins over the conditions below.
+		// A template chosen on the Elementor Addon > WooCommerce screen wins over the conditions below.
 		$pin = self::woo_pin( $type );
 		if ( -1 === $pin ) {
 			return 0;
@@ -151,11 +151,11 @@ trait Imagint_TB_Render {
 	 *             0 = nothing chosen (or the chosen template cannot be used): the conditions decide.
 	 */
 	private static function woo_pin( $type ) {
-		if ( ! class_exists( 'Imagint_Woo_Settings' ) || ! in_array( $type, Imagint_Woo_Settings::pinnable_types(), true ) ) {
+		if ( ! class_exists( 'Eaddon_Woo_Settings' ) || ! in_array( $type, Eaddon_Woo_Settings::pinnable_types(), true ) ) {
 			return 0;
 		}
 
-		$pin = Imagint_Woo_Settings::pinned( $type );
+		$pin = Eaddon_Woo_Settings::pinned( $type );
 		if ( $pin <= 0 ) {
 			return $pin;
 		}
@@ -210,7 +210,7 @@ trait Imagint_TB_Render {
 		}
 
 		$tag    = in_array( $type, array( 'header', 'footer' ), true ) ? $type : 'div';
-		$class  = 'imagint-tb imagint-tb-' . $type;
+		$class  = 'eaddon-tb eaddon-tb-' . $type;
 
 		// Product page / shop: WooCommerce styles hang on ".woocommerce", and its notices ("added to cart", errors) print here.
 		if ( in_array( $type, array( 'single-product', 'product-archive', 'product-category' ), true ) ) {
@@ -236,11 +236,11 @@ trait Imagint_TB_Render {
 			if ( get_post_meta( $id, self::META_SCROLL_SH, true ) ) {
 				$class .= ' has-scroll-shadow';
 			}
-			$extra = sprintf( ' data-scroll-at="%1$d" style="--imagint-tb-scroll-bg:%2$s"', $at, esc_attr( $color ) );
+			$extra = sprintf( ' data-scroll-at="%1$d" style="--eaddon-tb-scroll-bg:%2$s"', $at, esc_attr( $color ) );
 		}
 
 		return sprintf(
-			'<%1$s class="%2$s" id="imagint-tb-%3$s" data-imagint-template="%4$d"%6$s>%5$s</%1$s>',
+			'<%1$s class="%2$s" id="eaddon-tb-%3$s" data-eaddon-template="%4$d"%6$s>%5$s</%1$s>',
 			$tag,
 			esc_attr( $class ),
 			esc_attr( $type ),
@@ -392,35 +392,35 @@ trait Imagint_TB_Render {
 		}
 
 		if ( self::get_active_id( 'search' ) || self::get_active_id( 'not-found' ) ) {
-			wp_register_style( 'imagint-tb-page', false, array(), ELEMENTOR_ADDON_VERSION );
-			wp_enqueue_style( 'imagint-tb-page' );
+			wp_register_style( 'eaddon-tb-page', false, array(), ELEMENTOR_ADDON_VERSION );
+			wp_enqueue_style( 'eaddon-tb-page' );
 			wp_add_inline_style(
-				'imagint-tb-page',
-				'.imagint-search-form{display:flex;gap:8px;max-width:560px;width:100%}'
-				. '.imagint-search-form__input{flex:1 1 auto;min-width:0;padding:12px 14px;border:1px solid #cfd4da;border-radius:6px;font:inherit}'
-				. '.imagint-search-form__btn{flex:0 0 auto;padding:12px 22px;border:0;border-radius:6px;background:#1f2937;color:#fff;font:inherit;cursor:pointer}'
-				. '.imagint-search-form__btn:hover{opacity:.9}'
+				'eaddon-tb-page',
+				'.eaddon-search-form{display:flex;gap:8px;max-width:560px;width:100%}'
+				. '.eaddon-search-form__input{flex:1 1 auto;min-width:0;padding:12px 14px;border:1px solid #cfd4da;border-radius:6px;font:inherit}'
+				. '.eaddon-search-form__btn{flex:0 0 auto;padding:12px 22px;border:0;border-radius:6px;background:#1f2937;color:#fff;font:inherit;cursor:pointer}'
+				. '.eaddon-search-form__btn:hover{opacity:.9}'
 			);
 		}
 
 		if ( $has_header ) {
-			$css = '.imagint-tb{width:100%;box-sizing:border-box}'
-				. '.imagint-tb-header.is-sticky{position:sticky;top:0;z-index:999}'
-				. 'body.admin-bar .imagint-tb-header.is-sticky{top:32px}'
-				. '@media screen and (max-width:782px){body.admin-bar .imagint-tb-header.is-sticky{top:46px}}';
+			$css = '.eaddon-tb{width:100%;box-sizing:border-box}'
+				. '.eaddon-tb-header.is-sticky{position:sticky;top:0;z-index:999}'
+				. 'body.admin-bar .eaddon-tb-header.is-sticky{top:32px}'
+				. '@media screen and (max-width:782px){body.admin-bar .eaddon-tb-header.is-sticky{top:46px}}';
 
 			$header_id = self::get_active_id( 'header' );
 			if ( get_post_meta( $header_id, self::META_SCROLL, true ) ) {
 				// Top-level Elementor containers / sections of the header get the new colour.
-				$inner = '.imagint-tb-header.has-scroll .elementor>.elementor-element,.imagint-tb-header.has-scroll .elementor-section-wrap>.elementor-element';
-				$css  .= '.imagint-tb-header.has-scroll{transition:background-color .3s ease,box-shadow .3s ease}'
+				$inner = '.eaddon-tb-header.has-scroll .elementor>.elementor-element,.eaddon-tb-header.has-scroll .elementor-section-wrap>.elementor-element';
+				$css  .= '.eaddon-tb-header.has-scroll{transition:background-color .3s ease,box-shadow .3s ease}'
 					. $inner . '{transition:background-color .3s ease}'
-					. '.imagint-tb-header.has-scroll.is-scrolled{background-color:var(--imagint-tb-scroll-bg)}'
-					. '.imagint-tb-header.has-scroll.is-scrolled .elementor>.elementor-element,.imagint-tb-header.has-scroll.is-scrolled .elementor-section-wrap>.elementor-element{background-color:var(--imagint-tb-scroll-bg)!important;background-image:none!important}'
-					. '.imagint-tb-header.has-scroll-shadow.is-scrolled{box-shadow:0 2px 14px rgba(0,0,0,.14)}';
+					. '.eaddon-tb-header.has-scroll.is-scrolled{background-color:var(--eaddon-tb-scroll-bg)}'
+					. '.eaddon-tb-header.has-scroll.is-scrolled .elementor>.elementor-element,.eaddon-tb-header.has-scroll.is-scrolled .elementor-section-wrap>.elementor-element{background-color:var(--eaddon-tb-scroll-bg)!important;background-image:none!important}'
+					. '.eaddon-tb-header.has-scroll-shadow.is-scrolled{box-shadow:0 2px 14px rgba(0,0,0,.14)}';
 
 				wp_enqueue_script(
-					'imagint-tb-header-scroll',
+					'eaddon-tb-header-scroll',
 					Assets_Loader::url( 'assets/theme-builder/header-scroll.js' ),
 					array(),
 					Assets_Loader::version( 'assets/theme-builder/header-scroll.js' ),
@@ -428,9 +428,9 @@ trait Imagint_TB_Render {
 				);
 			}
 
-			wp_register_style( 'imagint-tb', false, array(), ELEMENTOR_ADDON_VERSION );
-			wp_enqueue_style( 'imagint-tb' );
-			wp_add_inline_style( 'imagint-tb', $css );
+			wp_register_style( 'eaddon-tb', false, array(), ELEMENTOR_ADDON_VERSION );
+			wp_enqueue_style( 'eaddon-tb' );
+			wp_add_inline_style( 'eaddon-tb', $css );
 		}
 	}
 

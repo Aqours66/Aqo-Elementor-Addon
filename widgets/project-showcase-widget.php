@@ -23,10 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Project_Showcase_Widget extends Imagint_Base_Widget {
+class Elementor_Project_Showcase_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_project_showcase';
+		return 'eaddon_project_showcase';
 	}
 
 	public function get_title() {

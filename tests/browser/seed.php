@@ -4,12 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const IMAGINT_BT_KEY = '_imagint_browser_test';
+const EADDON_BT_KEY = '_eaddon_browser_test';
 
-foreach ( get_posts( array( 'post_type' => array( 'page', 'post', 'product' ), 'post_status' => 'any', 'meta_key' => IMAGINT_BT_KEY, 'numberposts' => -1, 'fields' => 'ids' ) ) as $old ) {
+foreach ( get_posts( array( 'post_type' => array( 'page', 'post', 'product' ), 'post_status' => 'any', 'meta_key' => EADDON_BT_KEY, 'numberposts' => -1, 'fields' => 'ids' ) ) as $old ) {
 	wp_delete_post( $old, true );
 }
-if ( 'clean' === getenv( 'IMAGINT_BT' ) ) {
+if ( 'clean' === getenv( 'EADDON_BT' ) ) {
 	return;
 }
 if ( 'production' === wp_get_environment_type() && ! getenv( 'ALLOW_PRODUCTION' ) ) {
@@ -24,7 +24,7 @@ foreach ( \Elementor\Plugin::$instance->widgets_manager->get_widget_types() as $
 	}
 	// Shop widgets need a real product around them.
 	$type = class_exists( 'WooCommerce' ) && preg_match( '/product|add_to_cart|frequently|compare_button|whatsapp|quote_|quick_view|cross_sells/', $name ) ? 'product' : 'post';
-	$id   = wp_insert_post( array( 'post_type' => $type, 'post_status' => 'publish', 'post_title' => "Browser test $name", 'post_excerpt' => 'Test excerpt.', 'meta_input' => array( IMAGINT_BT_KEY => 1 ) ) );
+	$id   = wp_insert_post( array( 'post_type' => $type, 'post_status' => 'publish', 'post_title' => "Browser test $name", 'post_excerpt' => 'Test excerpt.', 'meta_input' => array( EADDON_BT_KEY => 1 ) ) );
 	if ( 'product' === $type ) {
 		$product = wc_get_product( $id );
 		$product->set_regular_price( '20' );

@@ -12,8 +12,8 @@ use PHPUnit\Framework\TestCase;
 class VideoChaptersTimeTest extends TestCase {
 
 	protected function setUp(): void {
-		if ( ! class_exists( 'Imagint_Base_Widget' ) ) {
-			eval( 'abstract class Imagint_Base_Widget {}' ); // phpcs:ignore Squiz.PHP.Eval.Discouraged
+		if ( ! class_exists( 'Eaddon_Base_Widget' ) ) {
+			eval( 'abstract class Eaddon_Base_Widget {}' ); // phpcs:ignore Squiz.PHP.Eval.Discouraged
 		}
 		require_once dirname( __DIR__, 2 ) . '/widgets/video-player-widget.php';
 	}

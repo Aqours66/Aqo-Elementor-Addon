@@ -9,7 +9,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-trait Imagint_Custom_JS_Data {
+trait Eaddon_Custom_JS_Data {
 
     /* ==================================================================
      * Data layer
@@ -60,15 +60,15 @@ trait Imagint_Custom_JS_Data {
 
         $d = self::defaults();
         foreach (['code', 'enabled', 'type', 'location', 'php_scope', 'scope', 'pages', 'editor', 'tags'] as $k) {
-            $v = get_post_meta($post->ID, '_imagint_js_' . $k, true);
+            $v = get_post_meta($post->ID, '_eaddon_js_' . $k, true);
             if ('' !== $v && false !== $v) $d[$k] = $v;
         }
-        $prio = get_post_meta($post->ID, '_imagint_js_priority', true);
+        $prio = get_post_meta($post->ID, '_eaddon_js_priority', true);
         if ('' !== $prio && false !== $prio) $d['priority'] = (int) $prio;
 
         $d['type']      = ('php' === $d['type']) ? 'php' : 'js';
         $d['php_scope'] = in_array($d['php_scope'], ['everywhere', 'frontend', 'admin'], true) ? $d['php_scope'] : 'everywhere';
-        $d['error']     = (string) get_post_meta($post->ID, '_imagint_js_error', true); // set when a PHP snippet was switched off by an error
+        $d['error']     = (string) get_post_meta($post->ID, '_eaddon_js_error', true); // set when a PHP snippet was switched off by an error
 
         $d['id']          = (int) $post->ID;
         $d['title']       = $post->post_title;
@@ -87,7 +87,7 @@ trait Imagint_Custom_JS_Data {
         $d = wp_parse_args($data, self::defaults());
 
         // Every way of writing a snippet (editor, clone, import) ends up here.
-        if (self::is_php_locked() && ('php' === $d['type'] || ($id && 'php' === get_post_meta($id, '_imagint_js_type', true)))) return 0;
+        if (self::is_php_locked() && ('php' === $d['type'] || ($id && 'php' === get_post_meta($id, '_eaddon_js_type', true)))) return 0;
 
         $title = trim(wp_strip_all_tags((string) $d['title']));
         if ('' === $title) $title = __('Untitled script', 'elementor-addon');
@@ -124,17 +124,17 @@ trait Imagint_Custom_JS_Data {
         $error   = ('php' === $type) ? self::check_php_syntax($code) : '';
         $enabled = ('yes' === $d['enabled'] && '' === $error) ? 'yes' : '';
 
-        update_post_meta($id, '_imagint_js_code', wp_slash($code)); // slashed: update_post_meta unslashes
-        update_post_meta($id, '_imagint_js_type', $type);
-        update_post_meta($id, '_imagint_js_error', $error);
-        update_post_meta($id, '_imagint_js_enabled', $enabled);
-        update_post_meta($id, '_imagint_js_php_scope', in_array($d['php_scope'], ['everywhere', 'frontend', 'admin'], true) ? $d['php_scope'] : 'everywhere');
-        update_post_meta($id, '_imagint_js_location', 'header' === $d['location'] ? 'header' : 'footer');
-        update_post_meta($id, '_imagint_js_scope', 'pages' === $d['scope'] ? 'pages' : 'all');
-        update_post_meta($id, '_imagint_js_pages', sanitize_textarea_field((string) $d['pages']));
-        update_post_meta($id, '_imagint_js_editor', 'yes' === $d['editor'] ? 'yes' : '');
-        update_post_meta($id, '_imagint_js_priority', max(-9999, min(9999, (int) $d['priority'])));
-        update_post_meta($id, '_imagint_js_tags', sanitize_text_field((string) $d['tags']));
+        update_post_meta($id, '_eaddon_js_code', wp_slash($code)); // slashed: update_post_meta unslashes
+        update_post_meta($id, '_eaddon_js_type', $type);
+        update_post_meta($id, '_eaddon_js_error', $error);
+        update_post_meta($id, '_eaddon_js_enabled', $enabled);
+        update_post_meta($id, '_eaddon_js_php_scope', in_array($d['php_scope'], ['everywhere', 'frontend', 'admin'], true) ? $d['php_scope'] : 'everywhere');
+        update_post_meta($id, '_eaddon_js_location', 'header' === $d['location'] ? 'header' : 'footer');
+        update_post_meta($id, '_eaddon_js_scope', 'pages' === $d['scope'] ? 'pages' : 'all');
+        update_post_meta($id, '_eaddon_js_pages', sanitize_textarea_field((string) $d['pages']));
+        update_post_meta($id, '_eaddon_js_editor', 'yes' === $d['editor'] ? 'yes' : '');
+        update_post_meta($id, '_eaddon_js_priority', max(-9999, min(9999, (int) $d['priority'])));
+        update_post_meta($id, '_eaddon_js_tags', sanitize_text_field((string) $d['tags']));
 
         return $id;
     }
@@ -174,7 +174,7 @@ trait Imagint_Custom_JS_Data {
 
     public function maybe_flush_on_meta($meta_id, $post_id, $meta_key)
     {
-        if (0 === strpos((string) $meta_key, '_imagint_js_')) self::flush_active_cache();
+        if (0 === strpos((string) $meta_key, '_eaddon_js_')) self::flush_active_cache();
     }
 
     public function maybe_flush_on_status($new_status, $old_status, $post)
@@ -206,7 +206,7 @@ trait Imagint_Custom_JS_Data {
             'post_type'        => self::CPT,
             'post_status'      => 'publish',
             'numberposts'      => 200,
-            'meta_key'         => '_imagint_js_enabled',
+            'meta_key'         => '_eaddon_js_enabled',
             'meta_value'       => 'yes',
             'no_found_rows'    => true,
             'suppress_filters' => true,

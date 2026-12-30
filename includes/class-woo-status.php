@@ -9,20 +9,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Woo_Status {
+class Eaddon_Woo_Status {
 
 	/**
-	 * @param string $key A key of Imagint_Woo_Settings::features() or tabs().
+	 * @param string $key A key of Eaddon_Woo_Settings::features() or tabs().
 	 * @return string 'on', 'off', 'setup' or '' when a status makes no sense.
 	 */
 	public static function state( $key ) {
-		$tools = class_exists( 'Imagint_Shop_Tools' ) ? Imagint_Shop_Tools::all() : array();
+		$tools = class_exists( 'Eaddon_Shop_Tools' ) ? Eaddon_Shop_Tools::all() : array();
 		$yes   = function ( $k ) use ( $tools ) {
 			return isset( $tools[ $k ] ) && 'yes' === $tools[ $k ];
 		};
 
-		if ( array_key_exists( $key, Imagint_Woo_Settings::features() ) ) {
-			if ( ! Imagint_Woo_Settings::is_enabled( $key ) ) {
+		if ( array_key_exists( $key, Eaddon_Woo_Settings::features() ) ) {
+			if ( ! Eaddon_Woo_Settings::is_enabled( $key ) ) {
 				return 'off';
 			}
 			return ( 'size-chart' === $key && ! self::has_size_chart() ) ? 'setup' : 'on';
@@ -34,10 +34,10 @@ class Imagint_Woo_Status {
 			case 'quotes':
 				return $yes( 'qt_enabled' ) ? 'on' : 'off';
 			case 'cart-rules':
-				$saved = get_option( 'imagint_cart_rules', array() );
+				$saved = get_option( 'eaddon_cart_rules', array() );
 				return empty( $saved['rules'] ) ? 'setup' : 'on';
 			case 'gift':
-				return class_exists( 'Imagint_Gift_Options' ) && Imagint_Gift_Options::is_enabled() ? 'on' : 'off';
+				return class_exists( 'Eaddon_Gift_Options' ) && Eaddon_Gift_Options::is_enabled() ? 'on' : 'off';
 			case 'abandoned-carts':
 				return $yes( 'ac_enabled' ) ? 'on' : 'off';
 			case 'gift-cards':
@@ -57,15 +57,15 @@ class Imagint_Woo_Status {
 	}
 
 	private static function has_size_chart() {
-		return (bool) get_posts( array( 'post_type' => 'imagint_sizechart', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids' ) );
+		return (bool) get_posts( array( 'post_type' => 'eaddon_sizechart', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids' ) );
 	}
 
 	private static function has_gift_card() {
 		global $wpdb;
-		if ( ! class_exists( 'Imagint_Gift_Card' ) ) {
+		if ( ! class_exists( 'Eaddon_Gift_Card' ) ) {
 			return false;
 		}
-		return (bool) $wpdb->get_var( 'SELECT id FROM ' . Imagint_Gift_Card::table() . ' LIMIT 1' ); // phpcs:ignore WordPress.DB -- table name of this plugin, no user input.
+		return (bool) $wpdb->get_var( 'SELECT id FROM ' . Eaddon_Gift_Card::table() . ' LIMIT 1' ); // phpcs:ignore WordPress.DB -- table name of this plugin, no user input.
 	}
 
 	/** The coloured label ('' when there is no status). */
@@ -86,7 +86,7 @@ class Imagint_Woo_Status {
 	/** "Set it up" and "View it" links ('' when there is nowhere to go). */
 	public static function links( $key ) {
 		$tab    = function ( $t ) {
-			return Imagint_Woo_Settings::page_url( array( 'tab' => $t ) );
+			return Eaddon_Woo_Settings::page_url( array( 'tab' => $t ) );
 		};
 		$widget = function ( $name ) {
 			return add_query_arg( 'q', rawurlencode( $name ), admin_url( 'admin.php?page=' . Admin_Menu::MENU_SLUG . '-widgets' ) );

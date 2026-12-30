@@ -1,66 +1,66 @@
 /*
- * Imagint Sticky (Advanced > Sticky).
+ * Addon Sticky (Advanced > Sticky).
  * Settings come from classes and CSS variables printed by the control panel:
- *   --imagint-sticky-offset  space to keep from the screen edge
- *   --imagint-sticky-admin   WordPress admin bar height (set below)
+ *   --eaddon-sticky-offset  space to keep from the screen edge
+ *   --eaddon-sticky-admin   WordPress admin bar height (set below)
  */
-.imagint-sticky-yes {
-	--imagint-sticky-admin: 0px;
+.eaddon-sticky-yes {
+	--eaddon-sticky-admin: 0px;
 }
 
 /* Keep clear of the WordPress admin bar for logged-in visitors. It scrolls away on small phones. */
-body.admin-bar .imagint-sticky-yes.imagint-sticky-admin-yes {
-	--imagint-sticky-admin: 32px;
+body.admin-bar .eaddon-sticky-yes.eaddon-sticky-admin-yes {
+	--eaddon-sticky-admin: 32px;
 }
 
 @media (max-width: 782px) {
-	body.admin-bar .imagint-sticky-yes.imagint-sticky-admin-yes {
-		--imagint-sticky-admin: 46px;
+	body.admin-bar .eaddon-sticky-yes.eaddon-sticky-admin-yes {
+		--eaddon-sticky-admin: 46px;
 	}
 }
 
 @media (max-width: 600px) {
-	body.admin-bar .imagint-sticky-yes.imagint-sticky-admin-yes {
-		--imagint-sticky-admin: 0px;
+	body.admin-bar .eaddon-sticky-yes.eaddon-sticky-admin-yes {
+		--eaddon-sticky-admin: 0px;
 	}
 }
 
 /* The editor preview has no admin bar. */
-body.elementor-editor-active.admin-bar .imagint-sticky-yes.imagint-sticky-admin-yes {
-	--imagint-sticky-admin: 0px;
+body.elementor-editor-active.admin-bar .eaddon-sticky-yes.eaddon-sticky-admin-yes {
+	--eaddon-sticky-admin: 0px;
 }
 
 /* Mode "inside its parent": plain CSS sticky. A device where it is switched off sets position: static. */
-.imagint-sticky-yes.imagint-sticky-mode-parent {
+.eaddon-sticky-yes.eaddon-sticky-mode-parent {
 	position: sticky;
 }
 
-.imagint-sticky-yes.imagint-sticky-mode-parent.imagint-sticky-edge-top {
-	top: calc(var(--imagint-sticky-offset, 0px) + var(--imagint-sticky-admin, 0px));
+.eaddon-sticky-yes.eaddon-sticky-mode-parent.eaddon-sticky-edge-top {
+	top: calc(var(--eaddon-sticky-offset, 0px) + var(--eaddon-sticky-admin, 0px));
 }
 
-.imagint-sticky-yes.imagint-sticky-mode-parent.imagint-sticky-edge-bottom {
-	bottom: var(--imagint-sticky-offset, 0px);
+.eaddon-sticky-yes.eaddon-sticky-mode-parent.eaddon-sticky-edge-bottom {
+	bottom: var(--eaddon-sticky-offset, 0px);
 }
 
 /* Mode "whole page": the script fixes the element to the screen and leaves a placeholder behind. */
-.imagint-sticky-yes.imagint-sticky-fixed {
+.eaddon-sticky-yes.eaddon-sticky-fixed {
 	position: fixed !important;
 	margin: 0 !important;
 	box-sizing: border-box;
 }
 
-.imagint-sticky-yes.imagint-sticky-fixed.imagint-sticky-edge-top {
-	top: calc(var(--imagint-sticky-offset, 0px) + var(--imagint-sticky-admin, 0px)) !important;
+.eaddon-sticky-yes.eaddon-sticky-fixed.eaddon-sticky-edge-top {
+	top: calc(var(--eaddon-sticky-offset, 0px) + var(--eaddon-sticky-admin, 0px)) !important;
 	bottom: auto !important;
 }
 
-.imagint-sticky-yes.imagint-sticky-fixed.imagint-sticky-edge-bottom {
-	bottom: var(--imagint-sticky-offset, 0px) !important;
+.eaddon-sticky-yes.eaddon-sticky-fixed.eaddon-sticky-edge-bottom {
+	bottom: var(--eaddon-sticky-offset, 0px) !important;
 	top: auto !important;
 }
 
-.imagint-sticky-placeholder {
+.eaddon-sticky-placeholder {
 	visibility: hidden;
 	pointer-events: none;
 	flex: 0 0 auto;
@@ -68,31 +68,31 @@ body.elementor-editor-active.admin-bar .imagint-sticky-yes.imagint-sticky-admin-
 }
 
 /* Smooth change into and out of the stuck styles. */
-.imagint-sticky-yes.imagint-sticky-ready {
+.eaddon-sticky-yes.eaddon-sticky-ready {
 	transition-property: transform, background-color, box-shadow, border-color, padding, margin-bottom, min-height;
-	transition-duration: var(--imagint-sticky-speed, 0.3s);
+	transition-duration: var(--eaddon-sticky-speed, 0.3s);
 	transition-timing-function: ease;
 }
 
-.imagint-sticky-yes.imagint-sticky-ready > .elementor-widget-container,
-.imagint-sticky-yes.imagint-sticky-ready img {
-	transition: all var(--imagint-sticky-speed, 0.3s) ease;
+.eaddon-sticky-yes.eaddon-sticky-ready > .elementor-widget-container,
+.eaddon-sticky-yes.eaddon-sticky-ready img {
+	transition: all var(--eaddon-sticky-speed, 0.3s) ease;
 }
 
-.imagint-sticky-yes.imagint-sticky-measure,
-.imagint-sticky-yes.imagint-sticky-measure * {
+.eaddon-sticky-yes.eaddon-sticky-measure,
+.eaddon-sticky-yes.eaddon-sticky-measure * {
 	transition: none !important;
 }
 
 /* Hide on scroll down, show on scroll up. */
-.imagint-sticky-yes.imagint-sticky-smart-yes.imagint-sticky-fixed.imagint-sticky-hidden {
+.eaddon-sticky-yes.eaddon-sticky-smart-yes.eaddon-sticky-fixed.eaddon-sticky-hidden {
 	transform: translateY(-120%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-sticky-yes.imagint-sticky-ready,
-	.imagint-sticky-yes.imagint-sticky-ready > .elementor-widget-container,
-	.imagint-sticky-yes.imagint-sticky-ready img {
+	.eaddon-sticky-yes.eaddon-sticky-ready,
+	.eaddon-sticky-yes.eaddon-sticky-ready > .elementor-widget-container,
+	.eaddon-sticky-yes.eaddon-sticky-ready img {
 		transition: none;
 	}
 }

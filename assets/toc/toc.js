@@ -3,9 +3,9 @@
     'use strict';
 
     // Used when "Post content" is chosen; the first match in the page wins.
-    const CONTENT_SELECTOR = '.imagint-post-content, .elementor-widget-theme-post-content, .entry-content';
+    const CONTENT_SELECTOR = '.eaddon-post-content, .elementor-widget-theme-post-content, .entry-content';
     // Never listed: the table itself, theme header / footer areas, menus.
-    const ALWAYS_EXCLUDE = '.imagint-toc, .imagint-toc-skip, [data-toc-ignore], .elementor-location-header, .elementor-location-footer, nav';
+    const ALWAYS_EXCLUDE = '.eaddon-toc, .eaddon-toc-skip, [data-toc-ignore], .elementor-location-header, .elementor-location-footer, nav';
 
     const instances = [];
 
@@ -103,9 +103,9 @@
     function Toc(root) {
         const cfg = readConfig(root);
         const isEditor = root.classList.contains('is-editor');
-        const head = root.querySelector('.imagint-toc__head');
-        const toggle = root.querySelector('.imagint-toc__toggle');
-        const inner = root.querySelector('.imagint-toc__inner');
+        const head = root.querySelector('.eaddon-toc__head');
+        const toggle = root.querySelector('.eaddon-toc__toggle');
+        const inner = root.querySelector('.eaddon-toc__inner');
 
         let items = [];
         let links = [];
@@ -136,9 +136,9 @@
 
         function makeItem(it) {
             const li = document.createElement('li');
-            li.className = 'imagint-toc__item imagint-toc__item--h' + it.level;
+            li.className = 'eaddon-toc__item eaddon-toc__item--h' + it.level;
             const a = document.createElement('a');
-            a.className = 'imagint-toc__link';
+            a.className = 'eaddon-toc__link';
             a.href = '#' + encodeURIComponent(it.id);
             a.textContent = it.text;
             li.appendChild(a);
@@ -149,7 +149,7 @@
 
         function buildList() {
             const rootList = makeList();
-            rootList.className = 'imagint-toc__list';
+            rootList.className = 'eaddon-toc__list';
             const stack = [{ level: 0, list: rootList }];
 
             items.forEach(function (it) {
@@ -174,7 +174,7 @@
                 } else if (it.level > top.level) {
                     // Deeper than the previous entry: a sub-list under the last item.
                     const sub = makeList();
-                    sub.className = 'imagint-toc__list';
+                    sub.className = 'eaddon-toc__list';
                     top.list.lastElementChild.appendChild(sub);
                     stack.push({ level: it.level, list: sub });
                     sub.appendChild(li);
@@ -216,7 +216,7 @@
             });
 
             const list = buildList();
-            const old = inner.querySelector('.imagint-toc__list');
+            const old = inner.querySelector('.eaddon-toc__list');
             if (old) {
                 inner.replaceChild(list, old);
             } else {
@@ -318,7 +318,7 @@
             if (!it.el.hasAttribute('tabindex')) {
                 it.el.setAttribute('tabindex', '-1');
             }
-            it.el.classList.add('imagint-toc-target');
+            it.el.classList.add('eaddon-toc-target');
             try {
                 it.el.focus({ preventScroll: true });
             } catch (e) { /* ignore */ }
@@ -327,7 +327,7 @@
         }
 
         function onClick(e) {
-            const a = e.target.closest ? e.target.closest('a.imagint-toc__link') : null;
+            const a = e.target.closest ? e.target.closest('a.eaddon-toc__link') : null;
             if (!a || !root.contains(a)) return;
             e.preventDefault();
             const idx = links.indexOf(a);
@@ -466,8 +466,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_toc.default', function ($scope) {
-            initToc($scope[0].querySelector('.imagint-toc'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_toc.default', function ($scope) {
+            initToc($scope[0].querySelector('.eaddon-toc'));
         });
     }
 

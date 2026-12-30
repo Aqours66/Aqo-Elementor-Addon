@@ -7,9 +7,9 @@ use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Group_Control_Box_Shadow;
 
-class Elementor_Bento_Flip_Grid_Widget extends \Imagint_Base_Widget
+class Elementor_Bento_Flip_Grid_Widget extends \Eaddon_Base_Widget
 {
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Lightbox_Support;
 
 
     public function get_name()
@@ -225,7 +225,7 @@ class Elementor_Bento_Flip_Grid_Widget extends \Imagint_Base_Widget
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.bfg-item',
 		);

@@ -11,10 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$ac_on     = Imagint_Shop_Tools::is_on( 'recovery' );
-$ac_stats  = Imagint_Cart_Recovery::stats( 30 );
-$ac_rows   = Imagint_Cart_Recovery::recent( 50 );
-$ac_money  = Imagint_Cart_Recovery::recovered_total( 30 );
+$ac_on     = Eaddon_Shop_Tools::is_on( 'recovery' );
+$ac_stats  = Eaddon_Cart_Recovery::stats( 30 );
+$ac_rows   = Eaddon_Cart_Recovery::recent( 50 );
+$ac_money  = Eaddon_Cart_Recovery::recovered_total( 30 );
 $ac_notice = isset( $_GET['ac_notice'] ) ? sanitize_key( wp_unslash( $_GET['ac_notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 $ac_labels = array(
@@ -77,8 +77,8 @@ $ac_labels = array(
 							<td><?php echo esc_html( get_date_from_gmt( $ac_row['updated'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ); ?></td>
 							<td>
 								<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Delete this saved cart?', 'elementor-addon' ) ); ?>');">
-									<?php wp_nonce_field( Imagint_Cart_Recovery::ADMIN_NONCE ); ?>
-									<input type="hidden" name="action" value="imagint_ac_delete" />
+									<?php wp_nonce_field( Eaddon_Cart_Recovery::ADMIN_NONCE ); ?>
+									<input type="hidden" name="action" value="eaddon_ac_delete" />
 									<input type="hidden" name="token" value="<?php echo esc_attr( $ac_row['token'] ); ?>" />
 									<button type="submit" class="button button-link-delete"><?php esc_html_e( 'Delete', 'elementor-addon' ); ?></button>
 								</form>
@@ -89,8 +89,8 @@ $ac_labels = array(
 			</table>
 			<div class="eaa-row-actions">
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Delete every saved cart? This cannot be undone.', 'elementor-addon' ) ); ?>');">
-					<?php wp_nonce_field( Imagint_Cart_Recovery::ADMIN_NONCE ); ?>
-					<input type="hidden" name="action" value="imagint_ac_clear" />
+					<?php wp_nonce_field( Eaddon_Cart_Recovery::ADMIN_NONCE ); ?>
+					<input type="hidden" name="action" value="eaddon_ac_clear" />
 					<button type="submit" class="button"><?php esc_html_e( 'Delete all saved carts', 'elementor-addon' ); ?></button>
 				</form>
 			</div>

@@ -1,24 +1,24 @@
 /**
- * Imagint Hover Effects: Spotlight. A soft light follows the mouse inside any
- * element with the class imagint-hfx-spot-yes. The light is its own layer, so it
+ * Addon Hover Effects: Spotlight. A soft light follows the mouse inside any
+ * element with the class eaddon-hfx-spot-yes. The light is its own layer, so it
  * works together with Shine, gradient borders and background overlays.
  */
 (function () {
 	'use strict';
 
-	var SELECTOR = '.imagint-hfx-spot-yes';
+	var SELECTOR = '.eaddon-hfx-spot-yes';
 	var lit = [];
 	var mouse = null;
 	var raf = 0;
 
 	function lightOf(el) {
 		for (var i = 0; i < el.children.length; i++) {
-			if (el.children[i].classList.contains('imagint-spot')) {
+			if (el.children[i].classList.contains('eaddon-spot')) {
 				return el.children[i];
 			}
 		}
 		var light = document.createElement('span');
-		light.className = 'imagint-spot';
+		light.className = 'eaddon-spot';
 		light.setAttribute('aria-hidden', 'true');
 		if (window.getComputedStyle(el).position === 'static') {
 			el.style.position = 'relative';

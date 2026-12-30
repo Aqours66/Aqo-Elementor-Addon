@@ -35,10 +35,10 @@ if ( ! class_exists( 'Elementor_Video_Player_Widget' ) ) {
 	require_once ELEMENTOR_ADDON_PATH . 'widgets/video-player-widget.php';
 }
 
-class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
+class Elementor_Video_Gallery_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_video_gallery';
+		return 'eaddon_video_gallery';
 	}
 
 	public function get_title() {
@@ -241,7 +241,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 					'6' => '6',
 				),
 				'selectors'       => array(
-					'{{WRAPPER}} .imagint-vg__grid' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));',
+					'{{WRAPPER}} .eaddon-vg__grid' => 'grid-template-columns: repeat({{VALUE}}, minmax(0, 1fr));',
 				),
 				'condition'       => array( 'display' => 'gallery' ),
 			)
@@ -258,7 +258,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				),
 				'default'    => array( 'size' => 20, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-vg__grid' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-vg__grid' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'display' => 'gallery' ),
 			)
@@ -278,7 +278,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 					'21 / 9' => __( 'Cinema (21:9)', 'elementor-addon' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__thumb' => 'aspect-ratio: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__thumb' => 'aspect-ratio: {{VALUE}};',
 				),
 				'condition' => array( 'display' => 'gallery' ),
 			)
@@ -383,7 +383,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				),
 				'default'   => 'flex-start',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg--button' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg--button' => 'justify-content: {{VALUE}};',
 				),
 				'condition' => array( 'display' => 'button' ),
 			)
@@ -539,7 +539,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'size' => 12, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-vg__thumb' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-vg__thumb' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -548,7 +548,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'thumb_border',
-				'selector' => '{{WRAPPER}} .imagint-vg__thumb',
+				'selector' => '{{WRAPPER}} .eaddon-vg__thumb',
 			)
 		);
 
@@ -556,7 +556,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'thumb_shadow',
-				'selector' => '{{WRAPPER}} .imagint-vg__thumb',
+				'selector' => '{{WRAPPER}} .eaddon-vg__thumb',
 			)
 		);
 
@@ -566,7 +566,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Shade on the thumbnail', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__thumb::after' => 'background: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__thumb::after' => 'background: {{VALUE}};',
 				),
 			)
 		);
@@ -588,7 +588,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 28, 'max' => 140 ) ),
 				'default'   => array( 'size' => 64, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__play' => 'width: {{SIZE}}px; height: {{SIZE}}px;',
+					'{{WRAPPER}} .eaddon-vg__play' => 'width: {{SIZE}}px; height: {{SIZE}}px;',
 				),
 			)
 		);
@@ -600,7 +600,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#111827',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__play' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__play' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -612,7 +612,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(255, 255, 255, 0.92)',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__play' => 'background: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__play' => 'background: {{VALUE}};',
 				),
 			)
 		);
@@ -630,7 +630,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'duration_typo',
-				'selector' => '{{WRAPPER}} .imagint-vg__dur',
+				'selector' => '{{WRAPPER}} .eaddon-vg__dur',
 			)
 		);
 
@@ -641,7 +641,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__dur' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__dur' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -653,7 +653,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(0, 0, 0, 0.72)',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__dur' => 'background: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__dur' => 'background: {{VALUE}};',
 				),
 			)
 		);
@@ -674,7 +674,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typo',
-				'selector' => '{{WRAPPER}} .imagint-vg__title',
+				'selector' => '{{WRAPPER}} .eaddon-vg__title',
 			)
 		);
 
@@ -684,7 +684,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg--below .imagint-vg__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg--below .eaddon-vg__title' => 'color: {{VALUE}};',
 				),
 				'condition' => array( 'title_position' => 'below' ),
 			)
@@ -697,7 +697,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg--overlay .imagint-vg__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg--overlay .eaddon-vg__title' => 'color: {{VALUE}};',
 				),
 				'condition' => array( 'title_position' => 'overlay' ),
 			)
@@ -711,7 +711,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'   => array( 'size' => 10, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg--below .imagint-vg__title' => 'margin-top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-vg--below .eaddon-vg__title' => 'margin-top: {{SIZE}}{{UNIT}};',
 				),
 				'condition' => array( 'title_position' => 'below' ),
 			)
@@ -733,7 +733,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'filter_typo',
-				'selector' => '{{WRAPPER}} button.imagint-vg__chip',
+				'selector' => '{{WRAPPER}} button.eaddon-vg__chip',
 			)
 		);
 
@@ -743,7 +743,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-vg__chip' => 'color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-vg__chip' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -754,7 +754,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-vg__chip' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-vg__chip' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -765,7 +765,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Selected: text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-vg__chip[aria-pressed="true"], {{WRAPPER}} button.imagint-vg__chip:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-vg__chip[aria-pressed="true"], {{WRAPPER}} button.eaddon-vg__chip:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -776,7 +776,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Selected: background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-vg__chip[aria-pressed="true"], {{WRAPPER}} button.imagint-vg__chip:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-vg__chip[aria-pressed="true"], {{WRAPPER}} button.eaddon-vg__chip:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -792,7 +792,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 					'flex-end'   => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-vg__filter' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-vg__filter' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -813,7 +813,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typo',
-				'selector' => '{{WRAPPER}} button.imagint-vg__btn',
+				'selector' => '{{WRAPPER}} button.eaddon-vg__btn',
 			)
 		);
 
@@ -826,7 +826,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => array( '{{WRAPPER}} button.imagint-vg__btn' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} button.eaddon-vg__btn' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_group_control(
@@ -834,7 +834,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'button_bg',
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} button.imagint-vg__btn',
+				'selector' => '{{WRAPPER}} button.eaddon-vg__btn',
 				'fields_options' => array(
 					'background' => array( 'default' => 'classic' ),
 					'color'      => array( 'default' => '#111827' ),
@@ -849,7 +849,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} button.imagint-vg__btn:hover, {{WRAPPER}} button.imagint-vg__btn:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} button.eaddon-vg__btn:hover, {{WRAPPER}} button.eaddon-vg__btn:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_group_control(
@@ -857,7 +857,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'button_hover_bg',
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} button.imagint-vg__btn:hover, {{WRAPPER}} button.imagint-vg__btn:focus-visible',
+				'selector' => '{{WRAPPER}} button.eaddon-vg__btn:hover, {{WRAPPER}} button.eaddon-vg__btn:focus-visible',
 			)
 		);
 		$this->end_controls_tab();
@@ -868,7 +868,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'button_border',
-				'selector'  => '{{WRAPPER}} button.imagint-vg__btn',
+				'selector'  => '{{WRAPPER}} button.eaddon-vg__btn',
 				'separator' => 'before',
 			)
 		);
@@ -881,7 +881,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px', '%' ),
 				'default'    => array( 'top' => 999, 'right' => 999, 'bottom' => 999, 'left' => 999, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array(
-					'{{WRAPPER}} button.imagint-vg__btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} button.eaddon-vg__btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -894,7 +894,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px', 'em' ),
 				'default'    => array( 'top' => 14, 'right' => 26, 'bottom' => 14, 'left' => 26, 'unit' => 'px', 'isLinked' => false ),
 				'selectors'  => array(
-					'{{WRAPPER}} button.imagint-vg__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} button.eaddon-vg__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -903,7 +903,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'button_shadow',
-				'selector' => '{{WRAPPER}} button.imagint-vg__btn',
+				'selector' => '{{WRAPPER}} button.eaddon-vg__btn',
 			)
 		);
 
@@ -915,7 +915,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'default'   => array( 'size' => 10, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-vg__btn' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} button.eaddon-vg__btn' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -929,7 +929,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 
 	/** Vimeo thumbnail through Vimeo's public oEmbed address (cached for a week, an hour when it failed). */
 	private function vimeo_thumbnail( $id, $hash ) {
-		$key    = 'imagint_vthumb_' . md5( $id . $hash );
+		$key    = 'eaddon_vthumb_' . md5( $id . $hash );
 		$cached = get_transient( $key );
 		if ( is_string( $cached ) ) {
 			return $cached;
@@ -1075,7 +1075,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 
 		if ( empty( $items ) ) {
 			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-				echo '<p class="imagint-vg__empty">' . esc_html__( 'Add a video in the Videos list. A YouTube or Vimeo link, or a video file.', 'elementor-addon' ) . '</p>';
+				echo '<p class="eaddon-vg__empty">' . esc_html__( 'Add a video in the Videos list. A YouTube or Vimeo link, or a video file.', 'elementor-addon' ) . '</p>';
 			}
 			return;
 		}
@@ -1102,9 +1102,9 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 		$title_pos = in_array( $s['title_position'], array( 'below', 'overlay', 'none' ), true ) ? $s['title_position'] : 'below';
 		$hover     = in_array( $s['hover'], array( 'zoom', 'dim', 'none' ), true ) ? $s['hover'] : 'zoom';
 
-		$classes = 'imagint-vg imagint-vg--' . $display;
+		$classes = 'eaddon-vg eaddon-vg--' . $display;
 		if ( 'gallery' === $display ) {
-			$classes .= ' imagint-vg--' . $title_pos . ' imagint-vg--hover-' . $hover;
+			$classes .= ' eaddon-vg--' . $title_pos . ' eaddon-vg--hover-' . $hover;
 		}
 
 		echo '<div class="' . esc_attr( $classes ) . '" data-vg="' . esc_attr( wp_json_encode( $data ) ) . '">';
@@ -1113,13 +1113,13 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			$first = $items[0];
 			$label = trim( (string) $s['button_text'] );
 			$name  = '' !== $label ? $label : __( 'Watch the video', 'elementor-addon' );
-			echo '<button type="button" class="imagint-vg__btn" data-vg-open aria-haspopup="dialog">';
+			echo '<button type="button" class="eaddon-vg__btn" data-vg-open aria-haspopup="dialog">';
 			if ( ! empty( $s['button_icon']['value'] ) ) {
-				echo '<span class="imagint-vg__btn-icon" aria-hidden="true">';
+				echo '<span class="eaddon-vg__btn-icon" aria-hidden="true">';
 				Icons_Manager::render_icon( $s['button_icon'], array( 'aria-hidden' => 'true' ) );
 				echo '</span>';
 			}
-			echo '<span class="imagint-vg__btn-text">' . esc_html( $name ) . '</span>';
+			echo '<span class="eaddon-vg__btn-text">' . esc_html( $name ) . '</span>';
 			echo '</button>';
 
 			// The videos the pop-up plays, kept out of sight.
@@ -1143,19 +1143,19 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 			}
 			if ( count( $cats ) > 0 ) {
 				$all = trim( (string) $s['filter_all'] );
-				echo '<div class="imagint-vg__filter" role="group" aria-label="' . esc_attr__( 'Filter videos', 'elementor-addon' ) . '">';
-				echo '<button type="button" class="imagint-vg__chip" data-filter="*" aria-pressed="true">' . esc_html( '' !== $all ? $all : __( 'All', 'elementor-addon' ) ) . '</button>';
+				echo '<div class="eaddon-vg__filter" role="group" aria-label="' . esc_attr__( 'Filter videos', 'elementor-addon' ) . '">';
+				echo '<button type="button" class="eaddon-vg__chip" data-filter="*" aria-pressed="true">' . esc_html( '' !== $all ? $all : __( 'All', 'elementor-addon' ) ) . '</button>';
 				foreach ( $cats as $key => $label ) {
-					echo '<button type="button" class="imagint-vg__chip" data-filter="' . esc_attr( $key ) . '" aria-pressed="false">' . esc_html( $label ) . '</button>';
+					echo '<button type="button" class="eaddon-vg__chip" data-filter="' . esc_attr( $key ) . '" aria-pressed="false">' . esc_html( $label ) . '</button>';
 				}
 				echo '</div>';
 			}
 		}
 
-		echo '<div class="imagint-vg__grid">';
+		echo '<div class="eaddon-vg__grid">';
 		foreach ( $items as $item ) {
 			$key = self::category_key( $item['category'] );
-			echo '<div class="imagint-vg__cell"' . ( '' !== $key ? ' data-cat="' . esc_attr( $key ) . '"' : '' ) . '>';
+			echo '<div class="eaddon-vg__cell"' . ( '' !== $key ? ' data-cat="' . esc_attr( $key ) . '"' : '' ) . '>';
 			$this->print_card( $item, $title_pos, 'yes' === $s['show_duration'] );
 			echo '</div>';
 		}
@@ -1169,7 +1169,7 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 
 	private function print_data_item( array $item, $tag ) {
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped in data_attrs().
-		echo '<' . $tag . ' class="imagint-vg__item"' . $this->data_attrs( $item ) . '></' . $tag . '>';
+		echo '<' . $tag . ' class="eaddon-vg__item"' . $this->data_attrs( $item ) . '></' . $tag . '>';
 	}
 
 	private function print_card( array $item, $title_pos, $show_duration ) {
@@ -1178,25 +1178,25 @@ class Elementor_Video_Gallery_Widget extends Imagint_Base_Widget {
 		$label = sprintf( __( 'Play video: %s', 'elementor-addon' ), $name );
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped in data_attrs().
-		echo '<button type="button" class="imagint-vg__item"' . $this->data_attrs( $item ) . ' aria-haspopup="dialog" aria-label="' . esc_attr( $label ) . '">';
-		echo '<span class="imagint-vg__thumb">';
+		echo '<button type="button" class="eaddon-vg__item"' . $this->data_attrs( $item ) . ' aria-haspopup="dialog" aria-label="' . esc_attr( $label ) . '">';
+		echo '<span class="eaddon-vg__thumb">';
 		if ( '' !== $item['thumb'] ) {
 			echo '<img src="' . esc_url( $item['thumb'] ) . '" alt="" loading="lazy" decoding="async"'
 				. ( '' !== $item['fallback'] ? ' data-fallback="' . esc_url( $item['fallback'] ) . '"' : '' ) . ' />';
 		} else {
-			echo '<span class="imagint-vg__ph" aria-hidden="true"></span>';
+			echo '<span class="eaddon-vg__ph" aria-hidden="true"></span>';
 		}
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- a fixed icon of this plugin.
-		echo '<span class="imagint-vg__play" aria-hidden="true">' . $this->play_svg() . '</span>';
+		echo '<span class="eaddon-vg__play" aria-hidden="true">' . $this->play_svg() . '</span>';
 		if ( $show_duration && '' !== $item['duration'] ) {
-			echo '<span class="imagint-vg__dur">' . esc_html( $item['duration'] ) . '</span>';
+			echo '<span class="eaddon-vg__dur">' . esc_html( $item['duration'] ) . '</span>';
 		}
 		if ( 'overlay' === $title_pos && '' !== $item['title'] ) {
-			echo '<span class="imagint-vg__title">' . esc_html( $item['title'] ) . '</span>';
+			echo '<span class="eaddon-vg__title">' . esc_html( $item['title'] ) . '</span>';
 		}
 		echo '</span>';
 		if ( 'below' === $title_pos && '' !== $item['title'] ) {
-			echo '<span class="imagint-vg__title">' . esc_html( $item['title'] ) . '</span>';
+			echo '<span class="eaddon-vg__title">' . esc_html( $item['title'] ) . '</span>';
 		}
 		echo '</button>';
 	}

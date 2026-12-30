@@ -15,32 +15,32 @@
  *    that changed the stock, so a bulk edit or a big restock never slows down.
  *
  * Where the emails are kept: one row of post meta per signup on the product (or
- * variation) it is waiting for, value "timestamp|email" (key _imagint_bis). No
+ * variation) it is waiting for, value "timestamp|email" (key _eaddon_bis). No
  * custom table. The rows are covered by WordPress' personal data export and
  * erase tools, and are deleted with the plugin when "Delete all data when the
  * plugin is deleted" is ticked (Settings > Data & privacy).
  *
- * The signup is a public WooCommerce AJAX request (?wc-ajax=imagint_bis_subscribe).
+ * The signup is a public WooCommerce AJAX request (?wc-ajax=eaddon_bis_subscribe).
  * It carries no nonce on purpose: pages are served from page caches, where a
  * printed nonce would go stale. It is protected by a hidden honeypot field, a
  * per-visitor rate limit, a cap per product and strict checks on the product.
  *
  * Old signups can be removed automatically after a number of days (option
- * imagint_bis_keep_days, daily WP-Cron event imagint_bis_cleanup). The form fills in the
- * visitor's own email through a small uncached request (imagint_bis_me), never in the page.
+ * eaddon_bis_keep_days, daily WP-Cron event eaddon_bis_cleanup). The form fills in the
+ * visitor's own email through a small uncached request (eaddon_bis_me), never in the page.
  *
  * The email text (subject, heading, message, button, note, button colour) is edited
- * in Imagint Addons > Back In Stock > Email settings and kept in the option
- * imagint_bis_settings. The subscribers list and the CSV export live on the same
+ * in Elementor Addon > Back In Stock > Email settings and kept in the option
+ * eaddon_bis_settings. The subscribers list and the CSV export live on the same
  * screen (see class-back-in-stock-admin.php).
  *
  * Filters:
- *   imagint_bis_max_per_product ( int )   signups one product (or variation) keeps (default 1000).
- *   imagint_bis_rate_limit      ( int )   signups one visitor can make per hour (default 10).
- *   imagint_bis_batch_size      ( int )   emails sent per cron run (default 20, 1 to 100).
- *   imagint_bis_email_subject   ( string, WC_Product, string $email )
- *   imagint_bis_email_message   ( string $html, WC_Product, string $email, string $unsubscribe_url )
- *   imagint_bis_email_headers   ( string[], WC_Product, string $email )
+ *   eaddon_bis_max_per_product ( int )   signups one product (or variation) keeps (default 1000).
+ *   eaddon_bis_rate_limit      ( int )   signups one visitor can make per hour (default 10).
+ *   eaddon_bis_batch_size      ( int )   emails sent per cron run (default 20, 1 to 100).
+ *   eaddon_bis_email_subject   ( string, WC_Product, string $email )
+ *   eaddon_bis_email_message   ( string $html, WC_Product, string $email, string $unsubscribe_url )
+ *   eaddon_bis_email_headers   ( string[], WC_Product, string $email )
  *
  * @package Elementor_Addon
  */
@@ -49,32 +49,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Back_In_Stock {
+class Eaddon_Back_In_Stock {
 
 	/** Post meta key: one row per signup, value "timestamp|email". */
-	const META = '_imagint_bis';
+	const META = '_eaddon_bis';
 
 	/** Cron hook that sends one batch for a product ID. */
-	const CRON = 'imagint_bis_send';
+	const CRON = 'eaddon_bis_send';
 
 	/** Option that holds the email settings (see email_settings()). */
-	const OPTION = 'imagint_bis_settings';
+	const OPTION = 'eaddon_bis_settings';
 
 	/** Option: days a signup is kept before it is removed (0 = keep until the email is sent). */
-	const OPTION_KEEP_DAYS = 'imagint_bis_keep_days';
+	const OPTION_KEEP_DAYS = 'eaddon_bis_keep_days';
 
 	/** Cron hook of the daily clean-up of old signups. */
-	const CLEANUP_CRON = 'imagint_bis_cleanup';
+	const CLEANUP_CRON = 'eaddon_bis_cleanup';
 
 	/** Transient prefix of the per-visitor rate limit. */
-	const RATE_PREFIX = 'imagint_bis_rl_';
+	const RATE_PREFIX = 'eaddon_bis_rl_';
 
 	public static function init() {
 		// The sign-up form and its requests are the visitor side: they stop when Back In Stock is switched off on the
-		// Imagint Addons > WooCommerce screen. Everything below keeps running so people already on a list are still emailed.
-		if ( Imagint_Woo_Settings::is_enabled( 'back-in-stock' ) ) {
-			add_action( 'wc_ajax_imagint_bis_subscribe', array( __CLASS__, 'ajax_subscribe' ) );
-			add_action( 'wc_ajax_imagint_bis_me', array( __CLASS__, 'ajax_me' ) );
+		// Elementor Addon > WooCommerce screen. Everything below keeps running so people already on a list are still emailed.
+		if ( Eaddon_Woo_Settings::is_enabled( 'back-in-stock' ) ) {
+			add_action( 'wc_ajax_eaddon_bis_subscribe', array( __CLASS__, 'ajax_subscribe' ) );
+			add_action( 'wc_ajax_eaddon_bis_me', array( __CLASS__, 'ajax_me' ) );
 
 			// Safety net: the widget enqueues the script, this prints its settings once per page.
 			add_action( 'wp_footer', array( __CLASS__, 'print_config' ), 4 );
@@ -109,9 +109,9 @@ class Imagint_Back_In_Stock {
 	/**
 	 * URL of one of the plugin's public WooCommerce AJAX endpoints.
 	 *
-	 * @param string $action imagint_bis_subscribe (the signup) or imagint_bis_me (the visitor's own email, for the form).
+	 * @param string $action eaddon_bis_subscribe (the signup) or eaddon_bis_me (the visitor's own email, for the form).
 	 */
-	public static function endpoint( $action = 'imagint_bis_subscribe' ) {
+	public static function endpoint( $action = 'eaddon_bis_subscribe' ) {
 		if ( class_exists( 'WC_AJAX' ) ) {
 			return WC_AJAX::get_endpoint( $action );
 		}
@@ -128,7 +128,7 @@ class Imagint_Back_In_Stock {
 			return;
 		}
 		$done = true;
-		wp_add_inline_script( 'back-in-stock-script', 'window.imagintBis=' . wp_json_encode( array( 'url' => self::endpoint(), 'me' => self::endpoint( 'imagint_bis_me' ) ) ) . ';', 'before' );
+		wp_add_inline_script( 'back-in-stock-script', 'window.eaddonBis=' . wp_json_encode( array( 'url' => self::endpoint(), 'me' => self::endpoint( 'eaddon_bis_me' ) ) ) . ';', 'before' );
 	}
 
 	/* ------------------------------------------------------------
@@ -149,7 +149,7 @@ class Imagint_Back_In_Stock {
 		}
 
 		// Switched off on the WooCommerce screen: no form (but the Elementor editor can still preview it).
-		if ( ! Imagint_Woo_Settings::is_enabled( 'back-in-stock' ) && empty( $args['preview'] ) ) {
+		if ( ! Eaddon_Woo_Settings::is_enabled( 'back-in-stock' ) && empty( $args['preview'] ) ) {
 			return '';
 		}
 
@@ -184,10 +184,10 @@ class Imagint_Back_In_Stock {
 		$hidden      = ! $args['preview'] && ! $out;
 		$for_variant = $variable && ! $out;
 		$layout      = 'stacked' === $args['layout'] ? 'stacked' : 'inline';
-		$uid         = 'imagint-bis-' . $product->get_id() . '-' . wp_unique_id();
+		$uid         = 'eaddon-bis-' . $product->get_id() . '-' . wp_unique_id();
 
 		$attrs = array(
-			'data-imagint-bis'    => '',
+			'data-eaddon-bis'    => '',
 			'data-product'        => (string) $product->get_id(),
 			'data-variable'       => $for_variant ? '1' : '0',
 			'data-text-success'   => $args['text_success'],
@@ -202,25 +202,25 @@ class Imagint_Back_In_Stock {
 			$attr_html .= ' ' . $k . ( '' === $v ? '' : '="' . esc_attr( $v ) . '"' );
 		}
 
-		$o  = '<div class="imagint-bis imagint-bis--' . esc_attr( $layout ) . '"' . $attr_html . ( $hidden ? ' hidden' : '' ) . '>';
+		$o  = '<div class="eaddon-bis eaddon-bis--' . esc_attr( $layout ) . '"' . $attr_html . ( $hidden ? ' hidden' : '' ) . '>';
 		if ( '' !== trim( (string) $args['heading'] ) ) {
-			$o .= '<p class="imagint-bis__heading">' . esc_html( $args['heading'] ) . '</p>';
+			$o .= '<p class="eaddon-bis__heading">' . esc_html( $args['heading'] ) . '</p>';
 		}
-		$o .= '<form class="imagint-bis__form" method="post" novalidate>';
+		$o .= '<form class="eaddon-bis__form" method="post" novalidate>';
 		$o .= '<input type="hidden" name="product_id" value="' . esc_attr( (string) $product->get_id() ) . '">';
 		$o .= '<input type="hidden" name="variation_id" value="0">';
 		// Honeypot: invisible to people, filled in by simple bots.
-		$o .= '<input type="text" name="imagint_hp" value="" class="imagint-bis__hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
-		$o .= '<div class="imagint-bis__row">';
-		$o .= '<label class="imagint-bis__label" for="' . esc_attr( $uid ) . '">' . esc_html( $args['placeholder'] ) . '</label>';
-		$o .= '<input type="email" name="email" id="' . esc_attr( $uid ) . '" class="imagint-bis__input" required autocomplete="email" placeholder="' . esc_attr( $args['placeholder'] ) . '">';
-		$o .= '<button type="submit" class="imagint-bis__btn">' . esc_html( $args['button'] ) . '</button>';
+		$o .= '<input type="text" name="eaddon_hp" value="" class="eaddon-bis__hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
+		$o .= '<div class="eaddon-bis__row">';
+		$o .= '<label class="eaddon-bis__label" for="' . esc_attr( $uid ) . '">' . esc_html( $args['placeholder'] ) . '</label>';
+		$o .= '<input type="email" name="email" id="' . esc_attr( $uid ) . '" class="eaddon-bis__input" required autocomplete="email" placeholder="' . esc_attr( $args['placeholder'] ) . '">';
+		$o .= '<button type="submit" class="eaddon-bis__btn">' . esc_html( $args['button'] ) . '</button>';
 		$o .= '</div>';
 		if ( $args['consent'] ) {
-			$o .= '<label class="imagint-bis__consent"><input type="checkbox" name="consent" value="1" required> <span>' . esc_html( $args['consent_text'] ) . '</span></label>';
+			$o .= '<label class="eaddon-bis__consent"><input type="checkbox" name="consent" value="1" required> <span>' . esc_html( $args['consent_text'] ) . '</span></label>';
 		}
 		$o .= '</form>';
-		$o .= '<div class="imagint-bis__msg" role="status" aria-live="polite"></div>';
+		$o .= '<div class="eaddon-bis__msg" role="status" aria-live="polite"></div>';
 		$o .= '</div>';
 
 		return $o;
@@ -232,7 +232,7 @@ class Imagint_Back_In_Stock {
 
 	/** The visitor's IP address, for the rate limit only (never stored). */
 	private static function visitor_ip() {
-		return Imagint_Client_IP::get();
+		return Eaddon_Client_IP::get();
 	}
 
 	/** Answer the request. */
@@ -272,7 +272,7 @@ class Imagint_Back_In_Stock {
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public request on cached pages, see the file header.
 		// Honeypot: pretend it worked so a bot learns nothing.
-		if ( ! empty( $_POST['imagint_hp'] ) ) {
+		if ( ! empty( $_POST['eaddon_hp'] ) ) {
 			self::reply( true, 'subscribed' );
 		}
 
@@ -306,7 +306,7 @@ class Imagint_Back_In_Stock {
 		}
 
 		// Rate limit per visitor (counted only for signups that pass the checks above).
-		$limit = max( 1, (int) apply_filters( 'imagint_bis_rate_limit', 10 ) );
+		$limit = max( 1, (int) apply_filters( 'eaddon_bis_rate_limit', 10 ) );
 		$key   = self::RATE_PREFIX . md5( self::visitor_ip() );
 		$count = (int) get_transient( $key );
 		if ( $count >= $limit ) {
@@ -322,7 +322,7 @@ class Imagint_Back_In_Stock {
 			}
 		}
 
-		$max = max( 1, (int) apply_filters( 'imagint_bis_max_per_product', 1000 ) );
+		$max = max( 1, (int) apply_filters( 'eaddon_bis_max_per_product', 1000 ) );
 		if ( count( $rows ) >= $max ) {
 			self::reply( false, 'error' );
 		}
@@ -417,7 +417,7 @@ class Imagint_Back_In_Stock {
 			return;
 		}
 
-		$size = max( 1, min( 100, (int) apply_filters( 'imagint_bis_batch_size', 20 ) ) );
+		$size = max( 1, min( 100, (int) apply_filters( 'eaddon_bis_batch_size', 20 ) ) );
 		$sent   = 0;
 		$failed = array();
 
@@ -539,7 +539,7 @@ class Imagint_Back_In_Stock {
 	public static function unsubscribe_url( $product_id, $email ) {
 		return add_query_arg(
 			array(
-				'imagint_bis_unsub' => '1',
+				'eaddon_bis_unsub' => '1',
 				'p'                 => (int) $product_id,
 				'e'                 => rtrim( strtr( base64_encode( $email ), '+/', '-_' ), '=' ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
 				't'                 => self::token( $product_id, $email ),
@@ -612,7 +612,7 @@ class Imagint_Back_In_Stock {
 		$unsubscribe = self::unsubscribe_url( $product->get_id(), $email );
 
 		$subject = str_replace( array( '{product}', '{site}' ), array( $name, $site ), $cfg['subject'] );
-		$subject = apply_filters( 'imagint_bis_email_subject', $subject, $product, $email );
+		$subject = apply_filters( 'eaddon_bis_email_subject', $subject, $product, $email );
 
 		$product_link = '<a href="' . esc_url( $link ) . '"><strong>' . esc_html( $name ) . '</strong></a>';
 		$message      = wp_kses_post( $cfg['message'] );
@@ -630,10 +630,10 @@ class Imagint_Back_In_Stock {
 		$body .= esc_html( sprintf( __( 'You received this one-time email because you asked to be told when this product is back in stock at %s.', 'elementor-addon' ), $site ) ) . ' ';
 		$body .= '<a href="' . esc_url( $unsubscribe ) . '">' . esc_html__( 'Unsubscribe', 'elementor-addon' ) . '</a></p>';
 
-		$body = (string) apply_filters( 'imagint_bis_email_message', $body, $product, $email, $unsubscribe );
+		$body = (string) apply_filters( 'eaddon_bis_email_message', $body, $product, $email, $unsubscribe );
 
 		$headers = (array) apply_filters(
-			'imagint_bis_email_headers',
+			'eaddon_bis_email_headers',
 			array(
 				'Content-Type: text/html; charset=UTF-8',
 				'List-Unsubscribe: <' . esc_url_raw( $unsubscribe ) . '>',
@@ -667,7 +667,7 @@ class Imagint_Back_In_Stock {
 
 	public static function maybe_unsubscribe() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- signed link, checked with a token below.
-		if ( empty( $_GET['imagint_bis_unsub'] ) || empty( $_GET['p'] ) || empty( $_GET['e'] ) || empty( $_GET['t'] ) ) {
+		if ( empty( $_GET['eaddon_bis_unsub'] ) || empty( $_GET['p'] ) || empty( $_GET['e'] ) || empty( $_GET['t'] ) ) {
 			return;
 		}
 		$product_id = absint( $_GET['p'] );
@@ -718,12 +718,12 @@ class Imagint_Back_In_Stock {
 	}
 
 	public static function add_column( $columns ) {
-		$columns['imagint_bis'] = esc_html__( 'Waiting', 'elementor-addon' );
+		$columns['eaddon_bis'] = esc_html__( 'Waiting', 'elementor-addon' );
 		return $columns;
 	}
 
 	public static function print_column( $column, $post_id ) {
-		if ( 'imagint_bis' !== $column ) {
+		if ( 'eaddon_bis' !== $column ) {
 			return;
 		}
 		$n = self::waiting_count( (int) $post_id );
@@ -732,7 +732,7 @@ class Imagint_Back_In_Stock {
 
 	public static function add_meta_box() {
 		add_meta_box(
-			'imagint-bis',
+			'eaddon-bis',
 			__( 'Back in stock: waiting list', 'elementor-addon' ),
 			array( __CLASS__, 'render_meta_box' ),
 			'product',
@@ -775,7 +775,7 @@ class Imagint_Back_In_Stock {
 	 * ---------------------------------------------------------- */
 
 	public static function register_exporter( $exporters ) {
-		$exporters['imagint-back-in-stock'] = array(
+		$exporters['eaddon-back-in-stock'] = array(
 			'exporter_friendly_name' => __( 'Back in stock signups', 'elementor-addon' ),
 			'callback'               => array( __CLASS__, 'export_personal_data' ),
 		);
@@ -783,7 +783,7 @@ class Imagint_Back_In_Stock {
 	}
 
 	public static function register_eraser( $erasers ) {
-		$erasers['imagint-back-in-stock'] = array(
+		$erasers['eaddon-back-in-stock'] = array(
 			'eraser_friendly_name' => __( 'Back in stock signups', 'elementor-addon' ),
 			'callback'             => array( __CLASS__, 'erase_personal_data' ),
 		);
@@ -794,9 +794,9 @@ class Imagint_Back_In_Stock {
 		$items = array();
 		foreach ( self::rows_for_email( $email ) as $row ) {
 			$items[] = array(
-				'group_id'    => 'imagint-back-in-stock',
+				'group_id'    => 'eaddon-back-in-stock',
 				'group_label' => __( 'Back in stock signups', 'elementor-addon' ),
-				'item_id'     => 'imagint-bis-' . $row->meta_id,
+				'item_id'     => 'eaddon-bis-' . $row->meta_id,
 				'data'        => array(
 					array(
 						'name'  => __( 'Product', 'elementor-addon' ),

@@ -9,11 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$wn_entries = Imagint_Changelog::entries();
+$wn_entries = Eaddon_Changelog::entries();
 if ( ! $wn_entries ) {
 	return;
 }
-$wn_unread  = Imagint_Changelog::is_unread();
+$wn_unread  = Eaddon_Changelog::is_unread();
 $wn_current = isset( $wn_entries[ ELEMENTOR_ADDON_VERSION ] ) ? ELEMENTOR_ADDON_VERSION : key( $wn_entries );
 $wn_older   = array_diff_key( $wn_entries, array( $wn_current => true ) );
 $wn_types   = array(
@@ -62,8 +62,8 @@ $wn_date = function ( $entry ) {
 
 	<?php if ( $wn_unread ) : ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="<?php echo esc_attr( Imagint_Changelog::ACTION ); ?>" />
-			<?php wp_nonce_field( Imagint_Changelog::ACTION ); ?>
+			<input type="hidden" name="action" value="<?php echo esc_attr( Eaddon_Changelog::ACTION ); ?>" />
+			<?php wp_nonce_field( Eaddon_Changelog::ACTION ); ?>
 			<button type="submit" class="button"><?php esc_html_e( 'Got it', 'elementor-addon' ); ?></button>
 		</form>
 	<?php endif; ?>

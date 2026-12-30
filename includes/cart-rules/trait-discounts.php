@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Storefront: discounts and extra costs added to the cart totals.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Discounts {
+trait Eaddon_Cart_Rules_Discounts {
 
 	/**
 	 * The discount the "before discounts" rules give a cart, in the amount the customer sees. Rules that count

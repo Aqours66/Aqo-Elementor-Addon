@@ -32,16 +32,16 @@ require_once ELEMENTOR_ADDON_PATH . 'includes/form/trait-form-actions.php';
 require_once ELEMENTOR_ADDON_PATH . 'includes/form/trait-form-storage.php';
 require_once ELEMENTOR_ADDON_PATH . 'includes/form/trait-form-submit.php';
 
-class Imagint_Form_Handler {
+class Eaddon_Form_Handler {
 
-	use Imagint_Form_Fields_Trait;
-	use Imagint_Form_Mail_Trait;
-	use Imagint_Form_Actions_Trait;
-	use Imagint_Form_Storage_Trait;
-	use Imagint_Form_Submit_Trait;
+	use Eaddon_Form_Fields_Trait;
+	use Eaddon_Form_Mail_Trait;
+	use Eaddon_Form_Actions_Trait;
+	use Eaddon_Form_Storage_Trait;
+	use Eaddon_Form_Submit_Trait;
 
-	const ACTION = 'imagint_form_submit';
-	const CPT    = 'imagint_submission';
+	const ACTION = 'eaddon_form_submit';
+	const CPT    = 'eaddon_submission';
 
 	/** Valid submissions one visitor may send to one form in the window below. */
 	const RATE_LIMIT  = 5;
@@ -51,14 +51,14 @@ class Imagint_Form_Handler {
 	const MIN_SECONDS = 2;
 
 	/** Post meta kept on every stored submission (delivery tracking). */
-	const META_MAIL    = '_imagint_form_mail';   // Result of the notification emails.
-	const META_HOOKS   = '_imagint_form_hooks';  // Result of every webhook / Google Sheets target.
-	const META_VALUES  = '_imagint_form_values'; // key => value, so a webhook can be re-sent.
-	const META_WIDGET  = '_imagint_form_widget'; // Widget id, so the form's settings can be found again.
-	const META_PROBLEM = '_imagint_form_problem'; // '1' when an email or webhook finally failed (list filter).
+	const META_MAIL    = '_eaddon_form_mail';   // Result of the notification emails.
+	const META_HOOKS   = '_eaddon_form_hooks';  // Result of every webhook / Google Sheets target.
+	const META_VALUES  = '_eaddon_form_values'; // key => value, so a webhook can be re-sent.
+	const META_WIDGET  = '_eaddon_form_widget'; // Widget id, so the form's settings can be found again.
+	const META_PROBLEM = '_eaddon_form_problem'; // '1' when an email or webhook finally failed (list filter).
 
 	/** Cron event that re-sends a failed webhook. */
-	const HOOK_RETRY = 'imagint_form_webhook_retry';
+	const HOOK_RETRY = 'eaddon_form_webhook_retry';
 
 	/** Seconds to wait before retry 1, 2 and 3 (after the first attempt fails). */
 	const RETRY_DELAYS = array( 60, 300, 1800 );
@@ -67,7 +67,7 @@ class Imagint_Form_Handler {
 	const WEBHOOK_TIMEOUT = 4;
 
 	/** Option holding the key that signs webhook requests. */
-	const OPTION_SECRET = 'imagint_form_webhook_secret';
+	const OPTION_SECRET = 'eaddon_form_webhook_secret';
 
 	public function init() {
 		add_action( 'wp_ajax_' . self::ACTION, array( $this, 'handle' ) );
@@ -81,19 +81,19 @@ class Imagint_Form_Handler {
 
 		// Delivery tracking: webhook retries and the admin buttons on a submission.
 		add_action( self::HOOK_RETRY, array( $this, 'retry_webhook' ), 10, 2 );
-		add_action( 'admin_post_imagint_form_resend', array( $this, 'handle_resend_mail' ) );
-		add_action( 'admin_post_imagint_form_retry_hooks', array( $this, 'handle_retry_hooks' ) );
-		add_action( 'admin_post_imagint_form_regen_secret', array( $this, 'handle_regen_secret' ) );
+		add_action( 'admin_post_eaddon_form_resend', array( $this, 'handle_resend_mail' ) );
+		add_action( 'admin_post_eaddon_form_retry_hooks', array( $this, 'handle_retry_hooks' ) );
+		add_action( 'admin_post_eaddon_form_regen_secret', array( $this, 'handle_regen_secret' ) );
 
-		Imagint_Form_Uploads::init();
+		Eaddon_Form_Uploads::init();
 
 		// The submissions list, the submission screen and the CSV export only exist in wp-admin,
 		// so visitors' page views do not load (or parse) them.
 		if ( is_admin() ) {
 			require_once ELEMENTOR_ADDON_PATH . 'includes/form/class-form-export.php';
 			require_once ELEMENTOR_ADDON_PATH . 'includes/form/class-form-admin.php';
-			( new Imagint_Form_Export() )->init();
-			( new Imagint_Form_Admin() )->init(); // list columns, submission screen, masthead and styling
+			( new Eaddon_Form_Export() )->init();
+			( new Eaddon_Form_Admin() )->init(); // list columns, submission screen, masthead and styling
 		}
 	}
 
@@ -103,7 +103,7 @@ class Imagint_Form_Handler {
 	 */
 	public static function enqueue_editor_style() {
 		wp_enqueue_style(
-			'imagint-form-editor',
+			'eaddon-form-editor',
 			Assets_Loader::url( 'assets/form/form-editor.css' ),
 			array(),
 			Assets_Loader::version( 'assets/form/form-editor.css' )
@@ -112,15 +112,15 @@ class Imagint_Form_Handler {
 
 	public static function enqueue_editor_script() {
 		wp_enqueue_script(
-			'imagint-form-editor',
+			'eaddon-form-editor',
 			Assets_Loader::url( 'assets/form/form-editor.js' ),
 			array( 'elementor-editor' ),
 			Assets_Loader::version( 'assets/form/form-editor.js' ),
 			true
 		);
 		wp_localize_script(
-			'imagint-form-editor',
-			'ImagintFormEditor',
+			'eaddon-form-editor',
+			'EaddonFormEditor',
 			array(
 				'choose'  => __( '— Choose a field —', 'elementor-addon' ),
 				'missing' => __( '(not found)', 'elementor-addon' ),
@@ -204,7 +204,7 @@ class Imagint_Form_Handler {
 		$post_id   = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
 		$widget_id = isset( $_POST['widget_id'] ) ? sanitize_key( wp_unslash( $_POST['widget_id'] ) ) : '';
 		$ts        = isset( $_POST['ts'] ) ? absint( wp_unslash( $_POST['ts'] ) ) : 0;
-		$honeypot  = isset( $_POST['imagint_hp'] ) ? trim( (string) wp_unslash( $_POST['imagint_hp'] ) ) : '';
+		$honeypot  = isset( $_POST['eaddon_hp'] ) ? trim( (string) wp_unslash( $_POST['eaddon_hp'] ) ) : '';
 		// phpcs:enable
 
 		$settings = $this->form_settings_from_request( $level, $post_id, $widget_id );
@@ -253,7 +253,7 @@ class Imagint_Form_Handler {
 		/* ---------- keep the uploaded files ---------- */
 		$stored = array();
 		if ( ! empty( $pending ) ) {
-			$stored = Imagint_Form_Uploads::store( $pending );
+			$stored = Eaddon_Form_Uploads::store( $pending );
 			if ( false === $stored ) {
 				$this->fail( $level, $msg_error, 500 );
 			}
@@ -278,11 +278,11 @@ class Imagint_Form_Handler {
 		 * @param array $settings The widget settings.
 		 * @param int   $post_id  The page / template that holds the form.
 		 */
-		do_action( 'imagint_form_submitted', $values, $settings, $post_id );
+		do_action( 'eaddon_form_submitted', $values, $settings, $post_id );
 
 		// Files are only kept when the submission is saved in WordPress; otherwise they were just for the email.
 		if ( ! empty( $stored ) && ! $saved ) {
-			Imagint_Form_Uploads::delete( $stored );
+			Eaddon_Form_Uploads::delete( $stored );
 		}
 
 		// Email or a stored copy already means the message is safe: answer the visitor now and

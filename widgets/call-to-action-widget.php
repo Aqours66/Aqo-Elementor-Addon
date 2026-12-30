@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Call_To_Action_Widget extends Imagint_Base_Widget {
+class Elementor_Call_To_Action_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_call_to_action';
+		return 'eaddon_call_to_action';
 	}
 
 	public function get_title() {

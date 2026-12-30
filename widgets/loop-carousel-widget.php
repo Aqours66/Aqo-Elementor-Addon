@@ -17,12 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Loop_Carousel_Widget extends Imagint_Base_Widget {
+class Elementor_Loop_Carousel_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Loop_Query;
+	use \Eaddon_Loop_Query;
 
 	public function get_name() {
-		return 'imagint_loop_carousel';
+		return 'eaddon_loop_carousel';
 	}
 
 	public function get_title() {

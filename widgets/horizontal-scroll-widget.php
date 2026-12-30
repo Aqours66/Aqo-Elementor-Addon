@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Horizontal_Scroll_Widget extends \Imagint_Base_Widget {
+class Elementor_Horizontal_Scroll_Widget extends \Eaddon_Base_Widget {
 
 	public function get_name() {
 		return 'horizontal_scroll_widget';

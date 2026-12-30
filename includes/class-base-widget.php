@@ -12,22 +12,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-abstract class Imagint_Base_Widget extends \Elementor\Widget_Base {
+abstract class Eaddon_Base_Widget extends \Elementor\Widget_Base {
 
 	/**
 	 * Get widget category
 	 *
-	 * All Imagint widgets belong to the same category
+	 * All Addon widgets belong to the same category
 	 */
 	public function get_categories() {
 		// One panel category per group (Galleries, Cards, Motion ...) so the
 		// widget library is easy to scan. The group comes from the class name:
 		// Elementor_Timeline_Widget => "timeline-widget".
-		if ( apply_filters( 'imagint_split_widget_categories', true ) && class_exists( 'Admin_Menu' ) ) {
+		if ( apply_filters( 'eaddon_split_widget_categories', true ) && class_exists( 'Admin_Menu' ) ) {
 			$slug = strtolower( str_replace( '_', '-', preg_replace( '/^Elementor_/', '', ltrim( static::class, '\\' ) ) ) );
-			return array( 'imagint-' . Admin_Menu::widget_group_key( $slug ) );
+			return array( 'eaddon-' . Admin_Menu::widget_group_key( $slug ) );
 		}
-		return array( 'imagint-widgets' );
+		return array( 'eaddon-widgets' );
 	}
 
 	/**
@@ -35,11 +35,11 @@ abstract class Imagint_Base_Widget extends \Elementor\Widget_Base {
 	 *
 	 * @var bool
 	 */
-	private $imagint_help_added = false;
+	private $eaddon_help_added = false;
 
 	/**
 	 * Adds a short "What is this?" box (what the widget does, who it is for, and
-	 * how to use it) at the top of the first Content section of every Imagint
+	 * how to use it) at the top of the first Content section of every Addon
 	 * widget. The text lives in Widget_Help, one place for all widgets.
 	 *
 	 * @param string $section_id Section id.
@@ -48,7 +48,7 @@ abstract class Imagint_Base_Widget extends \Elementor\Widget_Base {
 	public function start_controls_section( $section_id, array $args = array() ) {
 		parent::start_controls_section( $section_id, $args );
 
-		if ( $this->imagint_help_added || ! class_exists( 'Widget_Help' ) ) {
+		if ( $this->eaddon_help_added || ! class_exists( 'Widget_Help' ) ) {
 			return;
 		}
 
@@ -56,7 +56,7 @@ abstract class Imagint_Base_Widget extends \Elementor\Widget_Base {
 		if ( \Elementor\Controls_Manager::TAB_CONTENT !== $tab ) {
 			return;
 		}
-		$this->imagint_help_added = true;
+		$this->eaddon_help_added = true;
 
 		// Elementor_Before_After_Widget => "before-after-widget".
 		$slug = strtolower( str_replace( '_', '-', preg_replace( '/^Elementor_/', '', ltrim( static::class, '\\' ) ) ) );
@@ -66,11 +66,11 @@ abstract class Imagint_Base_Widget extends \Elementor\Widget_Base {
 		}
 
 		$this->add_control(
-			'imagint_help_intro',
+			'eaddon_help_intro',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => $html,
-				'content_classes' => 'imagint-help elementor-panel-alert elementor-panel-alert-info',
+				'content_classes' => 'eaddon-help elementor-panel-alert elementor-panel-alert-info',
 			)
 		);
 	}

@@ -18,7 +18,7 @@ function boot(src, html = '<input type="email" id="billing_email"><input id="bil
 	const win = dom.window;
 	const ck = clock(win);
 	const sent = [];
-	win.imagintCartCapture = { url: '/wp-admin/admin-ajax.php', nonce: 'N1' };
+	win.eaddonCartCapture = { url: '/wp-admin/admin-ajax.php', nonce: 'N1' };
 	win.fetch = (url, init) => {
 		sent.push({ url, body: init.body });
 		return Promise.resolve({});
@@ -40,7 +40,7 @@ for (const src of SOURCES) {
 		t.ck.tick(200);
 		assert.equal(t.sent.length, 1);
 		assert.equal(t.sent[0].url, '/wp-admin/admin-ajax.php');
-		assert.equal(t.sent[0].body.get('action'), 'imagint_ac_capture');
+		assert.equal(t.sent[0].body.get('action'), 'eaddon_ac_capture');
 		assert.equal(t.sent[0].body.get('nonce'), 'N1');
 		assert.equal(t.sent[0].body.get('email'), 'anna@example.test');
 	});

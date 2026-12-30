@@ -18,10 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Image_Carousel_Thumbs_Widget extends Imagint_Base_Widget {
+class Elementor_Image_Carousel_Thumbs_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Dynamic_Source;
+	use \Eaddon_Lightbox_Support;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -34,7 +34,7 @@ class Elementor_Image_Carousel_Thumbs_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_image_carousel_thumbs';
+		return 'eaddon_image_carousel_thumbs';
 	}
 
 	public function get_title() {
@@ -515,7 +515,7 @@ class Elementor_Image_Carousel_Thumbs_Widget extends Imagint_Base_Widget {
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.ict-slide img',
 			'visibleOnly' => false,

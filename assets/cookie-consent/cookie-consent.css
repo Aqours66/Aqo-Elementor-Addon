@@ -1,24 +1,24 @@
-/* Imagint Cookie Consent. Colours and radius come from Settings > Cookie consent (see the inline style PHP adds). */
+/* Addon Cookie Consent. Colours and radius come from Settings > Cookie consent (see the inline style PHP adds). */
 
-.imagint-cc,
-.imagint-cc-fab,
-.imagint-cc-embed,
-.imagint-cookie-settings.imagint-cc__btn {
-	--cc-bg: var(--imagint-cc-bg, #ffffff);
-	--cc-text: var(--imagint-cc-text, #1f2937);
-	--cc-accent: var(--imagint-cc-accent, #111827);
-	--cc-on-accent: var(--imagint-cc-on-accent, #ffffff);
-	--cc-radius: var(--imagint-cc-radius, 12px);
+.eaddon-cc,
+.eaddon-cc-fab,
+.eaddon-cc-embed,
+.eaddon-cookie-settings.eaddon-cc__btn {
+	--cc-bg: var(--eaddon-cc-bg, #ffffff);
+	--cc-text: var(--eaddon-cc-text, #1f2937);
+	--cc-accent: var(--eaddon-cc-accent, #111827);
+	--cc-on-accent: var(--eaddon-cc-on-accent, #ffffff);
+	--cc-radius: var(--eaddon-cc-radius, 12px);
 }
 
-.imagint-cc,
-.imagint-cc *,
-.imagint-cc-embed,
-.imagint-cc-embed * {
+.eaddon-cc,
+.eaddon-cc *,
+.eaddon-cc-embed,
+.eaddon-cc-embed * {
 	box-sizing: border-box;
 }
 
-.imagint-cc {
+.eaddon-cc {
 	position: fixed;
 	inset: 0;
 	z-index: 99999;
@@ -30,17 +30,17 @@
 	color: var(--cc-text);
 }
 
-.imagint-cc[hidden],
-.imagint-cc-fab[hidden] {
+.eaddon-cc[hidden],
+.eaddon-cc-fab[hidden] {
 	display: none;
 }
 
-html.imagint-cc-lock {
+html.eaddon-cc-lock {
 	overflow: hidden;
 }
 
 /* Dim the page behind a dialog (the modal layout, and the preferences in any layout). */
-.imagint-cc__backdrop {
+.eaddon-cc__backdrop {
 	position: absolute;
 	inset: 0;
 	background: rgba(15, 23, 42, 0.55);
@@ -48,14 +48,14 @@ html.imagint-cc-lock {
 	visibility: hidden;
 }
 
-.imagint-cc--modal .imagint-cc__backdrop,
-.imagint-cc[data-view="prefs"] .imagint-cc__backdrop {
+.eaddon-cc--modal .eaddon-cc__backdrop,
+.eaddon-cc[data-view="prefs"] .eaddon-cc__backdrop {
 	opacity: 1;
 	visibility: visible;
 	pointer-events: auto;
 }
 
-.imagint-cc__panel {
+.eaddon-cc__panel {
 	position: relative;
 	pointer-events: auto;
 	width: 100%;
@@ -70,65 +70,65 @@ html.imagint-cc-lock {
 	box-shadow: 0 12px 40px rgba(15, 23, 42, 0.28);
 }
 
-.imagint-cc__panel:focus {
+.eaddon-cc__panel:focus {
 	outline: none;
 }
 
 /* Where the notice sits. */
-.imagint-cc--bar-bottom { align-items: flex-end; justify-content: center; padding: 12px; }
-.imagint-cc--bar-top { align-items: flex-start; justify-content: center; padding: 12px; }
-.imagint-cc--box-left { align-items: flex-end; justify-content: flex-start; padding: 16px; }
-.imagint-cc--box-right { align-items: flex-end; justify-content: flex-end; padding: 16px; }
-.imagint-cc--modal { align-items: center; justify-content: center; padding: 16px; pointer-events: auto; }
+.eaddon-cc--bar-bottom { align-items: flex-end; justify-content: center; padding: 12px; }
+.eaddon-cc--bar-top { align-items: flex-start; justify-content: center; padding: 12px; }
+.eaddon-cc--box-left { align-items: flex-end; justify-content: flex-start; padding: 16px; }
+.eaddon-cc--box-right { align-items: flex-end; justify-content: flex-end; padding: 16px; }
+.eaddon-cc--modal { align-items: center; justify-content: center; padding: 16px; pointer-events: auto; }
 
-.imagint-cc--bar-bottom .imagint-cc__panel,
-.imagint-cc--bar-top .imagint-cc__panel {
+.eaddon-cc--bar-bottom .eaddon-cc__panel,
+.eaddon-cc--bar-top .eaddon-cc__panel {
 	max-width: 1100px;
 }
 
-.imagint-cc--box-left .imagint-cc__panel,
-.imagint-cc--box-right .imagint-cc__panel {
+.eaddon-cc--box-left .eaddon-cc__panel,
+.eaddon-cc--box-right .eaddon-cc__panel {
 	max-width: 400px;
 }
 
-.imagint-cc--modal .imagint-cc__panel {
+.eaddon-cc--modal .eaddon-cc__panel {
 	max-width: 520px;
 }
 
 /* The preferences are always a centred dialog. */
-.imagint-cc[data-view="prefs"] {
+.eaddon-cc[data-view="prefs"] {
 	align-items: center;
 	justify-content: center;
 	padding: 16px;
 	pointer-events: auto;
 }
 
-.imagint-cc[data-view="prefs"] .imagint-cc__panel {
+.eaddon-cc[data-view="prefs"] .eaddon-cc__panel {
 	max-width: 580px;
 }
 
 /* A bar puts the text and the buttons side by side on wide screens. */
 @media (min-width: 760px) {
-	.imagint-cc--bar-bottom .imagint-cc__panel[data-view="notice"],
-	.imagint-cc--bar-top .imagint-cc__panel[data-view="notice"] {
+	.eaddon-cc--bar-bottom .eaddon-cc__panel[data-view="notice"],
+	.eaddon-cc--bar-top .eaddon-cc__panel[data-view="notice"] {
 		display: flex;
 		align-items: center;
 		gap: 24px;
 	}
 
-	.imagint-cc--bar-bottom .imagint-cc__panel[data-view="notice"] .imagint-cc__body,
-	.imagint-cc--bar-top .imagint-cc__panel[data-view="notice"] .imagint-cc__body {
+	.eaddon-cc--bar-bottom .eaddon-cc__panel[data-view="notice"] .eaddon-cc__body,
+	.eaddon-cc--bar-top .eaddon-cc__panel[data-view="notice"] .eaddon-cc__body {
 		flex: 1 1 auto;
 	}
 
-	.imagint-cc--bar-bottom .imagint-cc__panel[data-view="notice"] .imagint-cc__actions,
-	.imagint-cc--bar-top .imagint-cc__panel[data-view="notice"] .imagint-cc__actions {
+	.eaddon-cc--bar-bottom .eaddon-cc__panel[data-view="notice"] .eaddon-cc__actions,
+	.eaddon-cc--bar-top .eaddon-cc__panel[data-view="notice"] .eaddon-cc__actions {
 		flex: 0 0 auto;
 		margin-top: 0;
 	}
 }
 
-.imagint-cc__title {
+.eaddon-cc__title {
 	margin: 0 0 6px;
 	font-size: 1.15em;
 	font-weight: 700;
@@ -136,26 +136,26 @@ html.imagint-cc-lock {
 	color: inherit;
 }
 
-.imagint-cc__text {
+.eaddon-cc__text {
 	margin: 0;
 	color: inherit;
 }
 
-.imagint-cc__link {
+.eaddon-cc__link {
 	color: inherit;
 	text-decoration: underline;
 	text-underline-offset: 2px;
 	white-space: nowrap;
 }
 
-.imagint-cc__actions {
+.eaddon-cc__actions {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 	margin-top: 16px;
 }
 
-.imagint-cc__btn {
+.eaddon-cc__btn {
 	flex: 1 1 auto;
 	min-height: 44px;
 	padding: 10px 18px;
@@ -172,30 +172,30 @@ html.imagint-cc-lock {
 }
 
 /* Accept and Reject look the same on purpose: refusing must be as easy as accepting. */
-.imagint-cc__btn--solid {
+.eaddon-cc__btn--solid {
 	color: var(--cc-on-accent);
 	background: var(--cc-accent);
 }
 
-.imagint-cc__btn:hover {
+.eaddon-cc__btn:hover {
 	opacity: 0.88;
 }
 
-.imagint-cc__btn:focus-visible,
-.imagint-cc__close:focus-visible,
-.imagint-cc__link:focus-visible,
-.imagint-cc__switch:focus-visible,
-.imagint-cc-fab:focus-visible {
+.eaddon-cc__btn:focus-visible,
+.eaddon-cc__close:focus-visible,
+.eaddon-cc__link:focus-visible,
+.eaddon-cc__switch:focus-visible,
+.eaddon-cc-fab:focus-visible {
 	outline: 3px solid var(--cc-accent);
 	outline-offset: 2px;
 }
 
-.imagint-cc__btn--solid:focus-visible {
+.eaddon-cc__btn--solid:focus-visible {
 	outline-color: var(--cc-text);
 }
 
 /* Preferences. */
-.imagint-cc__prefs-head {
+.eaddon-cc__prefs-head {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
@@ -203,11 +203,11 @@ html.imagint-cc-lock {
 	margin-bottom: 6px;
 }
 
-.imagint-cc__prefs-head .imagint-cc__title {
+.eaddon-cc__prefs-head .eaddon-cc__title {
 	margin: 0;
 }
 
-.imagint-cc__close {
+.eaddon-cc__close {
 	flex: 0 0 auto;
 	width: 36px;
 	height: 36px;
@@ -222,41 +222,41 @@ html.imagint-cc-lock {
 	border-radius: 50%;
 }
 
-.imagint-cc__cats {
+.eaddon-cc__cats {
 	margin-top: 14px;
 	border-top: 1px solid rgba(127, 127, 127, 0.28);
 }
 
-.imagint-cc__cat {
+.eaddon-cc__cat {
 	padding: 14px 0;
 	border-bottom: 1px solid rgba(127, 127, 127, 0.28);
 }
 
-.imagint-cc__cat-head {
+.eaddon-cc__cat-head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px;
 }
 
-.imagint-cc__cat-title {
+.eaddon-cc__cat-title {
 	font-weight: 600;
 }
 
-.imagint-cc__always {
+.eaddon-cc__always {
 	font-size: 0.85em;
 	font-weight: 600;
 	opacity: 0.7;
 	white-space: nowrap;
 }
 
-.imagint-cc__cat-desc {
+.eaddon-cc__cat-desc {
 	margin: 6px 0 0;
 	font-size: 0.92em;
 	opacity: 0.85;
 }
 
-.imagint-cc__switch {
+.eaddon-cc__switch {
 	appearance: none;
 	-webkit-appearance: none;
 	position: relative;
@@ -271,7 +271,7 @@ html.imagint-cc-lock {
 	transition: background 0.15s ease;
 }
 
-.imagint-cc__switch::before {
+.eaddon-cc__switch::before {
 	content: "";
 	position: absolute;
 	top: 3px;
@@ -284,16 +284,16 @@ html.imagint-cc-lock {
 	transition: transform 0.15s ease;
 }
 
-.imagint-cc__switch:checked {
+.eaddon-cc__switch:checked {
 	background: var(--cc-accent);
 }
 
-.imagint-cc__switch:checked::before {
+.eaddon-cc__switch:checked::before {
 	transform: translateX(20px);
 }
 
 /* Small button that reopens the preferences. */
-.imagint-cc-fab {
+.eaddon-cc-fab {
 	position: fixed;
 	bottom: 16px;
 	z-index: 99998;
@@ -311,11 +311,11 @@ html.imagint-cc-lock {
 	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.3);
 }
 
-.imagint-cc-fab--left { left: 16px; }
-.imagint-cc-fab--right { right: 16px; }
+.eaddon-cc-fab--left { left: 16px; }
+.eaddon-cc-fab--right { right: 16px; }
 
 /* Stands in for a blocked embed (a video or map that needs a category). */
-.imagint-cc-embed {
+.eaddon-cc-embed {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -330,38 +330,38 @@ html.imagint-cc-lock {
 	border-radius: var(--cc-radius);
 }
 
-.imagint-cc-embed p {
+.eaddon-cc-embed p {
 	margin: 0;
 }
 
-.imagint-cc-embed .imagint-cc__btn {
+.eaddon-cc-embed .eaddon-cc__btn {
 	flex: 0 0 auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.imagint-cc__panel {
-		animation: imagint-cc-in 0.28s ease both;
+	.eaddon-cc__panel {
+		animation: eaddon-cc-in 0.28s ease both;
 	}
 
-	@keyframes imagint-cc-in {
+	@keyframes eaddon-cc-in {
 		from { opacity: 0; transform: translateY(14px); }
 		to { opacity: 1; transform: none; }
 	}
 }
 
 @media (max-width: 520px) {
-	.imagint-cc__actions {
+	.eaddon-cc__actions {
 		flex-direction: column;
 	}
 
-	.imagint-cc__btn {
+	.eaddon-cc__btn {
 		width: 100%;
 	}
 }
 
 @media print {
-	.imagint-cc,
-	.imagint-cc-fab {
+	.eaddon-cc,
+	.eaddon-cc-fab {
 		display: none !important;
 	}
 }

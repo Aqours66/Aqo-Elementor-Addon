@@ -22,12 +22,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Recently_Viewed_Widget extends Imagint_Base_Widget {
+class Elementor_Recently_Viewed_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Cards_Widget;
+	use Eaddon_Product_Cards_Widget;
 
 	public function get_name() {
-		return 'imagint_recently_viewed';
+		return 'eaddon_recently_viewed';
 	}
 
 	public function get_title() {

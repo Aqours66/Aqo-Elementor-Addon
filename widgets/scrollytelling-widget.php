@@ -25,10 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Scrollytelling_Widget extends Imagint_Base_Widget {
+class Elementor_Scrollytelling_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_scrollytelling';
+		return 'eaddon_scrollytelling';
 	}
 
 	public function get_title() {

@@ -176,7 +176,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction('frontend/element_ready/imagint_image_hotspots.default', function ($scope) {
+		elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_image_hotspots.default', function ($scope) {
 			bindGlobal();
 			init($scope[0].querySelector('.ih-widget'));
 		});

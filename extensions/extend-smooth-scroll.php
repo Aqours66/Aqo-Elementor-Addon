@@ -4,11 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Smooth Scroll
+ * Addon Smooth Scroll
  *
  * Soft, eased mouse-wheel and keyboard scrolling for the whole site, using the
  * Lenis library (MIT, bundled in assets/vendor/lenis/). Switched on and tuned in
- * Imagint Addons > Settings > Smooth scroll.
+ * Elementor Addon > Settings > Smooth scroll.
  *
  * It only runs on the live site: never inside the Elementor editor or preview,
  * the Customizer or the admin. The script also stays off for visitors whose
@@ -16,13 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * scroll (a popup, off-canvas menu or lightbox that locks the page).
  *
  * Filters:
- *   imagint_smooth_scroll_enabled ( bool ) return false to switch it off on a given page.
+ *   eaddon_smooth_scroll_enabled ( bool ) return false to switch it off on a given page.
  */
-class Imagint_Extend_Smooth_Scroll {
+class Eaddon_Extend_Smooth_Scroll {
 
-	const LIB_HANDLE    = 'imagint-lenis';
-	const STYLE_HANDLE  = 'imagint-smooth-scroll-style';
-	const SCRIPT_HANDLE = 'imagint-smooth-scroll';
+	const LIB_HANDLE    = 'eaddon-lenis';
+	const STYLE_HANDLE  = 'eaddon-smooth-scroll-style';
+	const SCRIPT_HANDLE = 'eaddon-smooth-scroll';
 
 	public function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ), 20 );
@@ -42,7 +42,7 @@ class Imagint_Extend_Smooth_Scroll {
 		if ( 'yes' !== $o['sm_enabled'] || is_admin() || is_customize_preview() || $this->in_editor() ) {
 			return false;
 		}
-		return (bool) apply_filters( 'imagint_smooth_scroll_enabled', true );
+		return (bool) apply_filters( 'eaddon_smooth_scroll_enabled', true );
 	}
 
 	public function enqueue_assets() {
@@ -65,8 +65,8 @@ class Imagint_Extend_Smooth_Scroll {
 			'anchors'  => 'yes' === $o['sm_anchors'],
 			'offset'   => max( 0, min( 400, (int) $o['sm_offset'] ) ),
 		);
-		wp_add_inline_script( self::SCRIPT_HANDLE, 'window.imagintSmoothScroll=' . wp_json_encode( $config ) . ';', 'before' );
+		wp_add_inline_script( self::SCRIPT_HANDLE, 'window.eaddonSmoothScroll=' . wp_json_encode( $config ) . ';', 'before' );
 	}
 }
 
-new Imagint_Extend_Smooth_Scroll();
+new Eaddon_Extend_Smooth_Scroll();

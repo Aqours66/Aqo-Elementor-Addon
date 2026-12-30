@@ -6,7 +6,7 @@
 ( function ( $ ) {
 	'use strict';
 
-	var cfg = window.imagintBump;
+	var cfg = window.eaddonBump;
 	if ( ! cfg ) {
 		return;
 	}
@@ -26,7 +26,7 @@
 		if ( ! actions ) {
 			return;
 		}
-		var box = document.querySelector( '.imagint-bumps' );
+		var box = document.querySelector( '.eaddon-bumps' );
 		if ( ! html ) {
 			if ( box ) {
 				box.remove();
@@ -35,22 +35,22 @@
 		}
 		if ( ! box ) {
 			box = document.createElement( 'div' );
-			box.className = 'imagint-bumps';
+			box.className = 'eaddon-bumps';
 			actions.parentNode.insertBefore( box, actions );
 		}
-		if ( box.imagintHtml !== html ) {
+		if ( box.eaddonHtml !== html ) {
 			box.innerHTML = html;
-			box.imagintHtml = html;
+			box.eaddonHtml = html;
 		}
 	}
 
 	function refresh() {
-		$.get( endpoint( 'imagint_bump_state' ) ).done( function ( res ) {
+		$.get( endpoint( 'eaddon_bump_state' ) ).done( function ( res ) {
 			if ( res && res.success ) {
 				html = res.data.html;
-				var box = document.querySelector( '.imagint-bumps' );
+				var box = document.querySelector( '.eaddon-bumps' );
 				if ( box ) {
-					box.imagintHtml = null;
+					box.eaddonHtml = null;
 				}
 				place();
 			}
@@ -63,14 +63,14 @@
 		window.alert( cfg.error );
 	}
 
-	$( document ).on( 'change', '.imagint-bump__box', function () {
+	$( document ).on( 'change', '.eaddon-bump__box', function () {
 		var input = this;
 		var on = input.checked;
 		input.disabled = true;
 
 		if ( isBlock() ) {
 			window.wc.blocksCheckout.extensionCartUpdate( {
-				namespace: 'imagint-order-bump',
+				namespace: 'eaddon-order-bump',
 				data: { rule: input.value, on: on ? 1 : 0 }
 			} ).then( refresh, function () {
 				failed( input );
@@ -78,7 +78,7 @@
 			return;
 		}
 
-		$.post( endpoint( 'imagint_bump' ), { rule: input.value, on: on ? 1 : 0, nonce: cfg.nonce } )
+		$.post( endpoint( 'eaddon_bump' ), { rule: input.value, on: on ? 1 : 0, nonce: cfg.nonce } )
 			.done( function ( res ) {
 				if ( ! res || ! res.success ) {
 					failed( input );

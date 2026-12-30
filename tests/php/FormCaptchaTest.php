@@ -21,7 +21,7 @@ class FormCaptchaTest extends TestCase {
 		eaa_s_reset();
 	}
 
-	/** Saved keys (Imagint Addons > Settings). */
+	/** Saved keys (Elementor Addon > Settings). */
 	private static function keys( array $settings ) {
 		$GLOBALS['eaa_stub']['settings'] = $settings;
 	}
@@ -39,18 +39,18 @@ class FormCaptchaTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_the_four_providers() {
-		$this->assertSame( array( 'v2', 'v3', 'turnstile', 'hcaptcha' ), Imagint_Form_Captcha::providers() );
-		$this->assertTrue( Imagint_Form_Captcha::is_provider( 'turnstile' ) );
-		$this->assertFalse( Imagint_Form_Captcha::is_provider( '' ), 'no captcha chosen' );
-		$this->assertFalse( Imagint_Form_Captcha::is_provider( 'recaptcha' ) );
-		$this->assertFalse( Imagint_Form_Captcha::is_provider( 'V2' ), 'names are exact' );
+		$this->assertSame( array( 'v2', 'v3', 'turnstile', 'hcaptcha' ), Eaddon_Form_Captcha::providers() );
+		$this->assertTrue( Eaddon_Form_Captcha::is_provider( 'turnstile' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::is_provider( '' ), 'no captcha chosen' );
+		$this->assertFalse( Eaddon_Form_Captcha::is_provider( 'recaptcha' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::is_provider( 'V2' ), 'names are exact' );
 	}
 
 	public function test_only_the_providers_that_draw_a_box_have_one() {
-		$this->assertTrue( Imagint_Form_Captcha::has_box( 'v2' ) );
-		$this->assertTrue( Imagint_Form_Captcha::has_box( 'turnstile' ) );
-		$this->assertTrue( Imagint_Form_Captcha::has_box( 'hcaptcha' ) );
-		$this->assertFalse( Imagint_Form_Captcha::has_box( 'v3' ), 'reCAPTCHA v3 is invisible' );
+		$this->assertTrue( Eaddon_Form_Captcha::has_box( 'v2' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::has_box( 'turnstile' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::has_box( 'hcaptcha' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::has_box( 'v3' ), 'reCAPTCHA v3 is invisible' );
 	}
 
 	public function test_saved_keys_are_read_per_provider_and_trimmed() {
@@ -63,31 +63,31 @@ class FormCaptchaTest extends TestCase {
 				'hcaptcha_site'       => 'hc-site',
 			)
 		);
-		$this->assertSame( 'v2-site', Imagint_Form_Captcha::key( 'v2', 'site' ) );
-		$this->assertSame( 'v2-secret', Imagint_Form_Captcha::key( 'v2', 'secret' ) );
-		$this->assertSame( 'v3-site', Imagint_Form_Captcha::key( 'v3', 'site' ) );
-		$this->assertSame( '', Imagint_Form_Captcha::key( 'v3', 'secret' ), 'the v2 key is never used for v3' );
-		$this->assertSame( 'ts-secret', Imagint_Form_Captcha::key( 'turnstile', 'secret' ) );
-		$this->assertSame( 'hc-site', Imagint_Form_Captcha::key( 'hcaptcha', 'site' ) );
+		$this->assertSame( 'v2-site', Eaddon_Form_Captcha::key( 'v2', 'site' ) );
+		$this->assertSame( 'v2-secret', Eaddon_Form_Captcha::key( 'v2', 'secret' ) );
+		$this->assertSame( 'v3-site', Eaddon_Form_Captcha::key( 'v3', 'site' ) );
+		$this->assertSame( '', Eaddon_Form_Captcha::key( 'v3', 'secret' ), 'the v2 key is never used for v3' );
+		$this->assertSame( 'ts-secret', Eaddon_Form_Captcha::key( 'turnstile', 'secret' ) );
+		$this->assertSame( 'hc-site', Eaddon_Form_Captcha::key( 'hcaptcha', 'site' ) );
 	}
 
 	public function test_a_key_in_wp_config_wins_over_the_saved_one() {
-		define( 'IMAGINT_TURNSTILE_SECRET_KEY', ' from-config ' );
+		define( 'EADDON_TURNSTILE_SECRET_KEY', ' from-config ' );
 		self::keys( array( 'turnstile_secret' => 'saved' ) );
-		$this->assertSame( 'from-config', Imagint_Form_Captcha::key( 'turnstile', 'secret' ) );
+		$this->assertSame( 'from-config', Eaddon_Form_Captcha::key( 'turnstile', 'secret' ) );
 	}
 
 	public function test_an_empty_wp_config_constant_does_not_hide_the_saved_key() {
-		define( 'IMAGINT_HCAPTCHA_SECRET_KEY', '' );
+		define( 'EADDON_HCAPTCHA_SECRET_KEY', '' );
 		self::keys( array( 'hcaptcha_secret' => 'saved' ) );
-		$this->assertSame( 'saved', Imagint_Form_Captcha::key( 'hcaptcha', 'secret' ) );
+		$this->assertSame( 'saved', Eaddon_Form_Captcha::key( 'hcaptcha', 'secret' ) );
 	}
 
 	public function test_unknown_provider_or_kind_has_no_key() {
 		self::keys( array( 'recaptcha_v2_secret' => 'x' ) );
-		$this->assertSame( '', Imagint_Form_Captcha::key( 'nope', 'secret' ) );
-		$this->assertSame( '', Imagint_Form_Captcha::key( 'v2', 'public' ) );
-		$this->assertNull( Imagint_Form_Captcha::names( 'nope' ) );
+		$this->assertSame( '', Eaddon_Form_Captcha::key( 'nope', 'secret' ) );
+		$this->assertSame( '', Eaddon_Form_Captcha::key( 'v2', 'public' ) );
+		$this->assertNull( Eaddon_Form_Captcha::names( 'nope' ) );
 	}
 
 	public function test_a_provider_is_configured_only_with_both_keys() {
@@ -99,11 +99,11 @@ class FormCaptchaTest extends TestCase {
 				'turnstile_secret'    => 'b',
 			)
 		);
-		$this->assertTrue( Imagint_Form_Captcha::is_configured( 'v2' ) );
-		$this->assertFalse( Imagint_Form_Captcha::is_configured( 'v3' ), 'site key only' );
-		$this->assertFalse( Imagint_Form_Captcha::is_configured( 'turnstile' ), 'secret key only' );
-		$this->assertFalse( Imagint_Form_Captcha::is_configured( 'hcaptcha' ), 'nothing' );
-		$this->assertFalse( Imagint_Form_Captcha::is_configured( 'bogus' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::is_configured( 'v2' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::is_configured( 'v3' ), 'site key only' );
+		$this->assertFalse( Eaddon_Form_Captcha::is_configured( 'turnstile' ), 'secret key only' );
+		$this->assertFalse( Eaddon_Form_Captcha::is_configured( 'hcaptcha' ), 'nothing' );
+		$this->assertFalse( Eaddon_Form_Captcha::is_configured( 'bogus' ) );
 	}
 
 	/* ================================================================
@@ -114,10 +114,10 @@ class FormCaptchaTest extends TestCase {
 		self::keys( array( 'recaptcha_v2_secret' => 'sec' ) );
 		eaa_s_http( 200, array( 'success' => true ) );
 
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'v2', '  tok123  ' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'v2', '  tok123  ' ) );
 
 		$call = self::last_call();
-		$this->assertSame( Imagint_Form_Captcha::VERIFY_URL, $call['url'] );
+		$this->assertSame( Eaddon_Form_Captcha::VERIFY_URL, $call['url'] );
 		$this->assertSame( array( 'secret' => 'sec', 'response' => 'tok123' ), $call['args']['body'] );
 		$this->assertSame( 8, $call['args']['timeout'], 'a slow provider must not hang the form for long' );
 	}
@@ -126,12 +126,12 @@ class FormCaptchaTest extends TestCase {
 		self::keys( array( 'turnstile_secret' => 'ts', 'hcaptcha_secret' => 'hc', 'hcaptcha_site' => 'hc-site' ) );
 		eaa_s_http( 200, array( 'success' => true ) );
 
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'turnstile', 'tok' ) );
-		$this->assertSame( Imagint_Form_Captcha::VERIFY_URL_TURNSTILE, self::last_call()['url'] );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'turnstile', 'tok' ) );
+		$this->assertSame( Eaddon_Form_Captcha::VERIFY_URL_TURNSTILE, self::last_call()['url'] );
 		$this->assertArrayNotHasKey( 'sitekey', self::last_call()['args']['body'] );
 
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'hcaptcha', 'tok' ) );
-		$this->assertSame( Imagint_Form_Captcha::VERIFY_URL_HCAPTCHA, self::last_call()['url'] );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'hcaptcha', 'tok' ) );
+		$this->assertSame( Eaddon_Form_Captcha::VERIFY_URL_HCAPTCHA, self::last_call()['url'] );
 		$this->assertSame( 'hc-site', self::last_call()['args']['body']['sitekey'], 'hCaptcha rejects a token made for another site key' );
 	}
 
@@ -143,16 +143,16 @@ class FormCaptchaTest extends TestCase {
 		self::keys( array( 'recaptcha_v2_secret' => 'sec' ) );
 		eaa_s_http( 200, array( 'success' => true ) );
 
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'nope', 'tok' ) );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v3', 'tok' ), 'no secret saved for v3' );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v2', '' ) );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v2', "  \n " ) );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v2', array( 'tok' ) ), 'a token sent as a list' );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v2', null ) );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v2', str_repeat( 'a', 4097 ) ), 'far longer than any real token' );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'nope', 'tok' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v3', 'tok' ), 'no secret saved for v3' );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v2', '' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v2', "  \n " ) );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v2', array( 'tok' ) ), 'a token sent as a list' );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v2', null ) );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v2', str_repeat( 'a', 4097 ) ), 'far longer than any real token' );
 		$this->assertSame( 0, self::call_count() );
 
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'v2', str_repeat( 'a', 4096 ) ), 'the longest allowed' );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'v2', str_repeat( 'a', 4096 ) ), 'the longest allowed' );
 		$this->assertSame( 1, self::call_count() );
 	}
 
@@ -184,13 +184,13 @@ class FormCaptchaTest extends TestCase {
 		} else {
 			eaa_s_http( $code, $body );
 		}
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v2', 'tok' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v2', 'tok' ) );
 	}
 
 	public function test_a_score_does_not_matter_for_the_box_providers() {
 		self::keys( array( 'recaptcha_v2_secret' => 'sec' ) );
 		eaa_s_http( 200, array( 'success' => true, 'score' => 0.1 ) );
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'v2', 'tok' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'v2', 'tok' ) );
 	}
 
 	/* ================================================================
@@ -199,15 +199,15 @@ class FormCaptchaTest extends TestCase {
 
 	public function v3_cases() {
 		return array(
-			'good score'                    => array( array( 'success' => true, 'score' => 0.9, 'action' => 'imagint_form' ), 0.5, true ),
-			'exactly the minimum'           => array( array( 'success' => true, 'score' => 0.5, 'action' => 'imagint_form' ), 0.5, true ),
-			'just below the minimum'        => array( array( 'success' => true, 'score' => 0.49, 'action' => 'imagint_form' ), 0.5, false ),
-			'bot score'                     => array( array( 'success' => true, 'score' => 0.1, 'action' => 'imagint_form' ), 0.5, false ),
-			'stricter minimum, not met'     => array( array( 'success' => true, 'score' => 0.6, 'action' => 'imagint_form' ), 0.7, false ),
-			'stricter minimum, met'         => array( array( 'success' => true, 'score' => 0.8, 'action' => 'imagint_form' ), 0.7, true ),
-			'no score in the answer'        => array( array( 'success' => true, 'action' => 'imagint_form' ), 0.5, false ),
+			'good score'                    => array( array( 'success' => true, 'score' => 0.9, 'action' => 'eaddon_form' ), 0.5, true ),
+			'exactly the minimum'           => array( array( 'success' => true, 'score' => 0.5, 'action' => 'eaddon_form' ), 0.5, true ),
+			'just below the minimum'        => array( array( 'success' => true, 'score' => 0.49, 'action' => 'eaddon_form' ), 0.5, false ),
+			'bot score'                     => array( array( 'success' => true, 'score' => 0.1, 'action' => 'eaddon_form' ), 0.5, false ),
+			'stricter minimum, not met'     => array( array( 'success' => true, 'score' => 0.6, 'action' => 'eaddon_form' ), 0.7, false ),
+			'stricter minimum, met'         => array( array( 'success' => true, 'score' => 0.8, 'action' => 'eaddon_form' ), 0.7, true ),
+			'no score in the answer'        => array( array( 'success' => true, 'action' => 'eaddon_form' ), 0.5, false ),
 			'token made for another action' => array( array( 'success' => true, 'score' => 0.9, 'action' => 'login' ), 0.5, false ),
-			'success is false'              => array( array( 'success' => false, 'score' => 0.9, 'action' => 'imagint_form' ), 0.5, false ),
+			'success is false'              => array( array( 'success' => false, 'score' => 0.9, 'action' => 'eaddon_form' ), 0.5, false ),
 		);
 	}
 
@@ -217,24 +217,24 @@ class FormCaptchaTest extends TestCase {
 	public function test_v3_checks_the_score_and_the_action( array $answer, $min, $expected ) {
 		self::keys( array( 'recaptcha_v3_secret' => 'sec' ) );
 		eaa_s_http( 200, $answer );
-		$this->assertSame( $expected, Imagint_Form_Captcha::verify( 'v3', 'tok', $min ) );
+		$this->assertSame( $expected, Eaddon_Form_Captcha::verify( 'v3', 'tok', $min ) );
 	}
 
 	public function test_v3_asks_for_a_score_of_half_and_the_form_action_unless_told_otherwise() {
 		self::keys( array( 'recaptcha_v3_secret' => 'sec' ) );
 
-		eaa_s_http( 200, array( 'success' => true, 'score' => 0.5, 'action' => 'imagint_form' ) );
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'v3', 'tok' ), 'defaults: 0.5 and imagint_form (what form.js asks Google for)' );
+		eaa_s_http( 200, array( 'success' => true, 'score' => 0.5, 'action' => 'eaddon_form' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'v3', 'tok' ), 'defaults: 0.5 and eaddon_form (what form.js asks Google for)' );
 
 		eaa_s_http( 200, array( 'success' => true, 'score' => 0.9, 'action' => 'contact' ) );
-		$this->assertFalse( Imagint_Form_Captcha::verify( 'v3', 'tok' ) );
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'v3', 'tok', 0.5, 'contact' ) );
+		$this->assertFalse( Eaddon_Form_Captcha::verify( 'v3', 'tok' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'v3', 'tok', 0.5, 'contact' ) );
 	}
 
 	public function test_the_score_is_not_checked_for_turnstile_or_hcaptcha() {
 		self::keys( array( 'turnstile_secret' => 'ts', 'hcaptcha_secret' => 'hc', 'hcaptcha_site' => 's' ) );
 		eaa_s_http( 200, array( 'success' => true, 'score' => 0.0, 'action' => 'whatever' ) );
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'turnstile', 'tok' ) );
-		$this->assertTrue( Imagint_Form_Captcha::verify( 'hcaptcha', 'tok' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'turnstile', 'tok' ) );
+		$this->assertTrue( Eaddon_Form_Captcha::verify( 'hcaptcha', 'tok' ) );
 	}
 }

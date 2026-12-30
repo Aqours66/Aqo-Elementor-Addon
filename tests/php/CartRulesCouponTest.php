@@ -18,19 +18,19 @@ class CartRulesCouponTest extends TestCase {
 		require_once dirname( __DIR__, 2 ) . '/includes/class-cart-rules.php';
 		eaa_stub_reset();
 		eaa_cr_reset();
-		Imagint_Cart_Rules::init();
+		Eaddon_Cart_Rules::init();
 	}
 
 	private static function rule( array $over = array() ) {
 		return array_merge(
-			Imagint_Cart_Rules::blank_rule(),
+			Eaddon_Cart_Rules::blank_rule(),
 			array( 'uid' => 'thanks', 'name' => 'Thanks', 'action' => 'coupon', 'coupon_type' => 'fixed', 'coupon_amount' => '20', 'min_subtotal' => '300' ),
 			$over
 		);
 	}
 
 	private static function save( array ...$rules ) {
-		$GLOBALS['eaa_stub']['options'][ Imagint_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $rules );
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $rules );
 	}
 
 	/** Check out a cart of this value: the order remembers the coupon rules it qualified for. */
@@ -39,7 +39,7 @@ class CartRulesCouponTest extends TestCase {
 			array( 'data' => new EAA_Product( $total ), 'quantity' => 1, 'product_id' => 1 ),
 		);
 		$order = new EAA_Order( $id );
-		Imagint_Cart_Rules::remember_coupon_rules( $order, array() );
+		Eaddon_Cart_Rules::remember_coupon_rules( $order, array() );
 		$order->save();
 		return $order;
 	}
@@ -69,7 +69,7 @@ class CartRulesCouponTest extends TestCase {
 		self::save( self::rule() );
 		self::block_checkout( new EAA_Order( 10 ), 300 );
 
-		$this->assertSame( array( 'thanks' ), wc_get_order( 10 )->get_meta( Imagint_Cart_Rules::META_USE ) );
+		$this->assertSame( array( 'thanks' ), wc_get_order( 10 )->get_meta( Eaddon_Cart_Rules::META_USE ) );
 		self::move_to( 'processing' );
 		$this->assertSame( 1, self::coupons() );
 	}
@@ -105,7 +105,7 @@ class CartRulesCouponTest extends TestCase {
 		self::save( self::rule() );
 		$order          = self::checkout();
 		$order->on_note = function () {
-			Imagint_Cart_Rules::issue_coupons( 10 );
+			Eaddon_Cart_Rules::issue_coupons( 10 );
 		};
 		$order->save();
 		self::move_to( 'processing' );
@@ -190,8 +190,8 @@ class CartRulesCouponTest extends TestCase {
 
 	public function test_saving_the_when_setting() {
 		$base = array( 'name' => 'C', 'action' => 'coupon', 'coupon_amount' => '5' );
-		$this->assertSame( 'completed', Imagint_Cart_Rules::clean_rule( $base + array( 'coupon_when' => 'completed' ) )['coupon_when'] );
-		$this->assertSame( 'paid', Imagint_Cart_Rules::clean_rule( $base + array( 'coupon_when' => 'junk' ) )['coupon_when'] );
-		$this->assertSame( 'paid', Imagint_Cart_Rules::clean_rule( $base )['coupon_when'] );
+		$this->assertSame( 'completed', Eaddon_Cart_Rules::clean_rule( $base + array( 'coupon_when' => 'completed' ) )['coupon_when'] );
+		$this->assertSame( 'paid', Eaddon_Cart_Rules::clean_rule( $base + array( 'coupon_when' => 'junk' ) )['coupon_when'] );
+		$this->assertSame( 'paid', Eaddon_Cart_Rules::clean_rule( $base )['coupon_when'] );
 	}
 }

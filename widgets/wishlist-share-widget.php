@@ -6,7 +6,7 @@
  * friend, and the banner a friend sees when they open that link.
  *
  *  - The link is the wishlist page plus the saved IDs in the address
- *    (?imagint_wl=12,34). Nothing is stored on the server, so it never expires
+ *    (?eaddon_wl=12,34). Nothing is stored on the server, so it never expires
  *    and works for visitors who are not logged in.
  *  - On a phone or tablet the button opens the device's own share menu. On a
  *    computer it copies the link.
@@ -26,10 +26,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
+class Elementor_Wishlist_Share_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_wishlist_share';
+		return 'eaddon_wishlist_share';
 	}
 
 	public function get_title() {
@@ -220,7 +220,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 					'center' => 'center',
 					'right'  => 'flex-end',
 				),
-				'selectors'            => array( '{{WRAPPER}} .imagint-wl' => '--imagint-wl-align: {{VALUE}};' ),
+				'selectors'            => array( '{{WRAPPER}} .eaddon-wl' => '--eaddon-wl-align: {{VALUE}};' ),
 			)
 		);
 
@@ -228,7 +228,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'btn_typography',
-				'selector' => '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn',
+				'selector' => '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn',
 			)
 		);
 
@@ -239,7 +239,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'em' ),
 				'range'      => array( 'px' => array( 'min' => 8, 'max' => 60 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-share__icon' => 'font-size: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-share__icon' => 'font-size: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -247,7 +247,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 
 		foreach ( array(
 			'normal' => array( __( 'Normal', 'elementor-addon' ), '' ),
-			'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover, {{WRAPPER}} .imagint-wl .imagint-wl-share__btn:focus-visible' ),
+			'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover, {{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn:focus-visible' ),
 		) as $key => $def ) {
 			$this->start_controls_tab( 'btn_tab_' . $key, array( 'label' => $def[0] ) );
 
@@ -256,7 +256,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Text Color', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn' . $def[1] => 'color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn' . $def[1] => 'color: {{VALUE}};' ),
 				)
 			);
 
@@ -265,7 +265,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Background', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn' . $def[1] => 'background-color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn' . $def[1] => 'background-color: {{VALUE}};' ),
 				)
 			);
 
@@ -274,7 +274,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Border Color', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn' . $def[1] => 'border-color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn' . $def[1] => 'border-color: {{VALUE}};' ),
 				)
 			);
 
@@ -287,7 +287,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'btn_border',
-				'selector'  => '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn',
+				'selector'  => '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn',
 				'separator' => 'before',
 			)
 		);
@@ -298,7 +298,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -308,7 +308,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl .imagint-wl-share__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl .eaddon-wl-share__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -327,7 +327,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'banner_typography',
-				'selector' => '{{WRAPPER}} .imagint-wl-share__banner, {{WRAPPER}} .imagint-wl-share__msg',
+				'selector' => '{{WRAPPER}} .eaddon-wl-share__banner, {{WRAPPER}} .eaddon-wl-share__msg',
 			)
 		);
 
@@ -336,7 +336,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-wl-share__banner, {{WRAPPER}} .imagint-wl-share__msg' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-wl-share__banner, {{WRAPPER}} .eaddon-wl-share__msg' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -345,7 +345,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Banner Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-wl-share__banner' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-wl-share__banner' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -355,7 +355,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Banner Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-share__banner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-share__banner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -365,7 +365,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Banner Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-share__banner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-share__banner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -376,7 +376,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 		$settings = $this->get_settings_for_display();
 		$editing  = \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode();
 
-		Imagint_Wishlist::print_config();
+		Eaddon_Wishlist::print_config();
 
 		$text = trim( (string) $settings['text'] );
 		$url  = ( isset( $settings['page']['url'] ) && '' !== $settings['page']['url'] ) ? esc_url_raw( $settings['page']['url'] ) : '';
@@ -393,7 +393,7 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 		$this->add_render_attribute(
 			'wrap',
 			array(
-				'class'           => 'imagint-wl imagint-wl--share imagint-wl-share',
+				'class'           => 'eaddon-wl eaddon-wl--share eaddon-wl-share',
 				'data-url'        => $url,
 				'data-native'     => 'yes' === $settings['native'] ? '1' : '0',
 				'data-title'      => (string) $settings['share_title'],
@@ -406,22 +406,22 @@ class Elementor_Wishlist_Share_Widget extends Imagint_Base_Widget {
 
 		echo '<div ' . $this->get_render_attribute_string( 'wrap' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the attribute string.
 
-		echo '<button type="button" class="imagint-wl-share__btn"' . ( '' === $text ? ' aria-label="' . esc_attr__( 'Share my wishlist', 'elementor-addon' ) . '"' : '' ) . '>';
-		echo '<span class="imagint-wl-share__icon">' . $icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
+		echo '<button type="button" class="eaddon-wl-share__btn"' . ( '' === $text ? ' aria-label="' . esc_attr__( 'Share my wishlist', 'elementor-addon' ) . '"' : '' ) . '>';
+		echo '<span class="eaddon-wl-share__icon">' . $icon . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
 		if ( '' !== $text ) {
-			echo '<span class="imagint-wl-share__text">' . esc_html( $text ) . '</span>';
+			echo '<span class="eaddon-wl-share__text">' . esc_html( $text ) . '</span>';
 		}
 		echo '</button>';
 
 		// What happened (link copied, list empty ...): announced to screen readers and shown under the button.
-		echo '<span class="imagint-wl-share__msg" role="status" aria-live="polite"></span>';
+		echo '<span class="eaddon-wl-share__msg" role="status" aria-live="polite"></span>';
 
 		if ( 'yes' === $settings['banner'] ) {
 			// Hidden until wishlist.js sees a shared link in the address. In the editor it stays open so it can be styled.
-			echo '<div class="imagint-wl-share__banner"' . ( $editing ? '' : ' hidden' ) . '>';
-			echo '<span class="imagint-wl-share__banner-text">' . esc_html( (string) $settings['banner_text'] ) . '</span>';
+			echo '<div class="eaddon-wl-share__banner"' . ( $editing ? '' : ' hidden' ) . '>';
+			echo '<span class="eaddon-wl-share__banner-text">' . esc_html( (string) $settings['banner_text'] ) . '</span>';
 			if ( '' !== trim( (string) $settings['banner_save'] ) ) {
-				echo '<button type="button" class="imagint-wl-share__saveall">' . esc_html( (string) $settings['banner_save'] ) . '</button>';
+				echo '<button type="button" class="eaddon-wl-share__saveall">' . esc_html( (string) $settings['banner_save'] ) . '</button>';
 			}
 			echo '</div>';
 		}

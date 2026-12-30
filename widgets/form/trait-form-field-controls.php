@@ -15,7 +15,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 
-trait Imagint_Form_Field_Controls {
+trait Eaddon_Form_Field_Controls {
 
 	private function register_field_controls() {
 		/* =====================================================
@@ -37,7 +37,7 @@ trait Imagint_Form_Field_Controls {
 				'label'   => __( 'Type', 'elementor-addon' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'text',
-				'options' => array_merge( Imagint_Form_Handler::field_types(), array( 'step' => __( 'Step Break (starts a new step)', 'elementor-addon' ) ) ),
+				'options' => array_merge( Eaddon_Form_Handler::field_types(), array( 'step' => __( 'Step Break (starts a new step)', 'elementor-addon' ) ) ),
 			)
 		);
 
@@ -165,7 +165,7 @@ trait Imagint_Form_Field_Controls {
 			array(
 				'label'       => __( 'Allowed File Types', 'elementor-addon' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => Imagint_Form_Uploads::default_extensions(),
+				'default'     => Eaddon_Form_Uploads::default_extensions(),
 				'label_block' => true,
 				'description' => __( 'File extensions separated by commas. Only types WordPress itself allows can be uploaded; scripts and HTML are always refused.', 'elementor-addon' ),
 				'condition'   => array( 'field_type' => 'file' ),
@@ -427,7 +427,7 @@ trait Imagint_Form_Field_Controls {
 				'label'       => __( 'Starting Country', 'elementor-addon' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'auto',
-				'options'     => array_merge( array( 'auto' => __( 'Automatic (country of the site language)', 'elementor-addon' ) ), Imagint_Form_Countries::options() ),
+				'options'     => array_merge( array( 'auto' => __( 'Automatic (country of the site language)', 'elementor-addon' ) ), Eaddon_Form_Countries::options() ),
 				'description' => __( 'For a Country field, Automatic starts empty.', 'elementor-addon' ),
 				'condition'   => array( 'field_type' => array( 'phone_country', 'country' ) ),
 			)
@@ -602,7 +602,7 @@ trait Imagint_Form_Field_Controls {
 			)
 		);
 
-		for ( $n = 1; $n <= Imagint_Form_Handler::MAX_RULES; $n++ ) {
+		for ( $n = 1; $n <= Eaddon_Form_Handler::MAX_RULES; $n++ ) {
 			// A rule appears once the one before it names a field.
 			$show_when = array(
 				'field_type!' => array( 'hidden', 'step' ),
@@ -620,7 +620,7 @@ trait Imagint_Form_Field_Controls {
 					'type'        => Controls_Manager::TEXT, // Shown as a dropdown of this form's fields by assets/form/form-editor.js; stays a text box if that script does not run.
 					'placeholder' => 'country',
 					'label_block' => true,
-					'classes'     => 'imagint-cond-field',
+					'classes'     => 'eaddon-cond-field',
 					'separator'   => $n > 1 ? 'before' : 'default',
 					'description' => 1 === $n ? __( 'Choose which other field this rule looks at. The name in brackets is its Field Key, which you can set on that field.', 'elementor-addon' ) : '',
 					'condition'   => $show_when,
@@ -635,7 +635,7 @@ trait Imagint_Form_Field_Controls {
 					'label'     => __( 'Operator', 'elementor-addon' ),
 					'type'      => Controls_Manager::SELECT,
 					'default'   => 'eq',
-					'options'   => Imagint_Form_Handler::condition_operators(),
+					'options'   => Eaddon_Form_Handler::condition_operators(),
 					'condition' => $rule_on,
 				)
 			);
@@ -777,7 +777,7 @@ trait Imagint_Form_Field_Controls {
 					'flex-end'   => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-form__actions' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-form__actions' => 'justify-content: {{VALUE}};',
 				),
 				'condition' => array( 'button_full!' => 'yes' ),
 			)
@@ -791,7 +791,7 @@ trait Imagint_Form_Field_Controls {
 				'return_value' => 'yes',
 				'default'      => '',
 				'selectors'    => array(
-					'{{WRAPPER}} .imagint-form__submit' => 'width: 100%;',
+					'{{WRAPPER}} .eaddon-form__submit' => 'width: 100%;',
 				),
 			)
 		);

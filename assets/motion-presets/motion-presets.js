@@ -1,17 +1,17 @@
 /**
- * Imagint animation presets: the box at the top of the Stagger Children / Stagger Items,
+ * Addon animation presets: the box at the top of the Stagger Children / Stagger Items,
  * Hover Effects and Animated Gradient sections. Save the current setup, apply a saved one,
  * or copy / paste it as text (also between sites).
  */
 (function () {
 	'use strict';
 
-	var config = window.imagintPresets;
+	var config = window.eaddonPresets;
 	if (!config) return;
 	var t = config.i18n;
 	var presets = config.presets || [];
-	var PREFIX = { stagger: 'imagint_isg_', hover: 'imagint_hfx_', gradient: 'imagint_iag_' };
-	var STORE = 'imagintPresetClipboard';
+	var PREFIX = { stagger: 'eaddon_isg_', hover: 'eaddon_hfx_', gradient: 'eaddon_iag_' };
+	var STORE = 'eaddonPresetClipboard';
 
 	function selected() {
 		var el = window.elementor;
@@ -34,7 +34,7 @@
 	function read(container, type) {
 		var all = container.settings.toJSON();
 		var refs = all.__globals__ || {};
-		var data = { imagintPreset: 1, type: type, settings: {}, globals: {} };
+		var data = { eaddonPreset: 1, type: type, settings: {}, globals: {} };
 		keys(container, type).forEach(function (key) {
 			if (all[key] !== undefined) data.settings[key] = all[key];
 			if (refs[key]) data.globals[key] = refs[key];
@@ -80,7 +80,7 @@
 	function parse(text, type) {
 		try {
 			var data = JSON.parse(text);
-			if (data && data.imagintPreset === 1 && data.type === type && data.settings && typeof data.settings === 'object') return data;
+			if (data && data.eaddonPreset === 1 && data.type === type && data.settings && typeof data.settings === 'object') return data;
 		} catch (e) { /* not our text */ }
 		return null;
 	}
@@ -161,7 +161,7 @@
 				return;
 			}
 			disarm();
-			post('imagint_preset_delete', { id: p.id }, function () {
+			post('eaddon_preset_delete', { id: p.id }, function () {
 				fill(select, type);
 				say(t.deleted);
 			}, say);
@@ -181,7 +181,7 @@
 					return;
 				}
 				var data = read(container, type);
-				post('imagint_preset_save', {
+				post('eaddon_preset_save', {
 					type: type,
 					name: name.value.trim(),
 					settings: JSON.stringify(data.settings),
@@ -236,7 +236,7 @@
 	}
 
 	function scan() {
-		Array.prototype.forEach.call(document.querySelectorAll('.imagint-presets:not([data-ready])'), build);
+		Array.prototype.forEach.call(document.querySelectorAll('.eaddon-presets:not([data-ready])'), build);
 	}
 
 	new window.MutationObserver(scan).observe(document.body, { childList: true, subtree: true });

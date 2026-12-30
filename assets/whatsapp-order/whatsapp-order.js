@@ -22,11 +22,11 @@
 	}
 
 	function onClick(e) {
-		var btn = e.target.closest && e.target.closest('.imagint-wao__btn');
+		var btn = e.target.closest && e.target.closest('.eaddon-wao__btn');
 		if (!btn) return;
 
 		var values = JSON.parse(btn.getAttribute('data-values'));
-		var msg = btn.parentNode.querySelector('.imagint-wao__msg');
+		var msg = btn.parentNode.querySelector('.eaddon-wao__msg');
 		var form = findForm(btn.getAttribute('data-product-id'));
 		msg.hidden = true;
 

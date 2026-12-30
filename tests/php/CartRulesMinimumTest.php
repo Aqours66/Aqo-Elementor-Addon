@@ -21,9 +21,9 @@ class CartRulesMinimumTest extends TestCase {
 	private static function save( array ...$rules ) {
 		$out = array();
 		foreach ( $rules as $i => $rule ) {
-			$out[] = array_merge( Imagint_Cart_Rules::blank_rule(), array( 'uid' => "r$i" ), $rule );
+			$out[] = array_merge( Eaddon_Cart_Rules::blank_rule(), array( 'uid' => "r$i" ), $rule );
 		}
-		$GLOBALS['eaa_stub']['options'][ Imagint_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $out );
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $out );
 	}
 
 	private static function min_amount( $min, array $over = array() ) {
@@ -50,7 +50,7 @@ class CartRulesMinimumTest extends TestCase {
 
 	private static function failures( array ...$items ) {
 		$GLOBALS['eaa_shop']['cart'] = $items;
-		$m = new ReflectionMethod( 'Imagint_Cart_Rules', 'minimum_failures' );
+		$m = new ReflectionMethod( 'Eaddon_Cart_Rules', 'minimum_failures' );
 		$m->setAccessible( true );
 		return $m->invoke( null );
 	}
@@ -100,7 +100,7 @@ class CartRulesMinimumTest extends TestCase {
 
 	public function test_a_free_gift_counts_for_neither_amount_nor_pieces() {
 		self::save( self::min_amount( 100 ), self::min_qty( 2 ) );
-		$gift = array_merge( self::item( 50 ), array( 'imagint_gift' => 'r9' ) );
+		$gift = array_merge( self::item( 50 ), array( 'eaddon_gift' => 'r9' ) );
 		$this->assertCount( 2, self::failures( self::item( 60 ), $gift ) );
 	}
 
@@ -191,7 +191,7 @@ class CartRulesMinimumTest extends TestCase {
 	/* ---------------- the places that actually stop checkout ---------------- */
 
 	public function test_every_checkout_path_is_hooked() {
-		Imagint_Cart_Rules::init();
+		Eaddon_Cart_Rules::init();
 		$hooks = $GLOBALS['eaa_shop']['hooks'];
 		foreach ( array(
 			'woocommerce_check_cart_items'            => 'check_minimum_notice',
@@ -199,7 +199,7 @@ class CartRulesMinimumTest extends TestCase {
 			'woocommerce_after_checkout_validation'   => 'minimum_checkout_validation',
 			'woocommerce_proceed_to_checkout'         => 'maybe_remove_checkout_button',
 		) as $hook => $method ) {
-			$this->assertContains( array( 'Imagint_Cart_Rules', $method ), $hooks[ $hook ], $hook );
+			$this->assertContains( array( 'Eaddon_Cart_Rules', $method ), $hooks[ $hook ], $hook );
 		}
 	}
 
@@ -210,15 +210,15 @@ class CartRulesMinimumTest extends TestCase {
 			$GLOBALS['eaa_shop']['notices'] = array();
 
 			$block = new WP_Error();
-			Imagint_Cart_Rules::minimum_store_api_errors( $block );
+			Eaddon_Cart_Rules::minimum_store_api_errors( $block );
 			$this->assertCount( $count, $block->get_error_messages(), "block checkout, RM$price" );
 
 			$classic = new WP_Error();
-			Imagint_Cart_Rules::minimum_checkout_validation( array(), $classic );
+			Eaddon_Cart_Rules::minimum_checkout_validation( array(), $classic );
 			$this->assertCount( $count, $classic->get_error_messages(), "classic checkout, RM$price" );
 
-			Imagint_Cart_Rules::check_minimum_notice();
-			Imagint_Cart_Rules::check_minimum_notice();
+			Eaddon_Cart_Rules::check_minimum_notice();
+			Eaddon_Cart_Rules::check_minimum_notice();
 			$this->assertCount( $count, $GLOBALS['eaa_shop']['notices'], 'never shown twice' );
 		}
 	}
@@ -226,11 +226,11 @@ class CartRulesMinimumTest extends TestCase {
 	public function test_the_checkout_button_is_removed_only_under_the_minimum() {
 		self::save( self::min_amount( 100 ) );
 		$GLOBALS['eaa_shop']['cart'] = array( self::item( 100 ) );
-		Imagint_Cart_Rules::maybe_remove_checkout_button();
+		Eaddon_Cart_Rules::maybe_remove_checkout_button();
 		$this->assertSame( array(), $GLOBALS['eaa_shop']['removed'] );
 
 		$GLOBALS['eaa_shop']['cart'] = array( self::item( 99.99 ) );
-		Imagint_Cart_Rules::maybe_remove_checkout_button();
+		Eaddon_Cart_Rules::maybe_remove_checkout_button();
 		$this->assertSame( array( 'woocommerce_button_proceed_to_checkout' ), $GLOBALS['eaa_shop']['removed'] );
 	}
 }

@@ -1,15 +1,15 @@
 /* Share Buttons + Copy link */
-.imagint-share {
+.eaddon-share {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5em 12px;
 	position: relative;
 }
-.imagint-share__heading {
+.eaddon-share__heading {
 	font-weight: 600;
 }
-.imagint-share__list {
+.eaddon-share__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -18,17 +18,17 @@
 	padding: 0;
 	list-style: none;
 }
-.imagint-share__item {
+.eaddon-share__item {
 	margin: 0;
 	padding: 0;
 }
-.imagint-share__item::before,
-.imagint-share__item::marker {
+.eaddon-share__item::before,
+.eaddon-share__item::marker {
 	content: none;
 }
 
-.imagint-share__btn {
-	--imagint-share-brand: #444;
+.eaddon-share__btn {
+	--eaddon-share-brand: #444;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -49,124 +49,124 @@
 	appearance: none;
 	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
-.imagint-share__btn[hidden] {
+.eaddon-share__btn[hidden] {
 	display: none;
 }
-.imagint-share__btn:hover,
-.imagint-share__btn:focus,
-.imagint-share__btn:active {
+.eaddon-share__btn:hover,
+.eaddon-share__btn:focus,
+.eaddon-share__btn:active {
 	text-decoration: none;
 	box-shadow: none;
 }
-.imagint-share__btn:focus-visible {
+.eaddon-share__btn:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 2px;
 }
-.imagint-share--icon .imagint-share__btn {
+.eaddon-share--icon .eaddon-share__btn {
 	width: 42px;
 	padding: 0;
 }
-.imagint-share__icon {
+.eaddon-share__icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	line-height: 1;
 	font-size: 18px;
 }
-.imagint-share__icon svg {
+.eaddon-share__icon svg {
 	display: block;
 	width: 18px;
 	height: 18px;
 }
-.imagint-share__label {
+.eaddon-share__label {
 	white-space: nowrap;
 }
 
 /* Shapes */
-.shape-square .imagint-share__btn {
+.shape-square .eaddon-share__btn {
 	border-radius: 0;
 }
-.shape-rounded .imagint-share__btn {
+.shape-rounded .eaddon-share__btn {
 	border-radius: 6px;
 }
-.shape-pill .imagint-share__btn {
+.shape-pill .eaddon-share__btn {
 	border-radius: 999px;
 }
 
 /* Network colours */
-.imagint-share__btn--facebook  { --imagint-share-brand: #1877f2; }
-.imagint-share__btn--x         { --imagint-share-brand: #111111; }
-.imagint-share__btn--linkedin  { --imagint-share-brand: #0a66c2; }
-.imagint-share__btn--whatsapp  { --imagint-share-brand: #25d366; }
-.imagint-share__btn--telegram  { --imagint-share-brand: #229ed9; }
-.imagint-share__btn--pinterest { --imagint-share-brand: #e60023; }
-.imagint-share__btn--reddit    { --imagint-share-brand: #ff4500; }
-.imagint-share__btn--email     { --imagint-share-brand: #5b6472; }
-.imagint-share__btn--copy      { --imagint-share-brand: #374151; }
-.imagint-share__btn--native    { --imagint-share-brand: #374151; }
+.eaddon-share__btn--facebook  { --eaddon-share-brand: #1877f2; }
+.eaddon-share__btn--x         { --eaddon-share-brand: #111111; }
+.eaddon-share__btn--linkedin  { --eaddon-share-brand: #0a66c2; }
+.eaddon-share__btn--whatsapp  { --eaddon-share-brand: #25d366; }
+.eaddon-share__btn--telegram  { --eaddon-share-brand: #229ed9; }
+.eaddon-share__btn--pinterest { --eaddon-share-brand: #e60023; }
+.eaddon-share__btn--reddit    { --eaddon-share-brand: #ff4500; }
+.eaddon-share__btn--email     { --eaddon-share-brand: #5b6472; }
+.eaddon-share__btn--copy      { --eaddon-share-brand: #374151; }
+.eaddon-share__btn--native    { --eaddon-share-brand: #374151; }
 
 /* Official colours: every state is set, so theme link / button hover colours cannot leak in */
-.imagint-share--official.is-filled .imagint-share__btn {
-	background-color: var(--imagint-share-brand);
-	border-color: var(--imagint-share-brand);
+.eaddon-share--official.is-filled .eaddon-share__btn {
+	background-color: var(--eaddon-share-brand);
+	border-color: var(--eaddon-share-brand);
 	color: #fff;
 }
-.imagint-share--official.is-filled .imagint-share__btn:hover,
-.imagint-share--official.is-filled .imagint-share__btn:focus-visible,
-.imagint-share--official.is-filled .imagint-share__btn:active {
-	background-color: var(--imagint-share-brand);
-	border-color: var(--imagint-share-brand);
+.eaddon-share--official.is-filled .eaddon-share__btn:hover,
+.eaddon-share--official.is-filled .eaddon-share__btn:focus-visible,
+.eaddon-share--official.is-filled .eaddon-share__btn:active {
+	background-color: var(--eaddon-share-brand);
+	border-color: var(--eaddon-share-brand);
 	color: #fff;
 	opacity: 0.85;
 }
-.imagint-share--official.is-outline .imagint-share__btn {
+.eaddon-share--official.is-outline .eaddon-share__btn {
 	background-color: transparent;
-	border-color: var(--imagint-share-brand);
-	color: var(--imagint-share-brand);
+	border-color: var(--eaddon-share-brand);
+	color: var(--eaddon-share-brand);
 }
-.imagint-share--official.is-outline .imagint-share__btn:hover,
-.imagint-share--official.is-outline .imagint-share__btn:focus-visible,
-.imagint-share--official.is-outline .imagint-share__btn:active {
-	background-color: var(--imagint-share-brand);
-	border-color: var(--imagint-share-brand);
+.eaddon-share--official.is-outline .eaddon-share__btn:hover,
+.eaddon-share--official.is-outline .eaddon-share__btn:focus-visible,
+.eaddon-share--official.is-outline .eaddon-share__btn:active {
+	background-color: var(--eaddon-share-brand);
+	border-color: var(--eaddon-share-brand);
 	color: #fff;
 }
-.imagint-share--official.is-minimal .imagint-share__btn {
+.eaddon-share--official.is-minimal .eaddon-share__btn {
 	background-color: transparent;
 	border-color: transparent;
-	color: var(--imagint-share-brand);
+	color: var(--eaddon-share-brand);
 }
-.imagint-share--official.is-minimal .imagint-share__btn:hover,
-.imagint-share--official.is-minimal .imagint-share__btn:focus-visible,
-.imagint-share--official.is-minimal .imagint-share__btn:active {
+.eaddon-share--official.is-minimal .eaddon-share__btn:hover,
+.eaddon-share--official.is-minimal .eaddon-share__btn:focus-visible,
+.eaddon-share--official.is-minimal .eaddon-share__btn:active {
 	background-color: transparent;
 	border-color: transparent;
-	color: var(--imagint-share-brand);
+	color: var(--eaddon-share-brand);
 	opacity: 0.7;
 }
 /* White glyphs on WhatsApp green are low contrast; use a darker green when filled */
-.imagint-share--official.is-filled .imagint-share__btn--whatsapp {
-	--imagint-share-brand: #128c7e;
+.eaddon-share--official.is-filled .eaddon-share__btn--whatsapp {
+	--eaddon-share-brand: #128c7e;
 }
 
 /* Custom colours: style variants without a colour set still get a border */
-.imagint-share--custom.is-outline .imagint-share__btn {
+.eaddon-share--custom.is-outline .eaddon-share__btn {
 	border-color: currentColor;
 }
 
 /* Copy link feedback */
-.imagint-share__icon--done {
+.eaddon-share__icon--done {
 	display: none;
 }
-.imagint-share__btn.is-copied .imagint-share__icon--done {
+.eaddon-share__btn.is-copied .eaddon-share__icon--done {
 	display: inline-flex;
 }
-.imagint-share__btn.is-copied .imagint-share__icon:not(.imagint-share__icon--done) {
+.eaddon-share__btn.is-copied .eaddon-share__icon:not(.eaddon-share__icon--done) {
 	display: none;
 }
 
 /* Screen-reader announcements */
-.imagint-share__status {
+.eaddon-share__status {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -179,7 +179,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-share__btn {
+	.eaddon-share__btn {
 		transition: none;
 	}
 }

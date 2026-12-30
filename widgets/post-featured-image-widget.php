@@ -17,12 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Featured_Image_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_post_featured_image';
+		return 'eaddon_post_featured_image';
 	}
 
 	public function get_title() {
@@ -140,7 +140,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-image' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-image' => 'text-align: {{VALUE}};',
 				),
 			)
 		);
@@ -156,7 +156,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 1, 'max' => 1600 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-image__frame' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-image__frame' => 'width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -171,7 +171,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 20, 'max' => 1200 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-image__frame img' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-image__frame img' => 'height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -192,7 +192,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 					'2/3'  => '2:3',
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-image__frame img' => 'aspect-ratio: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-image__frame img' => 'aspect-ratio: {{VALUE}};',
 				),
 			)
 		);
@@ -209,7 +209,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 					'fill'    => __( 'Fill', 'elementor-addon' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-image__frame img' => 'object-fit: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-image__frame img' => 'object-fit: {{VALUE}};',
 				),
 			)
 		);
@@ -218,7 +218,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'image_border',
-				'selector'  => '{{WRAPPER}} .imagint-post-image__frame',
+				'selector'  => '{{WRAPPER}} .eaddon-post-image__frame',
 				'separator' => 'before',
 			)
 		);
@@ -230,7 +230,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-image__frame' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-image__frame' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -239,7 +239,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'image_shadow',
-				'selector' => '{{WRAPPER}} .imagint-post-image__frame',
+				'selector' => '{{WRAPPER}} .eaddon-post-image__frame',
 			)
 		);
 
@@ -251,7 +251,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 				'separator' => 'before',
 				'range'     => array( 'px' => array( 'min' => 1, 'max' => 1.5, 'step' => 0.01 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-image__frame:hover img' => 'transform: scale({{SIZE}});',
+					'{{WRAPPER}} .eaddon-post-image__frame:hover img' => 'transform: scale({{SIZE}});',
 				),
 			)
 		);
@@ -263,7 +263,7 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 1, 'step' => 0.05 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-image__frame:hover img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-post-image__frame:hover img' => 'opacity: {{SIZE}};',
 				),
 			)
 		);
@@ -334,6 +334,6 @@ class Elementor_Post_Featured_Image_Widget extends Imagint_Base_Widget {
 			$html = '<a ' . $this->get_render_attribute_string( 'image_link' ) . '>' . $html . '</a>';
 		}
 
-		echo '<div class="imagint-post-image"><div class="imagint-post-image__frame">' . $html . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- image markup from Elementor, link attributes escaped.
+		echo '<div class="eaddon-post-image"><div class="eaddon-post-image__frame">' . $html . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- image markup from Elementor, link attributes escaped.
 	}
 }

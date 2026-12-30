@@ -8,7 +8,7 @@
  * "incl. VAT"), and separate styling for the old and the sale price.
  *
  * Which product? The current one (product page, Single Product template, Loop
- * Grid item) or one picked by ID. See Imagint_Product_Context.
+ * Grid item) or one picked by ID. See Eaddon_Product_Context.
  *
  * @package Elementor_Addon
  */
@@ -20,13 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Price_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
-	use Imagint_Product_Data_Widget;
+	use Eaddon_Product_Context;
+	use Eaddon_Product_Data_Widget;
 
 	public function get_name() {
-		return 'imagint_product_price';
+		return 'eaddon_product_price';
 	}
 
 	public function get_title() {
@@ -84,7 +84,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 				'description'  => __( 'Puts the struck-through price above the sale price.', 'elementor-addon' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
-				'prefix_class' => 'imagint-pd-stack-',
+				'prefix_class' => 'eaddon-pd-stack-',
 			)
 		);
 
@@ -120,7 +120,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -128,7 +128,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'price_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd',
+				'selector' => '{{WRAPPER}} .eaddon-pd',
 			)
 		);
 
@@ -148,7 +148,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-price ins, {{WRAPPER}} .imagint-pd-price ins .amount' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-price ins, {{WRAPPER}} .eaddon-pd-price ins .amount' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -156,7 +156,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sale_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-price ins',
+				'selector' => '{{WRAPPER}} .eaddon-pd-price ins',
 			)
 		);
 
@@ -176,7 +176,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-price del, {{WRAPPER}} .imagint-pd-price del .amount' => 'color: {{VALUE}}; opacity: 1;' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-price del, {{WRAPPER}} .eaddon-pd-price del .amount' => 'color: {{VALUE}}; opacity: 1;' ),
 			)
 		);
 
@@ -184,7 +184,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'old_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-price del',
+				'selector' => '{{WRAPPER}} .eaddon-pd-price del',
 			)
 		);
 
@@ -199,8 +199,8 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 3, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pd-price del' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}}.imagint-pd-stack-yes .imagint-pd-price del' => 'margin-inline-end: 0; margin-block-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pd-price del' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.eaddon-pd-stack-yes .eaddon-pd-price del' => 'margin-inline-end: 0; margin-block-end: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -215,7 +215,7 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$price = Imagint_Product_Data::price_html( $product );
+		$price = Eaddon_Product_Data::price_html( $product );
 		if ( '' === $price ) {
 			return;
 		}
@@ -225,11 +225,11 @@ class Elementor_Product_Price_Widget extends Imagint_Base_Widget {
 
 		$html = '';
 		if ( '' !== $before ) {
-			$html .= '<span class="imagint-pd-price__before">' . esc_html( $before ) . '</span> ';
+			$html .= '<span class="eaddon-pd-price__before">' . esc_html( $before ) . '</span> ';
 		}
 		$html .= $price;
 		if ( '' !== $after ) {
-			$html .= ' <span class="imagint-pd-price__after">' . esc_html( $after ) . '</span>';
+			$html .= ' <span class="eaddon-pd-price__after">' . esc_html( $after ) . '</span>';
 		}
 
 		$this->pd_print( 'price', $html, isset( $s['html_tag'] ) ? $s['html_tag'] : 'div' );

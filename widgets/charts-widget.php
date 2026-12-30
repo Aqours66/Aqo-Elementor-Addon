@@ -25,12 +25,12 @@ if ( ! class_exists( 'Elementor_Data_Table_Widget' ) ) {
 	require_once __DIR__ . '/data-table-widget.php'; // Only its CSV helpers are used; the widget itself is not registered here.
 }
 
-class Elementor_Charts_Widget extends Imagint_Base_Widget {
+class Elementor_Charts_Widget extends Eaddon_Base_Widget {
 
 	const DEFAULT_PALETTE = '#6366f1, #22c55e, #f59e0b, #ef4444, #06b6d4, #a855f7, #ec4899, #84cc16';
 
 	public function get_name() {
-		return 'imagint_chart';
+		return 'eaddon_chart';
 	}
 
 	public function get_title() {

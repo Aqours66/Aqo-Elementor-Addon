@@ -1,5 +1,5 @@
 /**
- * Imagint WooCommerce Add to Cart: sticky bar.
+ * Addon WooCommerce Add to Cart: sticky bar.
  *
  * The bar is printed next to the real button (inside a holder). Here it is
  * moved to the end of <body> (a fixed bar breaks inside parents with a
@@ -22,17 +22,17 @@
 		if (!root || !root.querySelector) {
 			return;
 		}
-		var holder = root.querySelector('.imagint-atc-sticky-holder');
-		var main = root.querySelector('.imagint-atc');
+		var holder = root.querySelector('.eaddon-atc-sticky-holder');
+		var main = root.querySelector('.eaddon-atc');
 		if (!holder || !main) {
 			return;
 		}
 		var id = holder.getAttribute('data-sticky-for');
-		var bar = holder.querySelector('.imagint-atc-sticky');
-		var btn = holder.querySelector('.imagint-atc-sticky__btn');
+		var bar = holder.querySelector('.eaddon-atc-sticky');
+		var btn = holder.querySelector('.eaddon-atc-sticky__btn');
 
 		// A re-render in the editor leaves the old moved copy behind: drop it.
-		Array.prototype.forEach.call(document.body.querySelectorAll('.imagint-atc-sticky-holder[data-sticky-for="' + id + '"]'), function (old) {
+		Array.prototype.forEach.call(document.body.querySelectorAll('.eaddon-atc-sticky-holder[data-sticky-for="' + id + '"]'), function (old) {
 			if (old !== holder && old.parentNode === document.body) {
 				old.parentNode.removeChild(old);
 			}
@@ -43,10 +43,10 @@
 		}
 
 		document.body.appendChild(holder);
-		var target = main.querySelector('.imagint-atc__row') || main;
+		var target = main.querySelector('.eaddon-atc__row') || main;
 
 		function press() {
-			var real = main.querySelector('.imagint-atc__btn');
+			var real = main.querySelector('.eaddon-atc__btn');
 			if (btn.getAttribute('data-mode') === 'press' && real) {
 				real.click();
 				return;
@@ -77,6 +77,6 @@
 
 	// Elementor announces itself with a jQuery event (same as the other widgets here).
 	jQuery(window).on('elementor/frontend/init', function () {
-		window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_add_to_cart.default', setup);
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_add_to_cart.default', setup);
 	});
 })();

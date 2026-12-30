@@ -14,11 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Auth {
+class Eaddon_Auth {
 
-	const ACTION = 'imagint_auth';
-	const NONCE  = 'imagint_auth_nonce';
-	const PREFIX = 'imagint_auth_rl_';
+	const ACTION = 'eaddon_auth';
+	const NONCE  = 'eaddon_auth_nonce';
+	const PREFIX = 'eaddon_auth_rl_';
 
 	public static function init() {
 		foreach ( array( 'wp_ajax_', 'wp_ajax_nopriv_' ) as $hook ) {
@@ -31,7 +31,7 @@ class Imagint_Auth {
 	public static function can_register() {
 		$can = (bool) get_option( 'users_can_register' )
 			|| ( function_exists( 'wc_create_new_customer' ) && 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) );
-		return (bool) apply_filters( 'imagint_auth_can_register', $can );
+		return (bool) apply_filters( 'eaddon_auth_can_register', $can );
 	}
 
 	/** A fresh nonce, asked for on submit so cached pages never send a stale one. */
@@ -46,7 +46,7 @@ class Imagint_Auth {
 			self::fail( __( 'Your session expired. Reload the page and try again.', 'elementor-addon' ), 403 );
 		}
 		// Hidden field people never see; only bots fill it in.
-		if ( '' !== self::post( 'imagint_hp' ) ) {
+		if ( '' !== self::post( 'eaddon_hp' ) ) {
 			self::fail( __( 'Your request could not be sent.', 'elementor-addon' ) );
 		}
 		$mode = sanitize_key( self::post( 'mode' ) );
@@ -253,8 +253,8 @@ class Imagint_Auth {
 	public static function count_attempt( $key, $window ) {
 		$name = $key . '_' . (int) floor( time() / $window );
 		if ( wp_using_ext_object_cache() ) {
-			wp_cache_add( $name, 0, 'imagint_auth', $window );
-			return (int) wp_cache_incr( $name, 1, 'imagint_auth' );
+			wp_cache_add( $name, 0, 'eaddon_auth', $window );
+			return (int) wp_cache_incr( $name, 1, 'eaddon_auth' );
 		}
 		global $wpdb;
 		// Stored in transient form, so WordPress' own clean-up removes old windows.
@@ -266,7 +266,7 @@ class Imagint_Auth {
 	private static function clear_attempts( $key, $window ) {
 		$name = $key . '_' . (int) floor( time() / $window );
 		if ( wp_using_ext_object_cache() ) {
-			wp_cache_delete( $name, 'imagint_auth' );
+			wp_cache_delete( $name, 'eaddon_auth' );
 			return;
 		}
 		global $wpdb;
@@ -274,9 +274,9 @@ class Imagint_Auth {
 	}
 
 	private static function limit_key( $what ) {
-		$ip = Imagint_Client_IP::get();
+		$ip = Eaddon_Client_IP::get();
 		// Behind Cloudflare / a load balancer, map the real visitor address here.
-		$ip = (string) apply_filters( 'imagint_auth_client_ip', $ip );
+		$ip = (string) apply_filters( 'eaddon_auth_client_ip', $ip );
 		return self::PREFIX . md5( $what . '|' . $ip );
 	}
 

@@ -2,7 +2,7 @@
 /**
  * Admin view: Gift options (a section of the WooCommerce screen).
  *
- * Has its own form and Save button. Saved by Imagint_Gift_Options::handle_save().
+ * Has its own form and Save button. Saved by Eaddon_Gift_Options::handle_save().
  *
  * @package Elementor_Addon
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$gift_s      = Imagint_Gift_Options::settings();
+$gift_s      = Eaddon_Gift_Options::settings();
 $gift_symbol = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '';
 $gift_saved  = isset( $_GET['gift_saved'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a notice.
 ?>
@@ -24,8 +24,8 @@ $gift_saved  = isset( $_GET['gift_saved'] ); // phpcs:ignore WordPress.Security.
 	<?php endif; ?>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-		<input type="hidden" name="action" value="<?php echo esc_attr( Imagint_Gift_Options::ACTION ); ?>" />
-		<?php wp_nonce_field( Imagint_Gift_Options::NONCE ); ?>
+		<input type="hidden" name="action" value="<?php echo esc_attr( Eaddon_Gift_Options::ACTION ); ?>" />
+		<?php wp_nonce_field( Eaddon_Gift_Options::NONCE ); ?>
 
 		<section class="eaa-card eaa-corners">
 			<header class="eaa-card-head">
@@ -103,7 +103,7 @@ $gift_saved  = isset( $_GET['gift_saved'] ); // phpcs:ignore WordPress.Security.
 						<?php esc_html_e( 'The fee is taxable', 'elementor-addon' ); ?>
 					</label>
 					<select name="gift[tax_class]">
-						<?php foreach ( Imagint_Gift_Options::tax_classes() as $gift_slug => $gift_name ) : ?>
+						<?php foreach ( Eaddon_Gift_Options::tax_classes() as $gift_slug => $gift_name ) : ?>
 							<option value="<?php echo esc_attr( $gift_slug ); ?>" <?php selected( $gift_s['tax_class'], $gift_slug ); ?>><?php echo esc_html( $gift_name ); ?></option>
 						<?php endforeach; ?>
 					</select>

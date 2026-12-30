@@ -1,7 +1,7 @@
 /* Off-Canvas: side panel opened by a button, a #panel-id link, a CSS selector or the JS API.
    Touch screens: swipe the panel back toward the side it came from to close it (optional, on by default).
-   Public API: ImagintOffCanvas.open(id), .close(id), .toggle(id), .closeAll().
-   Events on document: "imagint-oc:open" and "imagint-oc:close" (detail.id). */
+   Public API: EaddonOffCanvas.open(id), .close(id), .toggle(id), .closeAll().
+   Events on document: "eaddon-oc:open" and "eaddon-oc:close" (detail.id). */
 (function ($) {
     'use strict';
 
@@ -16,7 +16,7 @@
     var SWIPE_DISTANCE = 0.3;    // share of the panel the finger must drag it to close on release
     var SWIPE_FLICK = 0.45;      // px per ms: a quick flick closes from a short drag
     var SWIPE_FLICK_MIN = 40;    // px: the shortest drag a flick may close from
-    var SWIPE_NO = '[data-imagint-no-swipe],input[type="range"]';
+    var SWIPE_NO = '[data-eaddon-no-swipe],input[type="range"]';
     var SWIPE_CAROUSELS = '.swiper,.swiper-container,.slick-slider,.owl-carousel,.splide,.flickity-enabled';
 
     function isTouchDevice() {
@@ -25,7 +25,7 @@
 
     function lockScroll(on) {
         locks = Math.max(0, locks + (on ? 1 : -1));
-        document.documentElement.classList.toggle('imagint-oc-lock', locks > 0);
+        document.documentElement.classList.toggle('eaddon-oc-lock', locks > 0);
     }
 
     function fire(name, id) {
@@ -51,10 +51,10 @@
     function createInstance(root) {
         var id = root.getAttribute('data-panel-id');
         var widgetId = root.getAttribute('data-widget-id') || '';
-        var trigger = root.querySelector('.imagint-oc__trigger');
-        var overlay = root.querySelector('.imagint-oc__overlay');
-        var panel = root.querySelector('.imagint-oc__panel');
-        var closeBtn = root.querySelector('.imagint-oc__close');
+        var trigger = root.querySelector('.eaddon-oc__trigger');
+        var overlay = root.querySelector('.eaddon-oc__overlay');
+        var panel = root.querySelector('.eaddon-oc__panel');
+        var closeBtn = root.querySelector('.eaddon-oc__close');
         if (!id || !panel) return null;
 
         var inst = {
@@ -75,7 +75,7 @@
         };
 
         // A copy left behind when the editor re-rendered this widget.
-        Array.prototype.slice.call(document.querySelectorAll('[data-imagint-oc-portal="' + widgetId + '"]')).forEach(function (old) {
+        Array.prototype.slice.call(document.querySelectorAll('[data-eaddon-oc-portal="' + widgetId + '"]')).forEach(function (old) {
             if (old.parentNode) old.parentNode.removeChild(old);
         });
 
@@ -89,7 +89,7 @@
 
         inst.host = document.createElement('div');
         inst.host.className = 'elementor' + (docId ? ' elementor-' + docId : '');
-        inst.host.setAttribute('data-imagint-oc-portal', widgetId);
+        inst.host.setAttribute('data-eaddon-oc-portal', widgetId);
 
         var el = document.createElement('div');
         el.className = 'elementor-element' + (wid ? ' elementor-element-' + wid : '');
@@ -127,7 +127,7 @@
                     panel.focus({ preventScroll: true });
                 }, 40);
             }
-            fire('imagint-oc:open', id);
+            fire('eaddon-oc:open', id);
         };
 
         inst.close = function (restoreFocus) {
@@ -143,7 +143,7 @@
                 var back = inst.opener && document.contains(inst.opener) ? inst.opener : inst.lastFocus;
                 if (back && back.focus) back.focus({ preventScroll: true });
             }
-            fire('imagint-oc:close', id);
+            fire('eaddon-oc:close', id);
         };
 
         inst.toggle = function (opener) {
@@ -177,7 +177,7 @@
         // Optional: the person's own widget inside the panel acts as a close button.
         panel.addEventListener('click', function (e) {
             if (!e.target.closest) return;
-            var hit = e.target.closest('a[href="#imagint-oc-close"]');   // the Close Off-Canvas dynamic tag
+            var hit = e.target.closest('a[href="#eaddon-oc-close"]');   // the Close Off-Canvas dynamic tag
             if (!hit && inst.closeSelector) {
                 try { hit = e.target.closest(inst.closeSelector); } catch (err) { hit = null; }
             }
@@ -208,9 +208,9 @@
     /* ---------- swipe to close ----------
        The panel follows the finger toward the side it slid in from; letting go far enough (or with a
        quick flick) closes it, otherwise it springs back. Anything that should keep its own swipe is left
-       alone: content that can still scroll that way, carousels, range sliders, [data-imagint-no-swipe]. */
+       alone: content that can still scroll that way, carousels, range sliders, [data-eaddon-no-swipe]. */
     function setupSwipe(inst, root, panel, overlay) {
-        var pos = (/imagint-oc--pos-(left|right|top|bottom)/.exec(root.className) || [])[1] || 'right';
+        var pos = (/eaddon-oc--pos-(left|right|top|bottom)/.exec(root.className) || [])[1] || 'right';
         var horizontal = pos === 'left' || pos === 'right';
         var sign = (pos === 'left' || pos === 'top') ? -1 : 1;   // direction of the closing swipe
         var skip = horizontal ? SWIPE_NO + ',' + SWIPE_CAROUSELS : SWIPE_NO;
@@ -255,7 +255,7 @@
         }
 
         function release(close) {
-            var fade = root.classList.contains('imagint-oc--anim-fade');
+            var fade = root.classList.contains('eaddon-oc--anim-fade');
             panel.style.removeProperty('transition');
             if (overlay) {
                 overlay.style.removeProperty('transition');
@@ -407,8 +407,8 @@
     }
 
     function initOffCanvas(root) {
-        if (!root || root.dataset.imagintOcReady === 'true') return;
-        root.dataset.imagintOcReady = 'true';
+        if (!root || root.dataset.eaddonOcReady === 'true') return;
+        root.dataset.eaddonOcReady = 'true';
 
         var inst = createInstance(root);
         if (!inst) return;
@@ -422,7 +422,7 @@
     }
 
     /* ---------- public API ---------- */
-    window.ImagintOffCanvas = {
+    window.EaddonOffCanvas = {
         open: function (id) { if (instances[id]) instances[id].open(); },
         close: function (id) { if (instances[id]) instances[id].close(); },
         toggle: function (id) { if (instances[id]) instances[id].toggle(); },
@@ -432,8 +432,8 @@
     };
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_off_canvas.default', function ($scope) {
-            initOffCanvas($scope[0].querySelector('.imagint-oc'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_off_canvas.default', function ($scope) {
+            initOffCanvas($scope[0].querySelector('.eaddon-oc'));
         });
     }
 

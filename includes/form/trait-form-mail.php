@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Form_Mail_Trait {
+trait Eaddon_Form_Mail_Trait {
 
 	/* =====================================================
 	 * Email look and delivery
@@ -140,7 +140,7 @@ trait Imagint_Form_Mail_Trait {
 	 */
 	public function resend_notification( $submission_id ) {
 		$submission_id = (int) $submission_id;
-		$data          = get_post_meta( $submission_id, '_imagint_form_data', true );
+		$data          = get_post_meta( $submission_id, '_eaddon_form_data', true );
 		if ( self::CPT !== get_post_type( $submission_id ) || ! is_array( $data ) ) {
 			return array( false, __( 'This submission has no data to send.', 'elementor-addon' ) );
 		}
@@ -159,23 +159,23 @@ trait Imagint_Form_Mail_Trait {
 			}
 		}
 
-		$settings = $this->form_settings( (int) get_post_meta( $submission_id, '_imagint_form_page', true ), (string) get_post_meta( $submission_id, self::META_WIDGET, true ) );
+		$settings = $this->form_settings( (int) get_post_meta( $submission_id, '_eaddon_form_page', true ), (string) get_post_meta( $submission_id, self::META_WIDGET, true ) );
 		$defaults = ! is_array( $settings );
 		$settings = $defaults ? array() : $settings;
 
-		$form_name = (string) get_post_meta( $submission_id, '_imagint_form_name', true );
+		$form_name = (string) get_post_meta( $submission_id, '_eaddon_form_name', true );
 		$form_name = '' !== $form_name ? $form_name : __( 'Contact form', 'elementor-addon' );
-		$page_url  = (string) get_post_meta( $submission_id, '_imagint_form_url', true );
+		$page_url  = (string) get_post_meta( $submission_id, '_eaddon_form_url', true );
 		$page_url  = '' !== $page_url ? $page_url : home_url( '/' );
 		$when      = (int) get_post_time( 'U', true, $submission_id );
 
-		$n = $this->build_notification( $settings, $rows, $values, $form_name, $page_url, $when ? $when : time(), (string) get_post_meta( $submission_id, '_imagint_form_email', true ) );
+		$n = $this->build_notification( $settings, $rows, $values, $form_name, $page_url, $when ? $when : time(), (string) get_post_meta( $submission_id, '_eaddon_form_email', true ) );
 
 		$stored = array();
-		$files  = get_post_meta( $submission_id, Imagint_Form_Uploads::META, true );
+		$files  = get_post_meta( $submission_id, Eaddon_Form_Uploads::META, true );
 		if ( is_array( $files ) ) {
 			foreach ( $files as $file ) {
-				$abs = empty( $file['path'] ) ? '' : Imagint_Form_Uploads::resolve( $file['path'] );
+				$abs = empty( $file['path'] ) ? '' : Eaddon_Form_Uploads::resolve( $file['path'] );
 				if ( '' !== $abs ) {
 					$stored[] = array( 'abs' => $abs );
 				}
@@ -195,7 +195,7 @@ trait Imagint_Form_Mail_Trait {
 		update_post_meta( $submission_id, self::META_MAIL, wp_slash( $info ) );
 		$clean = self::clean_receivers( $receivers );
 		if ( ! empty( $clean ) ) {
-			update_post_meta( $submission_id, '_imagint_form_to', wp_slash( $clean ) );
+			update_post_meta( $submission_id, '_eaddon_form_to', wp_slash( $clean ) );
 		}
 		self::refresh_problem( $submission_id );
 
@@ -214,7 +214,7 @@ trait Imagint_Form_Mail_Trait {
 
 	/** Back to the submission screen with a notice code. */
 	private function back_to_submission( $submission_id, $notice ) {
-		wp_safe_redirect( add_query_arg( 'imagint_notice', $notice, admin_url( 'post.php?post=' . (int) $submission_id . '&action=edit' ) ) );
+		wp_safe_redirect( add_query_arg( 'eaddon_notice', $notice, admin_url( 'post.php?post=' . (int) $submission_id . '&action=edit' ) ) );
 		exit;
 	}
 
@@ -223,7 +223,7 @@ trait Imagint_Form_Mail_Trait {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( 'imagint_resend_' . $id );
+		check_admin_referer( 'eaddon_resend_' . $id );
 
 		list( $ok ) = $this->resend_notification( $id );
 		$this->back_to_submission( $id, $ok ? 'resent' : 'resend_failed' );
@@ -234,7 +234,7 @@ trait Imagint_Form_Mail_Trait {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( 'imagint_retry_hooks_' . $id );
+		check_admin_referer( 'eaddon_retry_hooks_' . $id );
 
 		$hooks = get_post_meta( $id, self::META_HOOKS, true );
 		if ( self::CPT === get_post_type( $id ) && is_array( $hooks ) ) {
@@ -252,9 +252,9 @@ trait Imagint_Form_Mail_Trait {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( 'imagint_regen_secret' );
+		check_admin_referer( 'eaddon_regen_secret' );
 
-		if ( ! ( defined( 'IMAGINT_FORM_WEBHOOK_SECRET' ) && '' !== (string) IMAGINT_FORM_WEBHOOK_SECRET ) ) {
+		if ( ! ( defined( 'EADDON_FORM_WEBHOOK_SECRET' ) && '' !== (string) EADDON_FORM_WEBHOOK_SECRET ) ) {
 			update_option( self::OPTION_SECRET, wp_generate_password( 48, false, false ), false );
 		}
 
@@ -331,7 +331,7 @@ trait Imagint_Form_Mail_Trait {
 
 	/** Simple card layout, inline CSS only (email clients ignore <style> in many cases). */
 	private function email_layout( $inner_html, $title, $footer_html ) {
-		$accent = (string) apply_filters( 'imagint_form_email_accent', '#2563eb' );
+		$accent = (string) apply_filters( 'eaddon_form_email_accent', '#2563eb' );
 		$accent = preg_match( '/^#[0-9a-fA-F]{3,8}$/', $accent ) ? $accent : '#2563eb';
 
 		$out  = '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>';
@@ -361,7 +361,7 @@ trait Imagint_Form_Mail_Trait {
 		$ok = wp_mail( $to, $subject, $body, $headers, $attach );
 
 		if ( ! $ok && ! empty( $attach ) ) {
-			error_log( 'Imagint form: email with attachments failed (' . $this->last_mail_error . '). Retrying without them.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( 'Addon form: email with attachments failed (' . $this->last_mail_error . '). Retrying without them.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			$names = implode( ', ', array_map( 'basename', $attach ) );
 			$note  = sprintf(
 				/* translators: %s: file names */
@@ -378,7 +378,7 @@ trait Imagint_Form_Mail_Trait {
 		}
 
 		if ( ! $ok ) {
-			error_log( 'Imagint form: email could not be sent (' . $this->last_mail_error . ').' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			error_log( 'Addon form: email could not be sent (' . $this->last_mail_error . ').' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			$this->mail_errors[] = '' !== $this->last_mail_error ? $this->last_mail_error : __( 'The mail function returned an error.', 'elementor-addon' );
 		}
 

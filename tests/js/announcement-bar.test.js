@@ -18,8 +18,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 test('Announcement Bar is registered with its own name, assets and minified builds', () => {
 	const php = read('widgets/announcement-bar-widget.php');
 	const loader = read('includes/class-assets-loader.php');
-	assert.match(php, /class Elementor_Announcement_Bar_Widget extends Imagint_Base_Widget/);
-	assert.match(php, /return 'imagint_announcement_bar';/);
+	assert.match(php, /class Elementor_Announcement_Bar_Widget extends Eaddon_Base_Widget/);
+	assert.match(php, /return 'eaddon_announcement_bar';/);
 	assert.match(php, /return array\( 'announcement-bar-script' \);/);
 	assert.match(php, /return array\( 'announcement-bar-style' \);/);
 	assert.match(loader, /'announcement-bar-script'\s*=>\s*array\(\s*'src'\s*=>\s*'assets\/announcement-bar\/announcement-bar\.js'/);
@@ -42,8 +42,8 @@ test('Announcement Bar keeps its settings safe and decides in the browser (cache
 	// The inline check runs outside the editor only.
 	assert.match(php, /if \( ! \$editing \) :/);
 	const css = read('assets/announcement-bar/announcement-bar.css');
-	assert.match(css, /\.imagint-ab\[hidden\]\s*\{\s*display:\s*none\s*!important/);
-	assert.match(css, /button\.imagint-ab__close:hover/);
+	assert.match(css, /\.eaddon-ab\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+	assert.match(css, /button\.eaddon-ab__close:hover/);
 	assert.match(css, /prefers-reduced-motion/);
 });
 
@@ -51,9 +51,9 @@ const windows = [];
 after(() => windows.forEach((w) => w.close()));
 
 function boot(src, { attrs = '', messages = 2, edit = false, store = {}, session = {}, reduce = true } = {}) {
-	const items = Array.from({ length: messages }, (_, i) => `<div class="imagint-ab__item${i === 0 ? ' is-active' : ''}">M${i}</div>`).join('');
+	const items = Array.from({ length: messages }, (_, i) => `<div class="eaddon-ab__item${i === 0 ? ' is-active' : ''}">M${i}</div>`).join('');
 	const dom = new JSDOM(
-		`<body><div id="w"><div id="b" class="imagint-ab imagint-ab--top ${messages > 1 ? 'is-rotating' : ''}" ${attrs} data-key="k1" data-remember="days" data-days="3" data-interval="2" data-placement="top" data-push="yes" data-from="0" data-until="0"><div class="imagint-ab__inner"><div class="imagint-ab__viewport">${items}</div></div><button type="button" class="imagint-ab__close"></button></div></div></body>`,
+		`<body><div id="w"><div id="b" class="eaddon-ab eaddon-ab--top ${messages > 1 ? 'is-rotating' : ''}" ${attrs} data-key="k1" data-remember="days" data-days="3" data-interval="2" data-placement="top" data-push="yes" data-from="0" data-until="0"><div class="eaddon-ab__inner"><div class="eaddon-ab__viewport">${items}</div></div><button type="button" class="eaddon-ab__close"></button></div></div></body>`,
 		{ url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true }
 	);
 	const win = dom.window;
@@ -64,7 +64,7 @@ function boot(src, { attrs = '', messages = 2, edit = false, store = {}, session
 	let ready = null;
 	win.elementorFrontend = {
 		isEditMode: () => edit,
-		hooks: { addAction: (name, cb) => { if (/imagint_announcement_bar/.test(name)) ready = cb; } },
+		hooks: { addAction: (name, cb) => { if (/eaddon_announcement_bar/.test(name)) ready = cb; } },
 	};
 	win.jQuery = () => ({ on() {} });
 	win.eval(read(src));
@@ -79,14 +79,14 @@ for (const src of SOURCES) {
 	test(`${src}: a visible bar pushes the page down and a close hides it and remembers it`, () => {
 		const { win, bar } = boot(src, { messages: 1 });
 		assert.equal(bar.hidden, false);
-		assert.ok(win.document.body.classList.contains('imagint-ab-has-top'));
-		assert.equal(win.document.documentElement.style.getPropertyValue('--imagint-ab-top'), '40px');
+		assert.ok(win.document.body.classList.contains('eaddon-ab-has-top'));
+		assert.equal(win.document.documentElement.style.getPropertyValue('--eaddon-ab-top'), '40px');
 		let closed = false;
-		bar.addEventListener('imagint:announcement-closed', () => { closed = true; });
-		bar.querySelector('.imagint-ab__close').click();
+		bar.addEventListener('eaddon:announcement-closed', () => { closed = true; });
+		bar.querySelector('.eaddon-ab__close').click();
 		assert.equal(bar.hidden, true);
 		assert.equal(closed, true);
-		assert.ok(!win.document.body.classList.contains('imagint-ab-has-top'));
+		assert.ok(!win.document.body.classList.contains('eaddon-ab-has-top'));
 		const until = parseInt(win.localStorage.getItem('k1'), 10);
 		const days = (until - Date.now()) / 86400000;
 		assert.ok(days > 2.9 && days <= 3.01, `remembered ${days} days`);
@@ -95,7 +95,7 @@ for (const src of SOURCES) {
 	test(`${src}: stays hidden when it was closed earlier, and shows again once the days are over`, () => {
 		const closed = boot(src, { messages: 1, store: { k1: String(Date.now() + 100000) } });
 		assert.equal(closed.bar.hidden, true);
-		assert.ok(!closed.win.document.body.classList.contains('imagint-ab-has-top'));
+		assert.ok(!closed.win.document.body.classList.contains('eaddon-ab-has-top'));
 		const expired = boot(src, { messages: 1, store: { k1: String(Date.now() - 1000) } });
 		assert.equal(expired.bar.hidden, false);
 		assert.equal(expired.win.localStorage.getItem('k1'), null);
@@ -105,10 +105,10 @@ for (const src of SOURCES) {
 		const s = boot(src, { messages: 1, attrs: 'data-remember="session"', session: { k1: '1' } });
 		assert.equal(s.bar.hidden, true);
 		const open = boot(src, { messages: 1, attrs: 'data-remember="session"' });
-		open.bar.querySelector('.imagint-ab__close').click();
+		open.bar.querySelector('.eaddon-ab__close').click();
 		assert.equal(open.win.sessionStorage.getItem('k1'), '1');
 		const none = boot(src, { messages: 1, attrs: 'data-remember="none"' });
-		none.bar.querySelector('.imagint-ab__close').click();
+		none.bar.querySelector('.eaddon-ab__close').click();
 		assert.equal(none.win.localStorage.getItem('k1'), null);
 		assert.equal(none.win.sessionStorage.getItem('k1'), null);
 	});
@@ -123,15 +123,15 @@ for (const src of SOURCES) {
 	test(`${src}: in the editor the bar always shows and the close button does nothing`, () => {
 		const { win, bar } = boot(src, { messages: 1, edit: true, store: { k1: String(Date.now() + 100000) } });
 		assert.equal(bar.hidden, false);
-		assert.ok(!win.document.body.classList.contains('imagint-ab-has-top'));
-		bar.querySelector('.imagint-ab__close').click();
+		assert.ok(!win.document.body.classList.contains('eaddon-ab-has-top'));
+		bar.querySelector('.eaddon-ab__close').click();
 		assert.equal(bar.hidden, false);
 		assert.equal(win.localStorage.getItem('k1') !== null, true);
 	});
 
 	test(`${src}: several messages take turns`, async () => {
 		const { bar } = boot(src, { messages: 3, attrs: 'data-interval="2"' });
-		const active = () => Array.from(bar.querySelectorAll('.imagint-ab__item')).map((e) => e.classList.contains('is-active'));
+		const active = () => Array.from(bar.querySelectorAll('.eaddon-ab__item')).map((e) => e.classList.contains('is-active'));
 		assert.deepEqual(active(), [true, false, false]);
 		await wait(2300);
 		assert.deepEqual(active(), [false, true, false]);

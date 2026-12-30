@@ -1,5 +1,5 @@
 /**
- * Imagint Frequently Bought Together.
+ * Addon Frequently Bought Together.
  *
  *  - Ticking or unticking a product updates the total, the button text and
  *    fades its picture.
@@ -16,7 +16,7 @@
 	var SELECTOR = '[data-fbt]';
 
 	function cfg() {
-		return window.imagintFbt || {};
+		return window.eaddonFbt || {};
 	}
 
 	function inEditor() {
@@ -59,10 +59,10 @@
 		}
 		root.__fbt = true;
 
-		var checks   = Array.prototype.slice.call( root.querySelectorAll( '.imagint-fbt__check' ) );
-		var btn      = root.querySelector( '.imagint-fbt__btn' );
-		var sumEl    = root.querySelector( '.imagint-fbt__sum' );
-		var msg      = root.querySelector( '.imagint-fbt__msg' );
+		var checks   = Array.prototype.slice.call( root.querySelectorAll( '.eaddon-fbt__check' ) );
+		var btn      = root.querySelector( '.eaddon-fbt__btn' );
+		var sumEl    = root.querySelector( '.eaddon-fbt__sum' );
+		var msg      = root.querySelector( '.eaddon-fbt__msg' );
 		var variable = '1' === root.getAttribute( 'data-variable' );
 		var form     = variable ? document.querySelector( 'form.variations_form' ) : null;
 		var mainVar  = null; // { id, price } of the variation chosen in the page's form.
@@ -73,10 +73,10 @@
 				return;
 			}
 			msg.textContent = text || '';
-			msg.className   = 'imagint-fbt__msg' + ( kind ? ' is-' + kind : '' );
+			msg.className   = 'eaddon-fbt__msg' + ( kind ? ' is-' + kind : '' );
 			if ( cartUrl && text ) {
 				var link = document.createElement( 'a' );
-				link.className = 'imagint-fbt__cart';
+				link.className = 'eaddon-fbt__cart';
 				link.setAttribute( 'href', cartUrl );
 				link.textContent = root.getAttribute( 'data-text-cart' ) || '';
 				msg.appendChild( document.createTextNode( ' ' ) );
@@ -100,8 +100,8 @@
 			checks.forEach( function ( chk ) {
 				var id  = chk.getAttribute( 'data-id' );
 				var on  = chk.checked;
-				var pic = root.querySelector( '.imagint-fbt__pic[data-pic-for="' + id + '"]' );
-				var plus = root.querySelector( '.imagint-fbt__plus[data-plus-for="' + id + '"]' );
+				var pic = root.querySelector( '.eaddon-fbt__pic[data-pic-for="' + id + '"]' );
+				var plus = root.querySelector( '.eaddon-fbt__plus[data-plus-for="' + id + '"]' );
 				if ( pic ) {
 					pic.classList.toggle( 'is-off', ! on );
 				}
@@ -235,7 +235,7 @@
 						$( document.body ).trigger( 'added_to_cart', [ data.fragments || {}, data.cart_hash || '', $( btn ) ] );
 					}
 					try {
-						document.dispatchEvent( new CustomEvent( 'imagint:fbt-added', { detail: { added: data.added || 0 } } ) );
+						document.dispatchEvent( new CustomEvent( 'eaddon:fbt-added', { detail: { added: data.added || 0 } } ) );
 					} catch ( err ) { /* very old browser: the cart is updated all the same */ }
 				} ).catch( function ( err ) {
 					say( ( err && err.message ) || root.getAttribute( 'data-text-error' ) || 'Could not add to cart.', 'error' );

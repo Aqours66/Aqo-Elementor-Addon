@@ -149,7 +149,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_image_carousel_thumbs.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_image_carousel_thumbs.default', function ($scope) {
             initCarousel($scope[0].querySelector('.ict-wrapper'));
         });
     }

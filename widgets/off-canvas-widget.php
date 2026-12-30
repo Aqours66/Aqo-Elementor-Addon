@@ -5,7 +5,7 @@
  * A button (or hamburger) that opens a panel sliding in from any side of the
  * screen. The panel shows an Elementor template or its own content. It can
  * also be opened from any other element: give the panel an ID and point a
- * link at "#that-id", or set a CSS selector, or call ImagintOffCanvas.open().
+ * link at "#that-id", or set a CSS selector, or call EaddonOffCanvas.open().
  *
  * @package Elementor_Addon
  */
@@ -23,12 +23,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once dirname( __DIR__ ) . '/includes/trait-own-animation.php';
 
-class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
+class Elementor_Off_Canvas_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Own_Animation;
+	use Eaddon_Own_Animation;
 
 	public function get_name() {
-		return 'imagint_off_canvas';
+		return 'eaddon_off_canvas';
 	}
 
 	public function get_title() {
@@ -169,7 +169,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 					'flex-end'   => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-oc__trigger-wrap' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-oc__trigger-wrap' => 'justify-content: {{VALUE}};',
 				),
 				'condition' => array( 'trigger_type!' => 'none' ),
 			)
@@ -266,7 +266,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				),
 				'default'    => array( 'size' => 400, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-oc__panel' => '--imagint-oc-w: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__panel' => '--eaddon-oc-w: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'position' => array( 'left', 'right' ) ),
 			)
@@ -283,7 +283,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 					'vh' => array( 'min' => 10, 'max' => 100 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-oc__panel' => '--imagint-oc-h: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__panel' => '--eaddon-oc-h: {{SIZE}}{{UNIT}};',
 				),
 				'description' => __( 'Leave empty to fit the content.', 'elementor-addon' ),
 				'condition'  => array( 'position' => array( 'top', 'bottom' ) ),
@@ -373,7 +373,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'description'  => __( 'Swipe the panel back toward the side it came from. Content that can still scroll that way, sliders and carousels keep their own swipe. To protect anything else, add the custom attribute data-imagint-no-swipe to it (Advanced > Attributes).', 'elementor-addon' ),
+				'description'  => __( 'Swipe the panel back toward the side it came from. Content that can still scroll that way, sliders and carousels keep their own swipe. To protect anything else, add the custom attribute data-eaddon-no-swipe to it (Advanced > Attributes).', 'elementor-addon' ),
 			)
 		);
 
@@ -469,7 +469,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'trigger_typo',
-				'selector'  => '{{WRAPPER}} .imagint-oc__trigger',
+				'selector'  => '{{WRAPPER}} .eaddon-oc__trigger',
 				'condition' => array( 'trigger_type' => 'button' ),
 			)
 		);
@@ -481,7 +481,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 10, 'max' => 64 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-oc__trigger' => '--imagint-oc-icon: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__trigger' => '--eaddon-oc-icon: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -493,7 +493,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-oc__trigger' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__trigger' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 				'condition' => array( 'trigger_type' => 'button' ),
 			)
@@ -507,7 +507,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__trigger' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__trigger' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -515,7 +515,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__trigger' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__trigger' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -526,7 +526,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__trigger:hover, {{WRAPPER}} .imagint-oc__trigger:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__trigger:hover, {{WRAPPER}} .eaddon-oc__trigger:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -534,7 +534,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__trigger:hover, {{WRAPPER}} .imagint-oc__trigger:focus-visible' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__trigger:hover, {{WRAPPER}} .eaddon-oc__trigger:focus-visible' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -542,7 +542,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__trigger:hover, {{WRAPPER}} .imagint-oc__trigger:focus-visible' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__trigger:hover, {{WRAPPER}} .eaddon-oc__trigger:focus-visible' => 'border-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -553,7 +553,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'trigger_border',
-				'selector'  => '{{WRAPPER}} .imagint-oc__trigger',
+				'selector'  => '{{WRAPPER}} .eaddon-oc__trigger',
 				'separator' => 'before',
 			)
 		);
@@ -565,7 +565,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-oc__trigger' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__trigger' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -577,7 +577,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-oc__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__trigger' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -600,7 +600,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'panel_bg',
 				'types'    => array( 'classic', 'gradient' ),
-				'selector' => '{{WRAPPER}} .imagint-oc__panel',
+				'selector' => '{{WRAPPER}} .eaddon-oc__panel',
 			)
 		);
 
@@ -611,7 +611,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-oc__content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -620,7 +620,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'panel_border',
-				'selector' => '{{WRAPPER}} .imagint-oc__panel',
+				'selector' => '{{WRAPPER}} .eaddon-oc__panel',
 			)
 		);
 
@@ -631,7 +631,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-oc__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -640,7 +640,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'panel_shadow',
-				'selector' => '{{WRAPPER}} .imagint-oc__panel',
+				'selector' => '{{WRAPPER}} .eaddon-oc__panel',
 			)
 		);
 
@@ -649,7 +649,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__panel' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__panel' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -669,7 +669,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Overlay Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(0,0,0,0.5)',
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__overlay' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__overlay' => 'background-color: {{VALUE}};' ),
 				'condition' => array( 'show_overlay' => 'yes' ),
 			)
 		);
@@ -681,7 +681,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 20 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-oc__overlay' => '-webkit-backdrop-filter: blur({{SIZE}}px); backdrop-filter: blur({{SIZE}}px);',
+					'{{WRAPPER}} .eaddon-oc__overlay' => '-webkit-backdrop-filter: blur({{SIZE}}px); backdrop-filter: blur({{SIZE}}px);',
 				),
 				'condition' => array( 'show_overlay' => 'yes' ),
 			)
@@ -698,7 +698,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'default'   => 350,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-oc__panel, {{WRAPPER}} .imagint-oc__overlay' => '--imagint-oc-speed: {{VALUE}}ms;',
+					'{{WRAPPER}} .eaddon-oc__panel, {{WRAPPER}} .eaddon-oc__overlay' => '--eaddon-oc-speed: {{VALUE}}ms;',
 				),
 			)
 		);
@@ -723,7 +723,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Icon Size', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 10, 'max' => 48 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__close' => 'font-size: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__close' => 'font-size: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -732,7 +732,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'close_text_typography',
 				'label'    => __( 'Text Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-oc__close-text',
+				'selector' => '{{WRAPPER}} .eaddon-oc__close-text',
 			)
 		);
 
@@ -741,7 +741,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__close' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__close' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -750,7 +750,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Hover Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__close:hover, {{WRAPPER}} .imagint-oc__close:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__close:hover, {{WRAPPER}} .eaddon-oc__close:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -759,7 +759,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-oc__close' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-oc__close' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -770,9 +770,9 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-oc__close' => 'top: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-oc--close-right .imagint-oc__close' => 'right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-oc--close-left .imagint-oc__close' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc__close' => 'top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc--close-right .eaddon-oc__close' => 'right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-oc--close-left .eaddon-oc__close' => 'left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -793,7 +793,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 					'type'       => Controls_Manager::SLIDER,
 					'size_units' => array( 'px', '%', 'vh', 'vw' ),
 					'range'      => array( 'px' => array( 'min' => 0, 'max' => 200 ) ),
-					'selectors'  => array( '{{WRAPPER}} .imagint-oc .imagint-oc__close' => $side[1] ),
+					'selectors'  => array( '{{WRAPPER}} .eaddon-oc .eaddon-oc__close' => $side[1] ),
 				)
 			);
 		}
@@ -838,7 +838,7 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 
 		$panel_id = isset( $settings['panel_id'] ) ? sanitize_title( ltrim( (string) $settings['panel_id'], '#' ) ) : '';
 		if ( '' === $panel_id ) {
-			$panel_id = 'imagint-oc-' . $this->get_id();
+			$panel_id = 'eaddon-oc-' . $this->get_id();
 		}
 
 		$label = isset( $settings['trigger_label'] ) ? trim( (string) $settings['trigger_label'] ) : '';
@@ -847,13 +847,13 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 		}
 
 		$classes = array(
-			'imagint-oc',
-			'imagint-oc--pos-' . $position,
-			'imagint-oc--anim-' . $anim,
-			'imagint-oc--close-' . $close_pos,
+			'eaddon-oc',
+			'eaddon-oc--pos-' . $position,
+			'eaddon-oc--anim-' . $anim,
+			'eaddon-oc--close-' . $close_pos,
 		);
 		if ( ! $overlay ) {
-			$classes[] = 'imagint-oc--no-overlay';
+			$classes[] = 'eaddon-oc--no-overlay';
 		}
 
 		$selector = isset( $settings['open_selector'] ) ? trim( wp_strip_all_tags( (string) $settings['open_selector'] ) ) : '';
@@ -875,24 +875,24 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 			$text      = isset( $settings['trigger_text'] ) ? trim( (string) $settings['trigger_text'] ) : '';
 			$icon_pos  = 'after' === $settings['trigger_icon_pos'] ? 'after' : 'before';
 
-			echo '<div class="imagint-oc__trigger-wrap">';
-			echo '<button type="button" class="imagint-oc__trigger imagint-oc__trigger--' . esc_attr( $type ) . '" aria-haspopup="dialog" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '" aria-label="' . esc_attr( $label ) . '">';
+			echo '<div class="eaddon-oc__trigger-wrap">';
+			echo '<button type="button" class="eaddon-oc__trigger eaddon-oc__trigger--' . esc_attr( $type ) . '" aria-haspopup="dialog" aria-expanded="false" aria-controls="' . esc_attr( $panel_id ) . '" aria-label="' . esc_attr( $label ) . '">';
 
 			if ( 'hamburger' === $type ) {
 				if ( '' !== $icon_html ) {
-					echo '<span class="imagint-oc__icon" aria-hidden="true">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+					echo '<span class="eaddon-oc__icon" aria-hidden="true">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				} else {
-					echo '<span class="imagint-oc__bars" aria-hidden="true"><span></span><span></span><span></span></span>';
+					echo '<span class="eaddon-oc__bars" aria-hidden="true"><span></span><span></span><span></span></span>';
 				}
 			} else {
 				if ( '' !== $icon_html && 'before' === $icon_pos ) {
-					echo '<span class="imagint-oc__icon" aria-hidden="true">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+					echo '<span class="eaddon-oc__icon" aria-hidden="true">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				}
 				if ( '' !== $text ) {
-					echo '<span class="imagint-oc__text">' . esc_html( $text ) . '</span>';
+					echo '<span class="eaddon-oc__text">' . esc_html( $text ) . '</span>';
 				}
 				if ( '' !== $icon_html && 'after' === $icon_pos ) {
-					echo '<span class="imagint-oc__icon" aria-hidden="true">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
+					echo '<span class="eaddon-oc__icon" aria-hidden="true">' . $icon_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				}
 			}
 
@@ -901,34 +901,34 @@ class Elementor_Off_Canvas_Widget extends Imagint_Base_Widget {
 		}
 
 		if ( $overlay ) {
-			echo '<div class="imagint-oc__overlay" aria-hidden="true"></div>';
+			echo '<div class="eaddon-oc__overlay" aria-hidden="true"></div>';
 		}
 
-		echo '<div class="imagint-oc__panel" id="' . esc_attr( $panel_id ) . '" role="dialog" aria-modal="true" aria-label="' . esc_attr( $label ) . '" tabindex="-1">';
+		echo '<div class="eaddon-oc__panel" id="' . esc_attr( $panel_id ) . '" role="dialog" aria-modal="true" aria-label="' . esc_attr( $label ) . '" tabindex="-1">';
 
 		if ( 'yes' === $settings['show_close'] ) {
 			$close_html = $this->get_icon_html( isset( $settings['close_icon'] ) ? $settings['close_icon'] : array() );
 			$close_text = isset( $settings['close_text'] ) ? trim( $settings['close_text'] ) : '';
 			// The visible text names the button; without it the label "Close" does.
-			echo '<button type="button" class="imagint-oc__close' . ( '' !== $close_text ? ' imagint-oc__close--text"' : '" aria-label="' . esc_attr__( 'Close', 'elementor-addon' ) . '"' ) . '>';
+			echo '<button type="button" class="eaddon-oc__close' . ( '' !== $close_text ? ' eaddon-oc__close--text"' : '" aria-label="' . esc_attr__( 'Close', 'elementor-addon' ) . '"' ) . '>';
 			if ( '' !== $close_html ) {
 				echo '<span aria-hidden="true">' . $close_html . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			} else {
 				echo '<svg viewBox="0 0 14 14" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2 2l10 10M12 2L2 12"/></svg>';
 			}
 			if ( '' !== $close_text ) {
-				echo '<span class="imagint-oc__close-text">' . esc_html( $close_text ) . '</span>';
+				echo '<span class="eaddon-oc__close-text">' . esc_html( $close_text ) . '</span>';
 			}
 			echo '</button>';
 		}
 
-		echo '<div class="imagint-oc__content">';
+		echo '<div class="eaddon-oc__content">';
 		if ( 'editor' === $settings['content_source'] ) {
 			echo $this->parse_text_editor( $settings['editor_content'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor filters this field.
 		} elseif ( ! empty( $settings['template_id'] ) ) {
 			$this->render_template_content( $settings['template_id'] );
 		} elseif ( $is_edit ) {
-			echo '<p class="imagint-oc-notice">' . esc_html__( 'Off-Canvas: choose a template or switch to Text Editor in the widget settings.', 'elementor-addon' ) . '</p>';
+			echo '<p class="eaddon-oc-notice">' . esc_html__( 'Off-Canvas: choose a template or switch to Text Editor in the widget settings.', 'elementor-addon' ) . '</p>';
 		}
 		echo '</div>';
 

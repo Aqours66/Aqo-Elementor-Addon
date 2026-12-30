@@ -28,13 +28,13 @@
     }
 
     function announce(btn, message) {
-        const root = btn.closest('.imagint-share');
-        const status = root && root.querySelector('.imagint-share__status');
+        const root = btn.closest('.eaddon-share');
+        const status = root && root.querySelector('.eaddon-share__status');
         if (status) status.textContent = message;
     }
 
     function onCopy(btn) {
-        const label = btn.querySelector('.imagint-share__label');
+        const label = btn.querySelector('.eaddon-share__label');
         const original = label ? label.textContent : '';
         const copied = btn.dataset.copiedText || '';
 
@@ -43,8 +43,8 @@
             if (label && copied) label.textContent = copied;
             announce(btn, copied);
 
-            clearTimeout(btn._imagintShareTimer);
-            btn._imagintShareTimer = setTimeout(function () {
+            clearTimeout(btn._eaddonShareTimer);
+            btn._eaddonShareTimer = setTimeout(function () {
                 btn.classList.remove('is-copied');
                 if (label) label.textContent = original;
                 announce(btn, '');
@@ -65,7 +65,7 @@
 
     // One listener for every widget, also for ones added later by Elementor.
     document.addEventListener('click', function (e) {
-        const btn = e.target.closest ? e.target.closest('.imagint-share__btn[data-share-action]') : null;
+        const btn = e.target.closest ? e.target.closest('.eaddon-share__btn[data-share-action]') : null;
         if (!btn) return;
         e.preventDefault();
         if (btn.dataset.shareAction === 'copy') onCopy(btn);
@@ -75,7 +75,7 @@
     // The share sheet only exists on some browsers / devices: reveal the button there.
     function revealNative(scope) {
         if (!navigator.share) return;
-        (scope || document).querySelectorAll('.imagint-share__btn--native[hidden]').forEach(function (b) {
+        (scope || document).querySelectorAll('.eaddon-share__btn--native[hidden]').forEach(function (b) {
             b.hidden = false;
         });
     }
@@ -88,7 +88,7 @@
 
     window.addEventListener('elementor/frontend/init', function () {
         if (window.elementorFrontend && window.elementorFrontend.hooks) {
-            window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_share_buttons.default', function ($el) {
+            window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_share_buttons.default', function ($el) {
                 revealNative($el && $el[0] ? $el[0] : document);
             });
         }

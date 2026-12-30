@@ -11,16 +11,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Privacy {
+class Eaddon_Privacy {
 
-	const OPTION = 'imagint_retention';
-	const CRON   = 'imagint_retention_cron';
+	const OPTION = 'eaddon_retention';
+	const CRON   = 'eaddon_retention_cron';
 	const BATCH  = 50;
 
 	/** Post types that hold one person's request each => meta key with their email. */
 	const POSTS = array(
-		'imagint_submission' => '_imagint_form_email',
-		'imagint_quote'      => '_imagint_qt_email',
+		'eaddon_submission' => '_eaddon_form_email',
+		'eaddon_quote'      => '_eaddon_qt_email',
 	);
 
 	public static function init() {
@@ -37,7 +37,7 @@ class Imagint_Privacy {
 	}
 
 	public static function register_exporter( $exporters ) {
-		$exporters['imagint-entries'] = array(
+		$exporters['eaddon-entries'] = array(
 			'exporter_friendly_name' => self::label(),
 			'callback'               => array( __CLASS__, 'export' ),
 		);
@@ -47,7 +47,7 @@ class Imagint_Privacy {
 	public static function register_eraser( $erasers ) {
 		// First in the list: WooCommerce's eraser removes the billing email that orders are found by.
 		$mine = array(
-			'imagint-entries' => array(
+			'eaddon-entries' => array(
 				'eraser_friendly_name' => self::label(),
 				'callback'             => array( __CLASS__, 'erase' ),
 			),
@@ -92,10 +92,10 @@ class Imagint_Privacy {
 
 	private static function cards_for( $email ) {
 		global $wpdb;
-		if ( ! class_exists( 'Imagint_Gift_Card' ) || ! get_option( Imagint_Gift_Card::DB_OPTION ) ) {
+		if ( ! class_exists( 'Eaddon_Gift_Card' ) || ! get_option( Eaddon_Gift_Card::DB_OPTION ) ) {
 			return array(); // No gift card was ever made, so there is no table.
 		}
-		$table = Imagint_Gift_Card::table();
+		$table = Eaddon_Gift_Card::table();
 		return (array) $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE recipient_email = %s", $email ) ); // phpcs:ignore WordPress.DB
 	}
 
@@ -108,17 +108,17 @@ class Imagint_Privacy {
 		// shortcut: loads every matching ID at once, page it if one address is in thousands of entries.
 		$ids = self::query(
 			array(
-				'post_type'      => 'imagint_submission',
+				'post_type'      => 'eaddon_submission',
 				'posts_per_page' => -1,
-				'meta_query'     => array( array( 'key' => '_imagint_form_data', 'value' => $email, 'compare' => 'LIKE' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_query'     => array( array( 'key' => '_eaddon_form_data', 'value' => $email, 'compare' => 'LIKE' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 			)
 		);
 		$found = array();
 		foreach ( $ids as $id ) {
-			if ( 0 === strcasecmp( (string) get_post_meta( $id, '_imagint_form_email', true ), $email ) ) {
+			if ( 0 === strcasecmp( (string) get_post_meta( $id, '_eaddon_form_email', true ), $email ) ) {
 				continue; // Their own entry: exported and deleted whole.
 			}
-			$rows = (array) get_post_meta( $id, '_imagint_form_data', true );
+			$rows = (array) get_post_meta( $id, '_eaddon_form_data', true );
 			foreach ( $rows as $row ) {
 				if ( isset( $row[1], $row[3] ) && 'email' === $row[3] && 0 === strcasecmp( $row[1], $email ) ) {
 					$found[ $id ] = $rows;
@@ -131,7 +131,7 @@ class Imagint_Privacy {
 
 	/** Takes one address out of someone else's entry; the rest of the entry is theirs and stays. */
 	private static function blank_mention( $id, array $rows, $email ) {
-		$values = (array) get_post_meta( $id, '_imagint_form_values', true );
+		$values = (array) get_post_meta( $id, '_eaddon_form_values', true );
 		foreach ( $rows as $i => $row ) {
 			if ( isset( $row[1], $row[3] ) && 'email' === $row[3] && 0 === strcasecmp( $row[1], $email ) ) {
 				$rows[ $i ][1] = '';
@@ -140,25 +140,25 @@ class Imagint_Privacy {
 				}
 			}
 		}
-		update_post_meta( $id, '_imagint_form_data', wp_slash( $rows ) );
-		update_post_meta( $id, '_imagint_form_values', wp_slash( $values ) );
+		update_post_meta( $id, '_eaddon_form_data', wp_slash( $rows ) );
+		update_post_meta( $id, '_eaddon_form_values', wp_slash( $values ) );
 
-		$to = (array) get_post_meta( $id, '_imagint_form_to', true );
+		$to = (array) get_post_meta( $id, '_eaddon_form_to', true );
 		$to = array_values( array_filter( $to, function ( $a ) use ( $email ) {
 			return 0 !== strcasecmp( (string) $a, $email );
 		} ) );
-		update_post_meta( $id, '_imagint_form_to', wp_slash( $to ) );
+		update_post_meta( $id, '_eaddon_form_to', wp_slash( $to ) );
 	}
 
 	/** Gift card order items bought with this billing email: array( order, item, saved details ). */
 	private static function bought_cards( $email ) {
-		if ( ! function_exists( 'wc_get_orders' ) || ! class_exists( 'Imagint_Gift_Card' ) ) {
+		if ( ! function_exists( 'wc_get_orders' ) || ! class_exists( 'Eaddon_Gift_Card' ) ) {
 			return array();
 		}
 		$found = array();
 		foreach ( wc_get_orders( array( 'billing_email' => $email, 'limit' => -1, 'type' => 'shop_order' ) ) as $order ) {
 			foreach ( $order->get_items() as $item ) {
-				$gc = json_decode( (string) $item->get_meta( Imagint_Gift_Card::ITEM_DATA ), true );
+				$gc = json_decode( (string) $item->get_meta( Eaddon_Gift_Card::ITEM_DATA ), true );
 				if ( is_array( $gc ) ) {
 					$found[] = array( $order, $item, $gc );
 				}
@@ -171,7 +171,7 @@ class Imagint_Privacy {
 		foreach ( $blank as $key ) {
 			$gc[ $key ] = '';
 		}
-		$item->update_meta_data( Imagint_Gift_Card::ITEM_DATA, wp_json_encode( $gc ) );
+		$item->update_meta_data( Eaddon_Gift_Card::ITEM_DATA, wp_json_encode( $gc ) );
 		$item->save();
 	}
 
@@ -188,11 +188,11 @@ class Imagint_Privacy {
 		if ( $item ) {
 			// The visible "Recipient" line was saved under a translated name, so it is found by its value.
 			foreach ( $item->get_meta_data() as $meta ) {
-				if ( Imagint_Gift_Card::ITEM_DATA !== $meta->key && is_string( $meta->value ) && false !== stripos( $meta->value, $email ) ) {
+				if ( Eaddon_Gift_Card::ITEM_DATA !== $meta->key && is_string( $meta->value ) && false !== stripos( $meta->value, $email ) ) {
 					$item->delete_meta_data_by_mid( $meta->id );
 				}
 			}
-			$gc = json_decode( (string) $item->get_meta( Imagint_Gift_Card::ITEM_DATA ), true );
+			$gc = json_decode( (string) $item->get_meta( Eaddon_Gift_Card::ITEM_DATA ), true );
 			if ( is_array( $gc ) ) {
 				self::save_item_details( $item, $gc, array( 'to_email', 'to_name', 'from_name', 'message' ) );
 			} else {
@@ -215,8 +215,8 @@ class Imagint_Privacy {
 			$done = $done && count( $ids ) < self::BATCH;
 			foreach ( $ids as $id ) {
 				$pairs = array( __( 'Date', 'elementor-addon' ) => get_the_date( 'Y-m-d H:i', $id ) );
-				if ( 'imagint_submission' === $type ) {
-					foreach ( (array) get_post_meta( $id, '_imagint_form_data', true ) as $row ) {
+				if ( 'eaddon_submission' === $type ) {
+					foreach ( (array) get_post_meta( $id, '_eaddon_form_data', true ) as $row ) {
 						if ( isset( $row[0], $row[1] ) ) {
 							$pairs[ $row[0] ] = $row[1];
 						}
@@ -224,7 +224,7 @@ class Imagint_Privacy {
 					$items[] = self::item( $type, __( 'Form entries', 'elementor-addon' ), $id, $pairs );
 				} else {
 					foreach ( array( 'name', 'email', 'phone', 'company', 'message' ) as $key ) {
-						$pairs[ ucfirst( $key ) ] = get_post_meta( $id, '_imagint_qt_' . $key, true );
+						$pairs[ ucfirst( $key ) ] = get_post_meta( $id, '_eaddon_qt_' . $key, true );
 					}
 					$items[] = self::item( $type, __( 'Quote requests', 'elementor-addon' ), $id, $pairs );
 				}
@@ -234,7 +234,7 @@ class Imagint_Privacy {
 		if ( 1 === (int) $page ) {
 			foreach ( self::cards_for( $email ) as $card ) {
 				$items[] = self::item(
-					'imagint_gift_card',
+					'eaddon_gift_card',
 					__( 'Gift cards', 'elementor-addon' ),
 					$card->id,
 					array(
@@ -250,7 +250,7 @@ class Imagint_Privacy {
 			foreach ( self::other_mentions( $email ) as $id => $rows ) {
 				// Only their own address: the rest belongs to whoever sent the form.
 				$items[] = self::item(
-					'imagint_mention',
+					'eaddon_mention',
 					__( 'Forms sent by others with your email', 'elementor-addon' ),
 					$id,
 					array(
@@ -262,7 +262,7 @@ class Imagint_Privacy {
 
 			foreach ( self::bought_cards( $email ) as list( $order, $item, $gc ) ) {
 				$items[] = self::item(
-					'imagint_gift_sent',
+					'eaddon_gift_sent',
 					__( 'Gift cards you bought', 'elementor-addon' ),
 					$order->get_id() . '-' . $item->get_id(),
 					array(
@@ -274,10 +274,10 @@ class Imagint_Privacy {
 			}
 
 			$user = get_user_by( 'email', $email );
-			$ids  = $user ? array_filter( (array) get_user_meta( $user->ID, '_imagint_wishlist', true ) ) : array();
+			$ids  = $user ? array_filter( (array) get_user_meta( $user->ID, '_eaddon_wishlist', true ) ) : array();
 			if ( $ids ) {
 				$items[] = self::item(
-					'imagint_wishlist',
+					'eaddon_wishlist',
 					__( 'Wishlist', 'elementor-addon' ),
 					$user->ID,
 					array( __( 'Products', 'elementor-addon' ) => implode( ', ', array_map( 'get_the_title', array_map( 'intval', $ids ) ) ) )
@@ -299,7 +299,7 @@ class Imagint_Privacy {
 			$ids     = self::posts_for( $type, $email ); // Always the first page: deleted rows drop out.
 			$deleted = 0;
 			foreach ( $ids as $id ) {
-				// Uploaded files go too (Imagint_Form_Uploads::cleanup on before_delete_post).
+				// Uploaded files go too (Eaddon_Form_Uploads::cleanup on before_delete_post).
 				if ( wp_delete_post( $id, true ) ) {
 					++$deleted;
 				}
@@ -322,14 +322,14 @@ class Imagint_Privacy {
 
 		// Cards this person bought: their name and message go. The recipient's details are not theirs.
 		foreach ( self::bought_cards( $email ) as list( $order, $item, $gc ) ) {
-			$card_id = (int) $item->get_meta( Imagint_Gift_Card::ITEM_CARD );
+			$card_id = (int) $item->get_meta( Eaddon_Gift_Card::ITEM_CARD );
 			if ( ! $card_id ) {
 				$retained   = true;
 				$messages[] = __( 'A gift card that has not been sent yet was left as it is.', 'elementor-addon' );
 				continue;
 			}
 			self::save_item_details( $item, $gc, array( 'from_name', 'message' ) );
-			$wpdb->update( Imagint_Gift_Card::table(), array( 'sender_name' => '', 'message' => '' ), array( 'id' => $card_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update( Eaddon_Gift_Card::table(), array( 'sender_name' => '', 'message' => '' ), array( 'id' => $card_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$removed = true;
 		}
 
@@ -337,7 +337,7 @@ class Imagint_Privacy {
 		foreach ( self::cards_for( $email ) as $card ) {
 			self::scrub_order( $card, $email );
 			$ok = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				Imagint_Gift_Card::table(),
+				Eaddon_Gift_Card::table(),
 				array( 'recipient_email' => '', 'recipient_name' => '', 'sender_name' => '', 'message' => '' ),
 				array( 'id' => $card->id )
 			);
@@ -347,7 +347,7 @@ class Imagint_Privacy {
 		}
 
 		$user = get_user_by( 'email', $email );
-		if ( $user && delete_user_meta( $user->ID, '_imagint_wishlist' ) ) {
+		if ( $user && delete_user_meta( $user->ID, '_eaddon_wishlist' ) ) {
 			$removed = true;
 		}
 
@@ -366,7 +366,7 @@ class Imagint_Privacy {
 	}
 
 	public static function schedule() {
-		if ( ( self::days( 'imagint_submission' ) || self::days( 'imagint_quote' ) ) && ! wp_next_scheduled( self::CRON ) ) {
+		if ( ( self::days( 'eaddon_submission' ) || self::days( 'eaddon_quote' ) ) && ! wp_next_scheduled( self::CRON ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', self::CRON );
 		}
 	}
@@ -415,7 +415,7 @@ class Imagint_Privacy {
 
 	public static function menu() {
 		add_submenu_page(
-			'edit.php?post_type=imagint_submission',
+			'edit.php?post_type=eaddon_submission',
 			__( 'Auto-delete', 'elementor-addon' ),
 			__( 'Auto-delete', 'elementor-addon' ),
 			'manage_options',
@@ -426,8 +426,8 @@ class Imagint_Privacy {
 
 	public static function render() {
 		$fields = array(
-			'imagint_submission' => __( 'Delete form entries older than (days)', 'elementor-addon' ),
-			'imagint_quote'      => __( 'Delete quote requests older than (days)', 'elementor-addon' ),
+			'eaddon_submission' => __( 'Delete form entries older than (days)', 'elementor-addon' ),
+			'eaddon_quote'      => __( 'Delete quote requests older than (days)', 'elementor-addon' ),
 		);
 		echo '<div class="wrap"><h1>' . esc_html__( 'Auto-delete', 'elementor-addon' ) . '</h1>';
 		settings_errors();

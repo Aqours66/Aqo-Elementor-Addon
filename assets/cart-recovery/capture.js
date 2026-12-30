@@ -2,13 +2,13 @@
  * Abandoned cart recovery: sends the guest's email address to the shop once the checkout field holds a
  * valid address, so a cart left behind can be followed up. Works with the classic and the block checkout.
  *
- * Settings: window.imagintCartCapture = { url, nonce }. Sends nothing for an invalid address, nothing
+ * Settings: window.eaddonCartCapture = { url, nonce }. Sends nothing for an invalid address, nothing
  * twice for the same address, and waits for the shopper to stop typing (or leave the field).
  */
 (function () {
 	'use strict';
 
-	var cfg = window.imagintCartCapture;
+	var cfg = window.eaddonCartCapture;
 	if (!cfg || !cfg.url) {
 		return;
 	}
@@ -27,7 +27,7 @@
 		}
 		last = email;
 		var body = new URLSearchParams();
-		body.append('action', 'imagint_ac_capture');
+		body.append('action', 'eaddon_ac_capture');
 		body.append('nonce', cfg.nonce);
 		body.append('email', email);
 		if (name) {

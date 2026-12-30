@@ -17,13 +17,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Rating_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
-	use Imagint_Product_Data_Widget;
+	use Eaddon_Product_Context;
+	use Eaddon_Product_Data_Widget;
 
 	public function get_name() {
-		return 'imagint_product_rating';
+		return 'eaddon_product_rating';
 	}
 
 	public function get_title() {
@@ -120,7 +120,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 8, 'max' => 60 ),
 					'em' => array( 'min' => 0.5, 'max' => 4, 'step' => 0.1 ),
 				),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd-stars' => 'font-size: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd-stars' => 'font-size: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -131,7 +131,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 20 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd-stars' => 'letter-spacing: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd-stars' => 'letter-spacing: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -140,7 +140,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Filled Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-stars' => '--pd-star-on: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-stars' => '--pd-star-on: {{VALUE}};' ),
 			)
 		);
 
@@ -149,7 +149,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Empty Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-stars' => '--pd-star-off: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-stars' => '--pd-star-off: {{VALUE}};' ),
 			)
 		);
 
@@ -170,7 +170,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-rating__count' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-rating__count' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -179,7 +179,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Hover Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} a.imagint-pd-rating__count:hover, {{WRAPPER}} a.imagint-pd-rating__count:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} a.eaddon-pd-rating__count:hover, {{WRAPPER}} a.eaddon-pd-rating__count:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -187,7 +187,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'count_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-rating__count',
+				'selector' => '{{WRAPPER}} .eaddon-pd-rating__count',
 			)
 		);
 
@@ -198,7 +198,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd-rating' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd-rating' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -212,7 +212,7 @@ class Elementor_Product_Rating_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$html = Imagint_Product_Data::rating_html(
+		$html = Eaddon_Product_Data::rating_html(
 			$product,
 			array(
 				'show_count'   => 'yes' === ( isset( $s['show_count'] ) ? $s['show_count'] : 'yes' ),

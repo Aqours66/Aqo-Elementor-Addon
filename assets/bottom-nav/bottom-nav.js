@@ -2,7 +2,7 @@
 (function ($) {
     'use strict';
 
-    var BASE_PADDING = 'imagintBnPad';
+    var BASE_PADDING = 'eaddonBnPad';
 
     function initBottomNav(bar) {
         if (!bar || bar.dataset.bnReady === 'true') return;
@@ -28,7 +28,7 @@
                 originalPadding = body.style.paddingBottom || '';
             }
             if (shown()) {
-                var float = bar.classList.contains('imagint-bn--float');
+                var float = bar.classList.contains('eaddon-bn--float');
                 var h = bar.offsetHeight + (float ? 14 : 0);
                 body.style.paddingBottom = 'calc(' + h + 'px + ' + (originalPadding || '0px') + ')';
                 body.dataset[BASE_PADDING] = 'on';
@@ -69,7 +69,7 @@
         }
 
         // Keep the bar visible while an Off-Canvas panel is open from one of its items.
-        document.addEventListener('imagint-oc:open', function () { bar.classList.remove('is-hidden'); });
+        document.addEventListener('eaddon-oc:open', function () { bar.classList.remove('is-hidden'); });
 
         if (hide) window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', applyPadding);
@@ -79,8 +79,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_bottom_nav.default', function ($scope) {
-            initBottomNav($scope[0].querySelector('.imagint-bn'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_bottom_nav.default', function ($scope) {
+            initBottomNav($scope[0].querySelector('.eaddon-bn'));
         });
     }
 

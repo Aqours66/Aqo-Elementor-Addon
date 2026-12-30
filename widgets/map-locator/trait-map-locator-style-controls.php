@@ -14,7 +14,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 
-trait Imagint_Map_Locator_Style_Controls {
+trait Eaddon_Map_Locator_Style_Controls {
 
 	private function register_style_controls() {
 

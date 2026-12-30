@@ -35,13 +35,13 @@ class CartRulesTest extends TestCase {
 	/* ---------------- helpers ---------------- */
 
 	private static function call( $method, ...$args ) {
-		$m = new ReflectionMethod( 'Imagint_Cart_Rules', $method );
+		$m = new ReflectionMethod( 'Eaddon_Cart_Rules', $method );
 		$m->setAccessible( true );
 		return $m->invokeArgs( null, $args );
 	}
 
 	private static function set_static( $name, $value ) {
-		$p = new ReflectionProperty( 'Imagint_Cart_Rules', $name );
+		$p = new ReflectionProperty( 'Eaddon_Cart_Rules', $name );
 		$p->setAccessible( true );
 		$p->setValue( null, $value );
 	}
@@ -49,7 +49,7 @@ class CartRulesTest extends TestCase {
 	/** A complete rule: everything blank (as in the shop) plus what the test cares about. */
 	private static function rule( array $over = array() ) {
 		return array_merge(
-			Imagint_Cart_Rules::blank_rule(),
+			Eaddon_Cart_Rules::blank_rule(),
 			array( 'uid' => 'r' . substr( md5( serialize( $over ) ), 0, 6 ) ),
 			$over
 		);
@@ -57,7 +57,7 @@ class CartRulesTest extends TestCase {
 
 	/** Save the rules the way the shop keeps them (one option). */
 	private static function save( array $rules, $stack = 'best' ) {
-		$GLOBALS['eaa_stub']['options'][ Imagint_Cart_Rules::OPTION ] = array(
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Cart_Rules::OPTION ] = array(
 			'stack' => $stack,
 			'rules' => $rules,
 		);
@@ -225,13 +225,13 @@ class CartRulesTest extends TestCase {
 	public function test_parse_tiers_reads_the_ways_people_type_levels() {
 		$this->assertSame(
 			array( array( 3, 5.0 ), array( 10, 10.0 ), array( 20, 15.0 ) ),
-			Imagint_Cart_Rules::parse_tiers( "10: 10\n3 = 5\n20+ 15%" ),
+			Eaddon_Cart_Rules::parse_tiers( "10: 10\n3 = 5\n20+ 15%" ),
 			'"=", ":", "20+ 15%" all work and the result is sorted by quantity'
 		);
-		$this->assertSame( array( array( 3, 8.0 ) ), Imagint_Cart_Rules::parse_tiers( "3 = 5\n3 = 8" ), 'a repeated quantity keeps the last value' );
-		$this->assertSame( array( array( 2, 2.5 ) ), Imagint_Cart_Rules::parse_tiers( '2 = 2,5' ), 'a decimal comma' );
-		$this->assertSame( array( array( 2, 100.0 ) ), Imagint_Cart_Rules::parse_tiers( '2 = 150', true ), 'capped for a percent discount' );
-		$this->assertSame( array(), Imagint_Cart_Rules::parse_tiers( "0 = 5\n3 = 0\nabc\n" ), 'zero quantity, zero value and junk are dropped' );
+		$this->assertSame( array( array( 3, 8.0 ) ), Eaddon_Cart_Rules::parse_tiers( "3 = 5\n3 = 8" ), 'a repeated quantity keeps the last value' );
+		$this->assertSame( array( array( 2, 2.5 ) ), Eaddon_Cart_Rules::parse_tiers( '2 = 2,5' ), 'a decimal comma' );
+		$this->assertSame( array( array( 2, 100.0 ) ), Eaddon_Cart_Rules::parse_tiers( '2 = 150', true ), 'capped for a percent discount' );
+		$this->assertSame( array(), Eaddon_Cart_Rules::parse_tiers( "0 = 5\n3 = 0\nabc\n" ), 'zero quantity, zero value and junk are dropped' );
 	}
 
 	/* ================================================================
@@ -638,13 +638,13 @@ class CartRulesTest extends TestCase {
 	}
 
 	public function test_clock_accepts_only_real_times() {
-		$this->assertSame( '09:05', Imagint_Cart_Rules::clock( '9:05' ) );
-		$this->assertSame( '14:30', Imagint_Cart_Rules::clock( '14:30:15' ) );
-		$this->assertSame( '23:59', Imagint_Cart_Rules::clock( ' 23:59 ' ) );
-		$this->assertSame( '', Imagint_Cart_Rules::clock( '24:00' ) );
-		$this->assertSame( '', Imagint_Cart_Rules::clock( '12:60' ) );
-		$this->assertSame( '', Imagint_Cart_Rules::clock( 'noon' ) );
-		$this->assertSame( '', Imagint_Cart_Rules::clock( array( '12:00' ) ) );
+		$this->assertSame( '09:05', Eaddon_Cart_Rules::clock( '9:05' ) );
+		$this->assertSame( '14:30', Eaddon_Cart_Rules::clock( '14:30:15' ) );
+		$this->assertSame( '23:59', Eaddon_Cart_Rules::clock( ' 23:59 ' ) );
+		$this->assertSame( '', Eaddon_Cart_Rules::clock( '24:00' ) );
+		$this->assertSame( '', Eaddon_Cart_Rules::clock( '12:60' ) );
+		$this->assertSame( '', Eaddon_Cart_Rules::clock( 'noon' ) );
+		$this->assertSame( '', Eaddon_Cart_Rules::clock( array( '12:00' ) ) );
 	}
 
 	/* ================================================================
@@ -652,7 +652,7 @@ class CartRulesTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_saving_cleans_days_times_and_limits() {
-		$rule = Imagint_Cart_Rules::clean_rule(
+		$rule = Eaddon_Cart_Rules::clean_rule(
 			array(
 				'name'           => 'Weekend',
 				'action'         => 'discount_percent',
@@ -672,7 +672,7 @@ class CartRulesTest extends TestCase {
 	}
 
 	public function test_all_seven_days_means_every_day_and_one_time_twice_means_no_window() {
-		$rule = Imagint_Cart_Rules::clean_rule(
+		$rule = Eaddon_Cart_Rules::clean_rule(
 			array(
 				'name'      => 'Always',
 				'action'    => 'discount_percent',
@@ -688,28 +688,28 @@ class CartRulesTest extends TestCase {
 	}
 
 	public function test_saving_keeps_a_rule_id_and_makes_one_when_missing() {
-		$kept = Imagint_Cart_Rules::clean_rule( array( 'name' => 'A', 'amount' => '5', 'uid' => 'AbC-12_3' ) );
+		$kept = Eaddon_Cart_Rules::clean_rule( array( 'name' => 'A', 'amount' => '5', 'uid' => 'AbC-12_3' ) );
 		$this->assertSame( 'abc123', $kept['uid'], 'the id the usage limits count on survives a save' );
 
-		$new = Imagint_Cart_Rules::clean_rule( array( 'name' => 'B', 'amount' => '5' ) );
+		$new = Eaddon_Cart_Rules::clean_rule( array( 'name' => 'B', 'amount' => '5' ) );
 		$this->assertNotSame( '', $new['uid'], 'a new rule gets an id, so a limit on it can be counted' );
 	}
 
 	public function test_saving_fixes_buy_x_get_y_and_percent_values() {
-		$bogo = Imagint_Cart_Rules::clean_rule( array( 'name' => 'B', 'action' => 'bogo', 'bogo_buy' => '0', 'bogo_get' => '', 'bogo_percent' => '250' ) );
+		$bogo = Eaddon_Cart_Rules::clean_rule( array( 'name' => 'B', 'action' => 'bogo', 'bogo_buy' => '0', 'bogo_get' => '', 'bogo_percent' => '250' ) );
 		$this->assertSame( '2', $bogo['bogo_buy'], 'a blank or zero falls back to buy 2' );
 		$this->assertSame( '1', $bogo['bogo_get'], '... get 1' );
 		$this->assertSame( '100', $bogo['bogo_percent'], 'held at free' );
 
-		$pct = Imagint_Cart_Rules::clean_rule( array( 'name' => 'P', 'action' => 'discount_percent', 'amount' => '250' ) );
+		$pct = Eaddon_Cart_Rules::clean_rule( array( 'name' => 'P', 'action' => 'discount_percent', 'amount' => '250' ) );
 		$this->assertSame( '100', $pct['amount'], 'a discount of more than 100% is held at 100%' );
 	}
 
 	public function test_saving_tidies_the_tier_text_and_drops_empty_rows() {
-		$rule = Imagint_Cart_Rules::clean_rule( array( 'name' => 'Q', 'action' => 'qty_tiers', 'tiers' => "10: 10\n3 = 5\njunk" ) );
-		$this->assertSame( array( array( 3, 5.0 ), array( 10, 10.0 ) ), Imagint_Cart_Rules::parse_tiers( $rule['tiers'] ), 'what is stored reads back the same, sorted' );
+		$rule = Eaddon_Cart_Rules::clean_rule( array( 'name' => 'Q', 'action' => 'qty_tiers', 'tiers' => "10: 10\n3 = 5\njunk" ) );
+		$this->assertSame( array( array( 3, 5.0 ), array( 10, 10.0 ) ), Eaddon_Cart_Rules::parse_tiers( $rule['tiers'] ), 'what is stored reads back the same, sorted' );
 
-		$this->assertNull( Imagint_Cart_Rules::clean_rule( array( 'action' => 'qty_tiers', 'tiers' => 'junk' ) ), 'a nameless row with no readable levels is an empty row' );
-		$this->assertNull( Imagint_Cart_Rules::clean_rule( 'not an array' ) );
+		$this->assertNull( Eaddon_Cart_Rules::clean_rule( array( 'action' => 'qty_tiers', 'tiers' => 'junk' ) ), 'a nameless row with no readable levels is an empty row' );
+		$this->assertNull( Eaddon_Cart_Rules::clean_rule( 'not an array' ) );
 	}
 }

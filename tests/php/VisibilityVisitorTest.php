@@ -28,19 +28,19 @@ class VisibilityVisitorTest extends TestCase {
 	}
 
 	private function check( $method, array $rule ) {
-		$m = new ReflectionMethod( 'Imagint_Extend_Conditional_Visibility', $method );
+		$m = new ReflectionMethod( 'Eaddon_Extend_Conditional_Visibility', $method );
 		$m->setAccessible( true );
-		return $m->invoke( new Imagint_Extend_Conditional_Visibility(), $rule );
+		return $m->invoke( new Eaddon_Extend_Conditional_Visibility(), $rule );
 	}
 
 	public function test_first_visit_and_returning() {
 		$returning = array( 'visit_state' => 'returning' );
 		$this->assertFalse( $this->check( 'rule_visit', $returning ), 'no cookies yet' );
 
-		$_COOKIE = array( 'imagint_seen' => '1', 'imagint_new' => '1' );
+		$_COOKIE = array( 'eaddon_seen' => '1', 'eaddon_new' => '1' );
 		$this->assertFalse( $this->check( 'rule_visit', $returning ), 'still the first visit' );
 
-		unset( $_COOKIE['imagint_new'] );
+		unset( $_COOKIE['eaddon_new'] );
 		$this->assertTrue( $this->check( 'rule_visit', $returning ) );
 		$this->assertFalse( $this->check( 'rule_visit', array( 'visit_state' => 'first' ) ) );
 	}
@@ -49,7 +49,7 @@ class VisibilityVisitorTest extends TestCase {
 		$rule = array( 'param_operator' => 'equals', 'param_value' => 'facebook, news letter' );
 		$this->assertFalse( $this->check( 'rule_utm_source', $rule ) );
 
-		$_COOKIE['imagint_utm'] = 'news%20letter';
+		$_COOKIE['eaddon_utm'] = 'news%20letter';
 		$this->assertTrue( $this->check( 'rule_utm_source', $rule ) );
 		$this->assertFalse( $this->check( 'rule_utm_source', $rule + array( 'utm_memory' => 'page' ) ) );
 

@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Storefront: hide payment methods (for example no Cash on delivery for a big order).
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  *
  * @package Elementor_Addon
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Payments {
+trait Eaddon_Cart_Rules_Payments {
 
 	/** True while the payment rules are worked out, so another plugin asking for the gateways cannot loop back. */
 	private static $paying = false;

@@ -1,5 +1,5 @@
 {
- "plugin": "imagint-addons",
+ "plugin": "eaddon-addons",
  "kind": "templates",
  "format": 1,
  "site": "",
@@ -116,7 +116,7 @@
           "elType": "widget",
           "widgetType": "html",
           "settings": {
-           "html": "<ol class=\"imagint-steps\"><li class=\"is-on\">1 &nbsp;Cart</li><li>2 &nbsp;Details and payment</li><li>3 &nbsp;Order complete</li></ol>"
+           "html": "<ol class=\"eaddon-steps\"><li class=\"is-on\">1 &nbsp;Cart</li><li>2 &nbsp;Details and payment</li><li>3 &nbsp;Order complete</li></ol>"
           },
           "elements": []
          }
@@ -126,7 +126,7 @@
        {
         "id": "0fbd94f",
         "elType": "widget",
-        "widgetType": "imagint_woo_page",
+        "widgetType": "eaddon_woo_page",
         "settings": {
          "preview_as": "auto",
          "shop_style": "modern",

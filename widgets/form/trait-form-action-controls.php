@@ -15,7 +15,7 @@ use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 
-trait Imagint_Form_Action_Controls {
+trait Eaddon_Form_Action_Controls {
 
 	private function register_action_controls() {
 		/* =====================================================
@@ -561,7 +561,7 @@ trait Imagint_Form_Action_Controls {
 					'turnstile' => __( 'Cloudflare Turnstile', 'elementor-addon' ),
 					'hcaptcha'  => __( 'hCaptcha', 'elementor-addon' ),
 				),
-				'description' => __( 'Add the keys for the one you pick in Imagint Addons > Settings first. The hidden trap field, minimum fill-in time and rate limit stay on either way.', 'elementor-addon' ),
+				'description' => __( 'Add the keys for the one you pick in Elementor Addon > Settings first. The hidden trap field, minimum fill-in time and rate limit stay on either way.', 'elementor-addon' ),
 			)
 		);
 
@@ -654,7 +654,7 @@ trait Imagint_Form_Action_Controls {
 	/**
 	 * Controls for the ready-made actions: Telegram, Mailchimp and Brevo.
 	 * They sit in the same section as the webhooks and are delivered the same way
-	 * (see Imagint_Form_Handler::webhook_targets()).
+	 * (see Eaddon_Form_Handler::webhook_targets()).
 	 */
 	private function register_native_actions() {
 		$key_help = __( 'Field ID of the form field, as used in the email template (for example: email).', 'elementor-addon' );

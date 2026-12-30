@@ -101,7 +101,7 @@ namespace {
 		private $s;
 		public function __construct( $s ) { $this->s = $s; }
 		public function get( $id ) { return $this; }
-		public function get_elements_data() { return array( array( 'id' => 'abc', 'elType' => 'widget', 'widgetType' => 'imagint_form', 'settings' => $this->s ) ); }
+		public function get_elements_data() { return array( array( 'id' => 'abc', 'elType' => 'widget', 'widgetType' => 'eaddon_form', 'settings' => $this->s ) ); }
 	};
 
 	require ELEMENTOR_ADDON_PATH . 'includes/class-client-ip.php';
@@ -109,7 +109,7 @@ namespace {
 
 	$_POST = array( 'post_id' => '7', 'widget_id' => 'abc', 'ts' => (string) ( time() - 60 ) );
 	$n     = array();
-	foreach ( Imagint_Form_Handler::normalize_fields( $fields ) as $f ) {
+	foreach ( Eaddon_Form_Handler::normalize_fields( $fields ) as $f ) {
 		$n[ $f['key'] ] = $f['name'];
 	}
 	$_POST[ $n['name'] ]  = 'Ali';
@@ -123,7 +123,7 @@ namespace {
 		$_POST[ $n[ $k ] ] = $v;
 	}
 	if ( 'honeypot' === $case ) {
-		$_POST['imagint_hp'] = 'bot';
+		$_POST['eaddon_hp'] = 'bot';
 	}
-	( new Imagint_Form_Handler() )->handle();
+	( new Eaddon_Form_Handler() )->handle();
 }

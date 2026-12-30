@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Day and time, usage limits and customer order history conditions.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Limits {
+trait Eaddon_Cart_Rules_Limits {
 
 	/** Request cache of usage_count(). */
 	private static $usage_cache = array();
@@ -132,7 +132,7 @@ trait Imagint_Cart_Rules_Limits {
 	/**
 	 * How many times a rule has been used: orders that had it applied and are paid or waiting for payment by bank
 	 * transfer (Processing, On hold, Completed). A cancelled, failed or refunded order gives the use back. Change the
-	 * statuses with the imagint_cart_rules_usage_statuses filter.
+	 * statuses with the eaddon_cart_rules_usage_statuses filter.
 	 *
 	 * @param string $uid      Id of the rule.
 	 * @param array  $customer Only this customer: array( 'customer_id' => 5 ) or array( 'billing_email' => 'a@b.com' ). Empty = everybody.
@@ -149,7 +149,7 @@ trait Imagint_Cart_Rules_Limits {
 		}
 		$args  = array_merge(
 			array(
-				'status'     => (array) apply_filters( 'imagint_cart_rules_usage_statuses', array( 'processing', 'on-hold', 'completed' ) ),
+				'status'     => (array) apply_filters( 'eaddon_cart_rules_usage_statuses', array( 'processing', 'on-hold', 'completed' ) ),
 				'limit'      => 1,
 				'paginate'   => true,
 				'return'     => 'ids',
@@ -166,7 +166,7 @@ trait Imagint_Cart_Rules_Limits {
 		$count = is_object( $found ) && isset( $found->total ) ? (int) $found->total : 0;
 
 		// Recent unpaid orders hold a use for a while. The buyer's own order being paid for is left out.
-		$minutes = (int) apply_filters( 'imagint_cart_rules_pending_minutes', 60 );
+		$minutes = (int) apply_filters( 'eaddon_cart_rules_pending_minutes', 60 );
 		if ( $minutes > 0 ) {
 			$shop    = function_exists( 'WC' ) ? WC() : null;
 			$session = isset( $shop->session ) ? $shop->session : null;
@@ -256,7 +256,7 @@ trait Imagint_Cart_Rules_Limits {
 	 * Completed); an unpaid, cancelled, failed or refunded order is not a "previous order", and neither is the order
 	 * being placed now. Spent is WooCommerce's lifetime total of the customer's paid orders (with tax and shipping,
 	 * as the customer paid it). Only a logged-in customer has a history: a guest counts as new (0 and 0), unless
-	 * another plugin supplies a history with the imagint_cart_rules_customer_history filter (history, user id).
+	 * another plugin supplies a history with the eaddon_cart_rules_customer_history filter (history, user id).
 	 * The admin test tool uses the numbers typed in its form.
 	 *
 	 * @return array
@@ -279,7 +279,7 @@ trait Imagint_Cart_Rules_Limits {
 		$have = $none;
 		if ( $uid > 0 ) {
 			if ( function_exists( 'wc_get_orders' ) ) {
-				$statuses = (array) apply_filters( 'imagint_cart_rules_history_statuses', array( 'processing', 'on-hold', 'completed' ) );
+				$statuses = (array) apply_filters( 'eaddon_cart_rules_history_statuses', array( 'processing', 'on-hold', 'completed' ) );
 				$found    = wc_get_orders(
 					array(
 						'customer_id' => $uid,
@@ -295,7 +295,7 @@ trait Imagint_Cart_Rules_Limits {
 				$have['spent'] = (float) wc_get_customer_total_spent( $uid );
 			}
 		}
-		$filtered = apply_filters( 'imagint_cart_rules_customer_history', $have, $uid );
+		$filtered = apply_filters( 'eaddon_cart_rules_customer_history', $have, $uid );
 		if ( is_array( $filtered ) && isset( $filtered['orders'], $filtered['spent'] ) ) {
 			$have = array(
 				'orders' => max( 0, (int) $filtered['orders'] ),

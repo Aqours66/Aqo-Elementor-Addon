@@ -9,7 +9,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-trait Imagint_Custom_JS_Actions {
+trait Eaddon_Custom_JS_Actions {
 
     /* ==================================================================
      * Admin: list actions (row links + bulk) — run before any output
@@ -40,7 +40,7 @@ trait Imagint_Custom_JS_Actions {
         $id  = isset($_GET['id']) ? absint($_GET['id']) : 0;
 
         if ($id && in_array($act, ['trash', 'restore', 'delete', 'clone', 'export', 'activate', 'deactivate'], true)) {
-            check_admin_referer('imagint_js_' . $act . '_' . $id);
+            check_admin_referer('eaddon_js_' . $act . '_' . $id);
 
             if ('export' === $act) {
                 $this->export_snippet($id);
@@ -74,17 +74,17 @@ trait Imagint_Custom_JS_Actions {
                             $php_failed = true;
                             break;
                         }
-                        update_post_meta($id, '_imagint_js_enabled', 'yes');
-                        update_post_meta($id, '_imagint_js_error', '');
+                        update_post_meta($id, '_eaddon_js_enabled', 'yes');
+                        update_post_meta($id, '_eaddon_js_error', '');
                     }
                     $msg = 'activated';
                     break;
                 case 'deactivate':
-                    update_post_meta($id, '_imagint_js_enabled', '');
+                    update_post_meta($id, '_eaddon_js_enabled', '');
                     $msg = 'deactivated';
                     break;
                 case 'trash':
-                    update_post_meta($id, '_imagint_js_enabled', '');
+                    update_post_meta($id, '_eaddon_js_enabled', '');
                     wp_trash_post($id);
                     $msg = 'trashed';
                     break;
@@ -116,7 +116,7 @@ trait Imagint_Custom_JS_Actions {
         if (!self::can_edit()) {
             wp_die(esc_html__('You do not have permission to do this.', 'elementor-addon'));
         }
-        check_admin_referer('imagint_js_save');
+        check_admin_referer('eaddon_js_save');
 
         $id = isset($_POST['id']) ? absint($_POST['id']) : 0;
         if ($id) {
@@ -139,7 +139,7 @@ trait Imagint_Custom_JS_Actions {
             'enabled'     => (isset($_POST['enabled']) && 'yes' === $_POST['enabled']) ? 'yes' : '',
         ];
 
-        if (self::is_php_locked() && ('php' === $data['type'] || ($id && 'php' === get_post_meta($id, '_imagint_js_type', true)))) {
+        if (self::is_php_locked() && ('php' === $data['type'] || ($id && 'php' === get_post_meta($id, '_eaddon_js_type', true)))) {
             wp_safe_redirect($this->url(['msg' => 'php_locked']));
             exit;
         }
@@ -180,10 +180,10 @@ trait Imagint_Custom_JS_Actions {
             if ($s && 'php' === $s['type'] && '' !== self::check_php_syntax($s['code'])) {
                 wp_send_json_error(['message' => 'php_syntax']);
             }
-            update_post_meta($id, '_imagint_js_error', '');
+            update_post_meta($id, '_eaddon_js_error', '');
         }
 
-        update_post_meta($id, '_imagint_js_enabled', $state);
+        update_post_meta($id, '_eaddon_js_enabled', $state);
         self::flush_active_cache();
         wp_send_json_success(['id' => $id, 'enabled' => $state]);
     }
@@ -201,7 +201,7 @@ trait Imagint_Custom_JS_Actions {
         }
 
         $prio = isset($_POST['priority']) ? max(-9999, min(9999, (int) $_POST['priority'])) : 10;
-        update_post_meta($id, '_imagint_js_priority', $prio);
+        update_post_meta($id, '_eaddon_js_priority', $prio);
         self::flush_active_cache();
         wp_send_json_success(['id' => $id, 'priority' => $prio]);
     }

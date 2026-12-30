@@ -18,13 +18,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Shared controls and value reading.
  */
-trait Imagint_ACF_Tag_Trait {
+trait Eaddon_ACF_Tag_Trait {
 
 	/** ACF field types this tag offers in its picker. */
 	abstract protected function acf_types();
 
 	public function get_group() {
-		return 'imagint-acf';
+		return 'eaddon-acf';
 	}
 
 	public function get_panel_template_setting_key() {
@@ -129,8 +129,8 @@ trait Imagint_ACF_Tag_Trait {
 	/** The post the tag reads from. */
 	protected function context_post() {
 		$post = get_post();
-		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'imagint_template' ), true ) ) {
-			return class_exists( 'Imagint_Theme_Builder' ) ? Imagint_Theme_Builder::preview_post_for( $post ) : null;
+		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'eaddon_template' ), true ) ) {
+			return class_exists( 'Eaddon_Theme_Builder' ) ? Eaddon_Theme_Builder::preview_post_for( $post ) : null;
 		}
 		return $post ? $post : null;
 	}
@@ -253,11 +253,11 @@ trait Imagint_ACF_Tag_Trait {
 /* ----------------------------------------------------------------
  * Text
  * -------------------------------------------------------------- */
-class Imagint_ACF_Tag_Text extends Tag {
-	use Imagint_ACF_Tag_Trait;
+class Eaddon_ACF_Tag_Text extends Tag {
+	use Eaddon_ACF_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-acf-text';
+		return 'eaddon-acf-text';
 	}
 
 	public function get_title() {
@@ -280,11 +280,11 @@ class Imagint_ACF_Tag_Text extends Tag {
 /* ----------------------------------------------------------------
  * URL (links, buttons, "link to" controls)
  * -------------------------------------------------------------- */
-class Imagint_ACF_Tag_URL extends Data_Tag {
-	use Imagint_ACF_Tag_Trait;
+class Eaddon_ACF_Tag_URL extends Data_Tag {
+	use Eaddon_ACF_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-acf-url';
+		return 'eaddon-acf-url';
 	}
 
 	public function get_title() {
@@ -307,11 +307,11 @@ class Imagint_ACF_Tag_URL extends Data_Tag {
 /* ----------------------------------------------------------------
  * Image
  * -------------------------------------------------------------- */
-class Imagint_ACF_Tag_Image extends Data_Tag {
-	use Imagint_ACF_Tag_Trait;
+class Eaddon_ACF_Tag_Image extends Data_Tag {
+	use Eaddon_ACF_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-acf-image';
+		return 'eaddon-acf-image';
 	}
 
 	public function get_title() {
@@ -360,11 +360,11 @@ class Imagint_ACF_Tag_Image extends Data_Tag {
 /* ----------------------------------------------------------------
  * Gallery
  * -------------------------------------------------------------- */
-class Imagint_ACF_Tag_Gallery extends Data_Tag {
-	use Imagint_ACF_Tag_Trait;
+class Eaddon_ACF_Tag_Gallery extends Data_Tag {
+	use Eaddon_ACF_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-acf-gallery';
+		return 'eaddon-acf-gallery';
 	}
 
 	public function get_title() {
@@ -399,11 +399,11 @@ class Imagint_ACF_Tag_Gallery extends Data_Tag {
 /* ----------------------------------------------------------------
  * Number
  * -------------------------------------------------------------- */
-class Imagint_ACF_Tag_Number extends Data_Tag {
-	use Imagint_ACF_Tag_Trait;
+class Eaddon_ACF_Tag_Number extends Data_Tag {
+	use Eaddon_ACF_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-acf-number';
+		return 'eaddon-acf-number';
 	}
 
 	public function get_title() {
@@ -430,11 +430,11 @@ class Imagint_ACF_Tag_Number extends Data_Tag {
 /* ----------------------------------------------------------------
  * Color
  * -------------------------------------------------------------- */
-class Imagint_ACF_Tag_Color extends Data_Tag {
-	use Imagint_ACF_Tag_Trait;
+class Eaddon_ACF_Tag_Color extends Data_Tag {
+	use Eaddon_ACF_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-acf-color';
+		return 'eaddon-acf-color';
 	}
 
 	public function get_title() {
@@ -456,13 +456,13 @@ class Imagint_ACF_Tag_Color extends Data_Tag {
 }
 
 /** Classes the extension registers. */
-function imagint_acf_tag_classes() {
+function eaddon_acf_tag_classes() {
 	return array(
-		'Imagint_ACF_Tag_Text',
-		'Imagint_ACF_Tag_URL',
-		'Imagint_ACF_Tag_Image',
-		'Imagint_ACF_Tag_Gallery',
-		'Imagint_ACF_Tag_Number',
-		'Imagint_ACF_Tag_Color',
+		'Eaddon_ACF_Tag_Text',
+		'Eaddon_ACF_Tag_URL',
+		'Eaddon_ACF_Tag_Image',
+		'Eaddon_ACF_Tag_Gallery',
+		'Eaddon_ACF_Tag_Number',
+		'Eaddon_ACF_Tag_Color',
 	);
 }

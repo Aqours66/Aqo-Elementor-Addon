@@ -1,4 +1,4 @@
-/* Imagint Custom CSS - live preview inside the Elementor editor (fail-safe) */
+/* Addon Custom CSS - live preview inside the Elementor editor (fail-safe) */
 (function () {
 	'use strict';
 
@@ -42,7 +42,7 @@
 				}
 				var model = view.getEditModel();
 				var settings = model && model.get && model.get('settings');
-				var custom = settings && settings.get && settings.get('imagint_custom_css');
+				var custom = settings && settings.get && settings.get('eaddon_custom_css');
 
 				if (custom && typeof custom === 'string' && balanced(custom)) {
 					css += custom.replace(/selector/g, '.elementor-element.elementor-element-' + view.model.id);

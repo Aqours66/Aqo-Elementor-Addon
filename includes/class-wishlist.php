@@ -5,7 +5,7 @@
  * Remembers the products (or any posts) a visitor saved with the Wishlist
  * Button widget.
  *
- *  - Visitors who are not logged in: a first-party cookie (imagint_wishlist,
+ *  - Visitors who are not logged in: a first-party cookie (eaddon_wishlist,
  *    product IDs, newest first). It is written by JavaScript, never by PHP,
  *    on purpose: pages are often served from a page cache, where PHP does not
  *    run, so a server-side cookie would silently stop working.
@@ -19,13 +19,13 @@
  * page loads, so they also work on cached pages.
  *
  * Filters:
- *   imagint_wishlist_storage      ( string ) "auto" (cookie, plus user meta for
+ *   eaddon_wishlist_storage      ( string ) "auto" (cookie, plus user meta for
  *                                  logged-in visitors) or "cookie" (cookie only).
- *   imagint_wishlist_max          ( int )    how many items a list keeps (default 100, at most 200).
- *   imagint_wishlist_cookie_days  ( int )    how long the cookie lives (default 180).
- *   imagint_wishlist_keep_out_of_stock ( bool ) keep out of stock products on the list while Back In Stock is on (default true).
+ *   eaddon_wishlist_max          ( int )    how many items a list keeps (default 100, at most 200).
+ *   eaddon_wishlist_cookie_days  ( int )    how long the cookie lives (default 180).
+ *   eaddon_wishlist_keep_out_of_stock ( bool ) keep out of stock products on the list while Back In Stock is on (default true).
  *
- * Shared link: the page address plus ?imagint_wl=12,34 shows that list read-only (see shared_ids()).
+ * Shared link: the page address plus ?eaddon_wl=12,34 shows that list read-only (see shared_ids()).
  *
  * @package Elementor_Addon
  */
@@ -34,32 +34,32 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Wishlist {
+class Eaddon_Wishlist {
 
 	/** Cookie with the list (comma separated IDs, newest first). */
-	const COOKIE = 'imagint_wishlist';
+	const COOKIE = 'eaddon_wishlist';
 
 	/** Cookie that says which account the cookie list was synced with. Written by JavaScript. */
-	const USER_COOKIE = 'imagint_wishlist_u';
+	const USER_COOKIE = 'eaddon_wishlist_u';
 
 	/** User meta key of the saved list. */
-	const META = '_imagint_wishlist';
+	const META = '_eaddon_wishlist';
 
 	/** Nonce action for saving. The nonce is handed out by the "sync" request, never printed in the page (cached pages would serve it stale). */
-	const NONCE = 'imagint_wishlist';
+	const NONCE = 'eaddon_wishlist';
 
-	/** Query argument of a shared link: ?imagint_wl=12,34,56 (post IDs, comma separated). */
-	const SHARE_PARAM = 'imagint_wl';
+	/** Query argument of a shared link: ?eaddon_wl=12,34,56 (post IDs, comma separated). */
+	const SHARE_PARAM = 'eaddon_wl';
 
 	public static function init() {
-		// Switched off on the Imagint Addons > WooCommerce screen.
-		if ( ! Imagint_Woo_Settings::is_enabled( 'wishlist' ) ) {
+		// Switched off on the Elementor Addon > WooCommerce screen.
+		if ( ! Eaddon_Woo_Settings::is_enabled( 'wishlist' ) ) {
 			return;
 		}
 
 		// Only logged-in visitors talk to the server. Guests use the cookie alone.
-		add_action( 'wp_ajax_imagint_wishlist_sync', array( __CLASS__, 'ajax_sync' ) );
-		add_action( 'wp_ajax_imagint_wishlist_save', array( __CLASS__, 'ajax_save' ) );
+		add_action( 'wp_ajax_eaddon_wishlist_sync', array( __CLASS__, 'ajax_sync' ) );
+		add_action( 'wp_ajax_eaddon_wishlist_save', array( __CLASS__, 'ajax_save' ) );
 
 		// The list built before logging in joins the account's list (the login request carries the cookie).
 		add_action( 'wp_login', array( __CLASS__, 'merge_on_login' ), 10, 2 );
@@ -74,7 +74,7 @@ class Imagint_Wishlist {
 
 	/** "auto" or "cookie". */
 	public static function storage() {
-		return 'cookie' === apply_filters( 'imagint_wishlist_storage', Imagint_Woo_Settings::value( 'wl_storage', 'auto' ) ) ? 'cookie' : 'auto';
+		return 'cookie' === apply_filters( 'eaddon_wishlist_storage', Eaddon_Woo_Settings::value( 'wl_storage', 'auto' ) ) ? 'cookie' : 'auto';
 	}
 
 	/** True when the list of the logged-in visitor lives in user meta. */
@@ -84,7 +84,7 @@ class Imagint_Wishlist {
 
 	/** How many items a list keeps. A cookie is small, so never more than 200. */
 	public static function max_items() {
-		return max( 1, min( 200, (int) apply_filters( 'imagint_wishlist_max', Imagint_Woo_Settings::number( 'wl_max', 100, 1, 200 ) ) ) );
+		return max( 1, min( 200, (int) apply_filters( 'eaddon_wishlist_max', Eaddon_Woo_Settings::number( 'wl_max', 100, 1, 200 ) ) ) );
 	}
 
 	/** Settings for wishlist.js. */
@@ -93,7 +93,7 @@ class Imagint_Wishlist {
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'sync'    => self::uses_user_meta(),
 			'userId'  => self::uses_user_meta() ? get_current_user_id() : 0,
-			'days'    => max( 1, min( 730, (int) apply_filters( 'imagint_wishlist_cookie_days', 180 ) ) ),
+			'days'    => max( 1, min( 730, (int) apply_filters( 'eaddon_wishlist_cookie_days', 180 ) ) ),
 			'max'     => self::max_items(),
 		);
 	}
@@ -108,7 +108,7 @@ class Imagint_Wishlist {
 			return;
 		}
 		$done = true;
-		wp_add_inline_script( 'wishlist-script', 'window.imagintWishlist=' . wp_json_encode( self::config() ) . ';', 'before' );
+		wp_add_inline_script( 'wishlist-script', 'window.eaddonWishlist=' . wp_json_encode( self::config() ) . ';', 'before' );
 	}
 
 	/* ------------------------------------------------------------
@@ -173,7 +173,7 @@ class Imagint_Wishlist {
 		if ( ! is_post_type_viewable( $post->post_type ) ) {
 			return false;
 		}
-		return ! in_array( $post->post_type, array( 'elementor_library', 'imagint_template' ), true );
+		return ! in_array( $post->post_type, array( 'elementor_library', 'eaddon_template' ), true );
 	}
 
 	/* ------------------------------------------------------------
@@ -283,7 +283,7 @@ class Imagint_Wishlist {
 	/**
 	 * The list in a shared link, when the page was opened from one.
 	 *
-	 * A shared link carries plain post IDs in the address (?imagint_wl=12,34). It is read-only: it is never
+	 * A shared link carries plain post IDs in the address (?eaddon_wl=12,34). It is read-only: it is never
 	 * saved into the visitor's own list. The Wishlist loop asks for its items with an AJAX request, which
 	 * does not carry the page address, so the address of the page that sent the request (the referer) is
 	 * read as well.
@@ -350,7 +350,7 @@ class Imagint_Wishlist {
 	 * back. So while Back In Stock is on, an out of stock product stays listed (its catalogue visibility
 	 * and published state still count).
 	 *
-	 * Filter imagint_wishlist_keep_out_of_stock ( bool ) returns false to use WooCommerce's rule as it is.
+	 * Filter eaddon_wishlist_keep_out_of_stock ( bool ) returns false to use WooCommerce's rule as it is.
 	 *
 	 * @param WC_Product $product The product.
 	 * @return bool
@@ -359,9 +359,9 @@ class Imagint_Wishlist {
 		if ( $product->is_visible() ) {
 			return true;
 		}
-		$keep = class_exists( 'Imagint_Woo_Settings' )
-			&& Imagint_Woo_Settings::is_enabled( 'back-in-stock' )
-			&& apply_filters( 'imagint_wishlist_keep_out_of_stock', true, $product );
+		$keep = class_exists( 'Eaddon_Woo_Settings' )
+			&& Eaddon_Woo_Settings::is_enabled( 'back-in-stock' )
+			&& apply_filters( 'eaddon_wishlist_keep_out_of_stock', true, $product );
 		if ( ! $keep || $product->is_in_stock() ) {
 			return false;
 		}

@@ -27,10 +27,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
+class Elementor_Pull_Quote_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_pull_quote';
+		return 'eaddon_pull_quote';
 	}
 
 	public function get_title() {
@@ -258,7 +258,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'right'  => 'text-align: right; margin-left: auto; margin-right: 0;',
 				),
 				'selectors'            => array(
-					'{{WRAPPER}} .imagint-pquote' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-pquote' => '{{VALUE}}',
 				),
 			)
 		);
@@ -275,7 +275,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'vw' => array( 'min' => 20, 'max' => 100 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote' => 'max-width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -355,7 +355,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'quote_typography',
-				'selector' => '{{WRAPPER}} .imagint-pquote .imagint-pquote__text',
+				'selector' => '{{WRAPPER}} .eaddon-pquote .eaddon-pquote__text',
 			)
 		);
 
@@ -365,7 +365,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pquote .imagint-pquote__text' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pquote .eaddon-pquote__text' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -377,7 +377,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'type'        => Controls_Manager::COLOR,
 				'description' => __( 'The bar, the two lines and the quote mark.', 'elementor-addon' ),
 				'selectors'   => array(
-					'{{WRAPPER}} .imagint-pquote' => '--imagint-pquote-accent: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pquote' => '--eaddon-pquote-accent: {{VALUE}};',
 				),
 			)
 		);
@@ -390,7 +390,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 1, 'max' => 20 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote' => '--imagint-pquote-rule: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote' => '--eaddon-pquote-rule: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'look' => array( 'bar', 'display' ) ),
 			)
@@ -407,7 +407,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 5, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote' => '--imagint-pquote-bar-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote' => '--eaddon-pquote-bar-gap: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'look' => 'bar' ),
 			)
@@ -424,7 +424,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 5, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote' => '--imagint-pquote-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote' => '--eaddon-pquote-gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -452,7 +452,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 1, 'max' => 12, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote .imagint-pquote__mark' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote .eaddon-pquote__mark' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -463,7 +463,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pquote .imagint-pquote__mark' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pquote .eaddon-pquote__mark' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -475,7 +475,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0.05, 'max' => 1, 'step' => 0.05 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pquote .imagint-pquote__mark' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-pquote .eaddon-pquote__mark' => 'opacity: {{SIZE}};',
 				),
 			)
 		);
@@ -491,7 +491,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => -3, 'max' => 5, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote .imagint-pquote__mark' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote .eaddon-pquote__mark' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'mark_position' => 'above' ),
 			)
@@ -508,7 +508,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => -5, 'max' => 5, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote .imagint-pquote__mark' => 'transform: translateY({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .eaddon-pquote .eaddon-pquote__mark' => 'transform: translateY({{SIZE}}{{UNIT}});',
 				),
 				'condition'  => array( 'mark_position' => 'behind' ),
 			)
@@ -531,7 +531,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'name_typography',
 				'label'    => __( 'Name Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-pquote__name',
+				'selector' => '{{WRAPPER}} .eaddon-pquote__name',
 			)
 		);
 
@@ -541,7 +541,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Name Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pquote__name, {{WRAPPER}} .imagint-pquote__name a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pquote__name, {{WRAPPER}} .eaddon-pquote__name a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -552,7 +552,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Name Link Hover Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pquote__name a:hover, {{WRAPPER}} .imagint-pquote__name a:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pquote__name a:hover, {{WRAPPER}} .eaddon-pquote__name a:focus' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -562,7 +562,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'role_typography',
 				'label'     => __( 'Role Typography', 'elementor-addon' ),
-				'selector'  => '{{WRAPPER}} .imagint-pquote__role',
+				'selector'  => '{{WRAPPER}} .eaddon-pquote__role',
 				'separator' => 'before',
 			)
 		);
@@ -573,7 +573,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Role Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pquote__role' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pquote__role' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -586,7 +586,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 24, 'max' => 160 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote__photo' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote__photo' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 				'separator'  => 'before',
 			)
@@ -599,7 +599,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote__photo' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote__photo' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -612,7 +612,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 50 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pquote__by' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pquote__by' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -634,7 +634,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} figure.imagint-pquote' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} figure.eaddon-pquote' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -643,7 +643,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'box_border',
-				'selector' => '{{WRAPPER}} figure.imagint-pquote',
+				'selector' => '{{WRAPPER}} figure.eaddon-pquote',
 			)
 		);
 
@@ -654,7 +654,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} figure.imagint-pquote' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} figure.eaddon-pquote' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -663,7 +663,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'box_shadow',
-				'selector' => '{{WRAPPER}} figure.imagint-pquote',
+				'selector' => '{{WRAPPER}} figure.eaddon-pquote',
 			)
 		);
 
@@ -674,7 +674,7 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} figure.imagint-pquote' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} figure.eaddon-pquote' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -768,12 +768,12 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 
 		$has_author = $show_by && ( '' !== $name || '' !== $role || '' !== $photo_url );
 
-		$classes = 'imagint-pquote imagint-pquote--' . $look . ' imagint-pquote--mark-' . $mark_pos . ' imagint-pquote--author-' . $by_pos;
+		$classes = 'eaddon-pquote eaddon-pquote--' . $look . ' eaddon-pquote--mark-' . $mark_pos . ' eaddon-pquote--author-' . $by_pos;
 		if ( 'bar' === $look ) {
-			$classes .= ' imagint-pquote--bar-' . $bar_side;
+			$classes .= ' eaddon-pquote--bar-' . $bar_side;
 		}
 		if ( 'none' === $mark_type ) {
-			$classes .= ' imagint-pquote--no-mark';
+			$classes .= ' eaddon-pquote--no-mark';
 		}
 
 		// The quote text: a few inline tags are allowed, line breaks are kept.
@@ -788,28 +788,28 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 
 		/* ---- Quote mark (decorative) ---- */
 		if ( 'glyph' === $mark_type ) {
-			echo '<div class="imagint-pquote__mark imagint-pquote__mark--glyph" aria-hidden="true">&ldquo;</div>';
+			echo '<div class="eaddon-pquote__mark eaddon-pquote__mark--glyph" aria-hidden="true">&ldquo;</div>';
 		} elseif ( 'icon' === $mark_type && ! empty( $settings['mark_icon']['value'] ) ) {
-			echo '<div class="imagint-pquote__mark imagint-pquote__mark--icon" aria-hidden="true">';
+			echo '<div class="eaddon-pquote__mark eaddon-pquote__mark--icon" aria-hidden="true">';
 			Icons_Manager::render_icon( $settings['mark_icon'], array( 'aria-hidden' => 'true' ) );
 			echo '</div>';
 		}
 
 		/* ---- The quote ---- */
-		echo '<blockquote class="imagint-pquote__quote"' . $cite_attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<' . $tag . ' class="imagint-pquote__text">' . $text . '</' . $tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<blockquote class="eaddon-pquote__quote"' . $cite_attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<' . $tag . ' class="eaddon-pquote__text">' . $text . '</' . $tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</blockquote>';
 
 		/* ---- The author ---- */
 		if ( $has_author ) {
-			echo '<figcaption class="imagint-pquote__author"><span class="imagint-pquote__by">';
+			echo '<figcaption class="eaddon-pquote__author"><span class="eaddon-pquote__by">';
 
 			if ( '' !== $photo_url ) {
-				echo '<img class="imagint-pquote__photo" src="' . esc_url( $photo_url ) . '" alt="' . esc_attr( $photo_alt ) . '" loading="lazy" decoding="async">';
+				echo '<img class="eaddon-pquote__photo" src="' . esc_url( $photo_url ) . '" alt="' . esc_attr( $photo_alt ) . '" loading="lazy" decoding="async">';
 			}
 
 			if ( '' !== $name || '' !== $role ) {
-				echo '<span class="imagint-pquote__who">';
+				echo '<span class="eaddon-pquote__who">';
 
 				if ( '' !== $name ) {
 					$link_attrs = self::link_attributes( isset( $settings['author_link'] ) ? $settings['author_link'] : array() );
@@ -817,11 +817,11 @@ class Elementor_Pull_Quote_Widget extends Imagint_Base_Widget {
 					if ( '' !== $link_attrs ) {
 						$name_html = '<a' . $link_attrs . '>' . $name_html . '</a>';
 					}
-					echo '<cite class="imagint-pquote__name' . ( $dash ? ' imagint-pquote__name--dash' : '' ) . '">' . $name_html . '</cite>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '<cite class="eaddon-pquote__name' . ( $dash ? ' eaddon-pquote__name--dash' : '' ) . '">' . $name_html . '</cite>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 
 				if ( '' !== $role ) {
-					echo '<span class="imagint-pquote__role">' . esc_html( $role ) . '</span>';
+					echo '<span class="eaddon-pquote__role">' . esc_html( $role ) . '</span>';
 				}
 
 				echo '</span>';

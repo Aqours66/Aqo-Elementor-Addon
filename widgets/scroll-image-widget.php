@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Scroll_Image_Widget extends \Imagint_Base_Widget {
+class Elementor_Scroll_Image_Widget extends \Eaddon_Base_Widget {
 
 	public function get_name() {
 		return 'scroll_image_widget';

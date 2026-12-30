@@ -31,21 +31,21 @@
     function build() {
         if (pop) return pop;
 
-        const root = el('div', 'imagint-vgp');
+        const root = el('div', 'eaddon-vgp');
         root.hidden = true;
-        const back = el('div', 'imagint-vgp__backdrop');
-        const dialog = el('div', 'imagint-vgp__dialog', { role: 'dialog', 'aria-modal': 'true', tabindex: '-1', 'data-lenis-prevent': '' });
-        const close = el('button', 'imagint-vgp__btn imagint-vgp__close', { type: 'button' });
+        const back = el('div', 'eaddon-vgp__backdrop');
+        const dialog = el('div', 'eaddon-vgp__dialog', { role: 'dialog', 'aria-modal': 'true', tabindex: '-1', 'data-lenis-prevent': '' });
+        const close = el('button', 'eaddon-vgp__btn eaddon-vgp__close', { type: 'button' });
         close.innerHTML = icon('M6 6l12 12M18 6L6 18');
-        const stage = el('div', 'imagint-vgp__stage');
-        const bar = el('div', 'imagint-vgp__bar');
-        const prev = el('button', 'imagint-vgp__btn imagint-vgp__prev', { type: 'button' });
+        const stage = el('div', 'eaddon-vgp__stage');
+        const bar = el('div', 'eaddon-vgp__bar');
+        const prev = el('button', 'eaddon-vgp__btn eaddon-vgp__prev', { type: 'button' });
         prev.innerHTML = icon('M15 5l-7 7 7 7');
-        const next = el('button', 'imagint-vgp__btn imagint-vgp__next', { type: 'button' });
+        const next = el('button', 'eaddon-vgp__btn eaddon-vgp__next', { type: 'button' });
         next.innerHTML = icon('M9 5l7 7-7 7');
-        const cap = el('p', 'imagint-vgp__caption', { 'aria-live': 'polite' });
-        const count = el('span', 'imagint-vgp__count');
-        const mid = el('div', 'imagint-vgp__mid');
+        const cap = el('p', 'eaddon-vgp__caption', { 'aria-live': 'polite' });
+        const count = el('span', 'eaddon-vgp__count');
+        const mid = el('div', 'eaddon-vgp__mid');
         mid.appendChild(cap);
         mid.appendChild(count);
         bar.appendChild(prev);
@@ -132,7 +132,7 @@
 
         let media = null;
         if (item.type === 'iframe' && EMBED_OK.test(item.src)) {
-            media = el('iframe', 'imagint-vgp__media', {
+            media = el('iframe', 'eaddon-vgp__media', {
                 src: item.src,
                 title: item.title || 'Video',
                 allow: FRAME_ALLOW,
@@ -140,7 +140,7 @@
                 referrerpolicy: 'strict-origin-when-cross-origin',
             });
         } else if (item.type === 'file' && /^(https?:)?\/\//i.test(item.src)) {
-            media = el('video', 'imagint-vgp__media', { src: item.src, playsinline: '', controls: '' });
+            media = el('video', 'eaddon-vgp__media', { src: item.src, playsinline: '', controls: '' });
             if (o.autoplay !== false) media.setAttribute('autoplay', '');
             if (o.muted) media.muted = true;
             if (o.controls === false) media.removeAttribute('controls');
@@ -183,7 +183,7 @@
 
         show(index);
         r.hidden = false;
-        document.documentElement.classList.add('imagint-vgp-lock');
+        document.documentElement.classList.add('eaddon-vgp-lock');
         // Next frame so the fade-in can run.
         requestAnimationFrame(function () { r.classList.add('is-open'); });
         pop.dialog.focus();
@@ -194,7 +194,7 @@
         clearStage();
         pop.root.classList.remove('is-open');
         pop.root.hidden = true;
-        document.documentElement.classList.remove('imagint-vgp-lock');
+        document.documentElement.classList.remove('eaddon-vgp-lock');
         const opener = state && state.opener;
         state = null;
         if (opener && document.contains(opener) && opener.focus) {
@@ -213,14 +213,14 @@
     // Videos the pop-up can step through: the ones on show (a filtered-out card is skipped).
     function visibleItems(wrap) {
         return Array.prototype.filter.call(wrap.querySelectorAll('[data-vg-src]'), function (n) {
-            const cell = n.closest('.imagint-vg__cell');
+            const cell = n.closest('.eaddon-vg__cell');
             return !cell || !cell.hidden;
         });
     }
 
     function initGallery(wrap) {
-        if (!wrap || wrap.__imagintVg) return;
-        wrap.__imagintVg = true;
+        if (!wrap || wrap.__eaddonVg) return;
+        wrap.__eaddonVg = true;
 
         // Thumbnails: YouTube has no big picture for every video, so fall back to the smaller one.
         wrap.querySelectorAll('img[data-fallback]').forEach(function (img) {
@@ -237,19 +237,19 @@
         });
 
         wrap.addEventListener('click', function (e) {
-            const chip = e.target.closest ? e.target.closest('.imagint-vg__chip') : null;
+            const chip = e.target.closest ? e.target.closest('.eaddon-vg__chip') : null;
             if (chip && wrap.contains(chip)) {
                 const key = chip.getAttribute('data-filter');
-                wrap.querySelectorAll('.imagint-vg__chip').forEach(function (c) {
+                wrap.querySelectorAll('.eaddon-vg__chip').forEach(function (c) {
                     c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
                 });
-                wrap.querySelectorAll('.imagint-vg__cell').forEach(function (cell) {
+                wrap.querySelectorAll('.eaddon-vg__cell').forEach(function (cell) {
                     cell.hidden = !(key === '*' || cell.getAttribute('data-cat') === key);
                 });
                 return;
             }
 
-            const trigger = e.target.closest ? e.target.closest('.imagint-vg__item, [data-vg-open]') : null;
+            const trigger = e.target.closest ? e.target.closest('.eaddon-vg__item, [data-vg-open]') : null;
             if (!trigger || !wrap.contains(trigger)) return;
             e.preventDefault();
             const list = visibleItems(wrap);
@@ -259,8 +259,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_video_gallery.default', function ($scope) {
-            initGallery($scope[0].querySelector('.imagint-vg'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_video_gallery.default', function ($scope) {
+            initGallery($scope[0].querySelector('.eaddon-vg'));
         });
     }
 

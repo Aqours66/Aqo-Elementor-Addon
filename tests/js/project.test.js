@@ -67,7 +67,7 @@ test('the product data widgets share one stylesheet and its minified build', () 
 	for (const slug of ['price', 'rating', 'sale-badge', 'stock', 'meta']) {
 		const php = read(`widgets/product-${slug}-widget.php`);
 		assert.match(php, /'product-data-style'/, `${slug} widget needs product-data-style`);
-		assert.match(php, /use Imagint_Product_Context;/, `${slug} widget needs the product context`);
+		assert.match(php, /use Eaddon_Product_Context;/, `${slug} widget needs the product context`);
 	}
 	assert.match(read('includes/class-assets-loader.php'), /'product-data-style'\s*=>\s*array\(\s*'src'\s*=>\s*'assets\/product-data\/product-data\.css'/);
 	assert.ok(fs.existsSync(path.join(ROOT, 'assets/product-data/product-data.min.css')));
@@ -79,10 +79,10 @@ test('the product data widgets share one stylesheet and its minified build', () 
 
 test('countdown timer can count to a product sale end, and ships the editor preview styles', () => {
 	const php = read('widgets/countdown-timer-widget.php');
-	assert.match(php, /use Imagint_Product_Context;/, 'needs the product context');
+	assert.match(php, /use Eaddon_Product_Context;/, 'needs the product context');
 	assert.match(php, /'sale'\s*=>\s*__\(/, 'needs the Sale end date type');
 	assert.match(php, /register_product_source_controls\(\s*array\(\s*'mode'\s*=>\s*'sale'\s*\)\s*\)/, 'product section only for the sale type');
-	assert.match(php, /Imagint_Product_Data::sale_end_timestamp\(/);
+	assert.match(php, /Eaddon_Product_Data::sale_end_timestamp\(/);
 	assert.match(read('includes/class-product-data.php'), /public static function sale_end_timestamp\(/);
 	for (const file of ['countdown-timer.css', 'countdown-timer.min.css']) {
 		const css = read(`assets/countdown-timer/${file}`);

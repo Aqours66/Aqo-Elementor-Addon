@@ -2,7 +2,7 @@
 /**
  * Back In Stock: the admin screen
  *
- * Imagint Addons > WooCommerce > Back In Stock tab, with two sub-tabs:
+ * Elementor Addon > WooCommerce > Back In Stock tab, with two sub-tabs:
  *
  *  - Subscribers: every product (or variation) that has people waiting, how many,
  *    since when, the list of addresses, and buttons to delete one address, clear a
@@ -10,8 +10,8 @@
  *  - Email settings: the subject, heading, message, button and note of the email
  *    that goes out when the product is back, a preview and a test email.
  *
- * The signups themselves are stored by Imagint_Back_In_Stock (post meta
- * _imagint_bis, value "timestamp|email"). This class only reads and edits them.
+ * The signups themselves are stored by Eaddon_Back_In_Stock (post meta
+ * _eaddon_bis, value "timestamp|email"). This class only reads and edits them.
  *
  * @package Elementor_Addon
  */
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Back_In_Stock_Admin {
+class Eaddon_Back_In_Stock_Admin {
 
 	/** Page slug (it must contain the main menu slug so the plugin stylesheet loads). */
 	const SLUG = 'elementor-addon-back-in-stock';
@@ -29,7 +29,7 @@ class Imagint_Back_In_Stock_Admin {
 	const PER_PAGE = 20;
 
 	/** Nonce action shared by every button on the screen. */
-	const NONCE = 'imagint_bis_admin';
+	const NONCE = 'eaddon_bis_admin';
 
 	public static function init() {
 		if ( ! is_admin() ) {
@@ -38,14 +38,14 @@ class Imagint_Back_In_Stock_Admin {
 
 		add_action( 'admin_init', array( __CLASS__, 'redirect_old_page' ) );
 
-		add_action( 'admin_post_imagint_bis_delete_row', array( __CLASS__, 'handle_delete_row' ) );
-		add_action( 'admin_post_imagint_bis_clear', array( __CLASS__, 'handle_clear' ) );
-		add_action( 'admin_post_imagint_bis_send_now', array( __CLASS__, 'handle_send_now' ) );
-		add_action( 'admin_post_imagint_bis_export', array( __CLASS__, 'handle_export' ) );
-		add_action( 'admin_post_imagint_bis_save_email', array( __CLASS__, 'handle_save_email' ) );
-		add_action( 'admin_post_imagint_bis_test_email', array( __CLASS__, 'handle_test_email' ) );
-		add_action( 'admin_post_imagint_bis_save_cleanup', array( __CLASS__, 'handle_save_cleanup' ) );
-		add_action( 'admin_post_imagint_bis_run_cleanup', array( __CLASS__, 'handle_run_cleanup' ) );
+		add_action( 'admin_post_eaddon_bis_delete_row', array( __CLASS__, 'handle_delete_row' ) );
+		add_action( 'admin_post_eaddon_bis_clear', array( __CLASS__, 'handle_clear' ) );
+		add_action( 'admin_post_eaddon_bis_send_now', array( __CLASS__, 'handle_send_now' ) );
+		add_action( 'admin_post_eaddon_bis_export', array( __CLASS__, 'handle_export' ) );
+		add_action( 'admin_post_eaddon_bis_save_email', array( __CLASS__, 'handle_save_email' ) );
+		add_action( 'admin_post_eaddon_bis_test_email', array( __CLASS__, 'handle_test_email' ) );
+		add_action( 'admin_post_eaddon_bis_save_cleanup', array( __CLASS__, 'handle_save_cleanup' ) );
+		add_action( 'admin_post_eaddon_bis_run_cleanup', array( __CLASS__, 'handle_run_cleanup' ) );
 	}
 
 	/** The screen only makes sense with WooCommerce. */
@@ -90,8 +90,8 @@ class Imagint_Back_In_Stock_Admin {
 
 	/** Address of the screen (the Back In Stock tab of the WooCommerce page), with extra query arguments. */
 	public static function page_url( array $args = array() ) {
-		if ( class_exists( 'Imagint_Woo_Settings' ) ) {
-			return Imagint_Woo_Settings::page_url( array_merge( array( 'tab' => 'back-in-stock' ), $args ) );
+		if ( class_exists( 'Eaddon_Woo_Settings' ) ) {
+			return Eaddon_Woo_Settings::page_url( array_merge( array( 'tab' => 'back-in-stock' ), $args ) );
 		}
 		return add_query_arg( $args, admin_url( 'admin.php?page=' . self::SLUG ) );
 	}
@@ -162,7 +162,7 @@ class Imagint_Back_In_Stock_Admin {
 	/** Download link of the CSV file (all products, or one). */
 	public static function export_url( $product_id = 0 ) {
 		$args = array(
-			'action'   => 'imagint_bis_export',
+			'action'   => 'eaddon_bis_export',
 			'_wpnonce' => wp_create_nonce( self::NONCE ),
 		);
 		if ( $product_id ) {
@@ -221,7 +221,7 @@ class Imagint_Back_In_Stock_Admin {
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT COUNT(*) AS people, COUNT(DISTINCT post_id) AS products FROM {$wpdb->postmeta} WHERE meta_key = %s",
-				Imagint_Back_In_Stock::META
+				Eaddon_Back_In_Stock::META
 			)
 		);
 		return array(
@@ -243,7 +243,7 @@ class Imagint_Back_In_Stock_Admin {
 			$wpdb->prepare(
 				"SELECT post_id AS id, COUNT(*) AS cnt, MIN( CAST( SUBSTRING_INDEX( meta_value, '|', 1 ) AS UNSIGNED ) ) AS oldest
 				FROM {$wpdb->postmeta} WHERE meta_key = %s GROUP BY post_id ORDER BY cnt DESC, post_id ASC LIMIT %d OFFSET %d",
-				Imagint_Back_In_Stock::META,
+				Eaddon_Back_In_Stock::META,
 				self::PER_PAGE,
 				$offset
 			)
@@ -261,7 +261,7 @@ class Imagint_Back_In_Stock_Admin {
 		return (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND post_id = %d ORDER BY meta_id DESC LIMIT 2000",
-				Imagint_Back_In_Stock::META,
+				Eaddon_Back_In_Stock::META,
 				(int) $product_id
 			)
 		);
@@ -282,7 +282,7 @@ class Imagint_Back_In_Stock_Admin {
 		return (array) $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s ORDER BY meta_id DESC LIMIT 200",
-				Imagint_Back_In_Stock::META,
+				Eaddon_Back_In_Stock::META,
 				'%|%' . $wpdb->esc_like( $needle ) . '%'
 			)
 		);
@@ -316,7 +316,7 @@ class Imagint_Back_In_Stock_Admin {
 		$ret     = self::return_args();
 		$meta_id = isset( $_POST['meta_id'] ) ? absint( $_POST['meta_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard().
 		$row     = $meta_id ? get_metadata_by_mid( 'post', $meta_id ) : false;
-		if ( ! $row || Imagint_Back_In_Stock::META !== $row->meta_key ) {
+		if ( ! $row || Eaddon_Back_In_Stock::META !== $row->meta_key ) {
 			self::back( 'error', $ret );
 		}
 		delete_metadata_by_mid( 'post', $meta_id );
@@ -330,7 +330,7 @@ class Imagint_Back_In_Stock_Admin {
 		if ( ! $product_id ) {
 			self::back( 'error', $ret );
 		}
-		delete_post_meta( $product_id, Imagint_Back_In_Stock::META );
+		delete_post_meta( $product_id, Eaddon_Back_In_Stock::META );
 		unset( $ret['product'] ); // The list is gone: show the overview.
 		self::back( 'cleared', $ret );
 	}
@@ -346,7 +346,7 @@ class Imagint_Back_In_Stock_Admin {
 		if ( 'instock' !== $product->get_stock_status() ) {
 			self::back( 'not_in_stock', $ret );
 		}
-		Imagint_Back_In_Stock::on_stock_status( $product_id, 'instock' );
+		Eaddon_Back_In_Stock::on_stock_status( $product_id, 'instock' );
 		if ( function_exists( 'spawn_cron' ) ) {
 			spawn_cron();
 		}
@@ -380,7 +380,7 @@ class Imagint_Back_In_Stock_Admin {
 		$last_id = 0;
 		for ( $i = 0; $i < 400; $i++ ) { // Hard stop: never loop forever.
 			$sql = "SELECT meta_id, post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_id > %d";
-			$arg = array( Imagint_Back_In_Stock::META, $last_id );
+			$arg = array( Eaddon_Back_In_Stock::META, $last_id );
 			if ( $only ) {
 				$sql  .= ' AND post_id = %d';
 				$arg[] = $only;
@@ -441,11 +441,11 @@ class Imagint_Back_In_Stock_Admin {
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in guard().
 		if ( ! empty( $_POST['reset'] ) ) {
-			delete_option( Imagint_Back_In_Stock::OPTION );
+			delete_option( Eaddon_Back_In_Stock::OPTION );
 			self::back( 'reset', array( 'bis_tab' => 'email' ) );
 		}
 
-		$defaults = Imagint_Back_In_Stock::email_defaults();
+		$defaults = Eaddon_Back_In_Stock::email_defaults();
 		$color    = isset( $_POST['button_color'] ) ? sanitize_hex_color( wp_unslash( $_POST['button_color'] ) ) : '';
 
 		$settings = array(
@@ -458,20 +458,20 @@ class Imagint_Back_In_Stock_Admin {
 		);
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
-		update_option( Imagint_Back_In_Stock::OPTION, $settings, false );
+		update_option( Eaddon_Back_In_Stock::OPTION, $settings, false );
 		self::back( 'saved', array( 'bis_tab' => 'email' ) );
 	}
 
 	public static function handle_save_cleanup() {
 		self::guard();
 		$days = isset( $_POST['keep_days'] ) ? absint( $_POST['keep_days'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard().
-		Imagint_Back_In_Stock::set_keep_days( $days );
+		Eaddon_Back_In_Stock::set_keep_days( $days );
 		self::back( 'cleanup_saved', array( 'bis_tab' => 'subscribers' ) );
 	}
 
 	public static function handle_run_cleanup() {
 		self::guard();
-		$removed = Imagint_Back_In_Stock::cleanup();
+		$removed = Eaddon_Back_In_Stock::cleanup();
 		self::back( 'cleanup_done', array( 'bis_tab' => 'subscribers', 'n' => $removed ) );
 	}
 
@@ -501,7 +501,7 @@ class Imagint_Back_In_Stock_Admin {
 		if ( ! $product ) {
 			self::back( 'test_no_product', array( 'bis_tab' => 'email' ) );
 		}
-		$mail = Imagint_Back_In_Stock::render_email( $product, $to );
+		$mail = Eaddon_Back_In_Stock::render_email( $product, $to );
 		/* translators: %s: email subject */
 		$subject = sprintf( __( '[Test] %s', 'elementor-addon' ), $mail['subject'] );
 		$sent    = wp_mail( $to, $subject, $mail['body'], $mail['headers'] );

@@ -9,7 +9,7 @@
  * template that wins.
  *
  * It only reads: it never changes what the page shows. Turn it off with
- *   add_filter( 'imagint_tb_debug_badge', '__return_false' );
+ *   add_filter( 'eaddon_tb_debug_badge', '__return_false' );
  *
  * @package Elementor_Addon
  */
@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Debug {
+trait Eaddon_TB_Debug {
 
-	/** Registers the hooks of this trait (called from Imagint_Theme_Builder::init()). */
+	/** Registers the hooks of this trait (called from Eaddon_Theme_Builder::init()). */
 	private function init_debug() {
 		add_action( 'admin_bar_menu', array( $this, 'admin_bar_badge' ), 100 );
 		add_action( 'wp_head', array( $this, 'debug_badge_css' ), 99 );
@@ -50,7 +50,7 @@ trait Imagint_TB_Debug {
 		if ( is_singular( self::CPT ) || self::in_elementor_editor() ) {
 			return false;
 		}
-		if ( ! apply_filters( 'imagint_tb_debug_badge', true ) ) {
+		if ( ! apply_filters( 'eaddon_tb_debug_badge', true ) ) {
 			return false;
 		}
 		// Nothing to report on a site that has not made a template yet.
@@ -64,13 +64,13 @@ trait Imagint_TB_Debug {
 			return;
 		}
 		?>
-		<style id="imagint-tb-badge-css">
-			#wpadminbar .imagint-tb-badge > .ab-item .ab-icon:before { content: "\f538"; top: 2px; }
-			#wpadminbar .imagint-tb-badge .ab-sub-wrapper .ab-item { height: auto; line-height: 1.6; padding-top: 4px; padding-bottom: 4px; white-space: nowrap; }
-			#wpadminbar .imagint-tb-note { opacity: .7; font-size: 11px; margin-left: 4px; }
-			#wpadminbar .imagint-tb-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #8c8f94; }
-			#wpadminbar .imagint-tb-dot.is-active { background: #46b450; }
-			#wpadminbar .imagint-tb-dot.is-lost { background: #dba617; }
+		<style id="eaddon-tb-badge-css">
+			#wpadminbar .eaddon-tb-badge > .ab-item .ab-icon:before { content: "\f538"; top: 2px; }
+			#wpadminbar .eaddon-tb-badge .ab-sub-wrapper .ab-item { height: auto; line-height: 1.6; padding-top: 4px; padding-bottom: 4px; white-space: nowrap; }
+			#wpadminbar .eaddon-tb-note { opacity: .7; font-size: 11px; margin-left: 4px; }
+			#wpadminbar .eaddon-tb-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #8c8f94; }
+			#wpadminbar .eaddon-tb-dot.is-active { background: #46b450; }
+			#wpadminbar .eaddon-tb-dot.is-lost { background: #dba617; }
 		</style>
 		<?php
 	}
@@ -351,8 +351,8 @@ trait Imagint_TB_Debug {
 
 		$dot = 'active' === $row['state'] ? ' is-active' : ( 'lost' === $row['state'] ? ' is-lost' : '' );
 
-		return '<span class="imagint-tb-dot' . esc_attr( $dot ) . '"></span><strong>' . esc_html( $row['title'] ) . '</strong>'
-			. '<span class="imagint-tb-note">' . esc_html( implode( ' · ', array_filter( $detail ) ) ) . '</span>';
+		return '<span class="eaddon-tb-dot' . esc_attr( $dot ) . '"></span><strong>' . esc_html( $row['title'] ) . '</strong>'
+			. '<span class="eaddon-tb-note">' . esc_html( implode( ' · ', array_filter( $detail ) ) ) . '</span>';
 	}
 
 	public function admin_bar_badge( $bar ) {
@@ -372,7 +372,7 @@ trait Imagint_TB_Debug {
 
 		$bar->add_node(
 			array(
-				'id'    => 'imagint-tb',
+				'id'    => 'eaddon-tb',
 				'title' => '<span class="ab-icon" aria-hidden="true"></span><span class="ab-label">' . esc_html(
 					$active
 						/* translators: %d: number of templates in use on this page */
@@ -381,7 +381,7 @@ trait Imagint_TB_Debug {
 				) . '</span>',
 				'href'  => admin_url( 'edit.php?post_type=' . self::CPT ),
 				'meta'  => array(
-					'class' => 'imagint-tb-badge',
+					'class' => 'eaddon-tb-badge',
 					'title' => __( 'Which Theme Builder templates are used on this page', 'elementor-addon' ),
 				),
 			)
@@ -389,7 +389,7 @@ trait Imagint_TB_Debug {
 
 		foreach ( $groups as $group ) {
 			$key         = sanitize_key( $group['key'] );
-			$group_id    = 'imagint-tb-g-' . $key;
+			$group_id    = 'eaddon-tb-g-' . $key;
 			$is_popups   = 'popup' === $group['key'];
 			$active_rows = array_values( wp_list_filter( $group['rows'], array( 'state' => 'active' ) ) );
 
@@ -402,13 +402,13 @@ trait Imagint_TB_Debug {
 			} elseif ( $active_rows ) {
 				$title = esc_html( $group['label'] ) . ': <strong>' . esc_html( $active_rows[0]['title'] ) . '</strong>';
 			} else {
-				$title = esc_html( $group['label'] ) . ': <span class="imagint-tb-note">' . esc_html__( "the theme's own", 'elementor-addon' ) . '</span>';
+				$title = esc_html( $group['label'] ) . ': <span class="eaddon-tb-note">' . esc_html__( "the theme's own", 'elementor-addon' ) . '</span>';
 			}
 
 			$bar->add_node(
 				array(
 					'id'     => $group_id,
-					'parent' => 'imagint-tb',
+					'parent' => 'eaddon-tb',
 					'title'  => $title,
 					'href'   => $active_rows ? get_edit_post_link( $active_rows[0]['id'], 'raw' ) : false,
 					'meta'   => array( 'title' => __( 'Click to open the active template and its conditions', 'elementor-addon' ) ),
@@ -429,8 +429,8 @@ trait Imagint_TB_Debug {
 
 		$bar->add_node(
 			array(
-				'id'     => 'imagint-tb-manage',
-				'parent' => 'imagint-tb',
+				'id'     => 'eaddon-tb-manage',
+				'parent' => 'eaddon-tb',
 				'title'  => esc_html__( 'Manage templates', 'elementor-addon' ),
 				'href'   => admin_url( 'edit.php?post_type=' . self::CPT ),
 			)

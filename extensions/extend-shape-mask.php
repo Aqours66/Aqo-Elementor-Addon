@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Shape Mask
+ * Addon Shape Mask
  *
  * Adds an Advanced > Shape Mask section to widgets and containers:
  *  - Ready-made shapes (circle, hexagon, star, arrow, speech bubble, slanted
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Note: clip-path / mask also cuts off box-shadow. For a shadow, put the
  * element inside a container and give that container a CSS drop-shadow filter.
  */
-class Imagint_Extend_Shape_Mask {
+class Eaddon_Extend_Shape_Mask {
 
 	public function __construct() {
 		// Widgets.
@@ -184,7 +184,7 @@ class Imagint_Extend_Shape_Mask {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_shape' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_shape' ) ) ) {
 			return;
 		}
 
@@ -192,16 +192,16 @@ class Imagint_Extend_Shape_Mask {
 		$is_container = 'container' === $element->get_name();
 
 		// Where the shape is drawn. Containers always use the whole element.
-		$el  = '{{WRAPPER}}.imagint-shape-on-element';
-		$img = '{{WRAPPER}}.imagint-shape-on-image img';
+		$el  = '{{WRAPPER}}.eaddon-shape-on-element';
+		$img = '{{WRAPPER}}.eaddon-shape-on-image img';
 
 		list( $options, $dictionary ) = $this->shape_choices( true );
 
 		// Two extra choices that are driven by their own controls below.
 		$options['custom']    = __( 'Custom clip-path (type it)', 'elementor-addon' );
 		$options['image']     = __( 'My own image / SVG mask', 'elementor-addon' );
-		$dictionary['custom'] = '--imagint-shape:custom;-webkit-mask-image:none;mask-image:none;';
-		$dictionary['image']  = '--imagint-shape:image;clip-path:none;-webkit-clip-path:none;';
+		$dictionary['custom'] = '--eaddon-shape:custom;-webkit-mask-image:none;mask-image:none;';
+		$dictionary['image']  = '--eaddon-shape:image;clip-path:none;-webkit-clip-path:none;';
 
 		$selectors_main = array( $el => '{{VALUE}}' );
 		if ( ! $is_container ) {
@@ -209,7 +209,7 @@ class Imagint_Extend_Shape_Mask {
 		}
 
 		$element->start_controls_section(
-			'imagint_shape_section',
+			'eaddon_shape_section',
 			array(
 				'label' => __( 'Shape Mask', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -219,7 +219,7 @@ class Imagint_Extend_Shape_Mask {
 		/* -------- Apply to -------- */
 		if ( ! $is_container ) {
 			$element->add_control(
-				'imagint_shape_target',
+				'eaddon_shape_target',
 				array(
 					'label'        => __( 'Apply To', 'elementor-addon' ),
 					'type'         => $manager::SELECT,
@@ -229,23 +229,23 @@ class Imagint_Extend_Shape_Mask {
 						'image'   => __( 'The picture inside only', 'elementor-addon' ),
 					),
 					'description'  => __( 'For an Image widget choose "The picture inside only", so the shape follows the picture and not the full-width box around it.', 'elementor-addon' ),
-					'prefix_class' => 'imagint-shape-on-',
+					'prefix_class' => 'eaddon-shape-on-',
 				)
 			);
 		} else {
 			$element->add_control(
-				'imagint_shape_target',
+				'eaddon_shape_target',
 				array(
 					'type'         => $manager::HIDDEN,
 					'default'      => 'element',
-					'prefix_class' => 'imagint-shape-on-',
+					'prefix_class' => 'eaddon-shape-on-',
 				)
 			);
 		}
 
 		/* -------- Shape -------- */
 		$element->add_responsive_control(
-			'imagint_shape',
+			'eaddon_shape',
 			array(
 				'label'                => __( 'Shape', 'elementor-addon' ),
 				'type'                 => $manager::SELECT,
@@ -266,14 +266,14 @@ class Imagint_Extend_Shape_Mask {
 		}
 
 		$element->add_control(
-			'imagint_shape_custom',
+			'eaddon_shape_custom',
 			array(
 				'label'       => __( 'Custom Clip-path', 'elementor-addon' ),
 				'type'        => $manager::TEXTAREA,
 				'rows'        => 3,
 				'placeholder' => 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',
 				'description' => __( 'Any CSS clip-path value: polygon(), inset(), circle(), ellipse() or path(). Tip: Clippy (bennettfeely.com/clippy) draws one for you.', 'elementor-addon' ),
-				'condition'   => array( 'imagint_shape' => 'custom' ),
+				'condition'   => array( 'eaddon_shape' => 'custom' ),
 				'selectors'   => $custom_selectors,
 			)
 		);
@@ -286,13 +286,13 @@ class Imagint_Extend_Shape_Mask {
 		}
 
 		$element->add_control(
-			'imagint_shape_mask_image',
+			'eaddon_shape_mask_image',
 			array(
 				'label'       => __( 'Mask Image', 'elementor-addon' ),
 				'type'        => $manager::MEDIA,
 				'media_types' => array( 'image', 'svg' ),
 				'description' => __( 'A PNG or SVG. The filled (non-transparent) part of the file stays visible; the rest is hidden. A black shape on a transparent background works best.', 'elementor-addon' ),
-				'condition'   => array( 'imagint_shape' => 'image' ),
+				'condition'   => array( 'eaddon_shape' => 'image' ),
 				'selectors'   => $mask_img_sel,
 			)
 		);
@@ -306,7 +306,7 @@ class Imagint_Extend_Shape_Mask {
 		};
 
 		$element->add_control(
-			'imagint_shape_mask_size',
+			'eaddon_shape_mask_size',
 			array(
 				'label'     => __( 'Mask Size', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -317,13 +317,13 @@ class Imagint_Extend_Shape_Mask {
 					'100% 100%' => __( 'Stretch to the element', 'elementor-addon' ),
 					'auto'     => __( 'Original size', 'elementor-addon' ),
 				),
-				'condition' => array( 'imagint_shape' => 'image' ),
+				'condition' => array( 'eaddon_shape' => 'image' ),
 				'selectors' => $mask_prop_selectors( '-webkit-mask-size: {{VALUE}}; mask-size: {{VALUE}};' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_shape_mask_position',
+			'eaddon_shape_mask_position',
 			array(
 				'label'     => __( 'Mask Position', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -335,13 +335,13 @@ class Imagint_Extend_Shape_Mask {
 					'center left'   => __( 'Left', 'elementor-addon' ),
 					'center right'  => __( 'Right', 'elementor-addon' ),
 				),
-				'condition' => array( 'imagint_shape' => 'image' ),
+				'condition' => array( 'eaddon_shape' => 'image' ),
 				'selectors' => $mask_prop_selectors( '-webkit-mask-position: {{VALUE}}; mask-position: {{VALUE}};' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_shape_mask_repeat',
+			'eaddon_shape_mask_repeat',
 			array(
 				'label'     => __( 'Mask Repeat', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -352,7 +352,7 @@ class Imagint_Extend_Shape_Mask {
 					'repeat-x'  => __( 'Repeat horizontally', 'elementor-addon' ),
 					'repeat-y'  => __( 'Repeat vertically', 'elementor-addon' ),
 				),
-				'condition' => array( 'imagint_shape' => 'image' ),
+				'condition' => array( 'eaddon_shape' => 'image' ),
 				'selectors' => $mask_prop_selectors( '-webkit-mask-repeat: {{VALUE}}; mask-repeat: {{VALUE}};' ),
 			)
 		);
@@ -363,13 +363,13 @@ class Imagint_Extend_Shape_Mask {
 		$hover_options['custom']     = __( 'Custom clip-path (type it)', 'elementor-addon' );
 		$hover_dictionary['custom']  = '';
 
-		$hover_selectors = array( '{{WRAPPER}}.imagint-shape-on-element:hover' => '{{VALUE}}' );
+		$hover_selectors = array( '{{WRAPPER}}.eaddon-shape-on-element:hover' => '{{VALUE}}' );
 		if ( ! $is_container ) {
-			$hover_selectors['{{WRAPPER}}.imagint-shape-on-image:hover img'] = '{{VALUE}}';
+			$hover_selectors['{{WRAPPER}}.eaddon-shape-on-image:hover img'] = '{{VALUE}}';
 		}
 
 		$element->add_control(
-			'imagint_shape_hover_heading',
+			'eaddon_shape_hover_heading',
 			array(
 				'label'     => __( 'On Hover', 'elementor-addon' ),
 				'type'      => $manager::HEADING,
@@ -378,7 +378,7 @@ class Imagint_Extend_Shape_Mask {
 		);
 
 		$element->add_control(
-			'imagint_shape_hover',
+			'eaddon_shape_hover',
 			array(
 				'label'                => __( 'Shape on Hover', 'elementor-addon' ),
 				'type'                 => $manager::SELECT,
@@ -391,20 +391,20 @@ class Imagint_Extend_Shape_Mask {
 		);
 
 		$hover_custom_selectors = array(
-			'{{WRAPPER}}.imagint-shape-on-element:hover' => 'clip-path: {{VALUE}}; -webkit-clip-path: {{VALUE}};',
+			'{{WRAPPER}}.eaddon-shape-on-element:hover' => 'clip-path: {{VALUE}}; -webkit-clip-path: {{VALUE}};',
 		);
 		if ( ! $is_container ) {
-			$hover_custom_selectors['{{WRAPPER}}.imagint-shape-on-image:hover img'] = 'clip-path: {{VALUE}}; -webkit-clip-path: {{VALUE}};';
+			$hover_custom_selectors['{{WRAPPER}}.eaddon-shape-on-image:hover img'] = 'clip-path: {{VALUE}}; -webkit-clip-path: {{VALUE}};';
 		}
 
 		$element->add_control(
-			'imagint_shape_hover_custom',
+			'eaddon_shape_hover_custom',
 			array(
 				'label'       => __( 'Custom Hover Clip-path', 'elementor-addon' ),
 				'type'        => $manager::TEXTAREA,
 				'rows'        => 3,
 				'placeholder' => 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',
-				'condition'   => array( 'imagint_shape_hover' => 'custom' ),
+				'condition'   => array( 'eaddon_shape_hover' => 'custom' ),
 				'selectors'   => $hover_custom_selectors,
 			)
 		);
@@ -416,14 +416,14 @@ class Imagint_Extend_Shape_Mask {
 		}
 
 		$element->add_control(
-			'imagint_shape_speed',
+			'eaddon_shape_speed',
 			array(
 				'label'      => __( 'Transition Time (s)', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 2, 'step' => 0.05 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 0.4 ),
-				'condition'  => array( 'imagint_shape_hover!' => '' ),
+				'condition'  => array( 'eaddon_shape_hover!' => '' ),
 				'selectors'  => $speed_sel,
 			)
 		);
@@ -432,4 +432,4 @@ class Imagint_Extend_Shape_Mask {
 	}
 }
 
-new Imagint_Extend_Shape_Mask();
+new Eaddon_Extend_Shape_Mask();

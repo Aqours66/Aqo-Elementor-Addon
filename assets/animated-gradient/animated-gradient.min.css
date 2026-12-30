@@ -1,1 +1,1 @@
-@property --iag-turn{syntax: "<angle>"; inherits: false; initial-value: 0deg;}@keyframes imagint-iag-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}to{background-position:0% 50%}}@keyframes imagint-iag-spin{to{--iag-turn: 360deg}}
+@property --iag-turn{syntax: "<angle>"; inherits: false; initial-value: 0deg;}@keyframes eaddon-iag-flow{0%{background-position:0% 50%}50%{background-position:100% 50%}to{background-position:0% 50%}}@keyframes eaddon-iag-spin{to{--iag-turn: 360deg}}

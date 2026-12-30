@@ -18,10 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Form_Export {
+class Eaddon_Form_Export {
 
-	const ACTION = 'imagint_form_export';
-	const BULK   = 'imagint_export';
+	const ACTION = 'eaddon_form_export';
+	const BULK   = 'eaddon_export';
 
 	/** Safety cap so one click can never exhaust memory or time. */
 	const MAX_ROWS = 50000;
@@ -30,8 +30,8 @@ class Imagint_Form_Export {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_export' ) );
 		add_action( 'restrict_manage_posts', array( $this, 'filters_ui' ), 10, 2 );
 		add_action( 'pre_get_posts', array( $this, 'filter_query' ) );
-		add_filter( 'bulk_actions-edit-' . Imagint_Form_Handler::CPT, array( $this, 'bulk_actions' ) );
-		add_filter( 'handle_bulk_actions-edit-' . Imagint_Form_Handler::CPT, array( $this, 'handle_bulk' ), 10, 3 );
+		add_filter( 'bulk_actions-edit-' . Eaddon_Form_Handler::CPT, array( $this, 'bulk_actions' ) );
+		add_filter( 'handle_bulk_actions-edit-' . Eaddon_Form_Handler::CPT, array( $this, 'handle_bulk' ), 10, 3 );
 	}
 
 	/* =====================================================
@@ -46,9 +46,9 @@ class Imagint_Form_Export {
 		};
 
 		return array(
-			'form' => isset( $src['imagint_form'] ) ? sanitize_text_field( wp_unslash( $src['imagint_form'] ) ) : '',
-			'from' => $date( 'imagint_from' ),
-			'to'   => $date( 'imagint_to' ),
+			'form' => isset( $src['eaddon_form'] ) ? sanitize_text_field( wp_unslash( $src['eaddon_form'] ) ) : '',
+			'from' => $date( 'eaddon_from' ),
+			'to'   => $date( 'eaddon_to' ),
 			's'    => isset( $src['s'] ) ? sanitize_text_field( wp_unslash( $src['s'] ) ) : '',
 		);
 	}
@@ -60,7 +60,7 @@ class Imagint_Form_Export {
 		if ( '' !== $filters['form'] ) {
 			$args['meta_query'] = array(
 				array(
-					'key'   => '_imagint_form_name',
+					'key'   => '_eaddon_form_name',
 					'value' => $filters['form'],
 				),
 			);
@@ -86,7 +86,7 @@ class Imagint_Form_Export {
 	}
 
 	public function filter_query( $query ) {
-		if ( ! is_admin() || ! $query->is_main_query() || Imagint_Form_Handler::CPT !== $query->get( 'post_type' ) ) {
+		if ( ! is_admin() || ! $query->is_main_query() || Eaddon_Form_Handler::CPT !== $query->get( 'post_type' ) ) {
 			return;
 		}
 
@@ -102,7 +102,7 @@ class Imagint_Form_Export {
 	}
 
 	public function filters_ui( $post_type, $which = 'top' ) {
-		if ( Imagint_Form_Handler::CPT !== $post_type || 'top' !== $which || ! current_user_can( 'manage_options' ) ) {
+		if ( Eaddon_Form_Handler::CPT !== $post_type || 'top' !== $which || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
@@ -110,32 +110,32 @@ class Imagint_Form_Export {
 		$forms = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT DISTINCT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value <> '' ORDER BY meta_value ASC LIMIT 200",
-				'_imagint_form_name'
+				'_eaddon_form_name'
 			)
 		);
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filters.
 		$f = self::read_filters( $_GET );
 
-		echo '<label class="screen-reader-text" for="imagint_form">' . esc_html__( 'Filter by form', 'elementor-addon' ) . '</label>';
-		echo '<select name="imagint_form" id="imagint_form"><option value="">' . esc_html__( 'All forms', 'elementor-addon' ) . '</option>';
+		echo '<label class="screen-reader-text" for="eaddon_form">' . esc_html__( 'Filter by form', 'elementor-addon' ) . '</label>';
+		echo '<select name="eaddon_form" id="eaddon_form"><option value="">' . esc_html__( 'All forms', 'elementor-addon' ) . '</option>';
 		foreach ( (array) $forms as $name ) {
 			echo '<option value="' . esc_attr( $name ) . '"' . selected( $f['form'], $name, false ) . '>' . esc_html( $name ) . '</option>';
 		}
 		echo '</select> ';
 
-		echo '<label class="screen-reader-text" for="imagint_from">' . esc_html__( 'From date', 'elementor-addon' ) . '</label>';
-		echo '<input type="date" name="imagint_from" id="imagint_from" value="' . esc_attr( $f['from'] ) . '" /> ';
-		echo '<label class="screen-reader-text" for="imagint_to">' . esc_html__( 'To date', 'elementor-addon' ) . '</label>';
-		echo '<input type="date" name="imagint_to" id="imagint_to" value="' . esc_attr( $f['to'] ) . '" /> ';
+		echo '<label class="screen-reader-text" for="eaddon_from">' . esc_html__( 'From date', 'elementor-addon' ) . '</label>';
+		echo '<input type="date" name="eaddon_from" id="eaddon_from" value="' . esc_attr( $f['from'] ) . '" /> ';
+		echo '<label class="screen-reader-text" for="eaddon_to">' . esc_html__( 'To date', 'elementor-addon' ) . '</label>';
+		echo '<input type="date" name="eaddon_to" id="eaddon_to" value="' . esc_attr( $f['to'] ) . '" /> ';
 
 		$url = wp_nonce_url(
 			add_query_arg(
 				array(
 					'action'       => self::ACTION,
-					'imagint_form' => $f['form'],
-					'imagint_from' => $f['from'],
-					'imagint_to'   => $f['to'],
+					'eaddon_form' => $f['form'],
+					'eaddon_from' => $f['from'],
+					'eaddon_to'   => $f['to'],
 					's'            => $f['s'],
 				),
 				admin_url( 'admin-post.php' )
@@ -179,7 +179,7 @@ class Imagint_Form_Export {
 		$query = new WP_Query(
 			array_merge(
 				array(
-					'post_type'              => Imagint_Form_Handler::CPT,
+					'post_type'              => Eaddon_Form_Handler::CPT,
 					'post_status'            => 'any',
 					'fields'                 => 'ids',
 					'posts_per_page'         => self::MAX_ROWS,
@@ -223,7 +223,7 @@ class Imagint_Form_Export {
 		foreach ( $chunks as $chunk ) {
 			update_meta_cache( 'post', $chunk );
 			foreach ( $chunk as $id ) {
-				foreach ( (array) get_post_meta( $id, '_imagint_form_data', true ) as $row ) {
+				foreach ( (array) get_post_meta( $id, '_eaddon_form_data', true ) as $row ) {
 					if ( is_array( $row ) && isset( $row[0] ) && ! in_array( (string) $row[0], $labels, true ) ) {
 						$labels[] = (string) $row[0];
 					}
@@ -241,18 +241,18 @@ class Imagint_Form_Export {
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		fputcsv( $out, array_merge( array( 'ID', 'Date', 'Form', 'Page', 'Sender', 'Receiver' ), $labels, array( 'Status', 'Notes' ) ) );
-		$state_labels = Imagint_Form_Admin::states();
+		$state_labels = Eaddon_Form_Admin::states();
 
 		// Pass 2: the rows.
 		foreach ( $chunks as $chunk ) {
 			update_meta_cache( 'post', $chunk );
 			foreach ( $chunk as $id ) {
-				if ( Imagint_Form_Handler::CPT !== get_post_type( $id ) ) {
+				if ( Eaddon_Form_Handler::CPT !== get_post_type( $id ) ) {
 					continue;
 				}
 
 				$by_label = array();
-				foreach ( (array) get_post_meta( $id, '_imagint_form_data', true ) as $row ) {
+				foreach ( (array) get_post_meta( $id, '_eaddon_form_data', true ) as $row ) {
 					if ( ! is_array( $row ) || ! isset( $row[0] ) ) {
 						continue;
 					}
@@ -265,16 +265,16 @@ class Imagint_Form_Export {
 				$line = array(
 					$id,
 					get_post_field( 'post_date', $id ),
-					get_post_meta( $id, '_imagint_form_name', true ),
-					get_post_meta( $id, '_imagint_form_url', true ),
-					get_post_meta( $id, '_imagint_form_email', true ),
-					implode( ', ', Imagint_Form_Admin::receivers( $id ) ), // every address the notification was sent to
+					get_post_meta( $id, '_eaddon_form_name', true ),
+					get_post_meta( $id, '_eaddon_form_url', true ),
+					get_post_meta( $id, '_eaddon_form_email', true ),
+					implode( ', ', Eaddon_Form_Admin::receivers( $id ) ), // every address the notification was sent to
 				);
 				foreach ( $labels as $label ) {
 					$line[] = isset( $by_label[ $label ] ) ? $by_label[ $label ] : '';
 				}
-				$line[] = $state_labels[ Imagint_Form_Admin::state( $id ) ]; // Unread / Read / Replied
-				$line[] = get_post_meta( $id, Imagint_Form_Admin::META_NOTES, true ); // internal note
+				$line[] = $state_labels[ Eaddon_Form_Admin::state( $id ) ]; // Unread / Read / Replied
+				$line[] = get_post_meta( $id, Eaddon_Form_Admin::META_NOTES, true ); // internal note
 
 				fputcsv( $out, array_map( array( __CLASS__, 'cell' ), $line ) );
 			}

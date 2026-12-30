@@ -20,25 +20,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Form_Admin {
+class Eaddon_Form_Admin {
 
 	/** Meta key: array of the addresses the notification was sent to. */
-	const META_TO = '_imagint_form_to';
+	const META_TO = '_eaddon_form_to';
 
 	/** Meta keys: read status (new | read | replied), who/when changed it, the internal note and who/when edited it. */
-	const META_STATE     = '_imagint_form_state';
-	const META_STATE_LOG = '_imagint_form_state_log';
-	const META_NOTES     = '_imagint_form_notes';
-	const META_NOTES_LOG = '_imagint_form_notes_log';
+	const META_STATE     = '_eaddon_form_state';
+	const META_STATE_LOG = '_eaddon_form_state_log';
+	const META_NOTES     = '_eaddon_form_notes';
+	const META_NOTES_LOG = '_eaddon_form_notes_log';
 
 	/** Longest internal note, in characters. */
 	const NOTES_MAX = 5000;
 
 	/** Transient: number of unread submissions (menu bubble). */
-	const UNREAD_CACHE = 'imagint_form_unread_count';
+	const UNREAD_CACHE = 'eaddon_form_unread_count';
 
 	public function init() {
-		$cpt = Imagint_Form_Handler::CPT;
+		$cpt = Eaddon_Form_Handler::CPT;
 
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
 		add_filter( 'views_edit-' . $cpt, array( $this, 'views' ) );
@@ -51,7 +51,7 @@ class Imagint_Form_Admin {
 		add_filter( 'post_class', array( $this, 'row_class' ), 10, 3 );
 		add_filter( 'bulk_actions-edit-' . $cpt, array( $this, 'bulk_actions' ) );
 		add_filter( 'handle_bulk_actions-edit-' . $cpt, array( $this, 'handle_bulk' ), 10, 3 );
-		add_action( 'admin_post_imagint_form_state', array( $this, 'handle_state_link' ) );
+		add_action( 'admin_post_eaddon_form_state', array( $this, 'handle_state_link' ) );
 		add_action( 'load-post.php', array( $this, 'mark_read_on_open' ) );
 		add_action( 'save_post_' . $cpt, array( $this, 'save_status_box' ), 10, 1 );
 		add_action( 'save_post_' . $cpt, array( __CLASS__, 'clear_unread_cache' ), 10, 0 );
@@ -102,12 +102,12 @@ class Imagint_Form_Admin {
 
 	private function is_list_screen() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		return $screen && Imagint_Form_Handler::CPT === $screen->post_type && 'edit' === $screen->base;
+		return $screen && Eaddon_Form_Handler::CPT === $screen->post_type && 'edit' === $screen->base;
 	}
 
 	private function is_edit_screen() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		return $screen && Imagint_Form_Handler::CPT === $screen->post_type && 'post' === $screen->base;
+		return $screen && Eaddon_Form_Handler::CPT === $screen->post_type && 'post' === $screen->base;
 	}
 
 	/* =====================================================
@@ -119,12 +119,12 @@ class Imagint_Form_Admin {
 		foreach ( $columns as $key => $label ) {
 			$new[ $key ] = $label;
 			if ( 'title' === $key ) {
-				$new['imagint_form_state'] = __( 'Status', 'elementor-addon' );
-				$new['imagint_form_name']  = __( 'Form', 'elementor-addon' );
-				$new['imagint_form_email'] = __( 'Sender', 'elementor-addon' );
-				$new['imagint_form_to']    = __( 'Receiver', 'elementor-addon' );
-				$new['imagint_form_status'] = __( 'Delivery', 'elementor-addon' );
-				$new['imagint_form_page']  = __( 'Page', 'elementor-addon' );
+				$new['eaddon_form_state'] = __( 'Status', 'elementor-addon' );
+				$new['eaddon_form_name']  = __( 'Form', 'elementor-addon' );
+				$new['eaddon_form_email'] = __( 'Sender', 'elementor-addon' );
+				$new['eaddon_form_to']    = __( 'Receiver', 'elementor-addon' );
+				$new['eaddon_form_status'] = __( 'Delivery', 'elementor-addon' );
+				$new['eaddon_form_page']  = __( 'Page', 'elementor-addon' );
 			}
 		}
 		return $new;
@@ -132,7 +132,7 @@ class Imagint_Form_Admin {
 
 	/** Every submission is private, so the "— Private" suffix next to each title is only noise. */
 	public function hide_post_states( $states, $post ) {
-		if ( $post && Imagint_Form_Handler::CPT === $post->post_type ) {
+		if ( $post && Eaddon_Form_Handler::CPT === $post->post_type ) {
 			return array();
 		}
 		return $states;
@@ -140,38 +140,38 @@ class Imagint_Form_Admin {
 
 	/** The date column says "Received" instead of "Last Modified". */
 	public function date_column_label( $status, $post ) {
-		if ( $post && Imagint_Form_Handler::CPT === $post->post_type ) {
+		if ( $post && Eaddon_Form_Handler::CPT === $post->post_type ) {
 			return __( 'Received', 'elementor-addon' );
 		}
 		return $status;
 	}
 
 	public function column_content( $column, $post_id ) {
-		if ( 'imagint_form_state' === $column ) {
+		if ( 'eaddon_form_state' === $column ) {
 			echo $this->state_chip( self::state( $post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in state_chip().
 			$notes = (string) get_post_meta( $post_id, self::META_NOTES, true );
 			if ( '' !== $notes ) {
 				echo '<span class="eaa-sub-note" title="' . esc_attr( wp_html_excerpt( $notes, 160, '…' ) ) . '"><span class="dashicons dashicons-edit-page" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Has an internal note', 'elementor-addon' ) . '</span></span>';
 			}
-		} elseif ( 'imagint_form_name' === $column ) {
-			$name = (string) get_post_meta( $post_id, '_imagint_form_name', true );
+		} elseif ( 'eaddon_form_name' === $column ) {
+			$name = (string) get_post_meta( $post_id, '_eaddon_form_name', true );
 			if ( '' !== $name ) {
 				echo '<span class="eaa-type">' . esc_html( $name ) . '</span>';
 			}
-		} elseif ( 'imagint_form_email' === $column ) {
-			$email = (string) get_post_meta( $post_id, '_imagint_form_email', true );
+		} elseif ( 'eaddon_form_email' === $column ) {
+			$email = (string) get_post_meta( $post_id, '_eaddon_form_email', true );
 			if ( is_email( $email ) ) {
 				echo '<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>';
 			} else {
 				echo '<span aria-hidden="true">&mdash;</span>';
 			}
-		} elseif ( 'imagint_form_to' === $column ) {
+		} elseif ( 'eaddon_form_to' === $column ) {
 			echo $this->emails_html( self::receivers( $post_id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in emails_html().
-		} elseif ( 'imagint_form_status' === $column ) {
+		} elseif ( 'eaddon_form_status' === $column ) {
 			echo $this->delivery_chips( $post_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in delivery_chips().
-		} elseif ( 'imagint_form_page' === $column ) {
-			$page = (int) get_post_meta( $post_id, '_imagint_form_page', true );
-			$url  = (string) get_post_meta( $post_id, '_imagint_form_url', true );
+		} elseif ( 'eaddon_form_page' === $column ) {
+			$page = (int) get_post_meta( $post_id, '_eaddon_form_page', true );
+			$url  = (string) get_post_meta( $post_id, '_eaddon_form_url', true );
 			if ( $page && get_the_title( $page ) ) {
 				echo '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( get_the_title( $page ) ) . '</a>';
 			} elseif ( $url ) {
@@ -186,28 +186,28 @@ class Imagint_Form_Admin {
 
 	public function add_meta_box() {
 		add_meta_box(
-			'imagint_submission_data',
+			'eaddon_submission_data',
 			__( 'Submitted Data', 'elementor-addon' ),
 			array( $this, 'render_meta_box' ),
-			Imagint_Form_Handler::CPT,
+			Eaddon_Form_Handler::CPT,
 			'normal',
 			'high'
 		);
 
 		add_meta_box(
-			'imagint_submission_status',
+			'eaddon_submission_status',
 			__( 'Status and notes', 'elementor-addon' ),
 			array( $this, 'render_status_box' ),
-			Imagint_Form_Handler::CPT,
+			Eaddon_Form_Handler::CPT,
 			'side',
 			'high'
 		);
 
 		add_meta_box(
-			'imagint_submission_delivery',
+			'eaddon_submission_delivery',
 			__( 'Delivery', 'elementor-addon' ),
 			array( $this, 'render_delivery_box' ),
-			Imagint_Form_Handler::CPT,
+			Eaddon_Form_Handler::CPT,
 			'side',
 			'high'
 		);
@@ -219,8 +219,8 @@ class Imagint_Form_Admin {
 
 	/** Small status chips for the list: one for the email, one for the webhooks. */
 	private function delivery_chips( $post_id ) {
-		$mail  = get_post_meta( $post_id, Imagint_Form_Handler::META_MAIL, true );
-		$hooks = get_post_meta( $post_id, Imagint_Form_Handler::META_HOOKS, true );
+		$mail  = get_post_meta( $post_id, Eaddon_Form_Handler::META_MAIL, true );
+		$hooks = get_post_meta( $post_id, Eaddon_Form_Handler::META_HOOKS, true );
 		$out   = '';
 
 		if ( is_array( $mail ) && ! empty( $mail['status'] ) ) {
@@ -262,8 +262,8 @@ class Imagint_Form_Admin {
 	/** The "Delivery" box on a submission: what happened to the email and each webhook, and the buttons to try again. */
 	public function render_delivery_box( $post ) {
 		$id    = (int) $post->ID;
-		$mail  = get_post_meta( $id, Imagint_Form_Handler::META_MAIL, true );
-		$hooks = get_post_meta( $id, Imagint_Form_Handler::META_HOOKS, true );
+		$mail  = get_post_meta( $id, Eaddon_Form_Handler::META_MAIL, true );
+		$hooks = get_post_meta( $id, Eaddon_Form_Handler::META_HOOKS, true );
 		$time  = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 
 		echo '<div class="eaa-delivery">';
@@ -291,12 +291,12 @@ class Imagint_Form_Admin {
 		$resend = wp_nonce_url(
 			add_query_arg(
 				array(
-					'action'     => 'imagint_form_resend',
+					'action'     => 'eaddon_form_resend',
 					'submission' => $id,
 				),
 				admin_url( 'admin-post.php' )
 			),
-			'imagint_resend_' . $id
+			'eaddon_resend_' . $id
 		);
 		echo '<p><a class="button" href="' . esc_url( $resend ) . '" onclick="return confirm(\'' . esc_js( __( 'Send the notification email again?', 'elementor-addon' ) ) . '\');">' . esc_html__( 'Send email again', 'elementor-addon' ) . '</a></p>';
 		echo '<p class="description">' . esc_html__( '"Sent" means the mail system accepted it. If emails never arrive, check your site\'s mail (SMTP) setup.', 'elementor-addon' ) . '</p>';
@@ -331,7 +331,7 @@ class Imagint_Form_Admin {
 					echo '<br><span class="description">' . esc_html( implode( ' · ', $bits ) ) . '</span>';
 				}
 				if ( 'retry' === $status ) {
-					$next = wp_next_scheduled( Imagint_Form_Handler::HOOK_RETRY, array( $id, (string) $key ) );
+					$next = wp_next_scheduled( Eaddon_Form_Handler::HOOK_RETRY, array( $id, (string) $key ) );
 					if ( $next ) {
 						/* translators: %s: time span like "5 minutes" */
 						echo '<br><span class="description">' . esc_html( sprintf( __( 'Next try in about %s.', 'elementor-addon' ), human_time_diff( time(), max( $next, time() + 1 ) ) ) ) . '</span>';
@@ -348,12 +348,12 @@ class Imagint_Form_Admin {
 				$retry = wp_nonce_url(
 					add_query_arg(
 						array(
-							'action'     => 'imagint_form_retry_hooks',
+							'action'     => 'eaddon_form_retry_hooks',
 							'submission' => $id,
 						),
 						admin_url( 'admin-post.php' )
 					),
-					'imagint_retry_hooks_' . $id
+					'eaddon_retry_hooks_' . $id
 				);
 				echo '<p><a class="button" href="' . esc_url( $retry ) . '">' . esc_html__( 'Send webhooks again', 'elementor-addon' ) . '</a></p>';
 			}
@@ -384,52 +384,52 @@ class Imagint_Form_Admin {
 	public function views( $views ) {
 		$q = new WP_Query(
 			array(
-				'post_type'      => Imagint_Form_Handler::CPT,
+				'post_type'      => Eaddon_Form_Handler::CPT,
 				'post_status'    => 'any',
-				'meta_key'       => Imagint_Form_Handler::META_PROBLEM, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_key'       => Eaddon_Form_Handler::META_PROBLEM, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'meta_value'     => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 				'fields'         => 'ids',
 				'posts_per_page' => 1,
 			)
 		);
-		$active = ! empty( $_GET['imagint_problem'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+		$active = ! empty( $_GET['eaddon_problem'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
 		if ( 0 === (int) $q->found_posts && ! $active ) {
 			return $views;
 		}
 
 		$url = add_query_arg(
 			array(
-				'post_type'       => Imagint_Form_Handler::CPT,
-				'imagint_problem' => '1',
+				'post_type'       => Eaddon_Form_Handler::CPT,
+				'eaddon_problem' => '1',
 			),
 			admin_url( 'edit.php' )
 		);
-		$views['imagint_problem'] = '<a href="' . esc_url( $url ) . '"' . ( $active ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html__( 'Delivery problems', 'elementor-addon' ) . ' <span class="count">(' . (int) $q->found_posts . ')</span></a>';
+		$views['eaddon_problem'] = '<a href="' . esc_url( $url ) . '"' . ( $active ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html__( 'Delivery problems', 'elementor-addon' ) . ' <span class="count">(' . (int) $q->found_posts . ')</span></a>';
 		return $views;
 	}
 
 	/** Applies the "Delivery problems" link. */
 	public function filter_problems( $query ) {
-		if ( ! is_admin() || ! $query->is_main_query() || Imagint_Form_Handler::CPT !== $query->get( 'post_type' ) || empty( $_GET['imagint_problem'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+		if ( ! is_admin() || ! $query->is_main_query() || Eaddon_Form_Handler::CPT !== $query->get( 'post_type' ) || empty( $_GET['eaddon_problem'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
 			return;
 		}
-		$query->set( 'meta_key', Imagint_Form_Handler::META_PROBLEM ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		$query->set( 'meta_key', Eaddon_Form_Handler::META_PROBLEM ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 		$query->set( 'meta_value', '1' ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 	}
 
 	/** Result of "Send email again" / "Send webhooks again". */
 	public function notices() {
-		if ( $this->is_list_screen() && isset( $_GET['imagint_marked'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a count.
-			$n = absint( $_GET['imagint_marked'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( $this->is_list_screen() && isset( $_GET['eaddon_marked'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a count.
+			$n = absint( $_GET['eaddon_marked'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			/* translators: %d: number of submissions */
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( '%d submission updated.', '%d submissions updated.', $n, 'elementor-addon' ), $n ) ) . '</p></div>';
 			return;
 		}
 
-		if ( ! $this->is_edit_screen() || empty( $_GET['imagint_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a message.
+		if ( ! $this->is_edit_screen() || empty( $_GET['eaddon_notice'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a message.
 			return;
 		}
-		$code = sanitize_key( wp_unslash( $_GET['imagint_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$code = sanitize_key( wp_unslash( $_GET['eaddon_notice'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		$map = array(
 			'resent'        => array( 'success', __( 'The email was sent again.', 'elementor-addon' ) ),
@@ -442,10 +442,10 @@ class Imagint_Form_Admin {
 	}
 
 	public function render_meta_box( $post ) {
-		$data   = get_post_meta( $post->ID, '_imagint_form_data', true );
-		$url    = (string) get_post_meta( $post->ID, '_imagint_form_url', true );
-		$form   = (string) get_post_meta( $post->ID, '_imagint_form_name', true );
-		$sender = (string) get_post_meta( $post->ID, '_imagint_form_email', true );
+		$data   = get_post_meta( $post->ID, '_eaddon_form_data', true );
+		$url    = (string) get_post_meta( $post->ID, '_eaddon_form_url', true );
+		$form   = (string) get_post_meta( $post->ID, '_eaddon_form_name', true );
+		$sender = (string) get_post_meta( $post->ID, '_eaddon_form_email', true );
 		$when   = get_post_time( 'U', true, $post );
 
 		// Summary: who sent it, who received it, from where.
@@ -468,19 +468,19 @@ class Imagint_Form_Admin {
 		}
 		echo '</tbody></table>';
 
-		$files = get_post_meta( $post->ID, Imagint_Form_Uploads::META, true );
+		$files = get_post_meta( $post->ID, Eaddon_Form_Uploads::META, true );
 		if ( is_array( $files ) && ! empty( $files ) ) {
 			echo '<h3 class="eaa-sub-files-title">' . esc_html__( 'Files', 'elementor-addon' ) . '</h3><ul class="eaa-sub-files">';
 			foreach ( $files as $i => $file ) {
 				if ( empty( $file['name'] ) ) {
 					continue;
 				}
-				$missing = empty( $file['path'] ) || '' === Imagint_Form_Uploads::resolve( $file['path'] );
+				$missing = empty( $file['path'] ) || '' === Eaddon_Form_Uploads::resolve( $file['path'] );
 				echo '<li>';
 				if ( $missing ) {
 					echo esc_html( $file['name'] ) . ' <em>' . esc_html__( '(file no longer on the server)', 'elementor-addon' ) . '</em>';
 				} else {
-					echo '<a href="' . esc_url( Imagint_Form_Uploads::download_url( $post->ID, $i ) ) . '">' . esc_html( $file['name'] ) . '</a>';
+					echo '<a href="' . esc_url( Eaddon_Form_Uploads::download_url( $post->ID, $i ) ) . '">' . esc_html( $file['name'] ) . '</a>';
 					if ( ! empty( $file['size'] ) ) {
 						echo ' <span class="eaa-sub-file-size">(' . esc_html( size_format( (int) $file['size'] ) ) . ')</span>';
 					}
@@ -555,7 +555,7 @@ class Imagint_Form_Admin {
 	public static function count_state( $state ) {
 		$q = new WP_Query(
 			array(
-				'post_type'              => Imagint_Form_Handler::CPT,
+				'post_type'              => Eaddon_Form_Handler::CPT,
 				'post_status'            => 'any',
 				'fields'                 => 'ids',
 				'posts_per_page'         => 1,
@@ -608,15 +608,15 @@ class Imagint_Form_Admin {
 		$id     = (int) $post->ID;
 		$state  = self::state( $id );
 		$notes  = (string) get_post_meta( $id, self::META_NOTES, true );
-		$sender = (string) get_post_meta( $id, '_imagint_form_email', true );
-		$form   = (string) get_post_meta( $id, '_imagint_form_name', true );
+		$sender = (string) get_post_meta( $id, '_eaddon_form_email', true );
+		$form   = (string) get_post_meta( $id, '_eaddon_form_name', true );
 
-		wp_nonce_field( 'imagint_status_' . $id, 'imagint_status_nonce' );
+		wp_nonce_field( 'eaddon_status_' . $id, 'eaddon_status_nonce' );
 
 		echo '<div class="eaa-state-box">';
 
-		echo '<p><label for="imagint_state"><strong>' . esc_html__( 'Status', 'elementor-addon' ) . '</strong></label></p>';
-		echo '<select name="imagint_state" id="imagint_state" class="widefat">';
+		echo '<p><label for="eaddon_state"><strong>' . esc_html__( 'Status', 'elementor-addon' ) . '</strong></label></p>';
+		echo '<select name="eaddon_state" id="eaddon_state" class="widefat">';
 		foreach ( self::states() as $key => $label ) {
 			echo '<option value="' . esc_attr( $key ) . '"' . selected( $state, $key, false ) . '>' . esc_html( $label ) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- selected() returns a safe attribute.
 		}
@@ -629,8 +629,8 @@ class Imagint_Form_Admin {
 			__( 'Status set %s.', 'elementor-addon' )
 		);
 
-		echo '<p><label for="imagint_notes"><strong>' . esc_html__( 'Internal notes', 'elementor-addon' ) . '</strong></label></p>';
-		echo '<textarea name="imagint_notes" id="imagint_notes" class="widefat" rows="6" maxlength="' . (int) self::NOTES_MAX . '">' . esc_textarea( $notes ) . '</textarea>';
+		echo '<p><label for="eaddon_notes"><strong>' . esc_html__( 'Internal notes', 'elementor-addon' ) . '</strong></label></p>';
+		echo '<textarea name="eaddon_notes" id="eaddon_notes" class="widefat" rows="6" maxlength="' . (int) self::NOTES_MAX . '">' . esc_textarea( $notes ) . '</textarea>';
 		echo '<p class="description">' . esc_html__( 'Only you and other administrators can see this. It is never shown to the visitor or sent by email.', 'elementor-addon' ) . '</p>';
 		echo $this->log_line( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in log_line().
 			get_post_meta( $id, self::META_NOTES_LOG, true ),
@@ -653,25 +653,25 @@ class Imagint_Form_Admin {
 
 	/** Saves the status and the note when the Update button is used on a submission. */
 	public function save_status_box( $post_id ) {
-		if ( ! isset( $_POST['imagint_status_nonce'] ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
+		if ( ! isset( $_POST['eaddon_status_nonce'] ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
 			return;
 		}
 		if ( wp_is_post_revision( $post_id ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
-		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['imagint_status_nonce'] ) ), 'imagint_status_' . $post_id ) ) {
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['eaddon_status_nonce'] ) ), 'eaddon_status_' . $post_id ) ) {
 			return;
 		}
-		if ( Imagint_Form_Handler::CPT !== get_post_type( $post_id ) ) {
+		if ( Eaddon_Form_Handler::CPT !== get_post_type( $post_id ) ) {
 			return;
 		}
 
-		if ( isset( $_POST['imagint_state'] ) ) {
-			self::set_state( $post_id, sanitize_key( wp_unslash( $_POST['imagint_state'] ) ) );
+		if ( isset( $_POST['eaddon_state'] ) ) {
+			self::set_state( $post_id, sanitize_key( wp_unslash( $_POST['eaddon_state'] ) ) );
 		}
 
-		if ( isset( $_POST['imagint_notes'] ) ) {
-			$notes = sanitize_textarea_field( wp_unslash( $_POST['imagint_notes'] ) );
+		if ( isset( $_POST['eaddon_notes'] ) ) {
+			$notes = sanitize_textarea_field( wp_unslash( $_POST['eaddon_notes'] ) );
 			$notes = function_exists( 'mb_substr' ) ? mb_substr( $notes, 0, self::NOTES_MAX ) : substr( $notes, 0, self::NOTES_MAX );
 
 			if ( $notes !== (string) get_post_meta( $post_id, self::META_NOTES, true ) ) {
@@ -701,7 +701,7 @@ class Imagint_Form_Admin {
 			return;
 		}
 		// phpcs:enable
-		if ( ! current_user_can( 'manage_options' ) || Imagint_Form_Handler::CPT !== get_post_type( $id ) ) {
+		if ( ! current_user_can( 'manage_options' ) || Eaddon_Form_Handler::CPT !== get_post_type( $id ) ) {
 			return;
 		}
 		if ( 'new' === self::state( $id ) ) {
@@ -714,31 +714,31 @@ class Imagint_Form_Admin {
 		$url = wp_nonce_url(
 			add_query_arg(
 				array(
-					'action'     => 'imagint_form_state',
+					'action'     => 'eaddon_form_state',
 					'submission' => $post_id,
 					'state'      => $state,
 				),
 				admin_url( 'admin-post.php' )
 			),
-			'imagint_state_' . $post_id
+			'eaddon_state_' . $post_id
 		);
 		return '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 	}
 
 	/** Mark as read / unread / replied under the title in the list. */
 	public function row_actions( $actions, $post ) {
-		if ( ! $post || Imagint_Form_Handler::CPT !== $post->post_type || ! current_user_can( 'manage_options' ) ) {
+		if ( ! $post || Eaddon_Form_Handler::CPT !== $post->post_type || ! current_user_can( 'manage_options' ) ) {
 			return $actions;
 		}
 
 		$state = self::state( $post->ID );
 		if ( 'new' === $state ) {
-			$actions['imagint_read'] = $this->state_link( $post->ID, 'read', __( 'Mark as read', 'elementor-addon' ) );
+			$actions['eaddon_read'] = $this->state_link( $post->ID, 'read', __( 'Mark as read', 'elementor-addon' ) );
 		} else {
-			$actions['imagint_unread'] = $this->state_link( $post->ID, 'new', __( 'Mark as unread', 'elementor-addon' ) );
+			$actions['eaddon_unread'] = $this->state_link( $post->ID, 'new', __( 'Mark as unread', 'elementor-addon' ) );
 		}
 		if ( 'replied' !== $state ) {
-			$actions['imagint_replied'] = $this->state_link( $post->ID, 'replied', __( 'Mark as replied', 'elementor-addon' ) );
+			$actions['eaddon_replied'] = $this->state_link( $post->ID, 'replied', __( 'Mark as replied', 'elementor-addon' ) );
 		}
 		return $actions;
 	}
@@ -748,39 +748,39 @@ class Imagint_Form_Admin {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ), '', array( 'response' => 403 ) );
 		}
-		check_admin_referer( 'imagint_state_' . $id );
+		check_admin_referer( 'eaddon_state_' . $id );
 
 		$state = isset( $_GET['state'] ) ? sanitize_key( wp_unslash( $_GET['state'] ) ) : '';
-		if ( Imagint_Form_Handler::CPT === get_post_type( $id ) ) {
+		if ( Eaddon_Form_Handler::CPT === get_post_type( $id ) ) {
 			self::set_state( $id, $state );
 		}
 
 		$back = wp_get_referer();
-		wp_safe_redirect( $back ? $back : admin_url( 'edit.php?post_type=' . Imagint_Form_Handler::CPT ) );
+		wp_safe_redirect( $back ? $back : admin_url( 'edit.php?post_type=' . Eaddon_Form_Handler::CPT ) );
 		exit;
 	}
 
 	/** Bold, tinted rows for the unread ones. */
 	public function row_class( $classes, $class, $post_id ) {
-		if ( is_admin() && $this->is_list_screen() && Imagint_Form_Handler::CPT === get_post_type( $post_id ) && 'new' === self::state( $post_id ) ) {
+		if ( is_admin() && $this->is_list_screen() && Eaddon_Form_Handler::CPT === get_post_type( $post_id ) && 'new' === self::state( $post_id ) ) {
 			$classes[] = 'eaa-sub-new';
 		}
 		return $classes;
 	}
 
 	public function bulk_actions( $actions ) {
-		$actions['imagint_mark_read']    = __( 'Mark as read', 'elementor-addon' );
-		$actions['imagint_mark_unread']  = __( 'Mark as unread', 'elementor-addon' );
-		$actions['imagint_mark_replied'] = __( 'Mark as replied', 'elementor-addon' );
+		$actions['eaddon_mark_read']    = __( 'Mark as read', 'elementor-addon' );
+		$actions['eaddon_mark_unread']  = __( 'Mark as unread', 'elementor-addon' );
+		$actions['eaddon_mark_replied'] = __( 'Mark as replied', 'elementor-addon' );
 		return $actions;
 	}
 
 	/** Bulk status change: core has already checked the nonce. */
 	public function handle_bulk( $redirect_to, $action, $post_ids ) {
 		$map = array(
-			'imagint_mark_read'    => 'read',
-			'imagint_mark_unread'  => 'new',
-			'imagint_mark_replied' => 'replied',
+			'eaddon_mark_read'    => 'read',
+			'eaddon_mark_unread'  => 'new',
+			'eaddon_mark_replied' => 'replied',
 		);
 		if ( ! isset( $map[ $action ] ) ) {
 			return $redirect_to;
@@ -791,16 +791,16 @@ class Imagint_Form_Admin {
 
 		$changed = 0;
 		foreach ( array_map( 'absint', (array) $post_ids ) as $id ) {
-			if ( Imagint_Form_Handler::CPT === get_post_type( $id ) && self::set_state( $id, $map[ $action ] ) ) {
+			if ( Eaddon_Form_Handler::CPT === get_post_type( $id ) && self::set_state( $id, $map[ $action ] ) ) {
 				++$changed;
 			}
 		}
-		return add_query_arg( 'imagint_marked', $changed, $redirect_to );
+		return add_query_arg( 'eaddon_marked', $changed, $redirect_to );
 	}
 
 	/** "Unread (N)" and "Replied (N)" links above the list. */
 	public function status_views( $views ) {
-		$current = isset( $_GET['imagint_state'] ) ? sanitize_key( wp_unslash( $_GET['imagint_state'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+		$current = isset( $_GET['eaddon_state'] ) ? sanitize_key( wp_unslash( $_GET['eaddon_state'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
 
 		$labels = array(
 			'new'     => __( 'Unread', 'elementor-addon' ),
@@ -813,22 +813,22 @@ class Imagint_Form_Admin {
 			}
 			$url = add_query_arg(
 				array(
-					'post_type'     => Imagint_Form_Handler::CPT,
-					'imagint_state' => $state,
+					'post_type'     => Eaddon_Form_Handler::CPT,
+					'eaddon_state' => $state,
 				),
 				admin_url( 'edit.php' )
 			);
-			$views[ 'imagint_state_' . $state ] = '<a href="' . esc_url( $url ) . '"' . ( $current === $state ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . ' <span class="count">(' . (int) $count . ')</span></a>';
+			$views[ 'eaddon_state_' . $state ] = '<a href="' . esc_url( $url ) . '"' . ( $current === $state ? ' class="current" aria-current="page"' : '' ) . '>' . esc_html( $label ) . ' <span class="count">(' . (int) $count . ')</span></a>';
 		}
 		return $views;
 	}
 
 	/** Applies the "Unread" / "Replied" links (and keeps any other filter that is already on the list). */
 	public function filter_state( $query ) {
-		if ( ! is_admin() || ! $query->is_main_query() || Imagint_Form_Handler::CPT !== $query->get( 'post_type' ) || empty( $_GET['imagint_state'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+		if ( ! is_admin() || ! $query->is_main_query() || Eaddon_Form_Handler::CPT !== $query->get( 'post_type' ) || empty( $_GET['eaddon_state'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
 			return;
 		}
-		$state = sanitize_key( wp_unslash( $_GET['imagint_state'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$state = sanitize_key( wp_unslash( $_GET['eaddon_state'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! array_key_exists( $state, self::states() ) ) {
 			return;
 		}
@@ -851,7 +851,7 @@ class Imagint_Form_Admin {
 		if ( $unread < 1 ) {
 			return;
 		}
-		$slug = 'edit.php?post_type=' . Imagint_Form_Handler::CPT;
+		$slug = 'edit.php?post_type=' . Eaddon_Form_Handler::CPT;
 		foreach ( $menu as $key => $item ) {
 			if ( isset( $item[2] ) && $slug === $item[2] ) {
 				$menu[ $key ][0] .= ' <span class="awaiting-mod count-' . (int) $unread . '"><span class="pending-count">' . esc_html( number_format_i18n( $unread ) ) . '</span></span>'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
@@ -896,7 +896,7 @@ class Imagint_Form_Admin {
 				array(
 					array(
 						'label'   => __( 'All submissions', 'elementor-addon' ),
-						'url'     => admin_url( 'edit.php?post_type=' . Imagint_Form_Handler::CPT ),
+						'url'     => admin_url( 'edit.php?post_type=' . Eaddon_Form_Handler::CPT ),
 						'primary' => false,
 					),
 				),

@@ -194,7 +194,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_read_more.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_read_more.default', function ($scope) {
             initReadMore($scope[0].querySelector('.rm-wrapper'));
         });
     }

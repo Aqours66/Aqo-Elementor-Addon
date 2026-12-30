@@ -4,10 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Cookie Consent
+ * Addon Cookie Consent
  *
  * A cookie notice with a preferences dialog (GDPR / ePrivacy style) for the whole site. Switched on
- * and set up in Imagint Addons > Settings > Cookie consent.
+ * and set up in Elementor Addon > Settings > Cookie consent.
  *
  * What it does
  *  - Shows a bar, box or centred dialog until the visitor chooses. "Reject all" is as easy to reach
@@ -15,34 +15,34 @@ if ( ! defined( 'ABSPATH' ) ) {
  *  - Remembers the choice in one first-party cookie (default 180 days). Changing the Version
  *    setting asks everyone again.
  *  - Holds back the scripts pasted in Settings (per category) and any
- *    <script type="text/plain" data-imagint-consent="analytics"> or
- *    <iframe data-imagint-consent="marketing" data-src="..."> on the page, until the visitor allows
+ *    <script type="text/plain" data-eaddon-consent="analytics"> or
+ *    <iframe data-eaddon-consent="marketing" data-src="..."> on the page, until the visitor allows
  *    that category.
  *  - Sends Google Consent Mode v2 (all denied by default, updated on a choice).
- *  - Reopens from the small floating button, the [imagint_cookie_settings] shortcode, or any
- *    element with the class imagint-cookie-settings or a link to #cookie-settings.
+ *  - Reopens from the small floating button, the [eaddon_cookie_settings] shortcode, or any
+ *    element with the class eaddon-cookie-settings or a link to #cookie-settings.
  *
  * The notice is drawn by the script from a small settings object, so full-page caching is safe.
  * It never runs in the admin, the Elementor editor or preview, the Customizer or embeds.
  *
  * Filters:
- *   imagint_cookie_consent_enabled ( bool ) return false to switch it off on a given page.
- *   plus the two filters of Imagint_Cookie_Consent (categories and strings).
+ *   eaddon_cookie_consent_enabled ( bool ) return false to switch it off on a given page.
+ *   plus the two filters of Eaddon_Cookie_Consent (categories and strings).
  *
  * Limits worth knowing: this tool does the asking and the holding back. It cannot find which cookies
  * a site sets, and it cannot delete cookies a script already set (a withdrawn category reloads the
  * page, so its scripts do not run again).
  */
-class Imagint_Extend_Cookie_Consent {
+class Eaddon_Extend_Cookie_Consent {
 
-	const STYLE_HANDLE  = 'imagint-cookie-consent-style';
-	const SCRIPT_HANDLE = 'imagint-cookie-consent';
+	const STYLE_HANDLE  = 'eaddon-cookie-consent-style';
+	const SCRIPT_HANDLE = 'eaddon-cookie-consent';
 
 	public function __construct() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ), 20 );
 		add_action( 'wp_head', array( $this, 'print_consent_mode' ), 1 );
 		add_action( 'wp_footer', array( $this, 'print_gated_scripts' ), 5 );
-		add_shortcode( 'imagint_cookie_settings', array( $this, 'shortcode' ) );
+		add_shortcode( 'eaddon_cookie_settings', array( $this, 'shortcode' ) );
 	}
 
 	/** Never inside the Elementor editor or its preview. */
@@ -59,7 +59,7 @@ class Imagint_Extend_Cookie_Consent {
 		if ( 'yes' !== $o['cc_enabled'] || is_admin() || is_customize_preview() || is_embed() || is_feed() || $this->in_editor() ) {
 			return false;
 		}
-		return (bool) apply_filters( 'imagint_cookie_consent_enabled', true );
+		return (bool) apply_filters( 'eaddon_cookie_consent_enabled', true );
 	}
 
 	public function enqueue_assets() {
@@ -73,10 +73,10 @@ class Imagint_Extend_Cookie_Consent {
 		$js    = 'assets/cookie-consent/cookie-consent.js';
 
 		wp_enqueue_style( self::STYLE_HANDLE, Assets_Loader::url( $style ), array(), Assets_Loader::version( $style ) );
-		wp_add_inline_style( self::STYLE_HANDLE, Imagint_Cookie_Consent::css_vars( $o ) );
+		wp_add_inline_style( self::STYLE_HANDLE, Eaddon_Cookie_Consent::css_vars( $o ) );
 
 		wp_enqueue_script( self::SCRIPT_HANDLE, Assets_Loader::url( $js ), array(), Assets_Loader::version( $js ), true );
-		wp_add_inline_script( self::SCRIPT_HANDLE, 'window.imagintCookieConsent=' . Imagint_Cookie_Consent::json( Imagint_Cookie_Consent::config( $o ) ) . ';', 'before' );
+		wp_add_inline_script( self::SCRIPT_HANDLE, 'window.eaddonCookieConsent=' . Eaddon_Cookie_Consent::json( Eaddon_Cookie_Consent::config( $o ) ) . ';', 'before' );
 	}
 
 	/**
@@ -99,13 +99,13 @@ class Imagint_Extend_Cookie_Consent {
 		}
 
 		$head = array(
-			'name'    => Imagint_Cookie_Consent::COOKIE,
-			'version' => Imagint_Cookie_Consent::version( $o ),
-			'days'    => Imagint_Cookie_Consent::days( $o ),
+			'name'    => Eaddon_Cookie_Consent::COOKIE,
+			'version' => Eaddon_Cookie_Consent::version( $o ),
+			'days'    => Eaddon_Cookie_Consent::days( $o ),
 		);
 
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<script>window.imagintConsentHead=' . Imagint_Cookie_Consent::json( $head ) . ';' . $code . "</script>\n";
+		echo '<script>window.eaddonConsentHead=' . Eaddon_Cookie_Consent::json( $head ) . ';' . $code . "</script>\n";
 		// phpcs:enable
 	}
 
@@ -116,19 +116,19 @@ class Imagint_Extend_Cookie_Consent {
 		}
 		$o = Admin_Menu::get_settings();
 
-		foreach ( array_keys( Imagint_Cookie_Consent::categories( $o ) ) as $cat ) {
+		foreach ( array_keys( Eaddon_Cookie_Consent::categories( $o ) ) as $cat ) {
 			$key = 'cc_scripts_' . $cat;
 			if ( empty( $o[ $key ] ) ) {
 				continue;
 			}
 			// The site owner's own code, edited only by users who may post unfiltered HTML.
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo Imagint_Cookie_Consent::gate_scripts( $o[ $key ], $cat ) . "\n";
+			echo Eaddon_Cookie_Consent::gate_scripts( $o[ $key ], $cat ) . "\n";
 		}
 	}
 
 	/**
-	 * [imagint_cookie_settings label="Cookie settings" style="link|button"]
+	 * [eaddon_cookie_settings label="Cookie settings" style="link|button"]
 	 * A link or button that opens the preferences, for a footer or the privacy page.
 	 */
 	public function shortcode( $atts ) {
@@ -142,9 +142,9 @@ class Imagint_Extend_Cookie_Consent {
 				'style' => 'link',
 			),
 			$atts,
-			'imagint_cookie_settings'
+			'eaddon_cookie_settings'
 		);
-		$class = 'imagint-cookie-settings' . ( 'button' === $atts['style'] ? ' imagint-cc__btn imagint-cc__btn--solid' : '' );
+		$class = 'eaddon-cookie-settings' . ( 'button' === $atts['style'] ? ' eaddon-cc__btn eaddon-cc__btn--solid' : '' );
 
 		return '<button type="button" class="' . esc_attr( $class ) . '"'
 			. ( 'button' === $atts['style'] ? '' : ' style="background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer"' )
@@ -152,4 +152,4 @@ class Imagint_Extend_Cookie_Consent {
 	}
 }
 
-new Imagint_Extend_Cookie_Consent();
+new Eaddon_Extend_Cookie_Consent();

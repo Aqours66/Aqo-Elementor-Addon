@@ -1,14 +1,14 @@
 /**
- * Imagint Magnetic Hover.
+ * Addon Magnetic Hover.
  *
- * Every element with data-imagint-mag leans toward the mouse pointer while the pointer is
- * inside its "reach" zone (the element's box plus data-imagint-mag-reach pixels all round),
+ * Every element with data-eaddon-mag leans toward the mouse pointer while the pointer is
+ * inside its "reach" zone (the element's box plus data-eaddon-mag-reach pixels all round),
  * and settles back when the pointer leaves. Settings are data attributes:
- *   data-imagint-mag-strength  percent of the distance to the pointer that is followed (5-100)
- *   data-imagint-mag-max       furthest movement in px
- *   data-imagint-mag-reach     extra reach around the box in px
- *   data-imagint-mag-smooth    1 (snappy) to 10 (floaty)
- *   data-imagint-mag-inner     "yes": the content inside moves 40% further than the box
+ *   data-eaddon-mag-strength  percent of the distance to the pointer that is followed (5-100)
+ *   data-eaddon-mag-max       furthest movement in px
+ *   data-eaddon-mag-reach     extra reach around the box in px
+ *   data-eaddon-mag-smooth    1 (snappy) to 10 (floaty)
+ *   data-eaddon-mag-inner     "yes": the content inside moves 40% further than the box
  *
  * Movement uses the CSS "translate" property, so it never replaces a transform from another
  * effect. Only runs for a mouse (hover + fine pointer), not for reduced motion, not in the editor.
@@ -30,7 +30,7 @@
 	var known = typeof WeakSet === 'function' ? new WeakSet() : null;
 	var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
 		entries.forEach(function (en) {
-			var it = en.target.__imagintMag;
+			var it = en.target.__eaddonMag;
 			if (it) {
 				it.visible = en.isIntersecting;
 				if (!it.visible && (it.x !== 0 || it.y !== 0)) {
@@ -47,16 +47,16 @@
 	var dirty = false; // The pointer moved (or the page scrolled) since the last frame.
 
 	function num(el, name, fallback) {
-		var v = parseFloat(el.getAttribute('data-imagint-mag-' + name));
+		var v = parseFloat(el.getAttribute('data-eaddon-mag-' + name));
 		return isNaN(v) ? fallback : v;
 	}
 
 	function register(el) {
-		if (known ? known.has(el) : el.__imagintMag) {
+		if (known ? known.has(el) : el.__eaddonMag) {
 			return;
 		}
 		var inner = null;
-		if (el.getAttribute('data-imagint-mag-inner') === 'yes') {
+		if (el.getAttribute('data-eaddon-mag-inner') === 'yes') {
 			// Direct children only (a widget's container, or a container's inner box).
 			for (var c = 0; c < el.children.length; c++) {
 				if (el.children[c].classList.contains('elementor-widget-container') || el.children[c].classList.contains('e-con-inner')) {
@@ -77,7 +77,7 @@
 			y: 0,
 			visible: !io
 		};
-		el.__imagintMag = it;
+		el.__eaddonMag = it;
 		if (known) {
 			known.add(el);
 		}
@@ -88,7 +88,7 @@
 	}
 
 	function scan() {
-		var list = document.querySelectorAll('[data-imagint-mag]');
+		var list = document.querySelectorAll('[data-eaddon-mag]');
 		for (var i = 0; i < list.length; i++) {
 			register(list[i]);
 		}

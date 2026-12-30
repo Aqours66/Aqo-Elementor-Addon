@@ -1,36 +1,36 @@
-/* Imagint widgets, Elementor editor only.
+/* Addon widgets, Elementor editor only.
    1) The widget library (the tiles you drag onto the page).
-   2) A tidier settings panel for every Imagint widget.
+   2) A tidier settings panel for every Addon widget.
    Colours come from Elementor's own panel variables, so the editor's light and
    dark themes both work. One violet accent. */
 
 :root {
-	--imagint-ed-accent: #6a4df0;
-	--imagint-ed-accent-soft: rgba(106, 77, 240, 0.14);
-	--imagint-ed-line: var(--e-a-border-color, rgba(127, 127, 140, 0.28));
-	--imagint-ed-muted: var(--e-a-color-txt-muted, #8d89a8);
+	--eaddon-ed-accent: #6a4df0;
+	--eaddon-ed-accent-soft: rgba(106, 77, 240, 0.14);
+	--eaddon-ed-line: var(--e-a-border-color, rgba(127, 127, 140, 0.28));
+	--eaddon-ed-muted: var(--e-a-color-txt-muted, #8d89a8);
 }
 
 /* ====================================================================== */
 /* 1) Widget library                                                       */
 /* ====================================================================== */
 
-[id^="elementor-panel-category-imagint-"] > .elementor-panel-heading {
+[id^="elementor-panel-category-eaddon-"] > .elementor-panel-heading {
 	padding-block: 12px;
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-panel-heading-title {
+[id^="elementor-panel-category-eaddon-"] .elementor-panel-heading-title {
 	font-size: 13px;
 	font-weight: 600;
 	letter-spacing: 0.01em;
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-panel-category-items {
+[id^="elementor-panel-category-eaddon-"] .elementor-panel-category-items {
 	gap: 10px;
 	padding: 6px 8px 14px;
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-element {
+[id^="elementor-panel-category-eaddon-"] .elementor-element {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -38,18 +38,18 @@
 	min-height: 92px;
 	height: auto;
 	padding: 12px 8px 10px;
-	border: 1px solid var(--imagint-ed-line);
+	border: 1px solid var(--eaddon-ed-line);
 	border-radius: 12px;
 	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-element:hover {
-	border-color: var(--imagint-ed-accent);
+[id^="elementor-panel-category-eaddon-"] .elementor-element:hover {
+	border-color: var(--eaddon-ed-accent);
 	box-shadow: 0 6px 16px rgba(106, 77, 240, 0.18);
 	transform: translateY(-1px);
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-element .icon {
+[id^="elementor-panel-category-eaddon-"] .elementor-element .icon {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -59,19 +59,19 @@
 	margin: 0 0 8px;
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-element .icon i {
+[id^="elementor-panel-category-eaddon-"] .elementor-element .icon i {
 	font-size: 28px;
 	line-height: 1;
-	color: var(--imagint-ed-accent);
+	color: var(--eaddon-ed-accent);
 }
 
-[id^="elementor-panel-category-imagint-"] .elementor-element .title-wrapper {
+[id^="elementor-panel-category-eaddon-"] .elementor-element .title-wrapper {
 	width: 100%;
 	padding: 0;
 }
 
 /* Long names ("Circular Orbit Image Rotator") wrap on two lines at most. */
-[id^="elementor-panel-category-imagint-"] .elementor-element .title {
+[id^="elementor-panel-category-eaddon-"] .elementor-element .title {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
@@ -85,38 +85,38 @@
 }
 
 /* ====================================================================== */
-/* 2) Settings panel of every Imagint widget (.imagint-panel is added by   */
+/* 2) Settings panel of every Addon widget (.eaddon-panel is added by   */
 /*    editor.js)                                                           */
 /* ====================================================================== */
 
 /* Section headers: roomier, with a violet bar on the open one. */
-.imagint-panel .elementor-control-type-section .elementor-panel-heading {
+.eaddon-panel .elementor-control-type-section .elementor-panel-heading {
 	padding-block: 14px;
 	font-weight: 600;
 }
 
-.imagint-panel .elementor-control-type-section.elementor-open > .elementor-panel-heading {
-	box-shadow: inset 3px 0 0 var(--imagint-ed-accent);
+.eaddon-panel .elementor-control-type-section.elementor-open > .elementor-panel-heading {
+	box-shadow: inset 3px 0 0 var(--eaddon-ed-accent);
 }
 
 /* More room between controls. */
-.imagint-panel .elementor-control:not(.elementor-control-type-section):not(.elementor-control-type-tab):not(.elementor-control-type-tabs) {
+.eaddon-panel .elementor-control:not(.elementor-control-type-section):not(.elementor-control-type-tab):not(.elementor-control-type-tabs) {
 	padding-bottom: 18px;
 }
 
-.imagint-panel .elementor-control-separator-before {
+.eaddon-panel .elementor-control-separator-before {
 	padding-top: 20px;
 }
 
 /* Group headings: small violet caps. */
-.imagint-panel .elementor-control-type-heading {
+.eaddon-panel .elementor-control-type-heading {
 	padding-top: 20px;
 	padding-bottom: 10px;
 }
 
-.imagint-panel .elementor-control-type-heading .elementor-control-title {
+.eaddon-panel .elementor-control-type-heading .elementor-control-title {
 	display: block;
-	color: var(--imagint-ed-accent);
+	color: var(--eaddon-ed-accent);
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.08em;
@@ -124,87 +124,87 @@
 }
 
 /* Quieter help text under controls. */
-.imagint-panel .elementor-control-field-description {
+.eaddon-panel .elementor-control-field-description {
 	margin-top: 8px;
-	color: var(--imagint-ed-muted);
+	color: var(--eaddon-ed-muted);
 	font-size: 11.5px;
 	line-height: 1.5;
 }
 
 /* Fields: soft corners and a violet focus ring. */
-.imagint-panel .elementor-control-input-wrapper input[type="text"],
-.imagint-panel .elementor-control-input-wrapper input[type="number"],
-.imagint-panel .elementor-control-input-wrapper input[type="url"],
-.imagint-panel .elementor-control-input-wrapper select,
-.imagint-panel .elementor-control-input-wrapper textarea {
+.eaddon-panel .elementor-control-input-wrapper input[type="text"],
+.eaddon-panel .elementor-control-input-wrapper input[type="number"],
+.eaddon-panel .elementor-control-input-wrapper input[type="url"],
+.eaddon-panel .elementor-control-input-wrapper select,
+.eaddon-panel .elementor-control-input-wrapper textarea {
 	border-radius: 6px;
 }
 
-.imagint-panel .elementor-control-input-wrapper input:focus,
-.imagint-panel .elementor-control-input-wrapper select:focus,
-.imagint-panel .elementor-control-input-wrapper textarea:focus {
-	border-color: var(--imagint-ed-accent);
-	box-shadow: 0 0 0 2px var(--imagint-ed-accent-soft);
+.eaddon-panel .elementor-control-input-wrapper input:focus,
+.eaddon-panel .elementor-control-input-wrapper select:focus,
+.eaddon-panel .elementor-control-input-wrapper textarea:focus {
+	border-color: var(--eaddon-ed-accent);
+	box-shadow: 0 0 0 2px var(--eaddon-ed-accent-soft);
 }
 
-.imagint-panel .elementor-control-input-wrapper textarea {
+.eaddon-panel .elementor-control-input-wrapper textarea {
 	padding: 10px 12px;
 	line-height: 1.5;
 }
 
 /* Repeaters (items, fields, slides ...) become cards. */
-.imagint-panel .elementor-repeater-fields {
+.eaddon-panel .elementor-repeater-fields {
 	margin-bottom: 8px;
-	border: 1px solid var(--imagint-ed-line);
+	border: 1px solid var(--eaddon-ed-line);
 	border-radius: 10px;
 	overflow: hidden;
 	transition: border-color 0.15s ease;
 }
 
-.imagint-panel .elementor-repeater-fields:hover {
-	border-color: var(--imagint-ed-accent);
+.eaddon-panel .elementor-repeater-fields:hover {
+	border-color: var(--eaddon-ed-accent);
 }
 
-.imagint-panel .elementor-repeater-fields .elementor-repeater-row-tools {
+.eaddon-panel .elementor-repeater-fields .elementor-repeater-row-tools {
 	border: 0;
 }
 
-.imagint-panel .elementor-repeater-row-item-title {
+.eaddon-panel .elementor-repeater-row-item-title {
 	padding-inline: 4px;
 	font-weight: 600;
 }
 
-.imagint-panel .elementor-repeater-row-controls {
+.eaddon-panel .elementor-repeater-row-controls {
 	padding: 6px 14px 14px;
-	border-top: 1px solid var(--imagint-ed-line);
+	border-top: 1px solid var(--eaddon-ed-line);
 }
 
-.imagint-panel .elementor-repeater-row-controls .elementor-control:not(.elementor-control-type-section) {
+.eaddon-panel .elementor-repeater-row-controls .elementor-control:not(.elementor-control-type-section) {
 	padding-bottom: 16px;
 }
 
-.imagint-panel .elementor-repeater-add {
+.eaddon-panel .elementor-repeater-add {
 	width: 100%;
 	margin-top: 4px;
 	padding: 9px 12px;
-	border: 1px dashed var(--imagint-ed-accent);
+	border: 1px dashed var(--eaddon-ed-accent);
 	border-radius: 10px;
 	background: transparent;
-	color: var(--imagint-ed-accent);
+	color: var(--eaddon-ed-accent);
 	font-weight: 600;
 }
 
-.imagint-panel .elementor-repeater-add:hover {
-	background: var(--imagint-ed-accent-soft);
-	color: var(--imagint-ed-accent);
+.eaddon-panel .elementor-repeater-add:hover {
+	background: var(--eaddon-ed-accent-soft);
+	color: var(--eaddon-ed-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	[id^="elementor-panel-category-imagint-"] .elementor-element,
-	.imagint-panel .elementor-repeater-fields {
+	[id^="elementor-panel-category-eaddon-"] .elementor-element,
+	.eaddon-panel .elementor-repeater-fields {
 		transition: none;
 	}
-	[id^="elementor-panel-category-imagint-"] .elementor-element:hover {
+	[id^="elementor-panel-category-eaddon-"] .elementor-element:hover {
 		transform: none;
 	}
 }
@@ -215,22 +215,22 @@
 /*    one group, apart from Elementor's own sections.                      */
 /* ====================================================================== */
 
-.elementor-control-type-section[class*="elementor-control-imagint_"][class*="_section"] > .elementor-panel-heading {
-	box-shadow: inset 2px 0 0 var(--imagint-ed-accent);
+.elementor-control-type-section[class*="elementor-control-eaddon_"][class*="_section"] > .elementor-panel-heading {
+	box-shadow: inset 2px 0 0 var(--eaddon-ed-accent);
 }
 
-.elementor-control-type-section[class*="elementor-control-imagint_"][class*="_section"].elementor-open > .elementor-panel-heading {
-	box-shadow: inset 3px 0 0 var(--imagint-ed-accent);
+.elementor-control-type-section[class*="elementor-control-eaddon_"][class*="_section"].elementor-open > .elementor-panel-heading {
+	box-shadow: inset 3px 0 0 var(--eaddon-ed-accent);
 }
 
-.elementor-control-type-section[class*="elementor-control-imagint_"][class*="_section"] .elementor-panel-heading-title::before {
+.elementor-control-type-section[class*="elementor-control-eaddon_"][class*="_section"] .elementor-panel-heading-title::before {
 	content: "";
 	display: inline-block;
 	width: 14px;
 	height: 14px;
 	margin-right: 8px;
 	vertical-align: -2px;
-	background-color: var(--imagint-ed-accent);
+	background-color: var(--eaddon-ed-accent);
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z'/%3E%3C/svg%3E") center / contain no-repeat;
 }

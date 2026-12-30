@@ -6,19 +6,19 @@
 	'use strict';
 
 	function message(box, text, isError) {
-		var el = box.querySelector('.imagint-auth__message');
+		var el = box.querySelector('.eaddon-auth__message');
 		el.textContent = text;
 		el.classList.toggle('is-error', !!isError);
 	}
 
 	function show(box, mode) {
-		box.querySelectorAll('.imagint-auth__form').forEach(function (form) {
+		box.querySelectorAll('.eaddon-auth__form').forEach(function (form) {
 			form.hidden = form.dataset.mode !== mode;
 		});
-		box.querySelectorAll('.imagint-auth__tab').forEach(function (tab) {
+		box.querySelectorAll('.eaddon-auth__tab').forEach(function (tab) {
 			tab.setAttribute('aria-pressed', tab.dataset.show === mode ? 'true' : 'false');
 		});
-		var social = box.querySelector('.imagint-auth__social');
+		var social = box.querySelector('.eaddon-auth__social');
 		if (social) {
 			social.hidden = mode === 'lost';
 		}
@@ -32,19 +32,19 @@
 	}
 
 	document.addEventListener('click', function (event) {
-		var button = event.target.closest('.imagint-auth [data-show]');
+		var button = event.target.closest('.eaddon-auth [data-show]');
 		if (button) {
-			show(button.closest('.imagint-auth'), button.dataset.show);
+			show(button.closest('.eaddon-auth'), button.dataset.show);
 		}
 	});
 
 	// Tell the server which page to come back to (popups and templates have no address of their own).
 	document.addEventListener('click', function (event) {
-		var link = event.target.closest('.imagint-auth__provider');
+		var link = event.target.closest('.eaddon-auth__provider');
 		if (!link) {
 			return;
 		}
-		if (link.closest('.imagint-auth').dataset.preview) {
+		if (link.closest('.eaddon-auth').dataset.preview) {
 			event.preventDefault();
 			return;
 		}
@@ -54,13 +54,13 @@
 	});
 
 	document.addEventListener('submit', function (event) {
-		var form = event.target.closest('.imagint-auth__form');
+		var form = event.target.closest('.eaddon-auth__form');
 		if (!form) {
 			return;
 		}
 		event.preventDefault();
 
-		var box = form.closest('.imagint-auth');
+		var box = form.closest('.eaddon-auth');
 		var submit = form.querySelector('[type="submit"]');
 		if (box.dataset.preview || submit.disabled) {
 			return;
@@ -71,7 +71,7 @@
 
 		var url = box.dataset.ajax;
 		var nonceData = new FormData();
-		nonceData.append('action', 'imagint_auth_nonce');
+		nonceData.append('action', 'eaddon_auth_nonce');
 
 		function done() {
 			submit.disabled = false;
@@ -80,7 +80,7 @@
 
 		send(url, nonceData).then(function (fresh) {
 			var data = new FormData(form);
-			data.append('action', 'imagint_auth');
+			data.append('action', 'eaddon_auth');
 			data.append('nonce', fresh.data.nonce);
 			return send(url, data);
 		}).then(function (result) {
@@ -105,7 +105,7 @@
 			var link = document.createElement('a');
 			link.href = box.dataset.fallback;
 			link.textContent = 'Use the standard sign-in page';
-			box.querySelector('.imagint-auth__message').appendChild(link);
+			box.querySelector('.eaddon-auth__message').appendChild(link);
 		});
 	});
 })();

@@ -31,7 +31,7 @@ class LoopAjaxContextTest extends TestCase {
 	}
 
 	private function class_name() {
-		return class_exists( 'Imagint_Loop_Ajax' ) ? 'Imagint_Loop_Ajax' : 'Loop_Ajax';
+		return class_exists( 'Eaddon_Loop_Ajax' ) ? 'Eaddon_Loop_Ajax' : 'Loop_Ajax';
 	}
 
 	public function test_published_post_is_readable() {

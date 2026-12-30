@@ -12,9 +12,9 @@ $GLOBALS['filters'] = array();
 function add_filter( $n, $cb, $p = 10 ) { $GLOBALS['filters'][ $n ][] = array( $cb, $p ); }
 function wc_get_checkout_url() { return 'https://shop.test/checkout/'; }
 function wc_get_cart_url() { return 'https://shop.test/cart/'; }
-abstract class Imagint_Base_Widget {}
-trait Imagint_Product_Context {}
-trait Imagint_Product_Data_Widget {}
+abstract class Eaddon_Base_Widget {}
+trait Eaddon_Product_Context {}
+trait Eaddon_Product_Data_Widget {}
 
 require dirname( __DIR__, 3 ) . '/includes/class-buy-now.php';
 require dirname( __DIR__, 3 ) . '/widgets/product-stock-progress-widget.php';
@@ -23,21 +23,21 @@ $ok = 0; $bad = 0;
 function t( $n, $c ) { global $ok, $bad; if ( $c ) { $ok++; echo "PASS $n\n"; } else { $bad++; echo "FAIL $n\n"; } }
 
 // ---- Buy now
-Imagint_Buy_Now::init();
+Eaddon_Buy_Now::init();
 t( 'registers the redirect filter late', isset( $GLOBALS['filters']['woocommerce_add_to_cart_redirect'] ) && 99 === $GLOBALS['filters']['woocommerce_add_to_cart_redirect'][0][1] );
 $_REQUEST = array();
-t( 'normal add-to-cart is left alone', 'https://x/y' === Imagint_Buy_Now::redirect( 'https://x/y' ) );
-$_REQUEST = array( 'imagint_buy_now' => '1' );
-t( '1 goes to the checkout', 'https://shop.test/checkout/' === Imagint_Buy_Now::redirect( 'https://x/y' ) );
-$_REQUEST = array( 'imagint_buy_now' => '2' );
-t( '2 goes to the cart', 'https://shop.test/cart/' === Imagint_Buy_Now::redirect( 'https://x/y' ) );
+t( 'normal add-to-cart is left alone', 'https://x/y' === Eaddon_Buy_Now::redirect( 'https://x/y' ) );
+$_REQUEST = array( 'eaddon_buy_now' => '1' );
+t( '1 goes to the checkout', 'https://shop.test/checkout/' === Eaddon_Buy_Now::redirect( 'https://x/y' ) );
+$_REQUEST = array( 'eaddon_buy_now' => '2' );
+t( '2 goes to the cart', 'https://shop.test/cart/' === Eaddon_Buy_Now::redirect( 'https://x/y' ) );
 foreach ( array( 'https://evil.test', '//evil.test', 'checkout', '3', '', '1 ', '0' ) as $bad_value ) {
-	$_REQUEST = array( 'imagint_buy_now' => $bad_value );
-	$res      = Imagint_Buy_Now::redirect( 'https://x/y' );
+	$_REQUEST = array( 'eaddon_buy_now' => $bad_value );
+	$res      = Eaddon_Buy_Now::redirect( 'https://x/y' );
 	t( 'cannot be steered by value "' . $bad_value . '"', 'https://x/y' === $res || 'https://shop.test/checkout/' === $res || 'https://shop.test/cart/' === $res );
 }
-$_REQUEST = array( 'imagint_buy_now' => 'https://evil.test' );
-t( 'a web address in the flag is ignored', 'https://x/y' === Imagint_Buy_Now::redirect( 'https://x/y' ) );
+$_REQUEST = array( 'eaddon_buy_now' => 'https://evil.test' );
+t( 'a web address in the flag is ignored', 'https://x/y' === Eaddon_Buy_Now::redirect( 'https://x/y' ) );
 
 // ---- Stock progress numbers
 $W = 'Elementor_Product_Stock_Progress_Widget';

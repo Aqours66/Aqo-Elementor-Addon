@@ -176,17 +176,17 @@ test('DOM: a sentence with a link is split into words, and the link stays a link
 	// The link element is still there and its words are inside it.
 	const a = p.childNodes.find((c) => c.nodeName === 'A');
 	assert.ok(a);
-	assert.equal(find(a, 'imagint-st-i').map((i) => i.textContent).join(' '), 'shop page');
+	assert.equal(find(a, 'eaddon-st-i').map((i) => i.textContent).join(' '), 'shop page');
 	// The readable text of the whole paragraph is unchanged apart from the hidden copies.
-	const visible = find(p, 'imagint-st-group').map((g) => g.textContent).join('');
+	const visible = find(p, 'eaddon-st-group').map((g) => g.textContent).join('');
 	assert.equal(visible, 'Visit our shop page today');
 });
 
 test('DOM: every piece of text gets a hidden copy for screen readers, and the pieces are aria-hidden', () => {
 	const p = el('p', 'Hello world');
 	st.collectTextNodes(p, []).forEach((n) => st.splitTextNode(doc, n, 'words', []));
-	assert.equal(find(p, 'imagint-st-sr')[0].textContent, 'Hello world');
-	assert.equal(find(p, 'imagint-st-group')[0].getAttribute('aria-hidden'), 'true');
+	assert.equal(find(p, 'eaddon-st-sr')[0].textContent, 'Hello world');
+	assert.equal(find(p, 'eaddon-st-group')[0].getAttribute('aria-hidden'), 'true');
 });
 
 test('DOM: letters mode keeps each word together in one wrapper', () => {
@@ -194,7 +194,7 @@ test('DOM: letters mode keeps each word together in one wrapper', () => {
 	const units = [];
 	st.collectTextNodes(p, []).forEach((n) => st.splitTextNode(doc, n, 'chars', units));
 	assert.equal(units.length, 4);
-	const words = find(p, 'imagint-st-w');
+	const words = find(p, 'eaddon-st-w');
 	assert.equal(words.length, 2);
 	assert.equal(words[0].textContent, 'ab');
 	assert.equal(words[1].textContent, 'cd');

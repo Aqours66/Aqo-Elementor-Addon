@@ -445,7 +445,7 @@ details:not([open]) > summary.ipf-title { margin-bottom: 0; }
 	padding: 10px 18px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--imagint-accent, #6a4df0);
+	background: var(--eaddon-accent, #6a4df0);
 	color: #fff;
 	font: inherit;
 	font-weight: 600;
@@ -575,7 +575,7 @@ html.ipf-drawer-lock {
 	padding: 12px 18px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--imagint-accent, #6a4df0);
+	background: var(--eaddon-accent, #6a4df0);
 	color: #fff;
 	font: inherit;
 	font-weight: 600;

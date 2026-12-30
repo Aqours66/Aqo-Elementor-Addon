@@ -18,20 +18,20 @@ for (const src of ['assets/click-fx/click-fx.js', 'assets/click-fx/click-fx.min.
 	const count = (win, cls) => win.document.querySelectorAll(cls).length;
 
 	test(`${src}: ripple only on buttons by default, without changing the button`, () => {
-		const win = boot('<div class="imagint-cfx-ripple-yes"><p id="p">text</p><button id="b">Go</button></div>');
+		const win = boot('<div class="eaddon-cfx-ripple-yes"><p id="p">text</p><button id="b">Go</button></div>');
 		win.document.getElementById('p').click();
-		assert.equal(count(win, '.imagint-ripple'), 0);
+		assert.equal(count(win, '.eaddon-ripple'), 0);
 		win.document.getElementById('b').click();
-		assert.equal(count(win, '.imagint-ripple'), 1);
+		assert.equal(count(win, '.eaddon-ripple'), 1);
 		assert.equal(win.document.getElementById('b').innerHTML, 'Go');
 	});
 
 	test(`${src}: confetti after a form is sent, only inside a switched-on element`, () => {
-		const win = boot('<div class="imagint-cfx-form-yes"><form id="a"></form></div><form id="b"></form>');
-		const send = (id) => win.document.getElementById(id).dispatchEvent(new win.CustomEvent('imagint-form:success', { bubbles: true }));
+		const win = boot('<div class="eaddon-cfx-form-yes"><form id="a"></form></div><form id="b"></form>');
+		const send = (id) => win.document.getElementById(id).dispatchEvent(new win.CustomEvent('eaddon-form:success', { bubbles: true }));
 		send('b');
-		assert.equal(count(win, '.imagint-confetti'), 0);
+		assert.equal(count(win, '.eaddon-confetti'), 0);
 		send('a');
-		assert.equal(count(win, '.imagint-confetti'), 1);
+		assert.equal(count(win, '.eaddon-confetti'), 1);
 	});
 }

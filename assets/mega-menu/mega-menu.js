@@ -15,26 +15,26 @@
 
     function lockScroll(on) {
         locks = Math.max(0, locks + (on ? 1 : -1));
-        document.documentElement.classList.toggle('imagint-mega-lock', locks > 0);
+        document.documentElement.classList.toggle('eaddon-mega-lock', locks > 0);
     }
 
     function initMega(nav) {
-        if (!nav || nav.dataset.imagintMegaReady === 'true') return;
-        nav.dataset.imagintMegaReady = 'true';
+        if (!nav || nav.dataset.eaddonMegaReady === 'true') return;
+        nav.dataset.eaddonMegaReady = 'true';
 
         var widgetId = nav.getAttribute('data-widget-id') || '';
 
         // A copy of the drawer left behind when the editor re-rendered this widget.
-        Array.prototype.slice.call(document.querySelectorAll('[data-imagint-mega-portal="' + widgetId + '"]')).forEach(function (old) {
+        Array.prototype.slice.call(document.querySelectorAll('[data-eaddon-mega-portal="' + widgetId + '"]')).forEach(function (old) {
             if (old.parentNode) old.parentNode.removeChild(old);
         });
-        var toggle = nav.querySelector(':scope > .imagint-mega__toggle');
-        var overlay = nav.querySelector(':scope > .imagint-mega__overlay');
-        var drawer = nav.querySelector(':scope > .imagint-mega__drawer');
-        var closeBtn = nav.querySelector('.imagint-mega__close');
+        var toggle = nav.querySelector(':scope > .eaddon-mega__toggle');
+        var overlay = nav.querySelector(':scope > .eaddon-mega__overlay');
+        var drawer = nav.querySelector(':scope > .eaddon-mega__drawer');
+        var closeBtn = nav.querySelector('.eaddon-mega__close');
         if (!drawer) return;
 
-        var items = Array.prototype.slice.call(drawer.querySelectorAll('.imagint-mega__item.has-panel'));
+        var items = Array.prototype.slice.call(drawer.querySelectorAll('.eaddon-mega__item.has-panel'));
         var clickMode = nav.dataset.trigger === 'click';
         var delay = parseInt(nav.dataset.delay, 10);
         if (isNaN(delay)) delay = 80;
@@ -66,9 +66,9 @@
 
         function parts(li) {
             return {
-                btn: li.querySelector(':scope > .imagint-mega__row > .imagint-mega__sub-toggle'),
-                link: li.querySelector(':scope > .imagint-mega__row > .imagint-mega__link'),
-                panel: li.querySelector(':scope > .imagint-mega__panel')
+                btn: li.querySelector(':scope > .eaddon-mega__row > .eaddon-mega__sub-toggle'),
+                link: li.querySelector(':scope > .eaddon-mega__row > .eaddon-mega__link'),
+                panel: li.querySelector(':scope > .eaddon-mega__panel')
             };
         }
 
@@ -81,15 +81,15 @@
 
             if (mode === 'full') {
                 var r = nav.getBoundingClientRect();
-                p.panel.style.setProperty('--imagint-mega-left', (-r.left) + 'px');
-                p.panel.style.setProperty('--imagint-mega-vw', vw + 'px');
+                p.panel.style.setProperty('--eaddon-mega-left', (-r.left) + 'px');
+                p.panel.style.setProperty('--eaddon-mega-vw', vw + 'px');
             } else if (mode === 'custom') {
-                p.panel.style.setProperty('--imagint-mega-shift', '0px');
+                p.panel.style.setProperty('--eaddon-mega-shift', '0px');
                 var pr = p.panel.getBoundingClientRect();
                 var shift = 0;
                 if (pr.right > vw - 8) shift = vw - 8 - pr.right;
                 if (pr.left + shift < 8) shift = 8 - pr.left;
-                p.panel.style.setProperty('--imagint-mega-shift', shift + 'px');
+                p.panel.style.setProperty('--eaddon-mega-shift', shift + 'px');
             }
         }
 
@@ -200,7 +200,7 @@
             // Wrappers copy the classes Elementor styles hang on, so widget style controls still apply.
             portalHost = document.createElement('div');
             portalHost.className = 'elementor' + (docId ? ' elementor-' + docId : '');
-            portalHost.setAttribute('data-imagint-mega-portal', widgetId);
+            portalHost.setAttribute('data-eaddon-mega-portal', widgetId);
 
             var el = document.createElement('div');
             el.className = 'elementor-element' + (wid ? ' elementor-element-' + wid : '');
@@ -391,8 +391,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_mega_menu.default', function ($scope) {
-            initMega($scope[0].querySelector('.imagint-mega'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_mega_menu.default', function ($scope) {
+            initMega($scope[0].querySelector('.eaddon-mega'));
         });
     }
 

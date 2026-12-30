@@ -1,51 +1,51 @@
 /* Gift options box (classic and block checkout). Colours come from the theme. */
-.imagint-gift {
+.eaddon-gift {
 	margin: 1.5em 0;
 	padding: 1em 1.25em;
 	border: 1px solid rgba(0, 0, 0, 0.15);
 	border-radius: 6px;
 	box-sizing: border-box;
 }
-.imagint-gift--block {
+.eaddon-gift--block {
 	margin: 1.5em 0;
 }
-.imagint-gift .imagint-gift__title {
+.eaddon-gift .eaddon-gift__title {
 	margin: 0 0 0.75em;
 	font-size: 1.1em;
 }
-.imagint-gift__wrap,
-.imagint-gift__style {
+.eaddon-gift__wrap,
+.eaddon-gift__style {
 	display: flex;
 	align-items: center;
 	gap: 0.6em;
 	margin: 0 0 0.5em;
 	cursor: pointer;
 }
-.imagint-gift__wrap input,
-.imagint-gift__style input {
+.eaddon-gift__wrap input,
+.eaddon-gift__style input {
 	margin: 0;
 	flex: 0 0 auto;
 }
-.imagint-gift__price {
+.eaddon-gift__price {
 	margin-left: auto;
 	font-weight: 600;
 	white-space: nowrap;
 }
-.imagint-gift__styles {
+.eaddon-gift__styles {
 	margin: 0 0 0.75em 1.6em;
 }
-.imagint-gift__field {
+.eaddon-gift__field {
 	display: block;
 	margin: 0.75em 0 0;
 }
-.imagint-gift__field label {
+.eaddon-gift__field label {
 	display: block;
 	margin: 0 0 0.25em;
 	font-size: 0.9em;
 }
-.imagint-gift__field input[type="text"],
-.imagint-gift__field textarea,
-.imagint-gift .imagint-gift__input {
+.eaddon-gift__field input[type="text"],
+.eaddon-gift__field textarea,
+.eaddon-gift .eaddon-gift__input {
 	display: block;
 	width: 100%;
 	box-sizing: border-box;
@@ -56,15 +56,15 @@
 	border: 1px solid rgba(0, 0, 0, 0.25);
 	border-radius: 4px;
 }
-.imagint-gift__field textarea {
+.eaddon-gift__field textarea {
 	resize: vertical;
 	min-height: 5em;
 }
-.imagint-gift__error {
+.eaddon-gift__error {
 	margin: 0.75em 0 0;
 	color: #b32d2e;
 	font-size: 0.9em;
 }
-.imagint-gift__error[hidden] {
+.eaddon-gift__error[hidden] {
 	display: none;
 }

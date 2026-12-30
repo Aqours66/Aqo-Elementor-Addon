@@ -19,7 +19,7 @@ class SocialLoginTest extends TestCase {
 	}
 
 	private function google( array $extra = array() ) {
-		return Imagint_Social_Login::profile( 'google', array_merge( array( 'sub' => '42', 'email' => 'a@gmail.com', 'email_verified' => true ), $extra ) );
+		return Eaddon_Social_Login::profile( 'google', array_merge( array( 'sub' => '42', 'email' => 'a@gmail.com', 'email_verified' => true ), $extra ) );
 	}
 
 	public function test_unverified_google_email_is_ignored() {
@@ -30,32 +30,32 @@ class SocialLoginTest extends TestCase {
 		$this->assertTrue( $this->google()['trusted'] );
 		$this->assertTrue( $this->google( array( 'email' => 'a@firm.com', 'hd' => 'firm.com' ) )['trusted'] );
 		$this->assertFalse( $this->google( array( 'email' => 'a@firm.com' ) )['trusted'] );
-		$this->assertFalse( Imagint_Social_Login::profile( 'facebook', array( 'id' => '1', 'email' => 'a@gmail.com' ) )['trusted'] );
+		$this->assertFalse( Eaddon_Social_Login::profile( 'facebook', array( 'id' => '1', 'email' => 'a@gmail.com' ) )['trusted'] );
 	}
 
 	public function test_existing_email_is_not_taken_over() {
 		$GLOBALS['social']['by_email'] = (object) array( 'ID' => 5 );
-		$this->assertSame( 'exists', Imagint_Social_Login::resolve_user( 'google', $this->google() ) );
+		$this->assertSame( 'exists', Eaddon_Social_Login::resolve_user( 'google', $this->google() ) );
 		$this->assertSame( array(), $GLOBALS['social']['linked'] );
 	}
 
 	public function test_autolink_connects_trusted_email_when_switched_on() {
 		$GLOBALS['social']['by_email'] = (object) array( 'ID' => 5 );
 		$GLOBALS['eaa_stub']['settings']['social_autolink'] = 'yes';
-		$this->assertSame( 5, Imagint_Social_Login::resolve_user( 'google', $this->google() )->ID );
+		$this->assertSame( 5, Eaddon_Social_Login::resolve_user( 'google', $this->google() )->ID );
 		$this->assertSame( array( 5 ), $GLOBALS['social']['linked'] );
 	}
 
 	public function test_staff_are_refused_even_when_connected() {
 		$GLOBALS['social']['staff']   = true;
 		$GLOBALS['social']['by_meta'] = array( (object) array( 'ID' => 1 ) );
-		$this->assertSame( 'staff', Imagint_Social_Login::resolve_user( 'google', $this->google() ) );
+		$this->assertSame( 'staff', Eaddon_Social_Login::resolve_user( 'google', $this->google() ) );
 	}
 
 	public function test_signed_cookie_rejects_changes_and_expiry() {
-		$value = Imagint_Social_Login::sign( array( 'a' => 1 ), 60 );
-		$this->assertSame( 1, Imagint_Social_Login::unsign( $value )['a'] );
-		$this->assertNull( Imagint_Social_Login::unsign( 'x' . $value ) );
-		$this->assertNull( Imagint_Social_Login::unsign( Imagint_Social_Login::sign( array(), -1 ) ) );
+		$value = Eaddon_Social_Login::sign( array( 'a' => 1 ), 60 );
+		$this->assertSame( 1, Eaddon_Social_Login::unsign( $value )['a'] );
+		$this->assertNull( Eaddon_Social_Login::unsign( 'x' . $value ) );
+		$this->assertNull( Eaddon_Social_Login::unsign( Eaddon_Social_Login::sign( array(), -1 ) ) );
 	}
 }

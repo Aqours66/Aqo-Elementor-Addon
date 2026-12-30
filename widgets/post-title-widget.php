@@ -17,12 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Title_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_post_title';
+		return 'eaddon_post_title';
 	}
 
 	public function get_title() {
@@ -202,7 +202,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-title' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-title' => 'text-align: {{VALUE}};',
 				),
 			)
 		);
@@ -211,7 +211,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .imagint-post-title, {{WRAPPER}} .imagint-post-title a',
+				'selector' => '{{WRAPPER}} .eaddon-post-title, {{WRAPPER}} .eaddon-post-title a',
 			)
 		);
 
@@ -221,7 +221,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-title, {{WRAPPER}} .imagint-post-title a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-title, {{WRAPPER}} .eaddon-post-title a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -232,7 +232,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Hover Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-title a:hover, {{WRAPPER}} .imagint-post-title a:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-title a:hover, {{WRAPPER}} .eaddon-post-title a:focus' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -243,7 +243,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Underline On Hover', 'elementor-addon' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-title a:hover' => 'text-decoration: underline;',
+					'{{WRAPPER}} .eaddon-post-title a:hover' => 'text-decoration: underline;',
 				),
 				'return_value' => 'yes',
 			)
@@ -253,7 +253,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 			Group_Control_Text_Shadow::get_type(),
 			array(
 				'name'     => 'title_shadow',
-				'selector' => '{{WRAPPER}} .imagint-post-title',
+				'selector' => '{{WRAPPER}} .eaddon-post-title',
 			)
 		);
 
@@ -265,7 +265,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 2, 'step' => 0.1 ) ),
 				'default'   => array( 'size' => 0.2 ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-title a' => 'transition: color {{SIZE}}s;',
+					'{{WRAPPER}} .eaddon-post-title a' => 'transition: color {{SIZE}}s;',
 				),
 			)
 		);
@@ -319,7 +319,7 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 			$link_attrs = $this->get_render_attribute_string( 'title_link' );
 			$hint       = '';
 			if ( false !== strpos( $link_attrs, 'target="_blank"' ) ) {
-				$hint = ' <span class="imagint-sr-only">' . esc_html__( '(opens in a new tab)', 'elementor-addon' ) . '</span>';
+				$hint = ' <span class="eaddon-sr-only">' . esc_html__( '(opens in a new tab)', 'elementor-addon' ) . '</span>';
 			}
 			$text = '<a ' . $link_attrs . '>' . $text . $hint . '</a>';
 		}
@@ -333,6 +333,6 @@ class Elementor_Post_Title_Widget extends Imagint_Base_Widget {
 			}
 		}
 
-		echo '<' . tag_escape( $tag ) . ' class="imagint-post-title"' . $aria . '>' . $text . '</' . tag_escape( $tag ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		echo '<' . tag_escape( $tag ) . ' class="eaddon-post-title"' . $aria . '>' . $text . '</' . tag_escape( $tag ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 	}
 }

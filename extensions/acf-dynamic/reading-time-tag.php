@@ -2,7 +2,7 @@
 /**
  * Reading Time dynamic tag (and the word counter behind it).
  * Loaded by extend-acf-dynamic.php after post-tags.php, because the tag uses
- * Imagint_Post_Tag_Trait from there.
+ * Eaddon_Post_Tag_Trait from there.
  *
  * @package Elementor_Addon
  */
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * both that and post_content are read and the larger count wins (never added
  * together, because Elementor may also store a rendered copy in post_content).
  */
-class Imagint_Reading_Time {
+class Eaddon_Reading_Time {
 
 	/** @var array Per request cache: "id:modified" => array( words, images ). */
 	private static $cache = array();
@@ -192,11 +192,11 @@ class Imagint_Reading_Time {
  * count (number). The "Before / After / Fallback" fields in the tag's Advanced
  * settings still work on top of this.
  */
-class Imagint_Reading_Time_Tag extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Reading_Time_Tag extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-reading-time';
+		return 'eaddon-reading-time';
 	}
 
 	public function get_title() {
@@ -277,11 +277,11 @@ class Imagint_Reading_Time_Tag extends Tag {
 		$post = $this->context_post();
 
 		if ( $post ) {
-			$stats = Imagint_Reading_Time::stats( $post );
+			$stats = Eaddon_Reading_Time::stats( $post );
 		} else {
 			// Editing a template with no preview post: show a sample so the tag is visible.
 			$current = get_post();
-			if ( ! $current || ! in_array( $current->post_type, array( 'elementor_library', 'imagint_template' ), true ) ) {
+			if ( ! $current || ! in_array( $current->post_type, array( 'elementor_library', 'eaddon_template' ), true ) ) {
 				return;
 			}
 			$stats = array( 'words' => 1000, 'images' => 0 );
@@ -297,7 +297,7 @@ class Imagint_Reading_Time_Tag extends Tag {
 			return;
 		}
 
-		$minutes = Imagint_Reading_Time::minutes(
+		$minutes = Eaddon_Reading_Time::minutes(
 			$stats['words'],
 			$stats['images'],
 			isset( $s['wpm'] ) && '' !== $s['wpm'] ? (int) $s['wpm'] : 200,

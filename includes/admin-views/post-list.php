@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$eaa_type = Imagint_Woo_Settings::post_tabs()[ $eaa_pane_key ];
+$eaa_type = Eaddon_Woo_Settings::post_tabs()[ $eaa_pane_key ];
 ?>
 <section class="eaa-card eaa-corners eaa-post-list">
 	<?php if ( ! post_type_exists( $eaa_type ) ) : ?>

@@ -22,16 +22,16 @@
  * always worked out on the server from the saved settings, never taken from the browser.
  *
  * Order meta (written through the WC_Order API, so it works with and without HPOS):
- *   _imagint_gift_wrap     name of the chosen wrap style (empty when there is no wrap)
- *   _imagint_gift_to       the "To" name
- *   _imagint_gift_message  the message
+ *   _eaddon_gift_wrap     name of the chosen wrap style (empty when there is no wrap)
+ *   _eaddon_gift_to       the "To" name
+ *   _eaddon_gift_message  the message
  *
- * Settings: option imagint_gift_options, edited in Imagint Addons > WooCommerce > Gift options.
+ * Settings: option eaddon_gift_options, edited in Elementor Addon > WooCommerce > Gift options.
  * The feature is off until it is switched on there.
  *
  * Filters:
- *   imagint_gift_settings ( array )                       the settings after they are read.
- *   imagint_gift_fee      ( array|null $fee, array $state, array $settings, float $subtotal )
+ *   eaddon_gift_settings ( array )                       the settings after they are read.
+ *   eaddon_gift_fee      ( array|null $fee, array $state, array $settings, float $subtotal )
  *                         the fee array( label, amount ) before it is added; return null for no fee.
  *
  * @package Elementor_Addon
@@ -41,25 +41,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Gift_Options {
+class Eaddon_Gift_Options {
 
 	/** Option holding the settings. */
-	const OPTION = 'imagint_gift_options';
+	const OPTION = 'eaddon_gift_options';
 
 	/** WooCommerce session key. */
-	const SESSION = 'imagint_gift';
+	const SESSION = 'eaddon_gift';
 
 	/** Store API namespace (cart update, cart data and checkout extension data). */
-	const NS = 'imagint-gift';
+	const NS = 'eaddon-gift';
 
 	/** Admin form: nonce action and admin-post action. */
-	const NONCE  = 'imagint_gift_save';
-	const ACTION = 'imagint_gift_save';
+	const NONCE  = 'eaddon_gift_save';
+	const ACTION = 'eaddon_gift_save';
 
 	/** Order meta keys. */
-	const META_WRAP    = '_imagint_gift_wrap';
-	const META_TO      = '_imagint_gift_to';
-	const META_MESSAGE = '_imagint_gift_message';
+	const META_WRAP    = '_eaddon_gift_wrap';
+	const META_TO      = '_eaddon_gift_to';
+	const META_MESSAGE = '_eaddon_gift_message';
 
 	/** Most wrap styles, longest name and "To" name, in characters. */
 	const MAX_STYLES   = 6;
@@ -125,7 +125,7 @@ class Imagint_Gift_Options {
 		$saved = get_option( self::OPTION, array() );
 		$s     = array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
 		/** This filter is described at the top of the file. */
-		$s = apply_filters( 'imagint_gift_settings', $s );
+		$s = apply_filters( 'eaddon_gift_settings', $s );
 		return is_array( $s ) ? array_merge( self::defaults(), $s ) : self::defaults();
 	}
 
@@ -287,10 +287,10 @@ class Imagint_Gift_Options {
 	public static function state_from_fields( array $fields ) {
 		return self::clean_state(
 			array(
-				'wrap'    => ! empty( $fields['imagint_gift_wrap'] ),
-				'style'   => isset( $fields['imagint_gift_style'] ) ? $fields['imagint_gift_style'] : 0,
-				'to'      => isset( $fields['imagint_gift_to'] ) ? $fields['imagint_gift_to'] : '',
-				'message' => isset( $fields['imagint_gift_message'] ) ? $fields['imagint_gift_message'] : '',
+				'wrap'    => ! empty( $fields['eaddon_gift_wrap'] ),
+				'style'   => isset( $fields['eaddon_gift_style'] ) ? $fields['eaddon_gift_style'] : 0,
+				'to'      => isset( $fields['eaddon_gift_to'] ) ? $fields['eaddon_gift_to'] : '',
+				'message' => isset( $fields['eaddon_gift_message'] ) ? $fields['eaddon_gift_message'] : '',
 			),
 			self::settings()
 		);
@@ -338,7 +338,7 @@ class Imagint_Gift_Options {
 			'amount' => $amount,
 		);
 		/** This filter is described at the top of the file. */
-		$fee = apply_filters( 'imagint_gift_fee', $fee, $state, $s, (float) $subtotal );
+		$fee = apply_filters( 'eaddon_gift_fee', $fee, $state, $s, (float) $subtotal );
 		return is_array( $fee ) && isset( $fee['label'], $fee['amount'] ) ? $fee : null;
 	}
 
@@ -404,25 +404,25 @@ class Imagint_Gift_Options {
 		$prices = self::price_texts( $s );
 		$multi  = count( $styles ) > 1;
 		?>
-		<div class="imagint-gift update_totals_on_change" id="imagint-gift">
-			<input type="hidden" name="imagint_gift_present" value="1" />
-			<h3 class="imagint-gift__title"><?php echo esc_html( $s['title'] ); ?></h3>
+		<div class="eaddon-gift update_totals_on_change" id="eaddon-gift">
+			<input type="hidden" name="eaddon_gift_present" value="1" />
+			<h3 class="eaddon-gift__title"><?php echo esc_html( $s['title'] ); ?></h3>
 
 			<?php if ( 'yes' === $s['wrap'] ) : ?>
-				<label class="imagint-gift__wrap">
-					<input type="checkbox" class="imagint-gift__tick" name="imagint_gift_wrap" value="1" <?php checked( $state['wrap'] ); ?> />
-					<span class="imagint-gift__wrap-text"><?php echo esc_html( $s['wrap_text'] ); ?></span>
+				<label class="eaddon-gift__wrap">
+					<input type="checkbox" class="eaddon-gift__tick" name="eaddon_gift_wrap" value="1" <?php checked( $state['wrap'] ); ?> />
+					<span class="eaddon-gift__wrap-text"><?php echo esc_html( $s['wrap_text'] ); ?></span>
 					<?php if ( ! $multi ) : ?>
-						<span class="imagint-gift__price"><?php echo esc_html( $prices[0] ); ?></span>
+						<span class="eaddon-gift__price"><?php echo esc_html( $prices[0] ); ?></span>
 					<?php endif; ?>
 				</label>
 				<?php if ( $multi ) : ?>
-					<div class="imagint-gift__styles">
+					<div class="eaddon-gift__styles">
 						<?php foreach ( $styles as $i => $style ) : ?>
-							<label class="imagint-gift__style">
-								<input type="radio" name="imagint_gift_style" value="<?php echo esc_attr( $i ); ?>" <?php checked( (int) $state['style'], $i ); ?> />
+							<label class="eaddon-gift__style">
+								<input type="radio" name="eaddon_gift_style" value="<?php echo esc_attr( $i ); ?>" <?php checked( (int) $state['style'], $i ); ?> />
 								<span><?php echo esc_html( $style['name'] ); ?></span>
-								<span class="imagint-gift__price"><?php echo esc_html( $prices[ $i ] ); ?></span>
+								<span class="eaddon-gift__price"><?php echo esc_html( $prices[ $i ] ); ?></span>
 							</label>
 						<?php endforeach; ?>
 					</div>
@@ -431,14 +431,14 @@ class Imagint_Gift_Options {
 
 			<?php if ( 'yes' === $s['message'] ) : ?>
 				<?php if ( 'yes' === $s['to_field'] ) : ?>
-					<p class="form-row imagint-gift__field">
-						<label for="imagint_gift_to"><?php esc_html_e( 'To', 'elementor-addon' ); ?></label>
-						<input type="text" class="input-text" id="imagint_gift_to" name="imagint_gift_to" maxlength="<?php echo esc_attr( self::MAX_NAME ); ?>" value="<?php echo esc_attr( $state['to'] ); ?>" />
+					<p class="form-row eaddon-gift__field">
+						<label for="eaddon_gift_to"><?php esc_html_e( 'To', 'elementor-addon' ); ?></label>
+						<input type="text" class="input-text" id="eaddon_gift_to" name="eaddon_gift_to" maxlength="<?php echo esc_attr( self::MAX_NAME ); ?>" value="<?php echo esc_attr( $state['to'] ); ?>" />
 					</p>
 				<?php endif; ?>
-				<p class="form-row imagint-gift__field">
-					<label for="imagint_gift_message"><?php echo esc_html( $s['message_label'] ); ?></label>
-					<textarea class="input-text" id="imagint_gift_message" name="imagint_gift_message" rows="3" maxlength="<?php echo esc_attr( (int) $s['max_length'] ); ?>"><?php echo esc_textarea( $state['message'] ); ?></textarea>
+				<p class="form-row eaddon-gift__field">
+					<label for="eaddon_gift_message"><?php echo esc_html( $s['message_label'] ); ?></label>
+					<textarea class="input-text" id="eaddon_gift_message" name="eaddon_gift_message" rows="3" maxlength="<?php echo esc_attr( (int) $s['max_length'] ); ?>"><?php echo esc_textarea( $state['message'] ); ?></textarea>
 				</p>
 			<?php endif; ?>
 		</div>
@@ -449,7 +449,7 @@ class Imagint_Gift_Options {
 	public static function classic_update_review( $posted ) {
 		$fields = array();
 		parse_str( (string) $posted, $fields );
-		if ( empty( $fields['imagint_gift_present'] ) ) {
+		if ( empty( $fields['eaddon_gift_present'] ) ) {
 			return;
 		}
 		self::remember( self::state_from_fields( $fields ) );
@@ -458,7 +458,7 @@ class Imagint_Gift_Options {
 	/** woocommerce_before_checkout_process: Place order was clicked (WooCommerce has checked its nonce). */
 	public static function classic_before_process() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce verifies its checkout nonce before this action runs.
-		if ( empty( $_POST['imagint_gift_present'] ) ) {
+		if ( empty( $_POST['eaddon_gift_present'] ) ) {
 			return;
 		}
 		$posted = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_state() cleans every value.
@@ -600,22 +600,22 @@ class Imagint_Gift_Options {
 		}
 		$css = 'assets/gift-options/gift-options.css';
 		$js  = 'assets/gift-options/gift-options.js';
-		wp_enqueue_style( 'imagint-gift-options', Assets_Loader::url( $css ), array(), Assets_Loader::version( $css ) );
+		wp_enqueue_style( 'eaddon-gift-options', Assets_Loader::url( $css ), array(), Assets_Loader::version( $css ) );
 
 		// The script is only for the block checkout; it waits for the checkout package, which only loads there.
 		$deps = array( 'wp-data' );
 		if ( wp_script_is( 'wc-blocks-checkout', 'registered' ) ) {
 			$deps[] = 'wc-blocks-checkout';
 		}
-		wp_enqueue_script( 'imagint-gift-options', Assets_Loader::url( $js ), $deps, Assets_Loader::version( $js ), true );
+		wp_enqueue_script( 'eaddon-gift-options', Assets_Loader::url( $js ), $deps, Assets_Loader::version( $js ), true );
 
 		$styles = array();
 		foreach ( self::styles( $s ) as $style ) {
 			$styles[] = $style['name'];
 		}
 		wp_localize_script(
-			'imagint-gift-options',
-			'imagintGift',
+			'eaddon-gift-options',
+			'eaddonGift',
 			array(
 				'ns'        => self::NS,
 				'title'     => $s['title'],
@@ -702,7 +702,7 @@ class Imagint_Gift_Options {
 		if ( ! $details ) {
 			return;
 		}
-		echo '<div class="imagint-gift-admin" style="clear:both"><h3>' . esc_html__( 'Gift', 'elementor-addon' ) . '</h3>';
+		echo '<div class="eaddon-gift-admin" style="clear:both"><h3>' . esc_html__( 'Gift', 'elementor-addon' ) . '</h3>';
 		foreach ( $details as $label => $value ) {
 			echo '<p><strong>' . esc_html( $label ) . ':</strong><br />' . nl2br( esc_html( $value ) ) . '</p>';
 		}
@@ -715,7 +715,7 @@ class Imagint_Gift_Options {
 		if ( ! $details ) {
 			return;
 		}
-		echo '<section class="imagint-gift-details"><h2 class="woocommerce-column__title">' . esc_html__( 'Gift', 'elementor-addon' ) . '</h2><ul style="list-style:none;margin:0;padding:0">';
+		echo '<section class="eaddon-gift-details"><h2 class="woocommerce-column__title">' . esc_html__( 'Gift', 'elementor-addon' ) . '</h2><ul style="list-style:none;margin:0;padding:0">';
 		foreach ( $details as $label => $value ) {
 			echo '<li><strong>' . esc_html( $label ) . ':</strong> ' . nl2br( esc_html( $value ) ) . '</li>';
 		}
@@ -726,7 +726,7 @@ class Imagint_Gift_Options {
 	public static function email_fields( $fields, $sent_to_admin, $order ) {
 		$fields = is_array( $fields ) ? $fields : array();
 		foreach ( self::order_details( $order ) as $label => $value ) {
-			$fields[ 'imagint_gift_' . sanitize_key( $label ) ] = array(
+			$fields[ 'eaddon_gift_' . sanitize_key( $label ) ] = array(
 				'label' => $label,
 				'value' => $value,
 			);
@@ -746,8 +746,8 @@ class Imagint_Gift_Options {
 		$raw = isset( $_POST['gift'] ) && is_array( $_POST['gift'] ) ? wp_unslash( $_POST['gift'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_settings() cleans every value.
 		update_option( self::OPTION, self::clean_settings( $raw ) );
 
-		$url = class_exists( 'Imagint_Woo_Settings' )
-			? Imagint_Woo_Settings::page_url( array( 'tab' => 'gift', 'gift_saved' => '1' ) )
+		$url = class_exists( 'Eaddon_Woo_Settings' )
+			? Eaddon_Woo_Settings::page_url( array( 'tab' => 'gift', 'gift_saved' => '1' ) )
 			: admin_url( 'admin.php' );
 		wp_safe_redirect( $url );
 		exit;

@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Loop_Query_Product_Sources {
+trait Eaddon_Loop_Query_Product_Sources {
 
 	/** Source keys added by this trait. */
 	public static function loop_product_sources() {
@@ -178,12 +178,12 @@ trait Imagint_Loop_Query_Product_Sources {
 				return array_map( 'intval', $ids );
 			}
 			// Opened from a shared link: show the list in the link, read-only (it is never saved to this visitor).
-			$shared = Imagint_Wishlist::shared_ids();
+			$shared = Eaddon_Wishlist::shared_ids();
 			if ( $shared ) {
-				return Imagint_Wishlist::visible_ids( $shared );
+				return Eaddon_Wishlist::visible_ids( $shared );
 			}
 			// The visitor's own list: the cookie of the request, or the account's user meta.
-			return Imagint_Wishlist::visible_ids( Imagint_Wishlist::ids() );
+			return Eaddon_Wishlist::visible_ids( Eaddon_Wishlist::ids() );
 		}
 
 		if ( ! function_exists( 'wc_get_product' ) ) {
@@ -205,10 +205,10 @@ trait Imagint_Loop_Query_Product_Sources {
 				);
 				return array_map( 'intval', $ids );
 			}
-			if ( ! class_exists( 'Imagint_Recent_Products' ) ) {
+			if ( ! class_exists( 'Eaddon_Recent_Products' ) ) {
 				require_once ELEMENTOR_ADDON_PATH . 'includes/class-recent-products.php';
 			}
-			$ids = Imagint_Recent_Products::ids( 40 );
+			$ids = Eaddon_Recent_Products::ids( 40 );
 			// On a product page the product itself is not "recently viewed".
 			if ( $ctx ) {
 				$ids = array_values( array_diff( $ids, array( (int) $ctx ) ) );

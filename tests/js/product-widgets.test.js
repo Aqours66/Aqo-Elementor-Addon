@@ -43,13 +43,13 @@ function boot(html, src, hook, { narrow = false } = {}) {
 
 for (const src of ['assets/product-tabs/product-tabs.js', 'assets/product-tabs/product-tabs.min.js']) {
 	test(`product tabs (${src}): short links and read more`, () => {
-		const item = (k, slug, body, on) => `<div class="imagint-pt__item" data-tab="${k}" data-slug="${slug}"><div class="imagint-pt__panel"${on ? '' : ' hidden'}>${body}</div></div>`;
-		const html = '<div id="scope"><a id="go" href="#shipping">Shipping</a><div class="imagint-pt" data-layout="tabs-top" data-mode="tabs"><div class="imagint-pt__panels">' +
-			item('description', 'description', '<div class="imagint-pt__clamp">long</div><button class="imagint-pt__more" data-more="More" data-less="Less" hidden></button>', true) +
+		const item = (k, slug, body, on) => `<div class="eaddon-pt__item" data-tab="${k}" data-slug="${slug}"><div class="eaddon-pt__panel"${on ? '' : ' hidden'}>${body}</div></div>`;
+		const html = '<div id="scope"><a id="go" href="#shipping">Shipping</a><div class="eaddon-pt" data-layout="tabs-top" data-mode="tabs"><div class="eaddon-pt__panels">' +
+			item('description', 'description', '<div class="eaddon-pt__clamp">long</div><button class="eaddon-pt__more" data-more="More" data-less="Less" hidden></button>', true) +
 			item('custom-a', 'shipping', 'ship') + '</div></div></div>';
-		const { win, doc } = boot(html, src, 'frontend/element_ready/imagint_product_tabs.default');
-		const clamp = doc.querySelector('.imagint-pt__clamp');
-		const more = doc.querySelector('.imagint-pt__more');
+		const { win, doc } = boot(html, src, 'frontend/element_ready/eaddon_product_tabs.default');
+		const clamp = doc.querySelector('.eaddon-pt__clamp');
+		const more = doc.querySelector('.eaddon-pt__more');
 
 		// jsdom has no layout: give the text a height, then let a late image trigger the measuring.
 		Object.defineProperty(clamp, 'scrollHeight', { value: 900 });
@@ -61,7 +61,7 @@ for (const src of ['assets/product-tabs/product-tabs.js', 'assets/product-tabs/p
 		assert.equal(more.textContent, 'Less');
 
 		doc.getElementById('go').click();
-		assert.deepEqual(Array.from(doc.querySelectorAll('.imagint-pt__panel'), (p) => p.hidden), [true, false]);
+		assert.deepEqual(Array.from(doc.querySelectorAll('.eaddon-pt__panel'), (p) => p.hidden), [true, false]);
 		assert.equal(win.location.hash, '#shipping');
 	});
 }
@@ -70,20 +70,20 @@ for (const src of ['assets/product-tabs/product-tabs.js', 'assets/product-tabs/p
 function tabsHtml(attrs = '') {
 	const keys = ['description', 'reviews', 'custom-a1'];
 	const nav = keys.map((k, i) =>
-		`<button type="button" role="tab" class="imagint-pt__tab" id="t-tab-${k}" aria-controls="t-panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${k}">${k}</button>`).join('');
+		`<button type="button" role="tab" class="eaddon-pt__tab" id="t-tab-${k}" aria-controls="t-panel-${k}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-tab="${k}">${k}</button>`).join('');
 	const panels = keys.map((k, i) =>
-		`<div class="imagint-pt__item" data-tab="${k}">` +
-		`<button type="button" class="imagint-pt__acc" id="t-acc-${k}" aria-controls="t-panel-${k}" aria-expanded="${i === 0}" data-tab="${k}">${k}</button>` +
-		`<div class="imagint-pt__panel" id="t-panel-${k}" role="tabpanel"${i === 0 ? '' : ' hidden'}>` +
+		`<div class="eaddon-pt__item" data-tab="${k}">` +
+		`<button type="button" class="eaddon-pt__acc" id="t-acc-${k}" aria-controls="t-panel-${k}" aria-expanded="${i === 0}" data-tab="${k}">${k}</button>` +
+		`<div class="eaddon-pt__panel" id="t-panel-${k}" role="tabpanel"${i === 0 ? '' : ' hidden'}>` +
 		(k === 'reviews' ? '<div id="reviews">reviews here</div>' : k) + '</div></div>').join('');
 	return `<div id="scope"><a id="rv" href="#reviews">3 customer reviews</a>` +
-		`<div class="imagint-pt imagint-pt--tabs-top" data-layout="tabs-top" data-mode="tabs" data-accordion-below="mobile" data-multiple="0" data-first-open="1" ${attrs}>` +
-		`<div class="imagint-pt__nav" role="tablist">${nav}</div><div class="imagint-pt__panels">${panels}</div></div></div>`;
+		`<div class="eaddon-pt eaddon-pt--tabs-top" data-layout="tabs-top" data-mode="tabs" data-accordion-below="mobile" data-multiple="0" data-first-open="1" ${attrs}>` +
+		`<div class="eaddon-pt__nav" role="tablist">${nav}</div><div class="eaddon-pt__panels">${panels}</div></div></div>`;
 }
 
 for (const src of ['assets/product-tabs/product-tabs.js', 'assets/product-tabs/product-tabs.min.js']) {
-	const hook = 'frontend/element_ready/imagint_product_tabs.default';
-	const state = (doc) => Array.from(doc.querySelectorAll('.imagint-pt__panel')).map((p) => !p.hidden);
+	const hook = 'frontend/element_ready/eaddon_product_tabs.default';
+	const state = (doc) => Array.from(doc.querySelectorAll('.eaddon-pt__panel')).map((p) => !p.hidden);
 
 	test(`tabs: clicking a tab shows only its panel (${src})`, () => {
 		const { doc } = boot(tabsHtml(), src, hook);
@@ -109,7 +109,7 @@ for (const src of ['assets/product-tabs/product-tabs.js', 'assets/product-tabs/p
 
 	test(`tabs: becomes an accordion on a narrow screen (${src})`, () => {
 		const { doc } = boot(tabsHtml(), src, hook, { narrow: true });
-		assert.equal(doc.querySelector('.imagint-pt').getAttribute('data-mode'), 'accordion');
+		assert.equal(doc.querySelector('.eaddon-pt').getAttribute('data-mode'), 'accordion');
 		assert.deepEqual(state(doc), [true, false, false]);
 		assert.equal(doc.querySelector('#t-panel-reviews').getAttribute('role'), 'region');
 		assert.equal(doc.querySelector('#t-panel-reviews').getAttribute('aria-labelledby'), 't-acc-reviews');
@@ -143,48 +143,48 @@ for (const src of ['assets/product-tabs/product-tabs.js', 'assets/product-tabs/p
 
 function galleryHtml(transition = 'fade') {
 	const slides = [11, 12, 13].map((id, i) =>
-		`<div class="imagint-pg__slide${i === 0 ? ' is-active' : ''}" data-index="${i}" data-image-id="${id}" data-lb-index="${i}">` +
-		`<img class="imagint-pg__img" src="/img/${id}-600.jpg" srcset="/img/${id}-600.jpg 600w" alt="shirt"></div>`).join('');
+		`<div class="eaddon-pg__slide${i === 0 ? ' is-active' : ''}" data-index="${i}" data-image-id="${id}" data-lb-index="${i}">` +
+		`<img class="eaddon-pg__img" src="/img/${id}-600.jpg" srcset="/img/${id}-600.jpg 600w" alt="shirt"></div>`).join('');
 	const thumbs = [11, 12, 13].map((id, i) =>
-		`<button type="button" class="imagint-pg__thumb${i === 0 ? ' is-active' : ''}" data-index="${i}" data-image-id="${id}"><img src="/img/${id}-80.jpg" alt=""></button>`).join('');
+		`<button type="button" class="eaddon-pg__thumb${i === 0 ? ' is-active' : ''}" data-index="${i}" data-image-id="${id}"><img src="/img/${id}-80.jpg" alt=""></button>`).join('');
 	const items = JSON.stringify([11, 12, 13].map((id) => ({ src: `/img/${id}-full.jpg`, thumb: `/img/${id}-80.jpg`, caption: '', alt: 'shirt' })));
-	return `<div id="scope"><div class="imagint-pg imagint-pg--${transition} imagint-pg--multi" data-product-id="7" data-transition="${transition}" data-loop="1" data-zoom="0" data-variations="1" data-pg-items='${items}'>` +
-		`<div class="imagint-pg__stage"><div class="imagint-pg__track">${slides}</div>` +
-		`<button type="button" class="imagint-pg__arrow imagint-pg__arrow--prev"></button><button type="button" class="imagint-pg__arrow imagint-pg__arrow--next"></button></div>` +
-		`<div class="imagint-pg__thumbs"><div class="imagint-pg__thumbs-list">${thumbs}</div></div></div>` +
+	return `<div id="scope"><div class="eaddon-pg eaddon-pg--${transition} eaddon-pg--multi" data-product-id="7" data-transition="${transition}" data-loop="1" data-zoom="0" data-variations="1" data-pg-items='${items}'>` +
+		`<div class="eaddon-pg__stage"><div class="eaddon-pg__track">${slides}</div>` +
+		`<button type="button" class="eaddon-pg__arrow eaddon-pg__arrow--prev"></button><button type="button" class="eaddon-pg__arrow eaddon-pg__arrow--next"></button></div>` +
+		`<div class="eaddon-pg__thumbs"><div class="eaddon-pg__thumbs-list">${thumbs}</div></div></div>` +
 		`<form class="variations_form" data-product_id="7"></form><form class="variations_form" id="other" data-product_id="99"></form></div>`;
 }
 
 for (const src of ['assets/product-gallery/product-gallery.js', 'assets/product-gallery/product-gallery.min.js']) {
-	const hook = 'frontend/element_ready/imagint_product_gallery.default';
-	const active = (doc) => Array.from(doc.querySelectorAll('.imagint-pg__slide')).findIndex((s) => s.classList.contains('is-active'));
+	const hook = 'frontend/element_ready/eaddon_product_gallery.default';
+	const active = (doc) => Array.from(doc.querySelectorAll('.eaddon-pg__slide')).findIndex((s) => s.classList.contains('is-active'));
 
 	test(`gallery: thumbnails and arrows change the image, and loop (${src})`, () => {
 		const { doc } = boot(galleryHtml(), src, hook);
 		assert.equal(active(doc), 0);
-		doc.querySelectorAll('.imagint-pg__thumb')[2].click();
+		doc.querySelectorAll('.eaddon-pg__thumb')[2].click();
 		assert.equal(active(doc), 2);
-		assert.equal(doc.querySelectorAll('.imagint-pg__thumb')[2].getAttribute('aria-current'), 'true');
-		assert.equal(doc.querySelectorAll('.imagint-pg__thumb')[0].hasAttribute('aria-current'), false);
-		doc.querySelector('.imagint-pg__arrow--next').click();
+		assert.equal(doc.querySelectorAll('.eaddon-pg__thumb')[2].getAttribute('aria-current'), 'true');
+		assert.equal(doc.querySelectorAll('.eaddon-pg__thumb')[0].hasAttribute('aria-current'), false);
+		doc.querySelector('.eaddon-pg__arrow--next').click();
 		assert.equal(active(doc), 0, 'wraps to the first image');
-		doc.querySelector('.imagint-pg__arrow--prev').click();
+		doc.querySelector('.eaddon-pg__arrow--prev').click();
 		assert.equal(active(doc), 2, 'wraps back to the last image');
-		assert.equal(doc.querySelectorAll('.imagint-pg__slide')[0].getAttribute('aria-hidden'), 'true');
+		assert.equal(doc.querySelectorAll('.eaddon-pg__slide')[0].getAttribute('aria-hidden'), 'true');
 	});
 
 	test(`gallery: slide mode moves the track (${src})`, () => {
 		const { doc } = boot(galleryHtml('slide'), src, hook);
-		doc.querySelectorAll('.imagint-pg__thumb')[1].click();
-		assert.match(doc.querySelector('.imagint-pg__track').style.transform, /-100%/);
+		doc.querySelectorAll('.eaddon-pg__thumb')[1].click();
+		assert.match(doc.querySelector('.eaddon-pg__track').style.transform, /-100%/);
 	});
 
 	test(`gallery: an option's own image replaces the first image, and resets (${src})`, () => {
 		const { doc, $ } = boot(galleryHtml(), src, hook);
-		const firstImg = () => doc.querySelector('.imagint-pg__slide img');
-		const lb = () => JSON.parse(doc.querySelector('.imagint-pg').getAttribute('data-pg-items'));
+		const firstImg = () => doc.querySelector('.eaddon-pg__slide img');
+		const lb = () => JSON.parse(doc.querySelector('.eaddon-pg').getAttribute('data-pg-items'));
 
-		doc.querySelectorAll('.imagint-pg__thumb')[2].click();
+		doc.querySelectorAll('.eaddon-pg__thumb')[2].click();
 		$(doc.querySelector('form.variations_form')).trigger('found_variation', [{
 			image_id: 555,
 			image: { src: '/img/555-600.jpg', srcset: '/img/555-600.jpg 600w', full_src: '/img/555-full.jpg', gallery_thumbnail_src: '/img/555-80.jpg', alt: 'red shirt' },
@@ -192,19 +192,19 @@ for (const src of ['assets/product-gallery/product-gallery.js', 'assets/product-
 		assert.equal(firstImg().getAttribute('src'), '/img/555-600.jpg');
 		assert.equal(active(doc), 0);
 		assert.equal(lb()[0].src, '/img/555-full.jpg');
-		assert.equal(doc.querySelector('.imagint-pg__thumb img').getAttribute('src'), '/img/555-80.jpg');
+		assert.equal(doc.querySelector('.eaddon-pg__thumb img').getAttribute('src'), '/img/555-80.jpg');
 
 		$(doc.querySelector('form.variations_form')).trigger('reset_image');
 		assert.equal(firstImg().getAttribute('src'), '/img/11-600.jpg');
 		assert.equal(lb()[0].src, '/img/11-full.jpg');
-		assert.equal(doc.querySelector('.imagint-pg__thumb img').getAttribute('src'), '/img/11-80.jpg');
+		assert.equal(doc.querySelector('.eaddon-pg__thumb img').getAttribute('src'), '/img/11-80.jpg');
 	});
 
 	test(`gallery: a variation image that is already in the gallery is just shown (${src})`, () => {
 		const { doc, $ } = boot(galleryHtml(), src, hook);
 		$(doc.querySelector('form.variations_form')).trigger('found_variation', [{ image_id: 13, image: { src: '/x.jpg', full_src: '/x-full.jpg' } }]);
 		assert.equal(active(doc), 2);
-		assert.equal(doc.querySelector('.imagint-pg__slide img').getAttribute('src'), '/img/11-600.jpg', 'first image untouched');
+		assert.equal(doc.querySelector('.eaddon-pg__slide img').getAttribute('src'), '/img/11-600.jpg', 'first image untouched');
 	});
 
 	test(`gallery: ignores the options form of another product (${src})`, () => {
@@ -215,7 +215,7 @@ for (const src of ['assets/product-gallery/product-gallery.js', 'assets/product-
 
 	test(`gallery: resetting before any option was chosen keeps the image you are viewing (${src})`, () => {
 		const { doc, $ } = boot(galleryHtml(), src, hook);
-		doc.querySelectorAll('.imagint-pg__thumb')[1].click();
+		doc.querySelectorAll('.eaddon-pg__thumb')[1].click();
 		$(doc.querySelector('form.variations_form')).trigger('reset_data');
 		assert.equal(active(doc), 1);
 	});

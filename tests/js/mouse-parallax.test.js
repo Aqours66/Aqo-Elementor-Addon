@@ -11,8 +11,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const src of ['assets/mouse-parallax/mouse-parallax.js', 'assets/mouse-parallax/mouse-parallax.min.js']) {
 	test(`${src}: depth sets distance and direction, then rests`, async () => {
 		const dom = new JSDOM(
-			'<body><div id="r" data-imagint-mp="100" data-imagint-mp-speed="1" data-imagint-mp-axis="both" data-imagint-mp-area="container"><div class="e-con-inner">' +
-			'<div id="a" class="elementor-element" data-imagint-mp-depth="10"></div><div id="b" class="elementor-element" data-imagint-mp-depth="-5"></div>' +
+			'<body><div id="r" data-eaddon-mp="100" data-eaddon-mp-speed="1" data-eaddon-mp-axis="both" data-eaddon-mp-area="container"><div class="e-con-inner">' +
+			'<div id="a" class="elementor-element" data-eaddon-mp-depth="10"></div><div id="b" class="elementor-element" data-eaddon-mp-depth="-5"></div>' +
 			'</div></div></body>',
 			{ runScripts: 'outside-only', pretendToBeVisual: true }
 		);

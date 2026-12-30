@@ -25,8 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Filterable_Gallery_Widget extends Imagint_Base_Widget {
-	use \Imagint_Lightbox_Support;
+class Elementor_Filterable_Gallery_Widget extends Eaddon_Base_Widget {
+	use \Eaddon_Lightbox_Support;
 
 
 	public function get_name() {
@@ -1012,7 +1012,7 @@ class Elementor_Filterable_Gallery_Widget extends Imagint_Base_Widget {
 	/**
 	 * The lightbox follows this widget's own existing setting.
 	 */
-	protected function imagint_lightbox_enabled( $settings ) {
+	protected function eaddon_lightbox_enabled( $settings ) {
 		$source = isset( $settings['source'] ) ? $settings['source'] : 'manual';
 		if ( 'posts' === $source ) {
 			return isset( $settings['post_link_to'] ) && 'lightbox' === $settings['post_link_to'];
@@ -1023,7 +1023,7 @@ class Elementor_Filterable_Gallery_Widget extends Imagint_Base_Widget {
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.lfg-link[data-lb-full]',
 		);
@@ -1364,7 +1364,7 @@ class Elementor_Filterable_Gallery_Widget extends Imagint_Base_Widget {
 		if ( 'lightbox' === $entry['link_type'] && $entry['full'] ) {
 			$tag = 'a';
 			$this->add_render_attribute( $link_key, 'href', esc_url_raw( $entry['full'] ) );
-			// Opened by the shared Imagint lightbox (assets/lightbox/).
+			// Opened by the shared Addon lightbox (assets/lightbox/).
 			$this->add_render_attribute( $link_key, 'data-lb-full', esc_url_raw( $entry['full'] ) );
 			// Keep Elementor's own lightbox (Site Settings > Lightbox) away from these links.
 			$this->add_render_attribute( $link_key, 'data-elementor-open-lightbox', 'no' );

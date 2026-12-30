@@ -8,7 +8,7 @@
  * threaded replies, moderation, "comments are closed", login-required,
  * spam plugins, Akismet, reCAPTCHA plugins that hook the form, and so on.
  *
- * Made for Single Post templates (Imagint Addons > Templates).
+ * Made for Single Post templates (Elementor Addon > Templates).
  *
  * @package Elementor_Addon
  */
@@ -21,9 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Comments_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	/**
 	 * What the comment callback needs while wp_list_comments() runs.
@@ -33,7 +33,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 	private $ctx = array();
 
 	public function get_name() {
-		return 'imagint_post_comments';
+		return 'eaddon_post_comments';
 	}
 
 	public function get_title() {
@@ -222,7 +222,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					'unit' => 'px',
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-comment__avatar img, {{WRAPPER}} .imagint-comment__avatar-placeholder' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-comment__avatar img, {{WRAPPER}} .eaddon-comment__avatar-placeholder' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array(
 					'show_list'   => 'yes',
@@ -471,7 +471,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 	}
 
 	private function register_style_controls() {
-		$w = '{{WRAPPER}} .imagint-comments';
+		$w = '{{WRAPPER}} .eaddon-comments';
 
 		/* ---- Heading ---- */
 		$this->start_controls_section(
@@ -486,7 +486,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$this->text_style( 'heading', __( 'Text Colour', 'elementor-addon' ), $w . ' .imagint-comments__heading' );
+		$this->text_style( 'heading', __( 'Text Colour', 'elementor-addon' ), $w . ' .eaddon-comments__heading' );
 
 		$this->add_responsive_control(
 			'heading_gap',
@@ -501,7 +501,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors'  => array(
-					$w . ' .imagint-comments__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					$w . ' .eaddon-comments__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -531,8 +531,8 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors'  => array(
-					$w . ' .imagint-comments__list .imagint-comment + .imagint-comment' => 'margin-top: {{SIZE}}{{UNIT}};',
-					$w . ' .imagint-comments__list .children' => 'margin-top: {{SIZE}}{{UNIT}};',
+					$w . ' .eaddon-comments__list .eaddon-comment + .eaddon-comment' => 'margin-top: {{SIZE}}{{UNIT}};',
+					$w . ' .eaddon-comments__list .children' => 'margin-top: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -550,7 +550,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors'  => array(
-					$w . ' .imagint-comments__list .children' => 'margin-left: {{SIZE}}{{UNIT}};',
+					$w . ' .eaddon-comments__list .children' => 'margin-left: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -562,7 +562,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					$w . ' .imagint-comment__body' => 'background-color: {{VALUE}};',
+					$w . ' .eaddon-comment__body' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -571,7 +571,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'comment_border',
-				'selector' => $w . ' .imagint-comment__body',
+				'selector' => $w . ' .eaddon-comment__body',
 			)
 		);
 
@@ -582,7 +582,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					$w . ' .imagint-comment__body' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$w . ' .eaddon-comment__body' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -594,7 +594,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					$w . ' .imagint-comment__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$w . ' .eaddon-comment__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -612,7 +612,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors'  => array(
-					$w . ' .imagint-comment__body' => 'gap: {{SIZE}}{{UNIT}};',
+					$w . ' .eaddon-comment__body' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -638,7 +638,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					'unit' => '%',
 				),
 				'selectors'  => array(
-					$w . ' .imagint-comment__avatar img, ' . $w . ' .imagint-comment__avatar-placeholder' => 'border-radius: {{SIZE}}{{UNIT}};',
+					$w . ' .eaddon-comment__avatar img, ' . $w . ' .eaddon-comment__avatar-placeholder' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'show_avatar' => 'yes' ),
 			)
@@ -653,7 +653,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$this->text_style( 'author', __( 'Name Colour', 'elementor-addon' ), $w . ' .imagint-comment__author, ' . $w . ' .imagint-comment__author a' );
+		$this->text_style( 'author', __( 'Name Colour', 'elementor-addon' ), $w . ' .eaddon-comment__author, ' . $w . ' .eaddon-comment__author a' );
 
 		$this->add_control(
 			'badge_color',
@@ -661,7 +661,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Author Badge Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comment__badge' => 'color: {{VALUE}};',
+					$w . ' .eaddon-comment__badge' => 'color: {{VALUE}};',
 				),
 				'condition' => array( 'show_author_badge' => 'yes' ),
 			)
@@ -673,7 +673,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Author Badge Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comment__badge' => 'background-color: {{VALUE}};',
+					$w . ' .eaddon-comment__badge' => 'background-color: {{VALUE}};',
 				),
 				'condition' => array( 'show_author_badge' => 'yes' ),
 			)
@@ -689,7 +689,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$this->text_style( 'date', __( 'Date Colour', 'elementor-addon' ), $w . ' .imagint-comment__date, ' . $w . ' .imagint-comment__date a' );
+		$this->text_style( 'date', __( 'Date Colour', 'elementor-addon' ), $w . ' .eaddon-comment__date, ' . $w . ' .eaddon-comment__date a' );
 
 		$this->add_control(
 			'heading_text_style',
@@ -700,7 +700,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$this->text_style( 'content', __( 'Text Colour', 'elementor-addon' ), $w . ' .imagint-comment__content, ' . $w . ' .imagint-comment__content p' );
+		$this->text_style( 'content', __( 'Text Colour', 'elementor-addon' ), $w . ' .eaddon-comment__content, ' . $w . ' .eaddon-comment__content p' );
 
 		$this->add_control(
 			'heading_reply_style',
@@ -715,7 +715,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'reply_typography',
-				'selector' => $w . ' .imagint-comment__reply a, ' . $w . ' .imagint-comment__edit a',
+				'selector' => $w . ' .eaddon-comment__reply a, ' . $w . ' .eaddon-comment__edit a',
 			)
 		);
 
@@ -728,7 +728,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comment__reply a, ' . $w . ' .imagint-comment__edit a' => 'color: {{VALUE}};',
+					$w . ' .eaddon-comment__reply a, ' . $w . ' .eaddon-comment__edit a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -741,7 +741,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comment__reply a:hover, ' . $w . ' .imagint-comment__reply a:focus, ' . $w . ' .imagint-comment__edit a:hover, ' . $w . ' .imagint-comment__edit a:focus' => 'color: {{VALUE}};',
+					$w . ' .eaddon-comment__reply a:hover, ' . $w . ' .eaddon-comment__reply a:focus, ' . $w . ' .eaddon-comment__edit a:hover, ' . $w . ' .eaddon-comment__edit a:focus' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -915,7 +915,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$btn = $w . ' .imagint-comments__submit';
+		$btn = $w . ' .eaddon-comments__submit';
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
@@ -1029,7 +1029,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			)
 		);
 
-		$this->text_style( 'notice', __( 'Message Colour', 'elementor-addon' ), $w . ' .imagint-comments__notice, ' . $w . ' .imagint-comment__moderation' );
+		$this->text_style( 'notice', __( 'Message Colour', 'elementor-addon' ), $w . ' .eaddon-comments__notice, ' . $w . ' .eaddon-comment__moderation' );
 
 		$this->add_control(
 			'heading_pages_style',
@@ -1046,7 +1046,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comments__pagination a.page-numbers' => 'color: {{VALUE}};',
+					$w . ' .eaddon-comments__pagination a.page-numbers' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1057,7 +1057,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Current Page Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comments__pagination .page-numbers.current' => 'color: {{VALUE}};',
+					$w . ' .eaddon-comments__pagination .page-numbers.current' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1068,7 +1068,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Current Page Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					$w . ' .imagint-comments__pagination .page-numbers.current' => 'background-color: {{VALUE}};',
+					$w . ' .eaddon-comments__pagination .page-numbers.current' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1104,7 +1104,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 		if ( post_password_required( $post ) ) {
 			$text = isset( $settings['password_text'] ) ? $settings['password_text'] : '';
 			if ( '' !== trim( (string) $text ) ) {
-				echo '<p class="imagint-comments__notice">' . esc_html( $text ) . '</p>';
+				echo '<p class="eaddon-comments__notice">' . esc_html( $text ) . '</p>';
 			}
 			return;
 		}
@@ -1134,7 +1134,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			$comments = $this->query_comments( $post, $settings );
 		}
 
-		echo '<div class="imagint-comments' . ( $editing ? ' is-preview' : '' ) . '"' . ( $editing ? '' : ' id="comments"' ) . '>';
+		echo '<div class="eaddon-comments' . ( $editing ? ' is-preview' : '' ) . '"' . ( $editing ? '' : ' id="comments"' ) . '>';
 
 		if ( $show_list ) {
 			$this->render_list( $post, $settings, $comments, $editing );
@@ -1144,7 +1144,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			if ( $open ) {
 				$this->render_form( $post, $settings );
 			} elseif ( 'yes' === $settings['show_closed'] && '' !== trim( (string) $settings['closed_text'] ) && ( $comments || $editing ) ) {
-				echo '<p class="imagint-comments__notice imagint-comments__closed">' . esc_html( $settings['closed_text'] ) . '</p>';
+				echo '<p class="eaddon-comments__notice eaddon-comments__closed">' . esc_html( $settings['closed_text'] ) . '</p>';
 			}
 		}
 
@@ -1231,7 +1231,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 					$text
 				);
 				$tag  = in_array( $settings['heading_tag'], array( 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span' ), true ) ? $settings['heading_tag'] : 'h2';
-				echo '<' . tag_escape( $tag ) . ' class="imagint-comments__heading">' . esc_html( $text ) . '</' . tag_escape( $tag ) . '>';
+				echo '<' . tag_escape( $tag ) . ' class="eaddon-comments__heading">' . esc_html( $text ) . '</' . tag_escape( $tag ) . '>';
 			}
 		}
 
@@ -1282,7 +1282,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			'post'     => $post,
 		);
 
-		echo '<ol class="imagint-comments__list">';
+		echo '<ol class="eaddon-comments__list">';
 
 		wp_list_comments(
 			array(
@@ -1336,30 +1336,30 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 		$is_author = $post && (int) $comment->user_id > 0 && (int) $comment->user_id === (int) $post->post_author;
 
 		echo '<li ';
-		comment_class( ! empty( $args['has_children'] ) ? 'imagint-comment parent' : 'imagint-comment', $comment );
+		comment_class( ! empty( $args['has_children'] ) ? 'eaddon-comment parent' : 'eaddon-comment', $comment );
 		echo ' id="comment-' . $id . '">';
 
-		echo '<article id="div-comment-' . $id . '" class="imagint-comment__body">';
+		echo '<article id="div-comment-' . $id . '" class="eaddon-comment__body">';
 
 		if ( ! empty( $args['avatar_size'] ) && 'yes' === ( isset( $settings['show_avatar'] ) ? $settings['show_avatar'] : '' ) ) {
 			$avatar = get_avatar( $comment, (int) $args['avatar_size'], '', '', array( 'loading' => 'lazy' ) );
 			if ( $avatar ) {
-				echo '<div class="imagint-comment__avatar">' . $avatar . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar() returns escaped markup.
+				echo '<div class="eaddon-comment__avatar">' . $avatar . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar() returns escaped markup.
 			}
 		}
 
-		echo '<div class="imagint-comment__main">';
-		echo '<header class="imagint-comment__meta">';
+		echo '<div class="eaddon-comment__main">';
+		echo '<header class="eaddon-comment__meta">';
 
-		echo '<span class="imagint-comment__author">' . get_comment_author_link( $comment ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core, escaped.
+		echo '<span class="eaddon-comment__author">' . get_comment_author_link( $comment ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core, escaped.
 
 		if ( $is_author && 'yes' === ( isset( $settings['show_author_badge'] ) ? $settings['show_author_badge'] : '' ) && ! empty( $settings['author_badge_text'] ) ) {
-			echo ' <span class="imagint-comment__badge">' . esc_html( $settings['author_badge_text'] ) . '</span>';
+			echo ' <span class="eaddon-comment__badge">' . esc_html( $settings['author_badge_text'] ) . '</span>';
 		}
 		echo '</span>';
 
 		if ( 'yes' === ( isset( $settings['show_date'] ) ? $settings['show_date'] : '' ) ) {
-			echo '<a class="imagint-comment__date" href="' . esc_url( get_comment_link( $comment, $args ) ) . '">';
+			echo '<a class="eaddon-comment__date" href="' . esc_url( get_comment_link( $comment, $args ) ) . '">';
 			echo '<time datetime="' . esc_attr( get_comment_date( 'c', $comment ) ) . '">' . esc_html( $this->comment_date_text( $comment, isset( $settings['date_format'] ) ? $settings['date_format'] : 'date' ) ) . '</time>';
 			echo '</a>';
 		}
@@ -1367,10 +1367,10 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 		echo '</header>';
 
 		if ( '0' === (string) $comment->comment_approved ) {
-			echo '<p class="imagint-comment__moderation">' . esc_html__( 'Your comment is awaiting moderation.', 'elementor-addon' ) . '</p>';
+			echo '<p class="eaddon-comment__moderation">' . esc_html__( 'Your comment is awaiting moderation.', 'elementor-addon' ) . '</p>';
 		}
 
-		echo '<div class="imagint-comment__content">';
+		echo '<div class="eaddon-comment__content">';
 		comment_text( $comment );
 		echo '</div>';
 
@@ -1400,12 +1400,12 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 		}
 
 		if ( $reply || $edit ) {
-			echo '<footer class="imagint-comment__actions">';
+			echo '<footer class="eaddon-comment__actions">';
 			if ( $reply ) {
-				echo '<span class="imagint-comment__reply">' . $reply . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core, escaped.
+				echo '<span class="eaddon-comment__reply">' . $reply . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core, escaped.
 			}
 			if ( $edit ) {
-				echo '<span class="imagint-comment__edit">' . $edit . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above with esc_url / esc_html.
+				echo '<span class="eaddon-comment__edit">' . $edit . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above with esc_url / esc_html.
 			}
 			echo '</footer>';
 		}
@@ -1463,11 +1463,11 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 			array(
 				'title_reply'        => esc_html( '' !== $title ? $title : __( 'Leave a Comment', 'elementor-addon' ) ),
 				'title_reply_to'     => '' !== $reply ? $reply : __( 'Leave a Reply to %s', 'elementor-addon' ),
-				'title_reply_before' => '<h3 id="reply-title" class="comment-reply-title imagint-comments__form-title">',
+				'title_reply_before' => '<h3 id="reply-title" class="comment-reply-title eaddon-comments__form-title">',
 				'title_reply_after'  => '</h3>',
 				'label_submit'       => '' !== $label ? $label : __( 'Post Comment', 'elementor-addon' ),
-				'class_submit'       => 'submit imagint-comments__submit',
-				'class_form'         => 'comment-form imagint-comments__form',
+				'class_submit'       => 'submit eaddon-comments__submit',
+				'class_form'         => 'comment-form eaddon-comments__form',
 			),
 			$post->ID
 		);
@@ -1511,7 +1511,7 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 		);
 
 		if ( $links ) {
-			echo '<nav class="imagint-comments__pagination" aria-label="' . esc_attr__( 'Comment pages', 'elementor-addon' ) . '">' . $links . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- paginate_links() escapes its own output.
+			echo '<nav class="eaddon-comments__pagination" aria-label="' . esc_attr__( 'Comment pages', 'elementor-addon' ) . '">' . $links . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- paginate_links() escapes its own output.
 		}
 	}
 
@@ -1540,11 +1540,11 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 		);
 
 		// Each sample is already escaped by sample_article().
-		echo '<ol class="imagint-comments__list">';
-		echo '<li class="comment imagint-comment parent">' . $this->sample_article( $first, $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<ol class="children"><li class="comment imagint-comment">' . $this->sample_article( $reply, $settings ) . '</li></ol>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<ol class="eaddon-comments__list">';
+		echo '<li class="comment eaddon-comment parent">' . $this->sample_article( $first, $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<ol class="children"><li class="comment eaddon-comment">' . $this->sample_article( $reply, $settings ) . '</li></ol>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</li>';
-		echo '<li class="comment imagint-comment">' . $this->sample_article( $second, $settings ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<li class="comment eaddon-comment">' . $this->sample_article( $second, $settings ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</ol>';
 	}
 
@@ -1556,28 +1556,28 @@ class Elementor_Post_Comments_Widget extends Imagint_Base_Widget {
 	 * @return string Escaped HTML.
 	 */
 	private function sample_article( array $sample, array $settings ) {
-		$html = '<article class="imagint-comment__body">';
+		$html = '<article class="eaddon-comment__body">';
 
 		if ( 'yes' === $settings['show_avatar'] ) {
 			$initial = function_exists( 'mb_substr' ) ? mb_substr( $sample['name'], 0, 1 ) : substr( $sample['name'], 0, 1 );
-			$html   .= '<div class="imagint-comment__avatar"><span class="imagint-comment__avatar-placeholder" aria-hidden="true">' . esc_html( $initial ) . '</span></div>';
+			$html   .= '<div class="eaddon-comment__avatar"><span class="eaddon-comment__avatar-placeholder" aria-hidden="true">' . esc_html( $initial ) . '</span></div>';
 		}
 
-		$html .= '<div class="imagint-comment__main"><header class="imagint-comment__meta">';
-		$html .= '<span class="imagint-comment__author"><a>' . esc_html( $sample['name'] ) . '</a>';
+		$html .= '<div class="eaddon-comment__main"><header class="eaddon-comment__meta">';
+		$html .= '<span class="eaddon-comment__author"><a>' . esc_html( $sample['name'] ) . '</a>';
 		if ( ! empty( $sample['author'] ) && 'yes' === $settings['show_author_badge'] && '' !== trim( (string) $settings['author_badge_text'] ) ) {
-			$html .= ' <span class="imagint-comment__badge">' . esc_html( $settings['author_badge_text'] ) . '</span>';
+			$html .= ' <span class="eaddon-comment__badge">' . esc_html( $settings['author_badge_text'] ) . '</span>';
 		}
 		$html .= '</span>';
 
 		if ( 'yes' === $settings['show_date'] ) {
-			$html .= '<span class="imagint-comment__date"><a>' . esc_html( $sample['when'] ) . '</a></span>';
+			$html .= '<span class="eaddon-comment__date"><a>' . esc_html( $sample['when'] ) . '</a></span>';
 		}
 
-		$html .= '</header><div class="imagint-comment__content"><p>' . esc_html( $sample['text'] ) . '</p></div>';
+		$html .= '</header><div class="eaddon-comment__content"><p>' . esc_html( $sample['text'] ) . '</p></div>';
 
 		if ( 'yes' === $settings['show_reply'] ) {
-			$html .= '<footer class="imagint-comment__actions"><span class="imagint-comment__reply"><a>' . esc_html( $settings['reply_text'] ) . '</a></span></footer>';
+			$html .= '<footer class="eaddon-comment__actions"><span class="eaddon-comment__reply"><a>' . esc_html( $settings['reply_text'] ) . '</a></span></footer>';
 		}
 
 		return $html . '</div></article>';

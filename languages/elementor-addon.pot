@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Imagint
+# Copyright (C) 2026 Addon
 # This file is distributed under the same license as the Elementor Addon plugin.
 msgid ""
 msgstr ""
@@ -10,7 +10,6 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-29T05:52:46+00:00\n"
 "Project-Id-Version: Elementor Addon 1.200.0\n"
-"Report-Msgid-Bugs-To: https://imagint.my\n"
 "X-Domain: elementor-addon\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -22,16 +21,6 @@ msgstr ""
 #. Description of the plugin
 #: elementor-addon.php:4
 msgid "Collection of custom Elementor widgets for enhanced design capabilities"
-msgstr ""
-
-#. Author of the plugin
-#: elementor-addon.php:6
-msgid "Imagint"
-msgstr ""
-
-#. Author URI of the plugin
-#: elementor-addon.php:7
-msgid "https://imagint.my"
 msgstr ""
 
 #: elementor-addon.php:48
@@ -1208,7 +1197,7 @@ msgid "Plain PHP, without <?php tags. It can add hooks, filters and shortcodes (
 msgstr ""
 
 #: extensions/custom-js/trait-custom-js-admin.php:266
-msgid "PHP runs on your server with full access to the site. Only add code you trust. If a snippet crashes, it is switched off automatically. To stop every PHP snippet at once, add define( 'IMAGINT_DISABLE_CUSTOM_PHP', true ); to wp-config.php."
+msgid "PHP runs on your server with full access to the site. Only add code you trust. If a snippet crashes, it is switched off automatically. To stop every PHP snippet at once, add define( 'EADDON_DISABLE_CUSTOM_PHP', true ); to wp-config.php."
 msgstr ""
 
 #: extensions/custom-js/trait-custom-js-admin.php:271
@@ -1313,19 +1302,19 @@ msgid "%1$s (line %2$d)"
 msgstr ""
 
 #: extensions/extend-acf-dynamic.php:41
-msgid "Imagint Post"
+msgid "Addon Post"
 msgstr ""
 
 #: extensions/extend-acf-dynamic.php:45
-msgid "Imagint ACF"
+msgid "Addon ACF"
 msgstr ""
 
 #: extensions/extend-acf-dynamic.php:50
-msgid "Imagint Popup"
+msgid "Addon Popup"
 msgstr ""
 
 #: extensions/extend-acf-dynamic.php:72
-msgid "Imagint Product"
+msgid "Addon Product"
 msgstr ""
 
 #: extensions/extend-animated-gradient.php:110
@@ -2026,11 +2015,11 @@ msgid "Handy while building. Turn it off to test the rules while logged in as ad
 msgstr ""
 
 #: extensions/extend-conditional-visibility.php:648
-msgid "The editor always shows everything. Check the real result on the live page (use a private window to test guests). URL parameter, cookie, cart, device, browser, country, visit and traffic source rules stop page caching for that page; date and time rules take effect when your cache refreshes. Administrators can test on the live page with ?imagint_device=mobile, ?imagint_browser=safari, ?imagint_country=SG or ?imagint_visit=returning."
+msgid "The editor always shows everything. Check the real result on the live page (use a private window to test guests). URL parameter, cookie, cart, device, browser, country, visit and traffic source rules stop page caching for that page; date and time rules take effect when your cache refreshes. Administrators can test on the live page with ?eaddon_device=mobile, ?eaddon_browser=safari, ?eaddon_country=SG or ?eaddon_visit=returning."
 msgstr ""
 
 #: extensions/extend-container.php:68
-msgid "Imagint Magic Scroll"
+msgid "Addon Magic Scroll"
 msgstr ""
 
 #: extensions/extend-container.php:73
@@ -2905,7 +2894,7 @@ msgid "Cookie settings"
 msgstr ""
 
 #: extensions/extend-custom-css.php:45
-msgid "Imagint Custom CSS"
+msgid "Addon Custom CSS"
 msgstr ""
 
 #: extensions/extend-custom-css.php:51
@@ -3193,7 +3182,7 @@ msgid "Leave empty to keep the follower color of the cursor."
 msgstr ""
 
 #: extensions/extend-element-js.php:67
-msgid "Imagint Custom JS"
+msgid "Addon Custom JS"
 msgstr ""
 
 #: extensions/extend-element-js.php:73
@@ -4635,7 +4624,7 @@ msgid "When Stuck"
 msgstr ""
 
 #: extensions/extend-sticky.php:284
-msgid "Optional. These apply only while the element is stuck, for example a header that gets thinner, with a white background and a shadow, after the visitor scrolls. For anything else, style the class imagint-is-stuck in Custom CSS."
+msgid "Optional. These apply only while the element is stuck, for example a header that gets thinner, with a white background and a shadow, after the visitor scrolls. For anything else, style the class eaddon-is-stuck in Custom CSS."
 msgstr ""
 
 #: extensions/extend-sticky.php:293
@@ -6324,7 +6313,7 @@ msgid "Has any value"
 msgstr ""
 
 #: includes/admin-views/cart-rules.php:664
-msgid "Use it for wholesale or membership levels stored in the customer's user meta. Separate several values with commas; capitals do not matter. Guests have no value. A plugin can supply the value with the imagint_cart_rules_user_meta filter."
+msgid "Use it for wholesale or membership levels stored in the customer's user meta. Separate several values with commas; capitals do not matter. Guests have no value. A plugin can supply the value with the eaddon_cart_rules_user_meta filter."
 msgstr ""
 
 #: includes/admin-views/cart-rules.php:667
@@ -6853,19 +6842,19 @@ msgstr ""
 #. translators: %s: plugin version
 #: includes/admin-views/dashboard.php:136
 #, php-format
-msgid "Extra building blocks and tools for the Elementor page builder, made by Imagint. Version %s."
+msgid "Extra building blocks and tools for the Elementor page builder, made by Addon. Version %s."
 msgstr ""
 
 #: includes/admin-views/dashboard.php:139
 #: includes/class-admin-menu.php:1012
-msgid "Imagint Widgets"
+msgid "Addon Widgets"
 msgstr ""
 
 #: includes/admin-views/dashboard.php:143
 #: includes/class-admin-menu.php:770
 #: includes/class-admin-menu.php:771
 #: includes/class-admin-menu.php:1370
-msgid "Imagint Addons"
+msgid "Elementor Addon"
 msgstr ""
 
 #. translators: 1: number of widgets, 2: list of widget names
@@ -6996,7 +6985,7 @@ msgid "New here? What this plugin does and how to start"
 msgstr ""
 
 #: includes/admin-views/dashboard.php:317
-msgid "Imagint Addons gives Elementor (the drag-and-drop page builder) extra building blocks, called widgets, such as sliders, galleries, forms, maps and menus. You do not need to write any code."
+msgid "Elementor Addon gives Elementor (the drag-and-drop page builder) extra building blocks, called widgets, such as sliders, galleries, forms, maps and menus. You do not need to write any code."
 msgstr ""
 
 #. translators: %s: name of the widget heading in the Elementor panel
@@ -7019,10 +7008,6 @@ msgstr ""
 
 #: includes/admin-views/dashboard.php:334
 msgid "Open the Widgets page"
-msgstr ""
-
-#: includes/admin-views/dashboard.php:340
-msgid "Imagint website"
 msgstr ""
 
 #: includes/admin-views/gift-cards.php:18
@@ -7478,7 +7463,7 @@ msgid "Remember guests too (the email they type at checkout)"
 msgstr ""
 
 #: includes/admin-views/sales-tools.php:181
-msgid "Untick to track logged-in customers only. If your country requires consent first, untick this or use the imagint_ac_capture_allowed filter with your consent tool."
+msgid "Untick to track logged-in customers only. If your country requires consent first, untick this or use the eaddon_ac_capture_allowed filter with your consent tool."
 msgstr ""
 
 #: includes/admin-views/sales-tools.php:182
@@ -7557,7 +7542,7 @@ msgid "Request a quote"
 msgstr ""
 
 #: includes/admin-views/sales-tools.php:202
-msgid "A \"Request a quote\" button that opens a form. Requests are saved under Imagint Addons > WooCommerce > Quotes and emailed to you. Tick \"Quote only\" on a product to remove its Add to cart button and price."
+msgid "A \"Request a quote\" button that opens a form. Requests are saved under Elementor Addon > WooCommerce > Quotes and emailed to you. Tick \"Quote only\" on a product to remove its Add to cart button and price."
 msgstr ""
 
 #: includes/admin-views/sales-tools.php:203
@@ -7779,7 +7764,7 @@ msgid "Settings"
 msgstr ""
 
 #: includes/admin-views/settings.php:20
-msgid "General settings for the Imagint Addons plugin."
+msgid "General settings for the Elementor Addon plugin."
 msgstr ""
 
 #: includes/admin-views/settings.php:26
@@ -8274,7 +8259,7 @@ msgid "Main image selector (optional)"
 msgstr ""
 
 #: includes/admin-views/settings.php:395
-msgid "Only needed if your product or post template is not detected. You can also add the class imagint-morph-target to the image widget."
+msgid "Only needed if your product or post template is not detected. You can also add the class eaddon-morph-target to the image widget."
 msgstr ""
 
 #: includes/admin-views/settings.php:401
@@ -8634,7 +8619,7 @@ msgid "Position of the cookie button"
 msgstr ""
 
 #: includes/admin-views/settings.php:571
-msgid "Visitors must be able to withdraw consent as easily as they gave it. If you turn the button off, put a link in your footer instead: add the shortcode [imagint_cookie_settings], or give any button or link the CSS class imagint-cookie-settings."
+msgid "Visitors must be able to withdraw consent as easily as they gave it. If you turn the button off, put a link in your footer instead: add the shortcode [eaddon_cookie_settings], or give any button or link the CSS class eaddon-cookie-settings."
 msgstr ""
 
 #: includes/admin-views/settings.php:576
@@ -8852,7 +8837,7 @@ msgid "Only an administrator who is allowed to post unfiltered HTML can edit the
 msgstr ""
 
 #: includes/admin-views/settings.php:612
-msgid "Other code on a page can be held back too: give a script tag type=\"text/plain\" and data-imagint-consent=\"analytics\" (or marketing, preferences), or write an iframe with data-src instead of src and the same data-imagint-consent attribute. A choice you withdraw reloads the page so its scripts stop; cookies they already set stay in the browser until they expire."
+msgid "Other code on a page can be held back too: give a script tag type=\"text/plain\" and data-eaddon-consent=\"analytics\" (or marketing, preferences), or write an iframe with data-src instead of src and the same data-eaddon-consent attribute. A choice you withdraw reloads the page so its scripts stop; cookies they already set stay in the browser until they expire."
 msgstr ""
 
 #: includes/admin-views/settings.php:615
@@ -9143,7 +9128,7 @@ msgid "WP-CLI"
 msgstr ""
 
 #: includes/admin-views/settings.php:853
-msgid "Add --help to any command for its options. To switch the REST API off, return false from the imagint_rest_enabled filter."
+msgid "Add --help to any command for its options. To switch the REST API off, return false from the eaddon_rest_enabled filter."
 msgstr ""
 
 #: includes/admin-views/settings.php:860
@@ -9196,12 +9181,6 @@ msgstr ""
 
 #: includes/admin-views/settings.php:935
 msgid "Import settings"
-msgstr ""
-
-#. translators: %s: support link
-#: includes/admin-views/settings.php:947
-#, php-format
-msgid "Need help? Contact Imagint at <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">imagint.my</a>."
 msgstr ""
 
 #: includes/admin-views/status-performance.php:37
@@ -9633,7 +9612,7 @@ msgid "Open WooCommerce"
 msgstr ""
 
 #: includes/admin-views/widgets.php:266
-msgid "Extensions are extras that add new options to the widgets and containers you already use. You will find them in the Advanced tab when you click an element in Elementor, or on the Imagint Addons pages. Switch off the ones you do not need."
+msgid "Extensions are extras that add new options to the widgets and containers you already use. You will find them in the Advanced tab when you click an element in Elementor, or on the Elementor Addon pages. Switch off the ones you do not need."
 msgstr ""
 
 #: includes/admin-views/widgets.php:290
@@ -11186,7 +11165,7 @@ msgid "Product Filters: a Mobile Drawer option. On small screens the filters hid
 msgstr ""
 
 #: includes/changelog.php:230
-msgid "Quote requests are saved under Imagint Addons > Quotes. Saved carts and gift cards have their own tabs under WooCommerce, and they are removed when the plugin is uninstalled only if \"delete data on uninstall\" is on."
+msgid "Quote requests are saved under Elementor Addon > Quotes. Saved carts and gift cards have their own tabs under WooCommerce, and they are removed when the plugin is uninstalled only if \"delete data on uninstall\" is on."
 msgstr ""
 
 #: includes/changelog.php:236
@@ -11194,11 +11173,11 @@ msgid "New Page Preloader: a loading cover (spinner, dots, progress bar, pulse o
 msgstr ""
 
 #: includes/changelog.php:237
-msgid "New A/B Testing: in Advanced > A/B Test, mark any section or widget as a version of an experiment. Each visitor sees one version and keeps seeing it. Imagint Addons > A/B Tests shows visitors, conversions, the difference from the original and how sure the result is, and works with page caching."
+msgid "New A/B Testing: in Advanced > A/B Test, mark any section or widget as a version of an experiment. Each visitor sees one version and keeps seeing it. Elementor Addon > A/B Tests shows visitors, conversions, the difference from the original and how sure the result is, and works with page caching."
 msgstr ""
 
 #: includes/changelog.php:238
-msgid "New REST API and WP-CLI commands for administrators: check the status, turn widgets and extensions on and off, read and change settings, export and import a setup, clear the caches, list unused widgets and read A/B results from a script (wp imagint ...)."
+msgid "New REST API and WP-CLI commands for administrators: check the status, turn widgets and extensions on and off, read and change settings, export and import a setup, clear the caches, list unused widgets and read A/B results from a script (wp eaddon ...)."
 msgstr ""
 
 #: includes/changelog.php:244
@@ -11226,7 +11205,7 @@ msgid "New extension: Cookie Consent. A cookie notice for the whole site with Ac
 msgstr ""
 
 #: includes/changelog.php:270
-msgid "Cookie Consent speaks Google Consent Mode v2, can hold back YouTube / map embeds until the visitor allows them, and adds the shortcode [imagint_cookie_settings] for a footer link that reopens the choices."
+msgid "Cookie Consent speaks Google Consent Mode v2, can hold back YouTube / map embeds until the visitor allows them, and adds the shortcode [eaddon_cookie_settings] for a footer link that reopens the choices."
 msgstr ""
 
 #: includes/changelog.php:276
@@ -11418,7 +11397,7 @@ msgid "Popups: an Age verification preset. A full-screen gate with no close butt
 msgstr ""
 
 #: includes/changelog.php:473
-msgid "Popups: a new \"After the visitor confirms\" show-again choice. The popup comes back on every page until a button inside it with the class imagint-popup-confirm (or the link #imagint-popup-confirm) is clicked."
+msgid "Popups: a new \"After the visitor confirms\" show-again choice. The popup comes back on every page until a button inside it with the class eaddon-popup-confirm (or the link #eaddon-popup-confirm) is clicked."
 msgstr ""
 
 #: includes/changelog.php:479
@@ -12432,7 +12411,7 @@ msgid "Section Template"
 msgstr ""
 
 #: includes/class-admin-menu.php:505
-msgid "Shows a reusable Section you built in Imagint Addons > Templates. Pick it from a list; change it once and it updates everywhere. The same section can also be shown with the [imagint_section] shortcode."
+msgid "Shows a reusable Section you built in Elementor Addon > Templates. Pick it from a list; change it once and it updates everywhere. The same section can also be shown with the [eaddon_section] shortcode."
 msgstr ""
 
 #: includes/class-admin-menu.php:509
@@ -12702,7 +12681,7 @@ msgid "Smooth Scroll"
 msgstr ""
 
 #: includes/class-admin-menu.php:721
-msgid "Gives the whole site soft, eased mouse-wheel scrolling (the Lenis library). Switched on and tuned in Imagint Addons > Settings > Smooth scroll."
+msgid "Gives the whole site soft, eased mouse-wheel scrolling (the Lenis library). Switched on and tuned in Elementor Addon > Settings > Smooth scroll."
 msgstr ""
 
 #: includes/class-admin-menu.php:725
@@ -12710,7 +12689,7 @@ msgid "Page Transitions"
 msgstr ""
 
 #: includes/class-admin-menu.php:726
-msgid "A fade, slide or curtain effect when a visitor moves from one page of your site to another. Switched on in Imagint Addons > Settings > Page transitions."
+msgid "A fade, slide or curtain effect when a visitor moves from one page of your site to another. Switched on in Elementor Addon > Settings > Page transitions."
 msgstr ""
 
 #: includes/class-admin-menu.php:730
@@ -12718,7 +12697,7 @@ msgid "Page Preloader"
 msgstr ""
 
 #: includes/class-admin-menu.php:731
-msgid "A loading cover (spinner, dots, progress bar, pulse or percentage counter, with your logo) that shows while the first page of a visit loads, then fades, slides or opens like a curtain. Switched on in Imagint Addons > Settings > Page preloader."
+msgid "A loading cover (spinner, dots, progress bar, pulse or percentage counter, with your logo) that shows while the first page of a visit loads, then fades, slides or opens like a curtain. Switched on in Elementor Addon > Settings > Page preloader."
 msgstr ""
 
 #: includes/class-admin-menu.php:735
@@ -12726,7 +12705,7 @@ msgid "Cookie Consent"
 msgstr ""
 
 #: includes/class-admin-menu.php:736
-msgid "A cookie notice for the whole site (GDPR style): Accept all, Reject all and a preferences dialog by category. It holds back the scripts you choose until the visitor agrees and speaks Google Consent Mode. Switched on in Imagint Addons > Settings > Cookie consent."
+msgid "A cookie notice for the whole site (GDPR style): Accept all, Reject all and a preferences dialog by category. It holds back the scripts you choose until the visitor agrees and speaks Google Consent Mode. Switched on in Elementor Addon > Settings > Cookie consent."
 msgstr ""
 
 #: includes/class-admin-menu.php:781
@@ -13396,7 +13375,7 @@ msgid "You will not get any more reminders about your cart."
 msgstr ""
 
 #: includes/class-cart-recovery.php:800
-msgid "Imagint Elementor Addon: abandoned carts"
+msgid "Addon Elementor Addon: abandoned carts"
 msgstr ""
 
 #: includes/class-cart-recovery.php:801
@@ -14380,7 +14359,7 @@ msgid "Your request:"
 msgstr ""
 
 #: includes/class-rest-api.php:44
-msgid "The Imagint REST API is switched off on this site."
+msgid "The Addon REST API is switched off on this site."
 msgstr ""
 
 #: includes/class-rest-api.php:49
@@ -14421,7 +14400,7 @@ msgid "That file is too large to be a settings export."
 msgstr ""
 
 #: includes/class-settings-transfer.php:308
-msgid "That file is not a valid Imagint Addons settings export."
+msgid "That file is not a valid Elementor Addon settings export."
 msgstr ""
 
 #: includes/class-settings-transfer.php:309
@@ -14576,7 +14555,7 @@ msgid "Features"
 msgstr ""
 
 #: includes/class-system-status.php:79
-msgid "Imagint Addons version"
+msgid "Elementor Addon version"
 msgstr ""
 
 #. translators: %s: minimum Elementor version
@@ -14851,7 +14830,7 @@ msgid "The design of ONE card in a list, for example one blog post in a list of 
 msgstr ""
 
 #: includes/class-theme-builder.php:219
-msgid "A reusable block you design once (for example a call-to-action, a contact strip or a team row) and show wherever you like. Add it to any page with the Section Template widget or the [imagint_section] shortcode. Change it here and it changes everywhere."
+msgid "A reusable block you design once (for example a call-to-action, a contact strip or a team row) and show wherever you like. Add it to any page with the Section Template widget or the [eaddon_section] shortcode. Change it here and it changes everywhere."
 msgstr ""
 
 #: includes/class-theme-builder.php:220
@@ -14994,7 +14973,7 @@ msgid "What is this?"
 msgstr ""
 
 #: includes/class-widget-help.php:172
-msgid "Place it inside a Single Post template or a Loop Item template (Imagint Addons > Templates). It then shows the details of the post it is on."
+msgid "Place it inside a Single Post template or a Loop Item template (Elementor Addon > Templates). It then shows the details of the post it is on."
 msgstr ""
 
 #: includes/class-widget-help.php:178
@@ -16247,7 +16226,7 @@ msgid "Call-to-action strips, contact blocks, newsletter sign-ups, team rows, ba
 msgstr ""
 
 #: includes/class-widget-help.php:722
-msgid "First create the section: Imagint Addons > Templates > Add New > type \"Section\". Design it with Elementor and publish it."
+msgid "First create the section: Elementor Addon > Templates > Add New > type \"Section\". Design it with Elementor and publish it."
 msgstr ""
 
 #: includes/class-widget-help.php:723
@@ -16255,7 +16234,7 @@ msgid "Back here, pick the section in the list. (If it is not listed, reload the
 msgstr ""
 
 #: includes/class-widget-help.php:724
-msgid "No Elementor on the page? Paste the shortcode from the section's edit screen, for example [imagint_section id=\"123\"]."
+msgid "No Elementor on the page? Paste the shortcode from the section's edit screen, for example [eaddon_section id=\"123\"]."
 msgstr ""
 
 #: includes/class-widget-help.php:726
@@ -16379,7 +16358,7 @@ msgid "Blog lists, project lists, product lists, related posts, team directories
 msgstr ""
 
 #: includes/class-widget-help.php:777
-msgid "First create a card design: Imagint Addons > Templates > Add New > type \"Loop Item\". Design one card with the Post widgets (Title, Featured Image ...)."
+msgid "First create a card design: Elementor Addon > Templates > Add New > type \"Loop Item\". Design one card with the Post widgets (Title, Featured Image ...)."
 msgstr ""
 
 #: includes/class-widget-help.php:778
@@ -16539,7 +16518,7 @@ msgid "In Locations click Add Item. Type the Name, the Address, and the Coordina
 msgstr ""
 
 #: includes/class-widget-help.php:842
-msgid "In Map choose the Map Provider. OpenStreetMap needs no setup. Google Maps needs an API key (Imagint Addons > Settings)."
+msgid "In Map choose the Map Provider. OpenStreetMap needs no setup. Google Maps needs an API key (Elementor Addon > Settings)."
 msgstr ""
 
 #: includes/class-widget-help.php:843
@@ -16891,7 +16870,7 @@ msgid "Options and quantity are read from the add to cart form of the same produ
 msgstr ""
 
 #: includes/class-widget-help.php:996
-msgid "A button that opens the Request a quote form, for one product or for everything in the cart. Requests are saved in Imagint Addons > WooCommerce > Quotes and emailed to the shop."
+msgid "A button that opens the Request a quote form, for one product or for everything in the cart. Requests are saved in Elementor Addon > WooCommerce > Quotes and emailed to the shop."
 msgstr ""
 
 #: includes/class-widget-help.php:997
@@ -16899,7 +16878,7 @@ msgid "Shops that sell by quote (wholesale, custom orders, B2B). Use it where th
 msgstr ""
 
 #: includes/class-widget-help.php:999
-msgid "Open Imagint Addons > WooCommerce > Sales tools and switch on Request a quote."
+msgid "Open Elementor Addon > WooCommerce > Sales tools and switch on Request a quote."
 msgstr ""
 
 #: includes/class-widget-help.php:1000
@@ -17084,7 +17063,7 @@ msgid "Use the Style tab for columns, spacing, colours and the button."
 msgstr ""
 
 #: includes/class-widget-help.php:1082
-msgid "Products are remembered in a cookie when a visitor opens a product page, so a new visitor sees nothing yet and the widget hides itself. Needs \"Recently viewed products\" to be on in Imagint Addons > WooCommerce. For your own card design use a Loop Grid with the source \"Recently viewed products\"."
+msgid "Products are remembered in a cookie when a visitor opens a product page, so a new visitor sees nothing yet and the widget hides itself. Needs \"Recently viewed products\" to be on in Elementor Addon > WooCommerce. For your own card design use a Loop Grid with the source \"Recently viewed products\"."
 msgstr ""
 
 #: includes/class-widget-help.php:1085
@@ -17184,7 +17163,7 @@ msgid "Make a page called Compare and add the Compare Table widget to it."
 msgstr ""
 
 #: includes/class-widget-help.php:1124
-msgid "The picked products are remembered in the visitor's browser (a cookie), so it works on cached pages and needs no account. Change how many products can be compared with the imagint_compare_max filter. In the editor the button only previews its look."
+msgid "The picked products are remembered in the visitor's browser (a cookie), so it works on cached pages and needs no account. Change how many products can be compared with the eaddon_compare_max filter. In the editor the button only previews its look."
 msgstr ""
 
 #: includes/class-widget-help.php:1127
@@ -17509,7 +17488,7 @@ msgid "Click any widget or container in the editor and open Advanced."
 msgstr ""
 
 #: includes/class-widget-help.php:1289
-msgid "Open \"Imagint Magic Scroll\" and switch on Enable Magic Scroll."
+msgid "Open \"Addon Magic Scroll\" and switch on Enable Magic Scroll."
 msgstr ""
 
 #: includes/class-widget-help.php:1290
@@ -17553,7 +17532,7 @@ msgid "Small design changes that the normal style options cannot do. It needs so
 msgstr ""
 
 #: includes/class-widget-help.php:1308
-msgid "Click the widget and open Advanced > Imagint Custom CSS."
+msgid "Click the widget and open Advanced > Addon Custom CSS."
 msgstr ""
 
 #: includes/class-widget-help.php:1309
@@ -17573,7 +17552,7 @@ msgid "Small interactions the normal options cannot do, such as a click action o
 msgstr ""
 
 #: includes/class-widget-help.php:1317
-msgid "Click the widget and open Advanced > Imagint Custom JS."
+msgid "Click the widget and open Advanced > Addon Custom JS."
 msgstr ""
 
 #: includes/class-widget-help.php:1318
@@ -17585,7 +17564,7 @@ msgid "Click Preview to test it. It runs on the live site, not inside the editor
 msgstr ""
 
 #: includes/class-widget-help.php:1321
-msgid "Switch Run this script off if something breaks, no need to delete the code. For a script that runs on a whole page, use Imagint Addons > Custom JS & PHP."
+msgid "Switch Run this script off if something breaks, no need to delete the code. For a script that runs on a whole page, use Elementor Addon > Custom JS & PHP."
 msgstr ""
 
 #: includes/class-widget-help.php:1324
@@ -17597,7 +17576,7 @@ msgid "Adding tracking codes, small tweaks or custom features without another pl
 msgstr ""
 
 #: includes/class-widget-help.php:1327
-msgid "Open Imagint Addons > Custom JS & PHP."
+msgid "Open Elementor Addon > Custom JS & PHP."
 msgstr ""
 
 #: includes/class-widget-help.php:1328
@@ -17717,11 +17696,11 @@ msgid "In the editor, find a setting with a small stack (database) icon, such as
 msgstr ""
 
 #: includes/class-widget-help.php:1377
-msgid "Click the icon and pick a tag, for example \"Post URL\" from the Imagint Post group, or an ACF field."
+msgid "Click the icon and pick a tag, for example \"Post URL\" from the Addon Post group, or an ACF field."
 msgstr ""
 
 #: includes/class-widget-help.php:1378
-msgid "The value now changes automatically for each post. Product tags (Imagint Product group: price, sale price, discount, SKU, stock, rating) use the product of the page or Loop Grid card, or the Product ID you type in the tag settings."
+msgid "The value now changes automatically for each post. Product tags (Addon Product group: price, sale price, discount, SKU, stock, rating) use the product of the page or Loop Grid card, or the Product ID you type in the tag settings."
 msgstr ""
 
 #: includes/class-widget-help.php:1382
@@ -17757,7 +17736,7 @@ msgid "Keep this extension on."
 msgstr ""
 
 #: includes/class-widget-help.php:1395
-msgid "Open Imagint Addons > Settings > Page helpers."
+msgid "Open Elementor Addon > Settings > Page helpers."
 msgstr ""
 
 #: includes/class-widget-help.php:1396
@@ -18085,7 +18064,7 @@ msgid "Portfolio, agency and landing pages with scroll animations (it pairs well
 msgstr ""
 
 #: includes/class-widget-help.php:1537
-msgid "Keep this extension on and open Imagint Addons > Settings > Smooth scroll."
+msgid "Keep this extension on and open Elementor Addon > Settings > Smooth scroll."
 msgstr ""
 
 #: includes/class-widget-help.php:1538
@@ -18109,7 +18088,7 @@ msgid "Portfolio, brochure and agency sites. For shops, test the checkout and ca
 msgstr ""
 
 #: includes/class-widget-help.php:1547
-msgid "Keep this extension on and open Imagint Addons > Settings > Page transitions."
+msgid "Keep this extension on and open Elementor Addon > Settings > Page transitions."
 msgstr ""
 
 #: includes/class-widget-help.php:1548
@@ -18133,7 +18112,7 @@ msgid "Brand sites, portfolios and landing pages with big images or videos. Skip
 msgstr ""
 
 #: includes/class-widget-help.php:1557
-msgid "Keep this extension on and open Imagint Addons > Settings > Page preloader."
+msgid "Keep this extension on and open Elementor Addon > Settings > Page preloader."
 msgstr ""
 
 #: includes/class-widget-help.php:1558
@@ -18157,7 +18136,7 @@ msgid "Any site with visitors from the EU, the UK or other places with cookie ru
 msgstr ""
 
 #: includes/class-widget-help.php:1567
-msgid "Keep this extension on and open Imagint Addons > Settings > Cookie consent."
+msgid "Keep this extension on and open Elementor Addon > Settings > Cookie consent."
 msgstr ""
 
 #: includes/class-widget-help.php:1568
@@ -18169,11 +18148,11 @@ msgid "Paste each tracking snippet into its category box. They only run after th
 msgstr ""
 
 #: includes/class-widget-help.php:1570
-msgid "Add the shortcode [imagint_cookie_settings] to the footer so visitors can change their mind. Then open the live site in a private window to try Accept, Reject and Customize."
+msgid "Add the shortcode [eaddon_cookie_settings] to the footer so visitors can change their mind. Then open the live site in a private window to try Accept, Reject and Customize."
 msgstr ""
 
 #: includes/class-widget-help.php:1572
-msgid "For a YouTube or Google Maps embed, write the iframe with data-src instead of src and add data-imagint-consent=\"marketing\": it shows an Allow button until the visitor agrees. After adding a new tracker, raise the Version so everyone is asked again."
+msgid "For a YouTube or Google Maps embed, write the iframe with data-src instead of src and add data-eaddon-consent=\"marketing\": it shows an Allow button until the visitor agrees. After adding a new tracker, raise the Version so everyone is asked again."
 msgstr ""
 
 #: includes/class-woo-settings.php:77
@@ -18288,7 +18267,7 @@ msgid "Wherever you place the widget, often under a product."
 msgstr ""
 
 #: includes/class-woo-settings.php:209
-msgid "Write a chart under Imagint Addons > WooCommerce > Size charts and give it to categories or products. A \"Size chart\" button then shows above the product options."
+msgid "Write a chart under Elementor Addon > WooCommerce > Size charts and give it to categories or products. A \"Size chart\" button then shows above the product options."
 msgstr ""
 
 #: includes/class-woo-settings.php:217
@@ -19236,7 +19215,7 @@ msgstr ""
 #. translators: %s: template title
 #: includes/loop-query/trait-loop-controls.php:51
 #, php-format
-msgid "%s (Imagint Loop Item)"
+msgid "%s (Addon Loop Item)"
 msgstr ""
 
 #: includes/loop-query/trait-loop-controls.php:63
@@ -19445,7 +19424,7 @@ msgid "Item Template"
 msgstr ""
 
 #: includes/loop-query/trait-loop-controls.php:388
-msgid "Pick a Loop Item (from Imagint Addons > Templates, or any Elementor template) to design every item yourself, or keep the built-in card."
+msgid "Pick a Loop Item (from Elementor Addon > Templates, or any Elementor template) to design every item yourself, or keep the built-in card."
 msgstr ""
 
 #: includes/loop-query/trait-loop-controls.php:414
@@ -20231,7 +20210,7 @@ msgid "Popup settings"
 msgstr ""
 
 #: includes/theme-builder/trait-tb-popup-form.php:98
-msgid "Build the popup content with Elementor (click Edit with Elementor). The page it appears on is chosen under \"Where to show it\". Any link or button can also open it: in its Link field click the dynamic (database) icon and pick Imagint Popup > Popup, or set the link to the address below, or give the element the CSS class below. A link or button inside the popup with the link #imagint-popup-close (or the CSS class imagint-popup-close) closes it."
+msgid "Build the popup content with Elementor (click Edit with Elementor). The page it appears on is chosen under \"Where to show it\". Any link or button can also open it: in its Link field click the dynamic (database) icon and pick Addon Popup > Popup, or set the link to the address below, or give the element the CSS class below. A link or button inside the popup with the link #eaddon-popup-close (or the CSS class eaddon-popup-close) closes it."
 msgstr ""
 
 #: includes/theme-builder/trait-tb-popup-form.php:101
@@ -20315,7 +20294,7 @@ msgid "Until the visitor confirms (age gate)"
 msgstr ""
 
 #: includes/theme-builder/trait-tb-popup-form.php:147
-msgid "Counted when the popup opens by itself. Opening it from a link always works. Saving the popup again starts the count over for everyone. \"Until the visitor confirms\" counts only when they click a button with the class imagint-popup-confirm (or a link to #imagint-popup-confirm) inside the popup, so a reload does not skip it."
+msgid "Counted when the popup opens by itself. Opening it from a link always works. Saving the popup again starts the count over for everyone. \"Until the visitor confirms\" counts only when they click a button with the class eaddon-popup-confirm (or a link to #eaddon-popup-confirm) inside the popup, so a reload does not skip it."
 msgstr ""
 
 #: includes/theme-builder/trait-tb-popup-form.php:149
@@ -20665,7 +20644,7 @@ msgid "Age verification gate"
 msgstr ""
 
 #: includes/theme-builder/trait-tb-popups.php:136
-msgid "Opens at once over a nearly solid overlay with no close button. It cannot be closed with Esc or by clicking outside. It stays until the visitor clicks a button with the class imagint-popup-confirm, then does not return for 30 days."
+msgid "Opens at once over a nearly solid overlay with no close button. It cannot be closed with Esc or by clicking outside. It stays until the visitor clicks a button with the class eaddon-popup-confirm, then does not return for 30 days."
 msgstr ""
 
 #: includes/theme-builder/trait-tb-popups.php:140
@@ -20792,7 +20771,7 @@ msgid "That file is too large to be a templates export."
 msgstr ""
 
 #: includes/theme-builder/trait-tb-transfer.php:233
-msgid "That file is not a valid Imagint Addons templates export."
+msgid "That file is not a valid Elementor Addon templates export."
 msgstr ""
 
 #: includes/theme-builder/trait-tb-transfer.php:235
@@ -25082,7 +25061,7 @@ msgid "Removed from compare"
 msgstr ""
 
 #: widgets/compare-button-widget.php:204
-msgid "{max} becomes the number of products that can be compared (4 unless you change it with the imagint_compare_max filter). Read out loud by screen readers; the Compare Bar also shows it."
+msgid "{max} becomes the number of products that can be compared (4 unless you change it with the eaddon_compare_max filter). Read out loud by screen readers; the Compare Bar also shows it."
 msgstr ""
 
 #: widgets/compare-button-widget.php:289
@@ -26801,7 +26780,7 @@ msgid "Google reCAPTCHA v3 — invisible, score based"
 msgstr ""
 
 #: widgets/form/trait-form-action-controls.php:564
-msgid "Add the keys for the one you pick in Imagint Addons > Settings first. The hidden trap field, minimum fill-in time and rate limit stay on either way."
+msgid "Add the keys for the one you pick in Elementor Addon > Settings first. The hidden trap field, minimum fill-in time and rate limit stay on either way."
 msgstr ""
 
 #: widgets/form/trait-form-action-controls.php:571
@@ -27550,7 +27529,7 @@ msgstr ""
 #. translators: %s: captcha name, e.g. Cloudflare Turnstile
 #: widgets/form/trait-form-render.php:433
 #, php-format
-msgid "%s is turned on but its keys are missing, so it is not shown. Add them in Imagint Addons > Settings."
+msgid "%s is turned on but its keys are missing, so it is not shown. Add them in Elementor Addon > Settings."
 msgstr ""
 
 #: widgets/form/trait-form-render.php:491
@@ -29220,7 +29199,7 @@ msgid "Social Buttons"
 msgstr ""
 
 #: widgets/login-register-widget.php:101
-msgid "Needs keys in Imagint Addons > Settings > Forms."
+msgid "Needs keys in Elementor Addon > Settings > Forms."
 msgstr ""
 
 #: widgets/login-register-widget.php:103
@@ -29314,7 +29293,7 @@ msgid "Space Between Fields"
 msgstr ""
 
 #: widgets/login-register-widget.php:183
-msgid "Editor note: add Google or Facebook keys in Imagint Addons > Settings > Forms to show the social buttons."
+msgid "Editor note: add Google or Facebook keys in Elementor Addon > Settings > Forms to show the social buttons."
 msgstr ""
 
 #. translators: %s: the visitor's name
@@ -30299,7 +30278,7 @@ msgid "Hide locations list"
 msgstr ""
 
 #: widgets/map-locator-widget.php:383
-msgid "Add a Google Maps API key in Imagint Addons > Settings (or in this widget) to show the map."
+msgid "Add a Google Maps API key in Elementor Addon > Settings (or in this widget) to show the map."
 msgstr ""
 
 #: widgets/map-locator-widget.php:384
@@ -30489,7 +30468,7 @@ msgid "Google Maps API Key (optional here)"
 msgstr ""
 
 #: widgets/map-locator/trait-map-locator-content-controls.php:444
-msgid "Leave empty to use the key saved in Imagint Addons > Settings. Enable \"Maps JavaScript API\" (and \"Geocoding API\" if you use addresses without coordinates) for the key in Google Cloud."
+msgid "Leave empty to use the key saved in Elementor Addon > Settings. Enable \"Maps JavaScript API\" (and \"Geocoding API\" if you use addresses without coordinates) for the key in Google Cloud."
 msgstr ""
 
 #: widgets/map-locator/trait-map-locator-content-controls.php:453
@@ -32175,7 +32154,7 @@ msgid "Close With A Swipe (Touch Screens)"
 msgstr ""
 
 #: widgets/off-canvas-widget.php:376
-msgid "Swipe the panel back toward the side it came from. Content that can still scroll that way, sliders and carousels keep their own swipe. To protect anything else, add the custom attribute data-imagint-no-swipe to it (Advanced > Attributes)."
+msgid "Swipe the panel back toward the side it came from. Content that can still scroll that way, sliders and carousels keep their own swipe. To protect anything else, add the custom attribute data-eaddon-no-swipe to it (Advanced > Attributes)."
 msgstr ""
 
 #: widgets/off-canvas-widget.php:393
@@ -34893,7 +34872,7 @@ msgid "Show Email Signup"
 msgstr ""
 
 #: widgets/product-stock-widget.php:151
-msgid "A form for visitors to be emailed once when the product is back in stock. It shows for products that are out of stock, and for variations that are out of stock. To see who is waiting, download the list, or change the email text, open Imagint Addons > Back In Stock."
+msgid "A form for visitors to be emailed once when the product is back in stock. It shows for products that are out of stock, and for variations that are out of stock. To see who is waiting, download the list, or change the email text, open Elementor Addon > Back In Stock."
 msgstr ""
 
 #: widgets/product-stock-widget.php:172
@@ -35730,7 +35709,7 @@ msgid "Everything in the cart"
 msgstr ""
 
 #: widgets/quote-button-widget.php:83
-msgid "Leave empty to use the text set in Imagint Addons > WooCommerce > Sales tools."
+msgid "Leave empty to use the text set in Elementor Addon > WooCommerce > Sales tools."
 msgstr ""
 
 #: widgets/quote-button-widget.php:142
@@ -35744,7 +35723,7 @@ msgid "Background On Hover"
 msgstr ""
 
 #: widgets/quote-button-widget.php:187
-msgid "Request a Quote Button: switch on \"Request a quote\" in Imagint Addons > WooCommerce > Sales tools (and make sure WooCommerce is active). Visitors see nothing until then."
+msgid "Request a Quote Button: switch on \"Request a quote\" in Elementor Addon > WooCommerce > Sales tools (and make sure WooCommerce is active). Visitors see nothing until then."
 msgstr ""
 
 #: widgets/quote-button-widget.php:199
@@ -36762,7 +36741,7 @@ msgid "Width When Header Is Scrolled"
 msgstr ""
 
 #: widgets/site-logo-widget.php:224
-msgid "Makes the logo smaller (or bigger) once a header from Imagint Addons → Templates has changed on scroll. Leave empty to keep the same size."
+msgid "Makes the logo smaller (or bigger) once a header from Elementor Addon → Templates has changed on scroll. Leave empty to keep the same size."
 msgstr ""
 
 #: widgets/site-logo-widget.php:278
@@ -37561,7 +37540,7 @@ msgid "Skip headings matching"
 msgstr ""
 
 #: widgets/table-of-contents-widget.php:126
-msgid "CSS selector. Headings inside it, or matching it, are left out. You can also add the class \"imagint-toc-skip\" to any heading."
+msgid "CSS selector. Headings inside it, or matching it, are left out. You can also add the class \"eaddon-toc-skip\" to any heading."
 msgstr ""
 
 #: widgets/table-of-contents-widget.php:135
@@ -38899,7 +38878,7 @@ msgid "Offer An Email Alert"
 msgstr ""
 
 #: widgets/wishlist-button-widget.php:112
-msgid "When a product that is out of stock is saved, a small \"Notify me when it is back\" form shows under the button (the visitor's own email is filled in when it is known). It uses the Back In Stock list: see who waits under Imagint Addons > Back In Stock. Needs the Back In Stock feature to be on in Imagint Addons > WooCommerce."
+msgid "When a product that is out of stock is saved, a small \"Notify me when it is back\" form shows under the button (the visitor's own email is filled in when it is known). It uses the Back In Stock list: see who waits under Elementor Addon > Back In Stock. Needs the Back In Stock feature to be on in Elementor Addon > WooCommerce."
 msgstr ""
 
 #: widgets/wishlist-button-widget.php:123

@@ -7,7 +7,7 @@
  * the screen, or sit inline where the widget is placed, with an optional
  * percentage. Put it in a header, a single post template or any page.
  *
- * (The site-wide bar in Imagint Addons > Settings does the same without a
+ * (The site-wide bar in Elementor Addon > Settings does the same without a
  * widget; use this widget for per-template control.)
  *
  * @package Elementor_Addon
@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Reading_Progress_Widget extends Imagint_Base_Widget {
+class Elementor_Reading_Progress_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_reading_progress';
+		return 'eaddon_reading_progress';
 	}
 
 	public function get_title() {
@@ -228,7 +228,7 @@ class Elementor_Reading_Progress_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-rpw__label' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-rpw__label' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -237,7 +237,7 @@ class Elementor_Reading_Progress_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'label_typography',
-				'selector' => '{{WRAPPER}} .imagint-rpw__label',
+				'selector' => '{{WRAPPER}} .eaddon-rpw__label',
 			)
 		);
 
@@ -293,9 +293,9 @@ class Elementor_Reading_Progress_Widget extends Imagint_Base_Widget {
 			}
 		}
 
-		$classes = array( 'imagint-rpw', 'imagint-rpw--' . $layout );
+		$classes = array( 'eaddon-rpw', 'eaddon-rpw--' . $layout );
 		if ( $fixed && isset( $s['reveal'] ) && 'yes' === $s['reveal'] ) {
-			$classes[] = 'imagint-rpw--reveal';
+			$classes[] = 'eaddon-rpw--reveal';
 		}
 		if ( $this->is_editing() ) {
 			$classes[] = 'is-editor';
@@ -311,11 +311,11 @@ class Elementor_Reading_Progress_Widget extends Imagint_Base_Widget {
 			esc_attr( $selector )
 		);
 		printf(
-			'<div class="imagint-rpw__track" role="progressbar" aria-label="%s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="imagint-rpw__bar"></div></div>',
+			'<div class="eaddon-rpw__track" role="progressbar" aria-label="%s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="eaddon-rpw__bar"></div></div>',
 			esc_attr__( 'Reading progress', 'elementor-addon' )
 		);
 		if ( $show_label ) {
-			echo '<span class="imagint-rpw__label" aria-hidden="true">0%</span>';
+			echo '<span class="eaddon-rpw__label" aria-hidden="true">0%</span>';
 		}
 		echo '</div>';
 	}

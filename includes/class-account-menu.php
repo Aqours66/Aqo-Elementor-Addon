@@ -2,7 +2,7 @@
 /**
  * My Account menu editor
  *
- * Imagint Addons > WooCommerce > "My Account menu": change the tabs of the WooCommerce My Account menu
+ * Elementor Addon > WooCommerce > "My Account menu": change the tabs of the WooCommerce My Account menu
  * without code.
  *
  *  - reorder the tabs, rename them, hide them, give them an icon;
@@ -12,7 +12,7 @@
  * It works on the normal WooCommerce account menu (the filters WooCommerce itself offers), so it also
  * works for plugins that add their own tabs: those show up in the list and can be moved or hidden too.
  *
- * Storage: option imagint_account_menu, a list of rows in menu order:
+ * Storage: option eaddon_account_menu, a list of rows in menu order:
  *   key, label ('' = the WooCommerce / plugin name), icon ('' = default), enabled, custom, type
  *   (content|link), content, url.
  * A site that never saved the screen has no option and nothing changes.
@@ -24,19 +24,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Account_Menu {
+class Eaddon_Account_Menu {
 
 	/** Option holding the rows. */
-	const OPTION = 'imagint_account_menu';
+	const OPTION = 'eaddon_account_menu';
 
 	/** Flag: the rewrite rules must be rebuilt (a tab with its own address was added or removed). */
-	const FLUSH = 'imagint_account_menu_flush';
+	const FLUSH = 'eaddon_account_menu_flush';
 
 	/** Icon value meaning "an image the owner uploaded" (the attachment ID is stored in icon_id). */
 	const ICON_CUSTOM = 'custom';
 
 	/** Nonce action of the form. */
-	const NONCE = 'imagint_account_menu_save';
+	const NONCE = 'eaddon_account_menu_save';
 
 	/** True while the original WooCommerce list is asked for (the editor shows it unchanged). */
 	private static $bypass = false;
@@ -54,7 +54,7 @@ class Imagint_Account_Menu {
 		add_action( 'wp_head', array( __CLASS__, 'print_icon_css' ), 30 );
 
 		if ( is_admin() ) {
-			add_action( 'admin_post_imagint_account_menu_save', array( __CLASS__, 'handle_save' ) );
+			add_action( 'admin_post_eaddon_account_menu_save', array( __CLASS__, 'handle_save' ) );
 		}
 	}
 
@@ -330,13 +330,13 @@ class Imagint_Account_Menu {
 			// Keep the address safe inside url('...').
 			$url  = str_replace( array( "'", '"', '(', ')', '\\', ' ', "\n", "\r" ), array( '%27', '%22', '%28', '%29', '%5C', '%20', '', '' ), esc_url_raw( $url ) );
 			$css .= sprintf(
-				".imagint-woo-page.imagint-woo-page--ui.imagint-woo-page--modern .woocommerce-MyAccount-navigation li.iwp-icon-custom-%1\$s a::before{-webkit-mask:url('%2\$s') center/contain no-repeat;mask:url('%2\$s') center/contain no-repeat;}\n",
+				".eaddon-woo-page.eaddon-woo-page--ui.eaddon-woo-page--modern .woocommerce-MyAccount-navigation li.iwp-icon-custom-%1\$s a::before{-webkit-mask:url('%2\$s') center/contain no-repeat;mask:url('%2\$s') center/contain no-repeat;}\n",
 				sanitize_html_class( $row['key'] ),
 				$url
 			);
 		}
 		if ( '' !== $css ) {
-			echo '<style id="imagint-account-menu-icons">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- key and address are cleaned above.
+			echo '<style id="eaddon-account-menu-icons">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- key and address are cleaned above.
 		}
 	}
 
@@ -360,7 +360,7 @@ class Imagint_Account_Menu {
 			add_action(
 				'woocommerce_account_' . $key . '_endpoint',
 				function () use ( $row ) {
-					Imagint_Account_Menu::print_content( $row['content'] );
+					Eaddon_Account_Menu::print_content( $row['content'] );
 				}
 			);
 			add_filter(
@@ -375,7 +375,7 @@ class Imagint_Account_Menu {
 	/** Shortcodes, blocks and HTML: run like normal post content. */
 	public static function print_content( $content ) {
 		$html = do_shortcode( shortcode_unautop( wpautop( do_blocks( (string) $content ) ) ) );
-		echo '<div class="imagint-account-custom">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- written by an administrator, filtered on save for users without unfiltered_html.
+		echo '<div class="eaddon-account-custom">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- written by an administrator, filtered on save for users without unfiltered_html.
 	}
 
 	/** Rebuilds the rewrite rules once after the screen was saved. */
@@ -402,7 +402,7 @@ class Imagint_Account_Menu {
 		}
 		check_admin_referer( self::NONCE );
 
-		$target = Imagint_Woo_Settings::page_url( array( 'tab' => 'account' ) );
+		$target = Eaddon_Woo_Settings::page_url( array( 'tab' => 'account' ) );
 
 		if ( isset( $_POST['reset_menu'] ) ) {
 			delete_option( self::OPTION );

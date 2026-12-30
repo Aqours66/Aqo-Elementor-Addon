@@ -1,13 +1,13 @@
-.imagint-floating-element {
+.eaddon-floating-element {
   display: inline-block;
   will-change: transform;
-  animation-name: imagint-float;
+  animation-name: eaddon-float;
   animation-duration: var(--float-speed, 5s);
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
 
-@keyframes imagint-float {
+@keyframes eaddon-float {
   0% {
     transform: translate(var(--float-x-start, 0px), var(--float-y-start, 0px));
   }
@@ -20,17 +20,17 @@
 }
 
 /* Hover-only support */
-.imagint-floating-element.hover-only {
+.eaddon-floating-element.hover-only {
   animation-play-state: paused;
 }
 
-.imagint-floating-element.hover-only:hover {
+.eaddon-floating-element.hover-only:hover {
   animation-play-state: running;
 }
 
 /* Accessibility: Respect prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  .imagint-floating-element {
+  .eaddon-floating-element {
     animation: none !important;
     will-change: auto;
   }

@@ -30,7 +30,7 @@ class AdminApiTest extends TestCase {
 		$GLOBALS['eaa_stub']['disabled'] = array( 'beta-widget', 'removed-widget' );
 		$GLOBALS['eaa_stub']['ext_off']  = array( 'extend-sticky' );
 
-		$s = Imagint_Admin_Api::status();
+		$s = Eaddon_Admin_Api::status();
 
 		$this->assertSame( ELEMENTOR_ADDON_VERSION, $s['version'] );
 		$this->assertSame( array( 'total' => 2, 'enabled' => 1, 'disabled' => 1 ), $s['widgets'], 'a disabled slug the plugin no longer has is not counted' );
@@ -46,41 +46,41 @@ class AdminApiTest extends TestCase {
 				array( 'slug' => 'alpha-widget', 'title' => 'Alpha', 'enabled' => true ),
 				array( 'slug' => 'beta-widget', 'title' => 'Beta', 'enabled' => false ),
 			),
-			Imagint_Admin_Api::switches( 'widget' )
+			Eaddon_Admin_Api::switches( 'widget' )
 		);
 	}
 
 	public function test_a_widget_can_be_switched_off_and_on_again() {
-		$r = Imagint_Admin_Api::set_switch( 'widget', 'alpha-widget', false );
+		$r = Eaddon_Admin_Api::set_switch( 'widget', 'alpha-widget', false );
 		$this->assertSame( array( 'slug' => 'alpha-widget', 'enabled' => false, 'changed' => true ), $r );
 		$this->assertSame( array( 'alpha-widget' ), $this->option( Admin_Menu::OPTION_DISABLED_WIDGETS ) );
 
 		$GLOBALS['eaa_stub']['disabled'] = array( 'alpha-widget' );
-		$r                               = Imagint_Admin_Api::set_switch( 'widget', 'alpha-widget', true );
+		$r                               = Eaddon_Admin_Api::set_switch( 'widget', 'alpha-widget', true );
 		$this->assertTrue( $r['changed'] );
 		$this->assertSame( array(), $this->option( Admin_Menu::OPTION_DISABLED_WIDGETS ) );
 	}
 
 	public function test_setting_a_switch_to_the_state_it_already_has_changes_nothing() {
-		$r = Imagint_Admin_Api::set_switch( 'widget', 'alpha-widget', true );
+		$r = Eaddon_Admin_Api::set_switch( 'widget', 'alpha-widget', true );
 		$this->assertFalse( $r['changed'] );
 		$this->assertArrayNotHasKey( Admin_Menu::OPTION_DISABLED_WIDGETS, $GLOBALS['eaa_stub']['options'], 'nothing was saved' );
 	}
 
 	public function test_extensions_are_switched_the_same_way_but_in_their_own_option() {
-		$r = Imagint_Admin_Api::set_switch( 'extension', 'extend-preloader', false );
+		$r = Eaddon_Admin_Api::set_switch( 'extension', 'extend-preloader', false );
 		$this->assertTrue( $r['changed'] );
 		$this->assertSame( array( 'extend-preloader' ), $this->option( Admin_Menu::OPTION_DISABLED_EXTENSIONS ) );
 		$this->assertArrayNotHasKey( Admin_Menu::OPTION_DISABLED_WIDGETS, $GLOBALS['eaa_stub']['options'] );
 	}
 
 	public function test_an_unknown_slug_is_refused_with_a_404() {
-		$r = Imagint_Admin_Api::set_switch( 'widget', 'no-such-widget', false );
+		$r = Eaddon_Admin_Api::set_switch( 'widget', 'no-such-widget', false );
 		$this->assertInstanceOf( WP_Error::class, $r );
 		$this->assertSame( 404, $r->get_error_data()['status'] );
 		$this->assertArrayNotHasKey( Admin_Menu::OPTION_DISABLED_WIDGETS, $GLOBALS['eaa_stub']['options'] );
 
-		$this->assertInstanceOf( WP_Error::class, Imagint_Admin_Api::set_switch( 'extension', 'alpha-widget', false ), 'a widget slug is not an extension' );
+		$this->assertInstanceOf( WP_Error::class, Eaddon_Admin_Api::set_switch( 'extension', 'alpha-widget', false ), 'a widget slug is not an extension' );
 	}
 
 	public function test_settings_hide_secrets_and_pasted_scripts_unless_secrets_are_asked_for() {
@@ -91,10 +91,10 @@ class AdminApiTest extends TestCase {
 			'delete_data_on_uninstall' => 'yes',
 		);
 
-		$plain = Imagint_Admin_Api::settings();
+		$plain = Eaddon_Admin_Api::settings();
 		$this->assertSame( array( 'pt_enabled' => 'yes' ), $plain );
 
-		$with = Imagint_Admin_Api::settings( true );
+		$with = Eaddon_Admin_Api::settings( true );
 		$this->assertSame( 'SECRET', $with['recaptcha_v2_secret'] );
 		$this->assertArrayNotHasKey( 'cc_scripts_analytics', $with, 'pasted code is never listed' );
 		$this->assertArrayNotHasKey( 'delete_data_on_uninstall', $with );
@@ -103,7 +103,7 @@ class AdminApiTest extends TestCase {
 	public function test_settings_are_changed_through_the_same_cleaning_as_an_import() {
 		$GLOBALS['eaa_stub']['settings'] = array( 'pt_enabled' => '', 'keep_me' => 'yes' );
 
-		$r = Imagint_Admin_Api::update_settings(
+		$r = Eaddon_Admin_Api::update_settings(
 			array(
 				'pl_enabled' => 'yes',
 				'pl_min'     => '99999',
@@ -127,7 +127,7 @@ class AdminApiTest extends TestCase {
 
 	public function test_the_settings_of_a_removed_feature_are_refused() {
 		$GLOBALS['eaa_stub']['settings'] = array();
-		$r                               = Imagint_Admin_Api::update_settings( array( 'ab_days' => '30', 'ab_ignore_logged_in' => 'yes' ) );
+		$r                               = Eaddon_Admin_Api::update_settings( array( 'ab_days' => '30', 'ab_ignore_logged_in' => 'yes' ) );
 		$this->assertSame( array( 'ab_days', 'ab_ignore_logged_in' ), $r['rejected'] );
 		$this->assertSame( array(), $r['updated'] );
 	}
@@ -135,7 +135,7 @@ class AdminApiTest extends TestCase {
 	public function test_wrong_values_and_unknown_keys_are_rejected_not_guessed() {
 		$GLOBALS['eaa_stub']['settings'] = array();
 
-		$r = Imagint_Admin_Api::update_settings(
+		$r = Eaddon_Admin_Api::update_settings(
 			array(
 				'pl_style'            => 'confetti',
 				'pl_color'            => 'red',
@@ -152,7 +152,7 @@ class AdminApiTest extends TestCase {
 	}
 
 	public function test_nothing_is_saved_when_every_value_is_refused() {
-		Imagint_Admin_Api::update_settings( array( 'bogus' => '1' ) );
+		Eaddon_Admin_Api::update_settings( array( 'bogus' => '1' ) );
 		$this->assertArrayNotHasKey( Admin_Menu::OPTION_SETTINGS, $GLOBALS['eaa_stub']['options'] );
 	}
 
@@ -160,7 +160,7 @@ class AdminApiTest extends TestCase {
 		$GLOBALS['eaa_stub']['settings'] = array();
 
 		$doc = array(
-			'plugin' => 'imagint-addons',
+			'plugin' => 'eaddon-addons',
 			'format' => 1,
 			'data'   => array(
 				'widgets'    => array( 'alpha-widget' => false, 'gone-widget' => false ),
@@ -169,7 +169,7 @@ class AdminApiTest extends TestCase {
 			),
 		);
 
-		$r = Imagint_Admin_Api::import_settings( $doc );
+		$r = Eaddon_Admin_Api::import_settings( $doc );
 
 		$this->assertSame( array( 'widgets', 'extensions', 'settings' ), $r['done'] );
 		$this->assertSame( 2, $r['skipped'], 'one widget and one setting this version does not have' );
@@ -180,29 +180,29 @@ class AdminApiTest extends TestCase {
 
 	public function test_only_the_asked_parts_are_imported() {
 		$doc = array(
-			'plugin' => 'imagint-addons',
+			'plugin' => 'eaddon-addons',
 			'data'   => array(
 				'widgets'  => array( 'alpha-widget' => false ),
 				'settings' => array( 'pt_enabled' => 'yes' ),
 			),
 		);
 
-		$r = Imagint_Admin_Api::import_settings( $doc, array( 'settings' ) );
+		$r = Eaddon_Admin_Api::import_settings( $doc, array( 'settings' ) );
 		$this->assertSame( array( 'settings' ), $r['done'] );
 		$this->assertArrayNotHasKey( Admin_Menu::OPTION_DISABLED_WIDGETS, $GLOBALS['eaa_stub']['options'] );
 	}
 
 	public function test_a_file_that_is_not_an_export_is_refused() {
-		foreach ( array( null, 'text', array(), array( 'plugin' => 'other', 'data' => array() ), array( 'plugin' => 'imagint-addons' ) ) as $bad ) {
-			$r = Imagint_Admin_Api::import_settings( $bad );
+		foreach ( array( null, 'text', array(), array( 'plugin' => 'other', 'data' => array() ), array( 'plugin' => 'eaddon-addons' ) ) as $bad ) {
+			$r = Eaddon_Admin_Api::import_settings( $bad );
 			$this->assertInstanceOf( WP_Error::class, $r );
-			$this->assertSame( 'imagint_import_invalid', $r->get_error_code() );
+			$this->assertSame( 'eaddon_import_invalid', $r->get_error_code() );
 		}
 
-		$r = Imagint_Admin_Api::import_settings( array( 'plugin' => 'imagint-addons', 'format' => 99, 'data' => array() ) );
-		$this->assertSame( 'imagint_import_newer', $r->get_error_code() );
+		$r = Eaddon_Admin_Api::import_settings( array( 'plugin' => 'eaddon-addons', 'format' => 99, 'data' => array() ) );
+		$this->assertSame( 'eaddon_import_newer', $r->get_error_code() );
 
-		$r = Imagint_Admin_Api::import_settings( array( 'plugin' => 'imagint-addons', 'data' => array( 'widgets' => array() ) ), array( 'settings' ) );
-		$this->assertSame( 'imagint_import_nothing', $r->get_error_code(), 'asked for a part the file does not have' );
+		$r = Eaddon_Admin_Api::import_settings( array( 'plugin' => 'eaddon-addons', 'data' => array( 'widgets' => array() ) ), array( 'settings' ) );
+		$this->assertSame( 'eaddon_import_nothing', $r->get_error_code(), 'asked for a part the file does not have' );
 	}
 }

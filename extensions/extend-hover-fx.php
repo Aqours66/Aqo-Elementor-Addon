@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Hover Effects
+ * Addon Hover Effects
  *
  * Adds Advanced > Hover Effects to every widget and container: four ready-made
  * hover looks that can be mixed - Lift (moves up), Glow (soft coloured light around
@@ -14,10 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * CSS variable, so the effect also works live inside the Elementor editor.
  * assets/hover-fx/hover-fx.css does the rest.
  */
-class Imagint_Extend_Hover_Fx {
+class Eaddon_Extend_Hover_Fx {
 
-	const STYLE_HANDLE = 'imagint-hover-fx';
-	const SPOT_HANDLE  = 'imagint-spotlight';
+	const STYLE_HANDLE = 'eaddon-hover-fx';
+	const SPOT_HANDLE  = 'eaddon-spotlight';
 
 	public function __construct() {
 		add_action( 'elementor/element/common/section_custom_css_pro/after_section_end', array( $this, 'register_controls' ), 999, 2 );
@@ -46,43 +46,43 @@ class Imagint_Extend_Hover_Fx {
 	 * @return string CSS
 	 */
 	public static function device_css( $mobile_max = null, $tablet_max = null ) {
-		$p = 'imagint-hfx';
+		$p = 'eaddon-hfx';
 
 		// Lift and Shine move things, so they are left out for visitors who ask for less motion.
-		$css  = Imagint_Device_Switch::gate_css(
+		$css  = Eaddon_Device_Switch::gate_css(
 			$p,
 			array(
 				// The separate "translate" property, so it never replaces Elementor's own transform.
-				'.imagint-hfx-lift-yes%g:hover'          => 'translate:0 calc(var(--ihfx-lift,8px) * -1)',
+				'.eaddon-hfx-lift-yes%g:hover'          => 'translate:0 calc(var(--ihfx-lift,8px) * -1)',
 				// A slanted streak that starts left of the element and runs across it once per hover.
-				'.imagint-hfx-shine-yes%g:hover::after' => 'animation:imagint-hfx-shine var(--ihfx-shine-dur,750ms) ease-in-out 1',
+				'.eaddon-hfx-shine-yes%g:hover::after' => 'animation:eaddon-hfx-shine var(--ihfx-shine-dur,750ms) ease-in-out 1',
 			),
 			'(hover: hover) and (prefers-reduced-motion: no-preference)',
 			$mobile_max,
 			$tablet_max
 		);
 		// Glow is a colour change, so it stays for reduced motion. An even halo, no offset.
-		$css .= Imagint_Device_Switch::gate_css(
+		$css .= Eaddon_Device_Switch::gate_css(
 			$p,
 			array(
-				'.imagint-hfx-glow-yes%g:hover' => 'box-shadow:0 0 var(--ihfx-glow-size,28px) calc(var(--ihfx-glow-size,28px) / 6) var(--ihfx-glow,rgba(99,102,241,.55)) !important',
+				'.eaddon-hfx-glow-yes%g:hover' => 'box-shadow:0 0 var(--ihfx-glow-size,28px) calc(var(--ihfx-glow-size,28px) / 6) var(--ihfx-glow,rgba(99,102,241,.55)) !important',
 			),
 			'(hover: hover)',
 			$mobile_max,
 			$tablet_max
 		);
 		// The shine layer crops what sticks out of the element, so only where Shine is on.
-		$css .= Imagint_Device_Switch::gate_css(
+		$css .= Eaddon_Device_Switch::gate_css(
 			$p,
-			array( '.imagint-hfx-shine-yes%g' => 'overflow:hidden' ),
+			array( '.eaddon-hfx-shine-yes%g' => 'overflow:hidden' ),
 			'',
 			$mobile_max,
 			$tablet_max
 		);
 		// Where the effect is off the spotlight layer is hidden (spotlight.js still adds it, harmlessly).
-		$css .= Imagint_Device_Switch::off_css(
+		$css .= Eaddon_Device_Switch::off_css(
 			$p,
-			array( '.imagint-hfx-spot-yes%c > .imagint-spot' => 'display:none' ),
+			array( '.eaddon-hfx-spot-yes%c > .eaddon-spot' => 'display:none' ),
 			$mobile_max,
 			$tablet_max
 		);
@@ -100,13 +100,13 @@ class Imagint_Extend_Hover_Fx {
 	}
 
 	public function maybe_enqueue_style( $element ) {
-		if ( 'yes' === $element->get_settings( 'imagint_hfx_spot' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_hfx_spot' ) ) {
 			$this->enqueue_style();
 			$this->enqueue_spotlight();
 			return;
 		}
 		foreach ( array( 'lift', 'glow', 'shine' ) as $effect ) {
-			if ( 'yes' === $element->get_settings( 'imagint_hfx_' . $effect ) ) {
+			if ( 'yes' === $element->get_settings( 'eaddon_hfx_' . $effect ) ) {
 				$this->enqueue_style();
 				return;
 			}
@@ -124,143 +124,143 @@ class Imagint_Extend_Hover_Fx {
 	}
 
 	public function register_controls( $element, $args ) {
-		if ( ! empty( $element->get_controls( 'imagint_hfx_lift' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_hfx_lift' ) ) ) {
 			return;
 		}
 		$manager = \Elementor\Controls_Manager::class;
 
 		$element->start_controls_section(
-			'imagint_hfx_section',
+			'eaddon_hfx_section',
 			array(
 				'label' => __( 'Hover Effects', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
 			)
 		);
 
-		Imagint_Motion_Presets::add_control( $element, 'hover' );
+		Eaddon_Motion_Presets::add_control( $element, 'hover' );
 
 		// ---- Lift ----
 		$element->add_control(
-			'imagint_hfx_lift',
+			'eaddon_hfx_lift',
 			array(
 				'label'        => __( 'Lift', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-hfx-lift-',
+				'prefix_class' => 'eaddon-hfx-lift-',
 				'separator'    => 'before',
 				'description'  => __( 'The element moves up a little on hover.', 'elementor-addon' ),
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_lift_distance',
+			'eaddon_hfx_lift_distance',
 			array(
 				'label'     => __( 'Lift Distance (px)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 1, 'max' => 40, 'step' => 1 ) ),
 				'default'   => array( 'size' => 8 ),
 				'selectors' => array( '{{WRAPPER}}' => '--ihfx-lift: {{SIZE}}px;' ),
-				'condition' => array( 'imagint_hfx_lift' => 'yes' ),
+				'condition' => array( 'eaddon_hfx_lift' => 'yes' ),
 			)
 		);
 
 		// ---- Glow ----
 		$element->add_control(
-			'imagint_hfx_glow',
+			'eaddon_hfx_glow',
 			array(
 				'label'        => __( 'Glow', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-hfx-glow-',
+				'prefix_class' => 'eaddon-hfx-glow-',
 				'separator'    => 'before',
 				'description'  => __( 'A soft coloured light appears around the element on hover. It replaces the element\'s own shadow while hovered.', 'elementor-addon' ),
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_glow_color',
+			'eaddon_hfx_glow_color',
 			array(
 				'label'     => __( 'Glow Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => 'rgba(99, 102, 241, 0.55)',
 				'selectors' => array( '{{WRAPPER}}' => '--ihfx-glow: {{VALUE}};' ),
-				'condition' => array( 'imagint_hfx_glow' => 'yes' ),
+				'condition' => array( 'eaddon_hfx_glow' => 'yes' ),
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_glow_size',
+			'eaddon_hfx_glow_size',
 			array(
 				'label'     => __( 'Glow Size (px)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 4, 'max' => 100, 'step' => 1 ) ),
 				'default'   => array( 'size' => 28 ),
 				'selectors' => array( '{{WRAPPER}}' => '--ihfx-glow-size: {{SIZE}}px;' ),
-				'condition' => array( 'imagint_hfx_glow' => 'yes' ),
+				'condition' => array( 'eaddon_hfx_glow' => 'yes' ),
 			)
 		);
 
 		// ---- Shine ----
 		$element->add_control(
-			'imagint_hfx_shine',
+			'eaddon_hfx_shine',
 			array(
 				'label'        => __( 'Shine', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-hfx-shine-',
+				'prefix_class' => 'eaddon-hfx-shine-',
 				'separator'    => 'before',
 				'description'  => __( 'A bright streak sweeps across the element on hover. The element crops anything that sticks out of it, so do not use it on a container with a drop-down menu or a popup inside.', 'elementor-addon' ),
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_shine_color',
+			'eaddon_hfx_shine_color',
 			array(
 				'label'     => __( 'Shine Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
 				'default'   => 'rgba(255, 255, 255, 0.45)',
 				'selectors' => array( '{{WRAPPER}}' => '--ihfx-shine: {{VALUE}};' ),
-				'condition' => array( 'imagint_hfx_shine' => 'yes' ),
+				'condition' => array( 'eaddon_hfx_shine' => 'yes' ),
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_shine_speed',
+			'eaddon_hfx_shine_speed',
 			array(
 				'label'     => __( 'Shine Speed (ms)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 300, 'max' => 2000, 'step' => 50 ) ),
 				'default'   => array( 'size' => 750 ),
 				'selectors' => array( '{{WRAPPER}}' => '--ihfx-shine-dur: {{SIZE}}ms;' ),
-				'condition' => array( 'imagint_hfx_shine' => 'yes' ),
+				'condition' => array( 'eaddon_hfx_shine' => 'yes' ),
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_shine_tilt',
+			'eaddon_hfx_shine_tilt',
 			array(
 				'label'     => __( 'Streak Slant (degrees)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 45, 'step' => 1 ) ),
 				'default'   => array( 'size' => 20 ),
 				'selectors' => array( '{{WRAPPER}}' => '--ihfx-shine-tilt: {{SIZE}}deg;' ),
-				'condition' => array( 'imagint_hfx_shine' => 'yes' ),
+				'condition' => array( 'eaddon_hfx_shine' => 'yes' ),
 			)
 		);
 
 		// ---- Spotlight ----
 		$element->add_control(
-			'imagint_hfx_spot',
+			'eaddon_hfx_spot',
 			array(
 				'label'        => __( 'Spotlight', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-hfx-spot-',
+				'prefix_class' => 'eaddon-hfx-spot-',
 				'separator'    => 'before',
 				'description'  => __( 'A soft light follows the mouse inside the element.', 'elementor-addon' ),
 			)
 		);
-		$on = array( 'imagint_hfx_spot' => 'yes' );
+		$on = array( 'eaddon_hfx_spot' => 'yes' );
 		$element->add_control(
-			'imagint_hfx_spot_color',
+			'eaddon_hfx_spot_color',
 			array(
 				'label'     => __( 'Light Color', 'elementor-addon' ),
 				'type'      => $manager::COLOR,
@@ -270,7 +270,7 @@ class Imagint_Extend_Hover_Fx {
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_spot_size',
+			'eaddon_hfx_spot_size',
 			array(
 				'label'     => __( 'Light Size (px)', 'elementor-addon' ),
 				'type'      => $manager::SLIDER,
@@ -281,7 +281,7 @@ class Imagint_Extend_Hover_Fx {
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_spot_layer',
+			'eaddon_hfx_spot_layer',
 			array(
 				'label'        => __( 'Light Position', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -290,13 +290,13 @@ class Imagint_Extend_Hover_Fx {
 					'over'  => __( 'Over the content', 'elementor-addon' ),
 					'under' => __( 'Behind the content', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-hfx-spot-',
+				'prefix_class' => 'eaddon-hfx-spot-',
 				'description'  => __( 'Behind the content suits a container with its own background colour.', 'elementor-addon' ),
 				'condition'    => $on,
 			)
 		);
 		$element->add_control(
-			'imagint_hfx_spot_radius',
+			'eaddon_hfx_spot_radius',
 			array(
 				'label'       => __( 'Light Corner Radius (px)', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -308,7 +308,7 @@ class Imagint_Extend_Hover_Fx {
 		);
 
 		$element->add_control(
-			'imagint_hfx_speed',
+			'eaddon_hfx_speed',
 			array(
 				'label'       => __( 'Speed (ms)', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -321,29 +321,29 @@ class Imagint_Extend_Hover_Fx {
 				'conditions'  => array(
 					'relation' => 'or',
 					'terms'    => array(
-						array( 'name' => 'imagint_hfx_lift', 'operator' => '==', 'value' => 'yes' ),
-						array( 'name' => 'imagint_hfx_glow', 'operator' => '==', 'value' => 'yes' ),
-						array( 'name' => 'imagint_hfx_shine', 'operator' => '==', 'value' => 'yes' ),
-						array( 'name' => 'imagint_hfx_spot', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_lift', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_glow', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_shine', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_spot', 'operator' => '==', 'value' => 'yes' ),
 					),
 				),
 			)
 		);
 
 		// Same "or" rule as Speed: only shown once an effect is on.
-		Imagint_Device_Switch::add_controls(
+		Eaddon_Device_Switch::add_controls(
 			$element,
-			'imagint_hfx_',
-			'imagint-hfx',
+			'eaddon_hfx_',
+			'eaddon-hfx',
 			array(),
 			array(
 				'conditions' => array(
 					'relation' => 'or',
 					'terms'    => array(
-						array( 'name' => 'imagint_hfx_lift', 'operator' => '==', 'value' => 'yes' ),
-						array( 'name' => 'imagint_hfx_glow', 'operator' => '==', 'value' => 'yes' ),
-						array( 'name' => 'imagint_hfx_shine', 'operator' => '==', 'value' => 'yes' ),
-						array( 'name' => 'imagint_hfx_spot', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_lift', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_glow', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_shine', 'operator' => '==', 'value' => 'yes' ),
+						array( 'name' => 'eaddon_hfx_spot', 'operator' => '==', 'value' => 'yes' ),
 					),
 				),
 			)
@@ -353,4 +353,4 @@ class Imagint_Extend_Hover_Fx {
 	}
 }
 
-new Imagint_Extend_Hover_Fx();
+new Eaddon_Extend_Hover_Fx();

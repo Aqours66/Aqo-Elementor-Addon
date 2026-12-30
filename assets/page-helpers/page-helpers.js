@@ -1,12 +1,12 @@
 /**
- * Imagint Page Helpers (extensions/extend-page-helpers.php)
+ * Addon Page Helpers (extensions/extend-page-helpers.php)
  * Drives the reading progress bar and the Back to top button.
  */
 ( function () {
 	'use strict';
 
-	var bar = document.querySelector( '.imagint-progress' );
-	var btn = document.querySelector( '.imagint-btt' );
+	var bar = document.querySelector( '.eaddon-progress' );
+	var btn = document.querySelector( '.eaddon-btt' );
 	if ( ! bar && ! btn ) {
 		return;
 	}

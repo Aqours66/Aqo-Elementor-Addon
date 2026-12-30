@@ -9,11 +9,11 @@ use Elementor\Group_Control_Typography;
 
 require_once ELEMENTOR_ADDON_PATH . 'includes/class-base-widget.php';
 
-class Elementor_Bento_Gallery_Widget extends Imagint_Base_Widget
+class Elementor_Bento_Gallery_Widget extends Eaddon_Base_Widget
 {
 
-    use \Imagint_Dynamic_Source;
-    use \Imagint_Lightbox_Support;
+    use \Eaddon_Dynamic_Source;
+    use \Eaddon_Lightbox_Support;
 
     protected function get_dynamic_config()
     {
@@ -49,7 +49,7 @@ class Elementor_Bento_Gallery_Widget extends Imagint_Base_Widget
     }
     public function get_script_depends()
     {
-        // Lightbox: shared module (assets/lightbox/), loaded by Imagint_Lightbox.
+        // Lightbox: shared module (assets/lightbox/), loaded by Eaddon_Lightbox.
         return [];
     }
 
@@ -251,14 +251,14 @@ class Elementor_Bento_Gallery_Widget extends Imagint_Base_Widget
 	/**
 	 * The lightbox follows this widget's own existing switch.
 	 */
-	protected function imagint_lightbox_enabled( $settings ) {
+	protected function eaddon_lightbox_enabled( $settings ) {
 		return isset( $settings['enable_lightbox'] ) && 'yes' === $settings['enable_lightbox'];
 	}
 
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.bento-item',
 			'exclude' => '.bento-placeholder',

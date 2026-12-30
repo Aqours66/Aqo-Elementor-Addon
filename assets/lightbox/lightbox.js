@@ -1,24 +1,24 @@
 /**
- * Imagint Lightbox — one shared image viewer for every gallery widget.
+ * Addon Lightbox — one shared image viewer for every gallery widget.
  *
  * Vanilla JS (no jQuery, no Elementor dependency), so it also works in the
  * editor preview and on pages that load nothing else from the addon.
  *
  * HOW WIDGETS USE IT
- *   PHP adds data-imagint-lb='{"item":"img", ...}' to the widget wrapper.
+ *   PHP adds data-eaddon-lb='{"item":"img", ...}' to the widget wrapper.
  *   One delegated click handler below finds the clicked item, collects every
  *   sibling image in that wrapper and opens the viewer on the right one.
  *
  * PUBLIC API
- *   ImagintLightbox.open(items, index, options, triggerElement)
+ *   EaddonLightbox.open(items, index, options, triggerElement)
  *       items: [{ src, thumb?, caption?, alt?, srcs? }]
- *   ImagintLightbox.close()
- *   Events on document: imagint-lightbox:open | :change | :close
+ *   EaddonLightbox.close()
+ *   Events on document: eaddon-lightbox:open | :change | :close
  */
 (function () {
 	'use strict';
 
-	if (window.ImagintLightbox) {
+	if (window.EaddonLightbox) {
 		return;
 	}
 
@@ -43,10 +43,10 @@
 		open: 'Open image',
 		error: 'This image could not be loaded.'
 	};
-	if (win.imagintLightboxI18n) {
-		for (var k in win.imagintLightboxI18n) {
-			if (Object.prototype.hasOwnProperty.call(win.imagintLightboxI18n, k)) {
-				I18N[k] = win.imagintLightboxI18n[k];
+	if (win.eaddonLightboxI18n) {
+		for (var k in win.eaddonLightboxI18n) {
+			if (Object.prototype.hasOwnProperty.call(win.eaddonLightboxI18n, k)) {
+				I18N[k] = win.eaddonLightboxI18n[k];
 			}
 		}
 	}
@@ -309,7 +309,7 @@
 		go(clamp(parseInt(startIndex, 10) || 0, 0, items.length - 1), 0);
 		btnClose.focus({ preventScroll: true });
 
-		doc.dispatchEvent(new CustomEvent('imagint-lightbox:open', { detail: { index: index, total: items.length } }));
+		doc.dispatchEvent(new CustomEvent('eaddon-lightbox:open', { detail: { index: index, total: items.length } }));
 	}
 
 	function close() {
@@ -335,7 +335,7 @@
 		if (t && t.isConnected && typeof t.focus === 'function') {
 			try { t.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
 		}
-		doc.dispatchEvent(new CustomEvent('imagint-lightbox:close'));
+		doc.dispatchEvent(new CustomEvent('eaddon-lightbox:close'));
 	}
 
 	function lockScroll() {
@@ -365,7 +365,7 @@
 		var data = items[i];
 		var fig = el('figure', 'imglb__slide');
 		var spin = el('span', 'imglb__spinner');
-		var img = el('img', 'imglb__img imagint-no-dim');
+		var img = el('img', 'imglb__img eaddon-no-dim');
 		img.alt = data.alt || '';
 		img.draggable = false;
 		fig.appendChild(spin);
@@ -434,7 +434,7 @@
 		preload(i + 1);
 		preload(i - 1);
 
-		doc.dispatchEvent(new CustomEvent('imagint-lightbox:change', { detail: { index: index, total: n } }));
+		doc.dispatchEvent(new CustomEvent('eaddon-lightbox:change', { detail: { index: index, total: n } }));
 		return true;
 	}
 
@@ -487,7 +487,7 @@
 			b.type = 'button';
 			b.setAttribute('data-i', i);
 			b.setAttribute('aria-label', fmt(I18N.thumb, i + 1));
-			var im = el('img', 'imagint-no-dim');
+			var im = el('img', 'eaddon-no-dim');
 			im.src = data.thumb;
 			im.alt = '';
 			im.loading = 'lazy';
@@ -882,7 +882,7 @@
 	}
 
 	/* ------------------------------------------------------------
-	 * Auto-binding for widgets (data-imagint-lb on the widget wrapper)
+	 * Auto-binding for widgets (data-eaddon-lb on the widget wrapper)
 	 * ---------------------------------------------------------- */
 
 	var IMG_EXT = /\.(jpe?g|png|gif|webp|avif|svg|bmp)(\?.*)?(#.*)?$/i;
@@ -895,7 +895,7 @@
 	}
 
 	function readConfig(wrap) {
-		var raw = wrap.getAttribute('data-imagint-lb');
+		var raw = wrap.getAttribute('data-eaddon-lb');
 		if (!raw) { return null; }
 		var hit = cfgCache && cfgCache.get(wrap);
 		if (hit && hit.raw === raw) { return hit.cfg; }
@@ -1034,7 +1034,7 @@
 
 	function activate(target, e) {
 		if (doc.body.classList.contains('elementor-editor-active')) { return false; }
-		var wrap = target.closest('[data-imagint-lb]');
+		var wrap = target.closest('[data-eaddon-lb]');
 		if (!wrap) { return false; }
 		var cfg = readConfig(wrap);
 		if (!cfg) { return false; }
@@ -1116,7 +1116,7 @@
 	}
 
 	function scan() {
-		Array.prototype.forEach.call(doc.querySelectorAll('[data-imagint-lb]'), enhance);
+		Array.prototype.forEach.call(doc.querySelectorAll('[data-eaddon-lb]'), enhance);
 	}
 
 	var scanTimer = null;
@@ -1137,7 +1137,7 @@
 		boot();
 	}
 
-	win.ImagintLightbox = {
+	win.EaddonLightbox = {
 		open: open,
 		close: close,
 		isOpen: function () { return isOpen; },

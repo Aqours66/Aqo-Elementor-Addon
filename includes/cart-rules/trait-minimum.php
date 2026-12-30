@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Storefront: minimum order (block checkout).
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Minimum {
+trait Eaddon_Cart_Rules_Minimum {
 
 	/** The number of pieces as a sentence part, like "6 pieces". */
 	private static function pieces_text( $count ) {
@@ -138,7 +138,7 @@ trait Imagint_Cart_Rules_Minimum {
 			return;
 		}
 		foreach ( self::minimum_failures() as $fail ) {
-			$errors->add( 'imagint_cart_rules_minimum_' . $fail['by'], wp_strip_all_tags( $fail['message'] ) );
+			$errors->add( 'eaddon_cart_rules_minimum_' . $fail['by'], wp_strip_all_tags( $fail['message'] ) );
 		}
 	}
 
@@ -157,7 +157,7 @@ trait Imagint_Cart_Rules_Minimum {
 			if ( in_array( $fail['message'], $errors->get_error_messages(), true ) || ( function_exists( 'wc_has_notice' ) && wc_has_notice( $fail['message'], 'error' ) ) ) {
 				continue;
 			}
-			$errors->add( 'imagint_cart_rules_minimum_' . $fail['by'], $fail['message'] );
+			$errors->add( 'eaddon_cart_rules_minimum_' . $fail['by'], $fail['message'] );
 		}
 	}
 
@@ -170,7 +170,7 @@ trait Imagint_Cart_Rules_Minimum {
 
 	/**
 	 * Somebody who opens the checkout page directly (a bookmark, the back button) is sent back to the cart,
-	 * where the message is shown. Turn it off with the imagint_cart_rules_minimum_redirect filter.
+	 * where the message is shown. Turn it off with the eaddon_cart_rules_minimum_redirect filter.
 	 */
 	public static function minimum_redirect() {
 		if ( is_admin() || ! function_exists( 'is_checkout' ) || ! is_checkout() ) {
@@ -180,7 +180,7 @@ trait Imagint_Cart_Rules_Minimum {
 		if ( function_exists( 'is_wc_endpoint_url' ) && ( is_wc_endpoint_url( 'order-pay' ) || is_wc_endpoint_url( 'order-received' ) ) ) {
 			return;
 		}
-		if ( ! apply_filters( 'imagint_cart_rules_minimum_redirect', true ) || ! self::minimum_failures() ) {
+		if ( ! apply_filters( 'eaddon_cart_rules_minimum_redirect', true ) || ! self::minimum_failures() ) {
 			return;
 		}
 		$cart_url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '';

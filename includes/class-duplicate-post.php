@@ -12,15 +12,15 @@
  * What is not copied: comments, revisions, attachments (the featured image is shared, not duplicated),
  * the slug (WordPress makes a new one from the title) and the publish date (the copy is dated now).
  *
- * Settings (Imagint Addons > Settings > General > "Duplicate posts & pages"), stored in the plugin settings:
+ * Settings (Elementor Addon > Settings > General > "Duplicate posts & pages"), stored in the plugin settings:
  *   dup_enabled  'yes' | ''
  *   dup_off      comma list of post types that do NOT get the link (empty = every supported type)
  *   dup_status   draft | pending | same   (status of the copy)
  *   dup_suffix   text added to the title of the copy, '' for none
  *   dup_after    list | edit              (where to go after duplicating one post)
  *
- * Filters: imagint_duplicate_excluded_types, imagint_duplicate_skip_meta, imagint_duplicate_post_args.
- * Action:  imagint_duplicate_post_done( $new_id, $original_post ).
+ * Filters: eaddon_duplicate_excluded_types, eaddon_duplicate_skip_meta, eaddon_duplicate_post_args.
+ * Action:  eaddon_duplicate_post_done( $new_id, $original_post ).
  *
  * @package Elementor_Addon
  */
@@ -29,17 +29,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Duplicate_Post {
+class Eaddon_Duplicate_Post {
 
 	/** admin-post.php action of the single "Duplicate" link. */
-	const ACTION = 'imagint_duplicate_post';
+	const ACTION = 'eaddon_duplicate_post';
 
 	/** Bulk action name. */
-	const BULK = 'imagint_duplicate';
+	const BULK = 'eaddon_duplicate';
 
 	/** Query args that carry the result back to the list (single copy: new post ID; bulk: how many). */
-	const ARG_ONE  = 'imagint_duplicated';
-	const ARG_MANY = 'imagint_duplicated_count';
+	const ARG_ONE  = 'eaddon_duplicated';
+	const ARG_MANY = 'eaddon_duplicated_count';
 
 	public static function init() {
 		if ( ! is_admin() ) {
@@ -80,9 +80,9 @@ class Imagint_Duplicate_Post {
 			'shop_order_refund',
 			'shop_coupon',
 			'shop_subscription',
-			'imagint_submission',
+			'eaddon_submission',
 		);
-		return (array) apply_filters( 'imagint_duplicate_excluded_types', $skip );
+		return (array) apply_filters( 'eaddon_duplicate_excluded_types', $skip );
 	}
 
 	/**
@@ -155,7 +155,7 @@ class Imagint_Duplicate_Post {
 				),
 				admin_url( 'admin-post.php' )
 			),
-			'imagint_duplicate_' . (int) $post_id
+			'eaddon_duplicate_' . (int) $post_id
 		);
 	}
 
@@ -190,12 +190,12 @@ class Imagint_Duplicate_Post {
 		foreach ( $actions as $key => $html ) {
 			$out[ $key ] = $html;
 			if ( $key === $anchor ) {
-				$out['imagint_duplicate'] = $link;
+				$out['eaddon_duplicate'] = $link;
 				$placed                   = true;
 			}
 		}
 		if ( ! $placed ) {
-			$out['imagint_duplicate'] = $link;
+			$out['eaddon_duplicate'] = $link;
 		}
 		return $out;
 	}
@@ -207,7 +207,7 @@ class Imagint_Duplicate_Post {
 			return;
 		}
 		printf(
-			'<div id="imagint-duplicate-action" style="padding:6px 0 0"><a href="%s">%s</a></div>',
+			'<div id="eaddon-duplicate-action" style="padding:6px 0 0"><a href="%s">%s</a></div>',
 			esc_url( self::link( $post->ID ) ),
 			esc_html__( 'Duplicate this', 'elementor-addon' )
 		);
@@ -247,7 +247,7 @@ class Imagint_Duplicate_Post {
 	/** Single "Duplicate" link was clicked. */
 	public static function handle_single() {
 		$id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
-		check_admin_referer( 'imagint_duplicate_' . $id );
+		check_admin_referer( 'eaddon_duplicate_' . $id );
 
 		$new = self::duplicate( $id );
 		if ( is_wp_error( $new ) ) {
@@ -285,10 +285,10 @@ class Imagint_Duplicate_Post {
 
 		$post = get_post( (int) $id );
 		if ( ! $post ) {
-			return new WP_Error( 'imagint_dup_missing', __( 'The post to duplicate was not found.', 'elementor-addon' ) );
+			return new WP_Error( 'eaddon_dup_missing', __( 'The post to duplicate was not found.', 'elementor-addon' ) );
 		}
 		if ( ! self::can_duplicate( $post ) ) {
-			return new WP_Error( 'imagint_dup_forbidden', __( 'You are not allowed to duplicate this.', 'elementor-addon' ) );
+			return new WP_Error( 'eaddon_dup_forbidden', __( 'You are not allowed to duplicate this.', 'elementor-addon' ) );
 		}
 
 		$s   = Admin_Menu::get_settings();
@@ -322,7 +322,7 @@ class Imagint_Duplicate_Post {
 			'post_password'         => $post->post_password,
 			'post_author'           => get_current_user_id(),
 		);
-		$args = apply_filters( 'imagint_duplicate_post_args', $args, $post );
+		$args = apply_filters( 'eaddon_duplicate_post_args', $args, $post );
 
 		// wp_insert_post() expects slashed data.
 		$new = wp_insert_post( wp_slash( $args ), true );
@@ -345,7 +345,7 @@ class Imagint_Duplicate_Post {
 			'_elementor_element_cache',
 			'_elementor_page_assets',
 		);
-		$skip = array_values( array_filter( array_map( 'strval', (array) apply_filters( 'imagint_duplicate_skip_meta', $skip, $post ) ) ) );
+		$skip = array_values( array_filter( array_map( 'strval', (array) apply_filters( 'eaddon_duplicate_skip_meta', $skip, $post ) ) ) );
 
 		$where  = 'post_id = %d AND meta_key NOT LIKE %s';
 		$params = array( (int) $new, (int) $post->ID, $wpdb->esc_like( '_oembed_' ) . '%' );
@@ -366,7 +366,7 @@ class Imagint_Duplicate_Post {
 			}
 		}
 
-		do_action( 'imagint_duplicate_post_done', $new, $post );
+		do_action( 'eaddon_duplicate_post_done', $new, $post );
 
 		return (int) $new;
 	}

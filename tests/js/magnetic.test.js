@@ -18,7 +18,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // A 100 x 50 box with its top-left corner at (200, 200): centre (250, 225).
 function boot(src, { fine = true, reduce = false, editor = false, attrs = '' } = {}) {
 	const dom = new JSDOM(
-		`<body class="${editor ? 'elementor-editor-active' : ''}"><div id="m" data-imagint-mag="1" data-imagint-mag-strength="50" data-imagint-mag-max="20" data-imagint-mag-reach="40" data-imagint-mag-smooth="1" ${attrs}></div></body>`,
+		`<body class="${editor ? 'elementor-editor-active' : ''}"><div id="m" data-eaddon-mag="1" data-eaddon-mag-strength="50" data-eaddon-mag-max="20" data-eaddon-mag-reach="40" data-eaddon-mag-smooth="1" ${attrs}></div></body>`,
 		{ url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true }
 	);
 	const win = dom.window;
@@ -76,7 +76,7 @@ for (const src of SOURCES) {
 
 	test(`${src}: the content inside moves 40% further when asked`, async () => {
 		// A page with an inner box, built before the script registers the element.
-		const win = new JSDOM('<body><div id="m" data-imagint-mag="1" data-imagint-mag-strength="50" data-imagint-mag-max="20" data-imagint-mag-reach="40" data-imagint-mag-smooth="1" data-imagint-mag-inner="yes"><div class="elementor-widget-container" id="i"></div></div></body>', { url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true }).window;
+		const win = new JSDOM('<body><div id="m" data-eaddon-mag="1" data-eaddon-mag-strength="50" data-eaddon-mag-max="20" data-eaddon-mag-reach="40" data-eaddon-mag-smooth="1" data-eaddon-mag-inner="yes"><div class="elementor-widget-container" id="i"></div></div></body>', { url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true }).window;
 		win.matchMedia = (q) => ({ matches: /hover: hover/.test(q) });
 		win.CSS = { supports: () => true };
 		win.Element.prototype.getBoundingClientRect = function () {

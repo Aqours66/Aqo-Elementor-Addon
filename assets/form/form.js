@@ -2,13 +2,13 @@
    Handles the drag-and-drop file field and the captcha (Google reCAPTCHA v2 / v3, Cloudflare Turnstile, hCaptcha).
    Conditional logic: a field with data-logic is shown or hidden from what other fields hold
    (hidden = class is-cond-hidden, inputs disabled so they are neither checked nor sent).
-   Multi-step: a form with data-multistep shows one .imagint-form__step at a time. Next checks only the
+   Multi-step: a form with data-multistep shows one .eaddon-form__step at a time. Next checks only the
    fields of the step on screen (same rules as the final check); Back never checks. Steps whose fields are
    all hidden by conditional logic are skipped. The final submit still checks every field, and the server
    checks everything again.
-   Events on the form element: "imagint-form:success", "imagint-form:error" and "imagint-form:step".
-   If window.dataLayer exists, a successful send also pushes { event: 'imagint_form_success', form_name }
-   and each step change pushes { event: 'imagint_form_step', form_name, step, steps }. */
+   Events on the form element: "eaddon-form:success", "eaddon-form:error" and "eaddon-form:step".
+   If window.dataLayer exists, a successful send also pushes { event: 'eaddon_form_success', form_name }
+   and each step change pushes { event: 'eaddon_form_step', form_name, step, steps }. */
 (function ($) {
     'use strict';
 
@@ -26,10 +26,10 @@
         }
     }
 
-    // Numbers of countries that keep their leading 0 (same list as Imagint_Form_Countries::KEEP_ZERO).
+    // Numbers of countries that keep their leading 0 (same list as Eaddon_Form_Countries::KEEP_ZERO).
     var KEEP_ZERO = { IT: 1, SM: 1, VA: 1 };
 
-    // Same rules as Imagint_Form_Countries::format_phone().
+    // Same rules as Eaddon_Form_Countries::format_phone().
     function phoneOk(iso, dial, raw) {
         if (!/^[\d\s+().\-#*]{3,30}$/.test(raw)) return false;
         var typed = raw.replace(/^\s+/, '');
@@ -62,7 +62,7 @@
     function loadRecaptcha() {
         if (recaptchaPromise) return recaptchaPromise;
 
-        var v3 = document.querySelector('.imagint-form[data-captcha="v3"]');
+        var v3 = document.querySelector('.eaddon-form[data-captcha="v3"]');
         var v3Key = v3 ? v3.getAttribute('data-captcha-key') : '';
 
         recaptchaPromise = new Promise(function (resolve, reject) {
@@ -70,11 +70,11 @@
                 window.grecaptcha.ready(function () { resolve(window.grecaptcha); });
                 return;
             }
-            window.imagintRecaptchaReady = function () {
+            window.eaddonRecaptchaReady = function () {
                 window.grecaptcha.ready(function () { resolve(window.grecaptcha); });
             };
             var script = document.createElement('script');
-            script.src = 'https://www.google.com/recaptcha/api.js?onload=imagintRecaptchaReady&render=' +
+            script.src = 'https://www.google.com/recaptcha/api.js?onload=eaddonRecaptchaReady&render=' +
                 (v3Key ? encodeURIComponent(v3Key) : 'explicit');
             script.async = true;
             script.defer = true;
@@ -92,13 +92,13 @@
     var CHALLENGES = {
         turnstile: {
             api: 'turnstile',
-            ready: 'imagintTurnstileReady',
-            src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=imagintTurnstileReady'
+            ready: 'eaddonTurnstileReady',
+            src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=eaddonTurnstileReady'
         },
         hcaptcha: {
             api: 'hcaptcha',
-            ready: 'imagintHcaptchaReady',
-            src: 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=imagintHcaptchaReady'
+            ready: 'eaddonHcaptchaReady',
+            src: 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=eaddonHcaptchaReady'
         }
     };
     var challengePromises = {};
@@ -128,16 +128,16 @@
     }
 
     function initForm(form) {
-        if (!form || form.dataset.imagintFormReady === 'true') return;
-        form.dataset.imagintFormReady = 'true';
+        if (!form || form.dataset.eaddonFormReady === 'true') return;
+        form.dataset.eaddonFormReady = 'true';
 
         // We draw our own inline errors; the browser's bubbles would hide them.
         form.noValidate = true;
 
-        var button = form.querySelector('button[type="submit"].imagint-form__submit');
-        var buttonText = button ? button.querySelector('.imagint-form__submit-text') : null;
+        var button = form.querySelector('button[type="submit"].eaddon-form__submit');
+        var buttonText = button ? button.querySelector('.eaddon-form__submit-text') : null;
         var originalText = buttonText ? buttonText.textContent : '';
-        var box = form.querySelector('.imagint-form__message');
+        var box = form.querySelector('.eaddon-form__message');
         var busy = false;
 
         var inEditor = document.body.classList.contains('elementor-editor-active');
@@ -149,7 +149,7 @@
         /* ---------- finding things ---------- */
 
         function fieldOf(el) {
-            return el && el.closest ? el.closest('.imagint-form__field') : null;
+            return el && el.closest ? el.closest('.eaddon-form__field') : null;
         }
 
         function fieldBox(name) {
@@ -173,15 +173,15 @@
             var invalid = form.dataset.msgInvalid || required;
 
             // The captcha box (reCAPTCHA v2, Turnstile, hCaptcha) must be solved.
-            if (f.classList.contains('imagint-form__field--captcha')) {
+            if (f.classList.contains('eaddon-form__field--captcha')) {
                 if (!captchaType) return '';
                 var ticked = captchaId !== null && boxResponse();
                 return ticked ? '' : (form.dataset.msgCaptcha || required);
             }
 
             // File upload: count, type and size (the server checks again).
-            if (f.classList.contains('imagint-form__field--file')) {
-                var zone = f.querySelector('.imagint-form__dropzone');
+            if (f.classList.contains('eaddon-form__field--file')) {
+                var zone = f.querySelector('.eaddon-form__dropzone');
                 var fileInput = zone ? zone.querySelector('input[type="file"]') : null;
                 if (!fileInput) return '';
 
@@ -206,19 +206,19 @@
             }
 
             // Range slider: always holds a value inside its own limits.
-            if (f.classList.contains('imagint-form__field--range')) return '';
+            if (f.classList.contains('eaddon-form__field--range')) return '';
 
             // Signature pad: something has to be drawn when it is required.
-            if (f.classList.contains('imagint-form__field--signature')) {
-                var pad = f.querySelector('.imagint-form__sign');
-                var sig = pad && pad._imagintSign;
+            if (f.classList.contains('eaddon-form__field--signature')) {
+                var pad = f.querySelector('.eaddon-form__sign');
+                var sig = pad && pad._eaddonSign;
                 if (sig && sig.hasInk()) return '';
                 return pad && pad.hasAttribute('data-required') ? required : '';
             }
 
             // Password: the length limits, and the repeated password when there is one.
-            if (f.classList.contains('imagint-form__field--password')) {
-                var pws = f.querySelectorAll('.imagint-form__input');
+            if (f.classList.contains('eaddon-form__field--password')) {
+                var pws = f.querySelectorAll('.eaddon-form__input');
                 var pw = pws[0] ? pws[0].value : '';
                 if (pw === '') return pws[0] && pws[0].required ? required : '';
                 var pmin = parseInt(pws[0].getAttribute('minlength'), 10);
@@ -226,14 +226,14 @@
                 if ((pmin > 0 && pw.length < pmin) || (pmax > 0 && pw.length > pmax) || pw.length > 200) return invalid;
                 if (pws[1] && pws[1].value !== pw) {
                     if (soft && pws[1].value === '') return '';
-                    var conf = f.querySelector('.imagint-form__pw--confirm');
+                    var conf = f.querySelector('.eaddon-form__pw--confirm');
                     return (conf && conf.getAttribute('data-msg-match')) || invalid;
                 }
                 return '';
             }
 
             // Time of day, inside the allowed window and on the allowed minutes.
-            if (f.classList.contains('imagint-form__field--time')) {
+            if (f.classList.contains('eaddon-form__field--time')) {
                 var ti = f.querySelector('input');
                 var tv = ti ? ti.value : '';
                 if (tv === '') return ti && ti.required ? required : '';
@@ -257,20 +257,20 @@
             }
 
             // Country: one has to be picked when required.
-            if (f.classList.contains('imagint-form__field--country')) {
-                var cbox = f.querySelector('.imagint-form__cc');
-                var ciso = f.querySelector('.imagint-form__cc-iso');
+            if (f.classList.contains('eaddon-form__field--country')) {
+                var cbox = f.querySelector('.eaddon-form__cc');
+                var ciso = f.querySelector('.eaddon-form__cc-iso');
                 if (ciso && ciso.value) return '';
                 return cbox && cbox.hasAttribute('data-required') ? required : '';
             }
 
             // Phone with country code: a plausible number for the country that is picked.
-            if (f.classList.contains('imagint-form__field--phone_country')) {
-                var cnum = f.querySelector('.imagint-form__cc-number');
+            if (f.classList.contains('eaddon-form__field--phone_country')) {
+                var cnum = f.querySelector('.eaddon-form__cc-number');
                 var cval = cnum ? cnum.value.trim() : '';
                 if (cval === '') return cnum && cnum.required ? required : '';
-                var cbx = f.querySelector('.imagint-form__cc');
-                var cc = cbx && cbx._imagintCC;
+                var cbx = f.querySelector('.eaddon-form__cc');
+                var cc = cbx && cbx._eaddonCC;
                 return cc && cc.iso() && phoneOk(cc.iso(), cc.dial(), cval) ? '' : invalid;
             }
 
@@ -280,12 +280,12 @@
             }
 
             // Single acceptance checkbox.
-            if (f.classList.contains('imagint-form__field--acceptance')) {
+            if (f.classList.contains('eaddon-form__field--acceptance')) {
                 var box1 = f.querySelector('input[type="checkbox"]');
                 return box1 && box1.required && !box1.checked ? required : '';
             }
 
-            var input = f.querySelector('.imagint-form__input');
+            var input = f.querySelector('.eaddon-form__input');
             if (!input) return '';
 
             var value = String(input.value || '').trim();
@@ -324,7 +324,7 @@
         /* A blur only judges fields that have something typed in them (format errors).
            "Required" is left for the submit so tabbing through the form stays quiet. */
         function hasValue(f) {
-            var input = f.querySelector('.imagint-form__input');
+            var input = f.querySelector('.eaddon-form__input');
             return !!input && String(input.value || '').trim() !== '';
         }
 
@@ -332,7 +332,7 @@
 
         function clearFieldError(f) {
             f.classList.remove('has-error');
-            var err = f.querySelector('.imagint-form__error');
+            var err = f.querySelector('.eaddon-form__error');
             if (err) {
                 err.hidden = true;
                 err.textContent = '';
@@ -344,13 +344,13 @@
 
         function showFieldError(f, message) {
             f.classList.add('has-error');
-            var err = f.querySelector('.imagint-form__error');
+            var err = f.querySelector('.eaddon-form__error');
             if (err) {
                 err.textContent = message;
                 err.hidden = false;
             }
-            if (f.classList.contains('imagint-form__field--captcha')) {
-                var holder = f.querySelector('.imagint-form__captcha');
+            if (f.classList.contains('eaddon-form__field--captcha')) {
+                var holder = f.querySelector('.eaddon-form__captcha');
                 if (holder) holder.setAttribute('tabindex', '-1');
                 return holder;
             }
@@ -371,18 +371,18 @@
         }
 
         function clearErrors() {
-            each(form.querySelectorAll('.imagint-form__field.has-error'), clearFieldError);
+            each(form.querySelectorAll('.eaddon-form__field.has-error'), clearFieldError);
             if (box) {
                 box.hidden = true;
                 box.textContent = '';
-                box.className = 'imagint-form__message';
+                box.className = 'eaddon-form__message';
             }
         }
 
         function showMessage(text, type) {
             if (!box) return;
             box.textContent = text;
-            box.className = 'imagint-form__message is-' + type;
+            box.className = 'eaddon-form__message is-' + type;
             box.hidden = false;
         }
 
@@ -390,13 +390,13 @@
             if (!box) return;
             box.hidden = true;
             box.textContent = '';
-            box.className = 'imagint-form__message';
+            box.className = 'eaddon-form__message';
         }
 
         /* Checks every field. Returns the first invalid input (or null when all is fine). */
         function validateAll() {
             var first = null;
-            each(form.querySelectorAll('.imagint-form__field'), function (f) {
+            each(form.querySelectorAll('.eaddon-form__field'), function (f) {
                 if (f.classList.contains('is-cond-hidden')) return;
                 var msg = checkField(f);
                 if (!msg) return;
@@ -465,7 +465,7 @@
         // A file is judged as soon as it is chosen.
         form.addEventListener('change', function (e) {
             var f = fieldOf(e.target);
-            if (!f || !f.classList.contains('imagint-form__field--file')) return;
+            if (!f || !f.classList.contains('eaddon-form__field--file')) return;
             var msg = checkField(f);
             if (msg) {
                 showFieldError(f, msg);
@@ -479,25 +479,25 @@
         var ms = initSteps(); // null when the form has no steps
 
         function initSteps() {
-            var stepEls = Array.prototype.slice.call(form.querySelectorAll('.imagint-form__step'));
+            var stepEls = Array.prototype.slice.call(form.querySelectorAll('.eaddon-form__step'));
             if (form.dataset.multistep !== '1' || stepEls.length < 2) return null;
 
             var total = stepEls.length;
-            var progress = form.querySelector('.imagint-form__progress');
-            var fill = progress ? progress.querySelector('.imagint-form__progress-fill') : null;
-            var track = progress ? progress.querySelector('.imagint-form__progress-track') : null;
-            var countEl = progress ? progress.querySelector('.imagint-form__progress-count') : null;
-            var pctEl = progress ? progress.querySelector('.imagint-form__progress-percent') : null;
-            var items = progress ? Array.prototype.slice.call(progress.querySelectorAll('.imagint-form__stepper-item')) : [];
-            var prevBtn = form.querySelector('.imagint-form__prev');
-            var nextBtn = form.querySelector('.imagint-form__next');
+            var progress = form.querySelector('.eaddon-form__progress');
+            var fill = progress ? progress.querySelector('.eaddon-form__progress-fill') : null;
+            var track = progress ? progress.querySelector('.eaddon-form__progress-track') : null;
+            var countEl = progress ? progress.querySelector('.eaddon-form__progress-count') : null;
+            var pctEl = progress ? progress.querySelector('.eaddon-form__progress-percent') : null;
+            var items = progress ? Array.prototype.slice.call(progress.querySelectorAll('.eaddon-form__stepper-item')) : [];
+            var prevBtn = form.querySelector('.eaddon-form__prev');
+            var nextBtn = form.querySelector('.eaddon-form__next');
             var anim = form.dataset.msAnimation || 'slide';
             var autoScroll = form.dataset.msScroll !== 'no';
             var countFormat = form.dataset.msCountFormat || 'Step {current} of {total}';
             var current = Math.max(0, Math.min(total - 1, parseInt(form.dataset.msStart, 10) || 0));
 
             function fieldsOf(i) {
-                return stepEls[i].querySelectorAll('.imagint-form__field');
+                return stepEls[i].querySelectorAll('.eaddon-form__field');
             }
 
             // A step with nothing to show (every field hidden by a rule) is skipped.
@@ -530,7 +530,7 @@
             function validateStep(i) {
                 var first = null;
                 each(fieldsOf(i), function (f) {
-                    if (f.classList.contains('is-cond-hidden') || f.classList.contains('imagint-form__field--captcha')) return;
+                    if (f.classList.contains('is-cond-hidden') || f.classList.contains('eaddon-form__field--captcha')) return;
                     var msg = checkField(f);
                     if (!msg) return;
                     var input = showFieldError(f, msg);
@@ -562,7 +562,7 @@
                     if (!skipped) firstShown = false;
                     li.classList.toggle('is-active', i === current);
                     li.classList.toggle('is-done', i < current && !skipped);
-                    var b = li.querySelector('.imagint-form__stepper-btn');
+                    var b = li.querySelector('.eaddon-form__stepper-btn');
                     if (b) {
                         if (i === current) b.setAttribute('aria-current', 'step');
                         else b.removeAttribute('aria-current');
@@ -608,9 +608,9 @@
 
                 var vis = visibleSteps();
                 var detail = { step: Math.max(1, vis.indexOf(i) + 1), steps: vis.length || total };
-                emit('imagint-form:step', detail);
+                emit('eaddon-form:step', detail);
                 if (window.dataLayer && typeof window.dataLayer.push === 'function') {
-                    window.dataLayer.push({ event: 'imagint_form_step', form_name: form.dataset.formName || '', step: detail.step, steps: detail.steps });
+                    window.dataLayer.push({ event: 'eaddon_form_step', form_name: form.dataset.formName || '', step: detail.step, steps: detail.steps });
                 }
             }
 
@@ -701,7 +701,7 @@
 
                 // Makes sure the step holding this input is the one on screen (server-side errors).
                 reveal: function (el) {
-                    var st = el && el.closest ? el.closest('.imagint-form__step') : null;
+                    var st = el && el.closest ? el.closest('.eaddon-form__step') : null;
                     var idx = st ? stepEls.indexOf(st) : -1;
                     if (idx > -1 && idx !== current) show(idx, { silent: true });
                 }
@@ -722,10 +722,10 @@
 
         // Rating: the stars up to the chosen one (or the one under the pointer) light up.
         function initRating(f) {
-            var wrap = f.querySelector('.imagint-form__rating');
+            var wrap = f.querySelector('.eaddon-form__rating');
             if (!wrap) return;
-            var labels = wrap.querySelectorAll('.imagint-form__star');
-            var inputs = wrap.querySelectorAll('.imagint-form__star-input');
+            var labels = wrap.querySelectorAll('.eaddon-form__star');
+            var inputs = wrap.querySelectorAll('.eaddon-form__star-input');
 
             function chosen() {
                 var n = 0;
@@ -748,8 +748,8 @@
 
         // Range slider: the number beside it and the filled part of the track follow the handle.
         function initRange(f) {
-            var inp = f.querySelector('.imagint-form__range');
-            var out = f.querySelector('.imagint-form__range-out');
+            var inp = f.querySelector('.eaddon-form__range');
+            var out = f.querySelector('.eaddon-form__range-out');
             if (!inp) return;
             var unit = inp.getAttribute('data-unit') || '';
 
@@ -759,7 +759,7 @@
                 var v = parseFloat(inp.value);
                 var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
                 var text = inp.value + (unit ? ' ' + unit : '');
-                inp.style.setProperty('--imagint-range-pct', pct + '%');
+                inp.style.setProperty('--eaddon-range-pct', pct + '%');
                 inp.setAttribute('aria-valuetext', text);
                 if (out) out.textContent = text;
             }
@@ -771,9 +771,9 @@
 
         // Password: the eye button shows or hides what was typed.
         form.addEventListener('click', function (e) {
-            var btn = e.target.closest ? e.target.closest('.imagint-form__pw-toggle') : null;
+            var btn = e.target.closest ? e.target.closest('.eaddon-form__pw-toggle') : null;
             if (!btn || !form.contains(btn)) return;
-            var field = btn.closest('.imagint-form__pw');
+            var field = btn.closest('.eaddon-form__pw');
             var input = field ? field.querySelector('input') : null;
             if (!input) return;
             var show = input.type === 'password';
@@ -782,9 +782,9 @@
             btn.setAttribute('aria-label', (show ? btn.getAttribute('data-hide') : btn.getAttribute('data-show')) || '');
         });
         afterReset(function () {
-            each(form.querySelectorAll('.imagint-form__pw'), function (w) {
+            each(form.querySelectorAll('.eaddon-form__pw'), function (w) {
                 var input = w.querySelector('input');
-                var btn = w.querySelector('.imagint-form__pw-toggle');
+                var btn = w.querySelector('.eaddon-form__pw-toggle');
                 if (input) input.type = 'password';
                 if (btn) {
                     btn.setAttribute('aria-pressed', 'false');
@@ -796,16 +796,16 @@
         // Signature pad: strokes are kept as fractions of the pad, so the drawing survives a resize;
         // it is sent as a PNG, ink on white, when the form is submitted (see collectSignatures).
         function initSignature(pad) {
-            var canvas = pad.querySelector('.imagint-form__sign-canvas');
-            var hint = pad.querySelector('.imagint-form__sign-hint');
-            var clearBtn = pad.querySelector('.imagint-form__sign-clear');
+            var canvas = pad.querySelector('.eaddon-form__sign-canvas');
+            var hint = pad.querySelector('.eaddon-form__sign-hint');
+            var clearBtn = pad.querySelector('.eaddon-form__sign-clear');
             if (!canvas || !canvas.getContext) return;
             var ctx = canvas.getContext('2d');
             var strokes = [];
             var current = null;
 
             function inkColor() {
-                var c = window.getComputedStyle(pad).getPropertyValue('--imagint-sign-ink');
+                var c = window.getComputedStyle(pad).getPropertyValue('--eaddon-sign-ink');
                 return (c && c.trim()) || '#1d2327';
             }
 
@@ -918,7 +918,7 @@
             size();
             ui();
 
-            pad._imagintSign = {
+            pad._eaddonSign = {
                 hasInk: function () { return strokes.length > 0; },
                 // PNG, ink on white. Calls back with null when the browser cannot make one.
                 toBlob: function (cb) {
@@ -949,10 +949,10 @@
         // Never rejects: a signature that cannot be made is simply missing (the server then says "required").
         function collectSignatures(data) {
             var jobs = [];
-            each(form.querySelectorAll('.imagint-form__field--signature'), function (f) {
+            each(form.querySelectorAll('.eaddon-form__field--signature'), function (f) {
                 if (f.classList.contains('is-cond-hidden')) return;
-                var pad = f.querySelector('.imagint-form__sign');
-                var api = pad && pad._imagintSign;
+                var pad = f.querySelector('.eaddon-form__sign');
+                var api = pad && pad._eaddonSign;
                 if (!api || !api.hasInk()) return;
                 jobs.push(new Promise(function (resolve) {
                     try {
@@ -980,12 +980,12 @@
 
         function initCountry(box) {
             var mode = box.getAttribute('data-mode');
-            var btn = box.querySelector('.imagint-form__cc-btn');
-            var flag = box.querySelector('.imagint-form__cc-flag');
-            var label = box.querySelector('.imagint-form__cc-text');
-            var isoInput = box.querySelector('.imagint-form__cc-iso');
-            var number = box.querySelector('.imagint-form__cc-number');
-            var dataEl = box.querySelector('.imagint-form-countries-data');
+            var btn = box.querySelector('.eaddon-form__cc-btn');
+            var flag = box.querySelector('.eaddon-form__cc-flag');
+            var label = box.querySelector('.eaddon-form__cc-text');
+            var isoInput = box.querySelector('.eaddon-form__cc-iso');
+            var number = box.querySelector('.eaddon-form__cc-number');
+            var dataEl = box.querySelector('.eaddon-form-countries-data');
             var flags = box.getAttribute('data-flags') || '';
             var txtPick = box.getAttribute('data-txt-pick') || '';
             var txtLabel = box.getAttribute('data-txt-label') || '';
@@ -1025,13 +1025,13 @@
             pref.forEach(function (iso) { if (byIso[iso]) top.push(byIso[iso]); });
             var ordered = top.concat(items.filter(function (it) { return top.indexOf(it) === -1; }));
 
-            var uid = 'imagint-cc-' + (++ccUid);
+            var uid = 'eaddon-cc-' + (++ccUid);
             var pop = document.createElement('div');
-            pop.className = 'imagint-form__cc-pop';
+            pop.className = 'eaddon-form__cc-pop';
             pop.hidden = true;
             var search = document.createElement('input');
             search.type = 'text';
-            search.className = 'imagint-form__cc-search';
+            search.className = 'eaddon-form__cc-search';
             search.setAttribute('data-cc-search', '1');
             search.setAttribute('autocomplete', 'off');
             search.setAttribute('role', 'combobox');
@@ -1041,7 +1041,7 @@
             search.setAttribute('aria-label', box.getAttribute('data-txt-search') || 'Search');
             search.placeholder = box.getAttribute('data-txt-search') || '';
             var ul = document.createElement('ul');
-            ul.className = 'imagint-form__cc-list';
+            ul.className = 'eaddon-form__cc-list';
             ul.id = uid + '-list';
             ul.setAttribute('role', 'listbox');
             ul.setAttribute('aria-label', txtLabel);
@@ -1083,7 +1083,7 @@
                 ul.textContent = '';
                 if (!shown.length) {
                     var none = document.createElement('li');
-                    none.className = 'imagint-form__cc-none';
+                    none.className = 'eaddon-form__cc-none';
                     none.textContent = box.getAttribute('data-txt-none') || '';
                     ul.appendChild(none);
                     active = -1;
@@ -1092,7 +1092,7 @@
                 }
                 shown.forEach(function (it, i) {
                     var li = document.createElement('li');
-                    li.className = 'imagint-form__cc-item' + (!q && top.length && i === top.length - 1 ? ' is-last-top' : '');
+                    li.className = 'eaddon-form__cc-item' + (!q && top.length && i === top.length - 1 ? ' is-last-top' : '');
                     li.id = uid + '-o' + i;
                     li.setAttribute('role', 'option');
                     li.setAttribute('data-iso', it.iso);
@@ -1104,10 +1104,10 @@
                     img.loading = 'lazy';
                     img.src = flags + it.iso + '.svg';
                     var nm = document.createElement('span');
-                    nm.className = 'imagint-form__cc-name';
+                    nm.className = 'eaddon-form__cc-name';
                     nm.textContent = it.name;
                     var dl = document.createElement('span');
-                    dl.className = 'imagint-form__cc-dialcode';
+                    dl.className = 'eaddon-form__cc-dialcode';
                     dl.textContent = '+' + it.dial;
                     li.appendChild(img);
                     li.appendChild(nm);
@@ -1120,7 +1120,7 @@
             }
 
             function setActive(i, noScroll) {
-                var lis = ul.querySelectorAll('.imagint-form__cc-item');
+                var lis = ul.querySelectorAll('.eaddon-form__cc-item');
                 if (!lis.length) return;
                 i = Math.max(0, Math.min(lis.length - 1, i));
                 if (active > -1 && lis[active]) lis[active].classList.remove('is-active');
@@ -1176,13 +1176,13 @@
 
             ul.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keep focus in the search box
             ul.addEventListener('click', function (e) {
-                var li = e.target.closest ? e.target.closest('.imagint-form__cc-item') : null;
+                var li = e.target.closest ? e.target.closest('.eaddon-form__cc-item') : null;
                 if (!li) return;
                 var idx = Array.prototype.indexOf.call(ul.children, li);
                 pick(idx);
             });
             ul.addEventListener('mousemove', function (e) {
-                var li = e.target.closest ? e.target.closest('.imagint-form__cc-item') : null;
+                var li = e.target.closest ? e.target.closest('.eaddon-form__cc-item') : null;
                 if (!li) return;
                 var idx = Array.prototype.indexOf.call(ul.children, li);
                 if (idx !== active) setActive(idx, true);
@@ -1231,22 +1231,22 @@
             afterReset(function () { choose(def, true); close(false); });
             choose(def, true);
 
-            box._imagintCC = {
+            box._eaddonCC = {
                 iso: function () { return isoInput.value; },
                 dial: function () { return dialOf(isoInput.value); }
             };
         }
 
-        each(form.querySelectorAll('.imagint-form__field--rating'), initRating);
-        each(form.querySelectorAll('.imagint-form__field--range'), initRange);
-        each(form.querySelectorAll('.imagint-form__sign'), initSignature);
-        each(form.querySelectorAll('.imagint-form__cc'), initCountry);
+        each(form.querySelectorAll('.eaddon-form__field--rating'), initRating);
+        each(form.querySelectorAll('.eaddon-form__field--range'), initRange);
+        each(form.querySelectorAll('.eaddon-form__sign'), initSignature);
+        each(form.querySelectorAll('.eaddon-form__cc'), initCountry);
 
         /* ---------- conditional logic ---------- */
 
         var conditional = [];
 
-        each(form.querySelectorAll('.imagint-form__field[data-logic]'), function (el) {
+        each(form.querySelectorAll('.eaddon-form__field[data-logic]'), function (el) {
             var logic = null;
             try { logic = JSON.parse(el.getAttribute('data-logic')); } catch (e) { logic = null; }
             if (!logic || !logic.r || !logic.r.length) return;
@@ -1271,38 +1271,38 @@
                 return out;
             }
 
-            if (box.classList.contains('imagint-form__field--file')) {
+            if (box.classList.contains('eaddon-form__field--file')) {
                 var fi = box.querySelector('input[type="file"]');
                 each(fi && fi.files ? fi.files : [], function (file) { out.push(file.name); });
                 return out;
             }
 
-            if (box.classList.contains('imagint-form__field--acceptance')) {
+            if (box.classList.contains('eaddon-form__field--acceptance')) {
                 var tick = box.querySelector('input[type="checkbox"]');
                 return tick && tick.checked ? ['yes'] : [];
             }
 
-            if (box.classList.contains('imagint-form__field--signature')) {
-                var spad = box.querySelector('.imagint-form__sign');
-                return spad && spad._imagintSign && spad._imagintSign.hasInk() ? ['signed'] : [];
+            if (box.classList.contains('eaddon-form__field--signature')) {
+                var spad = box.querySelector('.eaddon-form__sign');
+                return spad && spad._eaddonSign && spad._eaddonSign.hasInk() ? ['signed'] : [];
             }
 
-            if (box.classList.contains('imagint-form__field--range')) {
-                var ri = box.querySelector('.imagint-form__range');
+            if (box.classList.contains('eaddon-form__field--range')) {
+                var ri = box.querySelector('.eaddon-form__range');
                 return ri && ri.value !== '' ? [String(ri.value)] : [];
             }
 
-            if (box.classList.contains('imagint-form__field--country')) {
-                var ci = box.querySelector('.imagint-form__cc-iso');
+            if (box.classList.contains('eaddon-form__field--country')) {
+                var ci = box.querySelector('.eaddon-form__cc-iso');
                 return ci && ci.value ? [String(ci.value)] : [];
             }
 
-            if (box.classList.contains('imagint-form__field--radio') || box.classList.contains('imagint-form__field--checkbox') || box.classList.contains('imagint-form__field--rating') || box.classList.contains('imagint-form__field--image_choice')) {
+            if (box.classList.contains('eaddon-form__field--radio') || box.classList.contains('eaddon-form__field--checkbox') || box.classList.contains('eaddon-form__field--rating') || box.classList.contains('eaddon-form__field--image_choice')) {
                 each(box.querySelectorAll('input:checked'), function (i) { out.push(String(i.value)); });
                 return out;
             }
 
-            var input = box.querySelector('.imagint-form__input');
+            var input = box.querySelector('.eaddon-form__input');
             var v = input ? String(input.value || '').trim() : '';
             if (v !== '') out.push(v);
             return out;
@@ -1312,7 +1312,7 @@
             return v !== '' && isFinite(Number(v));
         }
 
-        // Same rules as the server (Imagint_Form_Handler::condition_test).
+        // Same rules as the server (Eaddon_Form_Handler::condition_test).
         function test(op, vals, target) {
             var t = String(target || '').trim();
             var tl = t.toLowerCase();
@@ -1381,7 +1381,7 @@
                 c.el.classList.toggle('is-cond-hidden', hide);
                 // Disabled inputs are skipped by the browser's validation and by FormData.
                 each(inputsOf(c.el), function (i) { i.disabled = hide; });
-                each(c.el.querySelectorAll('.imagint-form__cc-btn, .imagint-form__cc-iso, .imagint-form__pw-toggle, .imagint-form__sign-clear'), function (i) { i.disabled = hide; });
+                each(c.el.querySelectorAll('.eaddon-form__cc-btn, .eaddon-form__cc-iso, .eaddon-form__pw-toggle, .eaddon-form__sign-clear'), function (i) { i.disabled = hide; });
 
                 if (hide) {
                     clearFieldError(c.el);
@@ -1407,7 +1407,7 @@
 
         function initDropzone(zone) {
             var input = zone.querySelector('input[type="file"]');
-            var list = zone.parentNode.querySelector('.imagint-form__filelist');
+            var list = zone.parentNode.querySelector('.eaddon-form__filelist');
             if (!input || !list) return;
 
             var multiple = input.multiple;
@@ -1423,10 +1423,10 @@
                 current().forEach(function (file, index) {
                     var li = document.createElement('li');
                     var name = document.createElement('span');
-                    name.className = 'imagint-form__file-name';
+                    name.className = 'eaddon-form__file-name';
                     name.textContent = file.name;
                     var size = document.createElement('span');
-                    size.className = 'imagint-form__file-size';
+                    size.className = 'eaddon-form__file-size';
                     size.textContent = fmtSize(file.size);
                     li.appendChild(name);
                     li.appendChild(size);
@@ -1434,7 +1434,7 @@
                     if (dt) {
                         var remove = document.createElement('button');
                         remove.type = 'button';
-                        remove.className = 'imagint-form__file-remove';
+                        remove.className = 'eaddon-form__file-remove';
                         remove.setAttribute('data-index', String(index));
                         remove.setAttribute('aria-label', fmt(form.dataset.msgFileRemove || 'Remove %s', file.name));
                         remove.textContent = '\u00d7';
@@ -1464,7 +1464,7 @@
             });
 
             list.addEventListener('click', function (e) {
-                var btn = e.target.closest ? e.target.closest('.imagint-form__file-remove') : null;
+                var btn = e.target.closest ? e.target.closest('.eaddon-form__file-remove') : null;
                 if (!btn || !dt) return;
                 var drop = parseInt(btn.getAttribute('data-index'), 10);
                 var next = new DataTransfer();
@@ -1494,7 +1494,7 @@
             });
         }
 
-        each(form.querySelectorAll('.imagint-form__dropzone'), initDropzone);
+        each(form.querySelectorAll('.eaddon-form__dropzone'), initDropzone);
 
         /* ---------- Captcha ---------- */
 
@@ -1525,7 +1525,7 @@
         }
 
         function renderBox() {
-            var holder = form.querySelector('.imagint-form__captcha');
+            var holder = form.querySelector('.eaddon-form__captcha');
             if (!holder || captchaId !== null || holder.getAttribute('data-started')) return;
             holder.setAttribute('data-started', '1');
 
@@ -1575,7 +1575,7 @@
             }
             if (captchaType === 'v3') {
                 return loadRecaptcha().then(function (g) {
-                    return g.execute(captchaKey, { action: form.dataset.captchaAction || 'imagint_form' });
+                    return g.execute(captchaKey, { action: form.dataset.captchaAction || 'eaddon_form' });
                 });
             }
             return Promise.resolve('');
@@ -1607,7 +1607,7 @@
             }
 
             var data = new FormData(form);
-            data.append('action', 'imagint_form_submit');
+            data.append('action', 'eaddon_form_submit');
             data.append('post_id', form.dataset.postId || '');
             data.append('widget_id', form.dataset.widgetId || '');
             data.append('ts', form.dataset.ts || '');
@@ -1623,7 +1623,7 @@
                 // The captcha provider could not be reached or refused to give a token.
                 setBusy(false);
                 showMessage(form.dataset.msgCaptcha || form.dataset.msgError, 'error');
-                emit('imagint-form:error', {});
+                emit('eaddon-form:error', {});
             });
         });
 
@@ -1646,7 +1646,7 @@
                         showMessage(out.message || '', 'success');
                         if (box && out.whatsapp_url && /^https:\/\/wa\.me\//.test(out.whatsapp_url)) {
                             var wa = document.createElement('a');
-                            wa.className = 'imagint-form__wa';
+                            wa.className = 'eaddon-form__wa';
                             wa.href = out.whatsapp_url;
                             wa.target = '_blank';
                             wa.rel = 'noopener noreferrer';
@@ -1654,10 +1654,10 @@
                             box.appendChild(wa);
                         }
                         if (out.hide_form) form.classList.add('is-sent');
-                        emit('imagint-form:success', out);
+                        emit('eaddon-form:success', out);
 
                         if (window.dataLayer && typeof window.dataLayer.push === 'function') {
-                            window.dataLayer.push({ event: 'imagint_form_success', form_name: form.dataset.formName || '' });
+                            window.dataLayer.push({ event: 'eaddon_form_success', form_name: form.dataset.formName || '' });
                         }
 
                         if (out.redirect) {
@@ -1680,7 +1680,7 @@
                     }
 
                     showMessage(info.message || form.dataset.msgError, 'error');
-                    emit('imagint-form:error', info);
+                    emit('eaddon-form:error', info);
                     if (first) {
                         if (ms) ms.reveal(first); // the field may be on an earlier step
                         first.focus();
@@ -1690,14 +1690,14 @@
                     setBusy(false);
                     resetCaptcha();
                     showMessage(form.dataset.msgError, 'error');
-                    emit('imagint-form:error', {});
+                    emit('eaddon-form:error', {});
                 });
         }
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_form.default', function ($scope) {
-            initForm($scope[0].querySelector('.imagint-form'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_form.default', function ($scope) {
+            initForm($scope[0].querySelector('.eaddon-form'));
         });
     }
 

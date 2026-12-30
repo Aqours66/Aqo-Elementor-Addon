@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Conditions {
+trait Eaddon_TB_Conditions {
 
 	/* ---------------------------------------------------------------
 	 * Conditions: the catalogue of locations
@@ -451,7 +451,7 @@ trait Imagint_TB_Conditions {
 		if ( is_array( $raw ) ) {
 			$raw = wp_json_encode( $raw );
 		}
-		return is_string( $raw ) && 1 === preg_match( '/"widgetType"\s*:\s*"imagint_woo_page"/', $raw );
+		return is_string( $raw ) && 1 === preg_match( '/"widgetType"\s*:\s*"eaddon_woo_page"/', $raw );
 	}
 
 	/** The four WooCommerce page types. */
@@ -516,7 +516,7 @@ trait Imagint_TB_Conditions {
 	}
 
 	public function ajax_search() {
-		check_ajax_referer( 'imagint_tb_search', 'nonce' );
+		check_ajax_referer( 'eaddon_tb_search', 'nonce' );
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( null, 403 );
 		}

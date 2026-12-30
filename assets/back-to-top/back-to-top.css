@@ -1,6 +1,6 @@
 /* Back to Top widget */
 
-.imagint-bttw-note {
+.eaddon-bttw-note {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -11,7 +11,7 @@
 	color: #6b7280;
 }
 
-.imagint-bttw {
+.eaddon-bttw {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -38,12 +38,12 @@
 	transition: filter 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.imagint-bttw.has-text {
+.eaddon-bttw.has-text {
 	padding: 0 18px;
 }
 
 /* ---- Floating ---- */
-.imagint-bttw--fixed {
+.eaddon-bttw--fixed {
 	position: fixed;
 	bottom: calc(var(--bttw-y, 24px) + env(safe-area-inset-bottom, 0px));
 	z-index: var(--bttw-z, 99980);
@@ -53,15 +53,15 @@
 	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s, filter 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.imagint-bttw--right {
+.eaddon-bttw--right {
 	right: calc(var(--bttw-x, 24px) + env(safe-area-inset-right, 0px));
 }
 
-.imagint-bttw--left {
+.eaddon-bttw--left {
 	left: calc(var(--bttw-x, 24px) + env(safe-area-inset-left, 0px));
 }
 
-.imagint-bttw--center {
+.eaddon-bttw--center {
 	left: 0;
 	right: 0;
 	width: max-content;
@@ -69,7 +69,7 @@
 	margin-right: auto;
 }
 
-.imagint-bttw--fixed.is-visible {
+.eaddon-bttw--fixed.is-visible {
 	opacity: 1;
 	visibility: visible;
 	transform: none;
@@ -77,7 +77,7 @@
 }
 
 /* ---- Icon and text ---- */
-.imagint-bttw__icon {
+.eaddon-bttw__icon {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -86,18 +86,18 @@
 	line-height: 1;
 }
 
-.imagint-bttw__icon svg {
+.eaddon-bttw__icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
-.imagint-bttw__icon svg.imagint-bttw__fallback {
+.eaddon-bttw__icon svg.eaddon-bttw__fallback {
 	fill: none;
 	stroke: currentColor;
 }
 
-.imagint-bttw__text {
+.eaddon-bttw__text {
 	position: relative;
 	font-size: 14px;
 	font-weight: 600;
@@ -106,7 +106,7 @@
 }
 
 /* ---- Progress ring ---- */
-.imagint-bttw__ring {
+.eaddon-bttw__ring {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -116,37 +116,37 @@
 	pointer-events: none;
 }
 
-.imagint-bttw__ring circle {
+.eaddon-bttw__ring circle {
 	fill: none;
 	stroke-width: var(--bttw-ring-w, 3);
 	stroke-linecap: round;
 }
 
-.imagint-bttw__ring-track {
+.eaddon-bttw__ring-track {
 	stroke: var(--bttw-track, rgba(255, 255, 255, 0.3));
 }
 
-.imagint-bttw__ring-bar {
+.eaddon-bttw__ring-bar {
 	stroke: var(--bttw-ring, #ffffff);
 	stroke-dasharray: 100;
 	stroke-dashoffset: 100;
 }
 
 /* ---- States ---- */
-.imagint-bttw:focus-visible {
+.eaddon-bttw:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-bttw,
-	.imagint-bttw--fixed {
+	.eaddon-bttw,
+	.eaddon-bttw--fixed {
 		transition: none;
 	}
 }
 
 @media print {
-	.imagint-bttw--fixed {
+	.eaddon-bttw--fixed {
 		display: none;
 	}
 }
@@ -155,16 +155,16 @@
    Themes such as Hello Elementor style button:hover / :focus / :active (red
    #c36 background + white text). These rules (button.class + state) outrank
    the theme but stay below the widget's style controls, so user colours still win. */
-button.imagint-bttw,
-button.imagint-bttw:hover,
-button.imagint-bttw:focus,
-button.imagint-bttw:active {
+button.eaddon-bttw,
+button.eaddon-bttw:hover,
+button.eaddon-bttw:focus,
+button.eaddon-bttw:active {
 	background-color: #6a4df0;
 	color: #ffffff;
 	text-decoration: none;
 }
 
-button.imagint-bttw:hover,
-button.imagint-bttw:focus-visible {
+button.eaddon-bttw:hover,
+button.eaddon-bttw:focus-visible {
 	filter: brightness(1.1);
 }

@@ -190,7 +190,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_scrollytelling.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_scrollytelling.default', function ($scope) {
             init($scope[0].querySelector('.st-wrap'));
         });
     }

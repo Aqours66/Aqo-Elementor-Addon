@@ -14,7 +14,7 @@
  *    opens the Reviews tab and scrolls to it.
  *
  * Which product? The current one (product page, Single Product template, Loop
- * Grid item) or one picked by ID. See Imagint_Product_Context.
+ * Grid item) or one picked by ID. See Eaddon_Product_Context.
  *
  * @package Elementor_Addon
  */
@@ -30,12 +30,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Tabs_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_product_tabs';
+		return 'eaddon_product_tabs';
 	}
 
 	public function get_title() {
@@ -125,16 +125,16 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 		ob_start();
 		\Elementor\Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) );
 		$html = ob_get_clean();
-		return $html ? '<span class="imagint-pt__icon" aria-hidden="true">' . $html . '</span>' : '';
+		return $html ? '<span class="eaddon-pt__icon" aria-hidden="true">' . $html . '</span>' : '';
 	}
 
 	/** Selectors for the tab buttons and the accordion headers (they share one look). */
 	private function head( $suffix = '' ) {
-		return '{{WRAPPER}} button.imagint-pt__tab' . $suffix . ', {{WRAPPER}} button.imagint-pt__acc' . $suffix;
+		return '{{WRAPPER}} button.eaddon-pt__tab' . $suffix . ', {{WRAPPER}} button.eaddon-pt__acc' . $suffix;
 	}
 
 	private function head_active() {
-		return '{{WRAPPER}} button.imagint-pt__tab[aria-selected="true"], {{WRAPPER}} button.imagint-pt__acc[aria-expanded="true"]';
+		return '{{WRAPPER}} button.eaddon-pt__tab[aria-selected="true"], {{WRAPPER}} button.eaddon-pt__acc[aria-expanded="true"]';
 	}
 
 	/* ------------------------------------------------------------
@@ -230,7 +230,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 80, 'max' => 800 ) ),
 				'default'   => array( 'size' => 220, 'unit' => 'px' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-pt' => '--pt-clamp: {{SIZE}}px;' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt' => '--pt-clamp: {{SIZE}}px;' ),
 				'condition' => array( 'read_more' => 'yes' ),
 			)
 		);
@@ -263,7 +263,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'return_value' => 'yes',
 				'default'      => '',
 				'separator'    => 'before',
-				'prefix_class' => 'imagint-pt-sticky-',
+				'prefix_class' => 'eaddon-pt-sticky-',
 				'description'  => __( 'The tabs stay at the top while the content scrolls. Does nothing if a parent section hides overflow.', 'elementor-addon' ),
 				'condition'    => array( 'layout!' => 'accordion' ),
 			)
@@ -275,7 +275,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Distance From Top', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 200 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-pt' => '--pt-top: {{SIZE}}px;' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt' => '--pt-top: {{SIZE}}px;' ),
 				'condition' => array( 'sticky_tabs' => 'yes', 'layout!' => 'accordion' ),
 			)
 		);
@@ -285,7 +285,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Sticky Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__nav' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__nav' => 'background-color: {{VALUE}};' ),
 				'condition' => array( 'sticky_tabs' => 'yes', 'layout!' => 'accordion' ),
 			)
 		);
@@ -387,7 +387,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'default'      => 'yes',
 				'description'  => __( 'WooCommerce prints "Description" again above the description text, right under the tab that already says it.', 'elementor-addon' ),
 				'selectors'    => array(
-					'{{WRAPPER}} .imagint-pt__panel--description > h2:first-child, {{WRAPPER}} .imagint-pt__clamp > h2:first-child, {{WRAPPER}} .imagint-pt__panel--additional_information > h2:first-child' => 'display: none;',
+					'{{WRAPPER}} .eaddon-pt__panel--description > h2:first-child, {{WRAPPER}} .eaddon-pt__clamp > h2:first-child, {{WRAPPER}} .eaddon-pt__panel--additional_information > h2:first-child' => 'display: none;',
 				),
 			)
 		);
@@ -557,7 +557,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 					'pills'     => __( 'Pills', 'elementor-addon' ),
 					'boxed'     => __( 'Boxed', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-pt-look-',
+				'prefix_class' => 'eaddon-pt-look-',
 				'condition'    => array( 'layout!' => 'accordion' ),
 			)
 		);
@@ -589,7 +589,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 					'stretch' => 'justify-content: stretch; --pt-grow: 1;',
 				),
 				'selectors'            => array(
-					'{{WRAPPER}} .imagint-pt__nav' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-pt__nav' => '{{VALUE}}',
 				),
 				'condition'            => array( 'layout' => 'tabs-top' ),
 			)
@@ -604,7 +604,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'    => array( 'size' => 4, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pt' => '--pt-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pt' => '--pt-gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -629,7 +629,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} button.imagint-pt__tab' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} button.eaddon-pt__tab' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -706,7 +706,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Indicator Line Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt' => '--pt-ind: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt' => '--pt-ind: {{VALUE}};',
 				),
 			)
 		);
@@ -731,7 +731,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'default'    => array( 'size' => 2, 'unit' => 'px' ),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pt' => '--pt-ind-w: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pt' => '--pt-ind-w: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -742,7 +742,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Line Along The Tabs', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt' => '--pt-line: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt' => '--pt-line: {{VALUE}};',
 				),
 			)
 		);
@@ -764,7 +764,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'panel_typography',
-				'selector' => '{{WRAPPER}} .imagint-pt__panel',
+				'selector' => '{{WRAPPER}} .eaddon-pt__panel',
 			)
 		);
 
@@ -774,7 +774,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__panel' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__panel' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -785,7 +785,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Heading Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__panel h1, {{WRAPPER}} .imagint-pt__panel h2, {{WRAPPER}} .imagint-pt__panel h3, {{WRAPPER}} .imagint-pt__panel h4' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__panel h1, {{WRAPPER}} .eaddon-pt__panel h2, {{WRAPPER}} .eaddon-pt__panel h3, {{WRAPPER}} .eaddon-pt__panel h4' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -796,7 +796,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__panel a:not(.button)' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__panel a:not(.button)' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -807,7 +807,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__panel' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__panel' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -827,7 +827,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 					'isLinked' => false,
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pt__panel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pt__panel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -836,7 +836,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'panel_border',
-				'selector' => '{{WRAPPER}} .imagint-pt__panel',
+				'selector' => '{{WRAPPER}} .eaddon-pt__panel',
 			)
 		);
 
@@ -847,7 +847,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pt__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pt__panel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -856,7 +856,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'panel_shadow',
-				'selector' => '{{WRAPPER}} .imagint-pt__panel',
+				'selector' => '{{WRAPPER}} .eaddon-pt__panel',
 			)
 		);
 
@@ -867,7 +867,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__panel .star-rating span, {{WRAPPER}} .imagint-pt__panel .star-rating::before, {{WRAPPER}} .imagint-pt__panel p.stars a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__panel .star-rating span, {{WRAPPER}} .eaddon-pt__panel .star-rating::before, {{WRAPPER}} .eaddon-pt__panel p.stars a' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -888,7 +888,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Label Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel table.shop_attributes th' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel table.shop_attributes th' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -897,7 +897,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Label Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel table.shop_attributes th' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel table.shop_attributes th' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -906,7 +906,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Value Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel table.shop_attributes td' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel table.shop_attributes td' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -915,7 +915,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Striped Row Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel table.shop_attributes tr:nth-child(even) th, {{WRAPPER}} .imagint-pt__panel table.shop_attributes tr:nth-child(even) td' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel table.shop_attributes tr:nth-child(even) th, {{WRAPPER}} .eaddon-pt__panel table.shop_attributes tr:nth-child(even) td' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -924,7 +924,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Row Line Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel table.shop_attributes th, {{WRAPPER}} .imagint-pt__panel table.shop_attributes td' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel table.shop_attributes th, {{WRAPPER}} .eaddon-pt__panel table.shop_attributes td' => 'border-color: {{VALUE}};' ),
 			)
 		);
 
@@ -934,7 +934,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Cell Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pt__panel table.shop_attributes th, {{WRAPPER}} .imagint-pt__panel table.shop_attributes td' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pt__panel table.shop_attributes th, {{WRAPPER}} .eaddon-pt__panel table.shop_attributes td' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -954,7 +954,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Author Name Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .woocommerce-review__author' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .woocommerce-review__author' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -963,7 +963,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Review Card Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-text' => 'background-color: {{VALUE}}; padding: 14px 16px;' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-text' => 'background-color: {{VALUE}}; padding: 14px 16px;' ),
 			)
 		);
 
@@ -974,7 +974,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-text' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-text' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -992,7 +992,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1001,7 +1001,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1010,7 +1010,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'border-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1021,7 +1021,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .imagint-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form textarea, {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="text"], {{WRAPPER}} .eaddon-pt__panel .woocommerce-Reviews .comment-form input[type="email"]' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -1038,7 +1038,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'submit_typography',
-				'selector' => '{{WRAPPER}} .imagint-pt__panel #respond input#submit',
+				'selector' => '{{WRAPPER}} .eaddon-pt__panel #respond input#submit',
 			)
 		);
 
@@ -1047,7 +1047,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel #respond input#submit' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel #respond input#submit' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1056,7 +1056,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel #respond input#submit' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel #respond input#submit' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1065,7 +1065,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Hover Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel #respond input#submit:hover, {{WRAPPER}} .imagint-pt__panel #respond input#submit:focus-visible' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel #respond input#submit:hover, {{WRAPPER}} .eaddon-pt__panel #respond input#submit:focus-visible' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -1074,7 +1074,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Hover Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pt__panel #respond input#submit:hover, {{WRAPPER}} .imagint-pt__panel #respond input#submit:focus-visible' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pt__panel #respond input#submit:hover, {{WRAPPER}} .eaddon-pt__panel #respond input#submit:focus-visible' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -1085,7 +1085,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pt__panel #respond input#submit' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pt__panel #respond input#submit' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -1120,7 +1120,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'size' => 0, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pt__panels' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pt__panels' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -1131,7 +1131,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Line Between Items', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__item' => 'border-bottom-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__item' => 'border-bottom-color: {{VALUE}};',
 				),
 			)
 		);
@@ -1142,7 +1142,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pt__acc-icon' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pt__acc-icon' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -1313,7 +1313,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 
 		if ( ! $this->product_ctx_has_woocommerce() ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-pt-notice">' . esc_html__( 'WooCommerce Product Tabs: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-pt-notice">' . esc_html__( 'WooCommerce Product Tabs: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -1322,7 +1322,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 
 		if ( ! $product ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-pt-notice">' . esc_html__( 'WooCommerce Product Tabs: no product found. Use it on a product page or in a Single Product template, or choose "A specific product" and type its ID. Create a product first if your shop is empty.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-pt-notice">' . esc_html__( 'WooCommerce Product Tabs: no product found. Use it on a product page or in a Single Product template, or choose "A specific product" and type its ID. Create a product first if your shop is empty.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -1336,7 +1336,7 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 
 		if ( empty( $tabs ) ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-pt-notice">' . esc_html__( 'WooCommerce Product Tabs: this product has no tabs to show yet. Add a description, product attributes or a custom tab.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-pt-notice">' . esc_html__( 'WooCommerce Product Tabs: this product has no tabs to show yet. Add a description, product attributes or a custom tab.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -1344,12 +1344,12 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 		$layout   = in_array( $settings['layout'], array( 'tabs-top', 'tabs-side', 'accordion' ), true ) ? $settings['layout'] : 'tabs-top';
 		$below    = in_array( $settings['accordion_below'], array( 'none', 'tablet', 'mobile' ), true ) ? $settings['accordion_below'] : 'mobile';
 		$mode     = 'accordion' === $layout ? 'accordion' : 'tabs';
-		$uid      = 'imagint-pt-' . $this->get_id() . '-' . $product->get_id();
+		$uid      = 'eaddon-pt-' . $this->get_id() . '-' . $product->get_id();
 		$keys     = array_keys( $tabs );
 		$first    = $keys[0];
 
 		printf(
-			'<div class="imagint-pt imagint-pt--%1$s" data-layout="%1$s" data-mode="%2$s" data-accordion-below="%3$s" data-multiple="%4$s" data-first-open="%5$s">',
+			'<div class="eaddon-pt eaddon-pt--%1$s" data-layout="%1$s" data-mode="%2$s" data-accordion-below="%3$s" data-multiple="%4$s" data-first-open="%5$s">',
 			esc_attr( $layout ),
 			esc_attr( $mode ),
 			esc_attr( 'accordion' === $layout ? 'none' : $below ),
@@ -1359,13 +1359,13 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 
 		/* ---- Tab list (tabs mode) ---- */
 		printf(
-			'<div class="imagint-pt__nav" role="tablist" aria-orientation="%s">',
+			'<div class="eaddon-pt__nav" role="tablist" aria-orientation="%s">',
 			'tabs-side' === $layout ? 'vertical' : 'horizontal'
 		);
 		foreach ( $tabs as $key => $tab ) {
 			$active = ( $key === $first );
 			printf(
-				'<button type="button" role="tab" class="imagint-pt__tab%1$s" id="%2$s-tab-%3$s" aria-controls="%2$s-panel-%3$s" aria-selected="%4$s" tabindex="%5$s" data-tab="%3$s">%7$s%6$s</button>',
+				'<button type="button" role="tab" class="eaddon-pt__tab%1$s" id="%2$s-tab-%3$s" aria-controls="%2$s-panel-%3$s" aria-selected="%4$s" tabindex="%5$s" data-tab="%3$s">%7$s%6$s</button>',
 				$active ? ' is-active' : '',
 				esc_attr( $uid ),
 				esc_attr( $key ),
@@ -1378,17 +1378,17 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 		echo '</div>';
 
 		/* ---- Panels (each with an accordion header) ---- */
-		echo '<div class="imagint-pt__panels">';
+		echo '<div class="eaddon-pt__panels">';
 		foreach ( $tabs as $key => $tab ) {
 			$active = ( $key === $first );
 			printf(
-				'<div class="imagint-pt__item%1$s" data-tab="%2$s" data-slug="%3$s">',
+				'<div class="eaddon-pt__item%1$s" data-tab="%2$s" data-slug="%3$s">',
 				$active ? ' is-active' : '',
 				esc_attr( $key ),
 				esc_attr( $tab['slug'] )
 			);
 			printf(
-				'<button type="button" class="imagint-pt__acc" id="%1$s-acc-%2$s" aria-controls="%1$s-panel-%2$s" aria-expanded="%3$s" data-tab="%2$s"><span class="imagint-pt__acc-title">%5$s%4$s</span><span class="imagint-pt__acc-icon" aria-hidden="true"></span></button>',
+				'<button type="button" class="eaddon-pt__acc" id="%1$s-acc-%2$s" aria-controls="%1$s-panel-%2$s" aria-expanded="%3$s" data-tab="%2$s"><span class="eaddon-pt__acc-title">%5$s%4$s</span><span class="eaddon-pt__acc-icon" aria-hidden="true"></span></button>',
 				esc_attr( $uid ),
 				esc_attr( $key ),
 				$active ? 'true' : 'false',
@@ -1396,19 +1396,19 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 				$this->icon_html( $tab['icon'] ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor icon markup.
 			);
 			printf(
-				'<div class="imagint-pt__panel imagint-pt__panel--%1$s" id="%2$s-panel-%1$s" role="tabpanel" aria-labelledby="%2$s-tab-%1$s" tabindex="0"%3$s>',
+				'<div class="eaddon-pt__panel eaddon-pt__panel--%1$s" id="%2$s-panel-%1$s" role="tabpanel" aria-labelledby="%2$s-tab-%1$s" tabindex="0"%3$s>',
 				esc_attr( $key ),
 				esc_attr( $uid ),
 				$active ? '' : ' hidden'
 			);
 			$clamp = 'description' === $key && 'yes' === $settings['read_more'];
 			if ( $clamp ) {
-				printf( '<div class="imagint-pt__clamp" id="%s-clamp">', esc_attr( $uid ) );
+				printf( '<div class="eaddon-pt__clamp" id="%s-clamp">', esc_attr( $uid ) );
 			}
 			echo $tab['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce / Elementor / editor output.
 			if ( $clamp ) {
 				printf(
-					'</div><button type="button" class="imagint-pt__more" aria-controls="%1$s-clamp" aria-expanded="false" data-more="%2$s" data-less="%3$s" hidden>%2$s</button>',
+					'</div><button type="button" class="eaddon-pt__more" aria-controls="%1$s-clamp" aria-expanded="false" data-more="%2$s" data-less="%3$s" hidden>%2$s</button>',
 					esc_attr( $uid ),
 					esc_attr( $settings['read_more_text'] ),
 					esc_attr( $settings['read_less_text'] )
@@ -1418,6 +1418,6 @@ class Elementor_Product_Tabs_Widget extends Imagint_Base_Widget {
 		}
 		echo '</div>'; // panels.
 
-		echo '</div>'; // .imagint-pt.
+		echo '</div>'; // .eaddon-pt.
 	}
 }

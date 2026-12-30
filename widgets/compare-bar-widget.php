@@ -26,10 +26,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
+class Elementor_Compare_Bar_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_compare_bar';
+		return 'eaddon_compare_bar';
 	}
 
 	public function get_title() {
@@ -54,7 +54,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 
 	/** Selector of the bar. */
 	private function bar( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-cmp-bar' . $suffix;
+		return '{{WRAPPER}} .eaddon-cmp-bar' . $suffix;
 	}
 
 	protected function register_controls() {
@@ -271,7 +271,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 320, 'max' => 1600 ),
 					'%'  => array( 'min' => 30, 'max' => 100 ),
 				),
-				'selectors'  => array( $this->bar() => '--imagint-cmp-bar-max: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->bar() => '--eaddon-cmp-bar-max: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -282,7 +282,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
-				'selectors'  => array( $this->bar() => '--imagint-cmp-offset: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->bar() => '--eaddon-cmp-offset: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -368,7 +368,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'title_typography',
 				'label'    => __( 'Title Typography', 'elementor-addon' ),
-				'selector' => $this->bar( ' .imagint-cmp-bar__title' ),
+				'selector' => $this->bar( ' .eaddon-cmp-bar__title' ),
 			)
 		);
 
@@ -377,7 +377,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Title Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->bar( ' .imagint-cmp-bar__title' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->bar( ' .eaddon-cmp-bar__title' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -386,7 +386,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'count_typography',
 				'label'     => __( 'Counter Typography', 'elementor-addon' ),
-				'selector'  => $this->bar( ' .imagint-cmp-bar__count' ),
+				'selector'  => $this->bar( ' .eaddon-cmp-bar__count' ),
 				'separator' => 'before',
 			)
 		);
@@ -396,7 +396,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Counter Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->bar( ' .imagint-cmp-bar__count' ) => 'color: {{VALUE}}; opacity: 1;' ),
+				'selectors' => array( $this->bar( ' .eaddon-cmp-bar__count' ) => 'color: {{VALUE}}; opacity: 1;' ),
 			)
 		);
 
@@ -418,7 +418,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 28, 'max' => 120 ) ),
-				'selectors'  => array( $this->bar() => '--imagint-cmp-thumb: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->bar() => '--eaddon-cmp-thumb: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -429,8 +429,8 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					$this->bar( ' .imagint-cmp-bar__item' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					$this->bar( ' .imagint-cmp-bar__slot' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$this->bar( ' .eaddon-cmp-bar__item' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					$this->bar( ' .eaddon-cmp-bar__slot' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -440,7 +440,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Remove Button Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->bar( ' .imagint-cmp-bar__remove' ) => 'background-color: {{VALUE}};' ),
+				'selectors' => array( $this->bar( ' .eaddon-cmp-bar__remove' ) => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -449,7 +449,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Remove Button Icon', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->bar( ' .imagint-cmp-bar__remove' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->bar( ' .eaddon-cmp-bar__remove' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -469,7 +469,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'go_typography',
 				'label'    => __( 'Button Typography', 'elementor-addon' ),
-				'selector' => $this->bar( ' .imagint-cmp-bar__go' ),
+				'selector' => $this->bar( ' .eaddon-cmp-bar__go' ),
 			)
 		);
 
@@ -481,7 +481,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover' ),
 			) as $key => $state
 		) {
-			$sel = $this->bar( ' .imagint-cmp-bar__go' . $state[1] );
+			$sel = $this->bar( ' .eaddon-cmp-bar__go' . $state[1] );
 
 			$this->start_controls_tab( 'go_tab_' . $key, array( 'label' => $state[0] ) );
 
@@ -515,7 +515,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'separator'  => 'before',
-				'selectors'  => array( $this->bar( ' .imagint-cmp-bar__go' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->bar( ' .eaddon-cmp-bar__go' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -525,7 +525,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Button Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( $this->bar( ' .imagint-cmp-bar__go' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->bar( ' .eaddon-cmp-bar__go' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -536,7 +536,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'condition' => array( 'show_clear' => 'yes' ),
-				'selectors' => array( $this->bar( ' .imagint-cmp-bar__clear' ) => 'color: {{VALUE}}; opacity: 1;' ),
+				'selectors' => array( $this->bar( ' .eaddon-cmp-bar__clear' ) => 'color: {{VALUE}}; opacity: 1;' ),
 			)
 		);
 
@@ -545,7 +545,7 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'clear_typography',
 				'label'     => __( 'Clear All Typography', 'elementor-addon' ),
-				'selector'  => $this->bar( ' .imagint-cmp-bar__clear' ),
+				'selector'  => $this->bar( ' .eaddon-cmp-bar__clear' ),
 				'condition' => array( 'show_clear' => 'yes' ),
 			)
 		);
@@ -559,22 +559,22 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 
 	/** A grey sample picture for the editor preview. */
 	private function sample_item() {
-		return '<li class="imagint-cmp-bar__item"><span class="imagint-cmp-bar__thumb"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block;padding:25%;box-sizing:border-box;fill:none;stroke:#9ca3af;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>'
-			. '<button type="button" class="imagint-cmp-bar__remove" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>';
+		return '<li class="eaddon-cmp-bar__item"><span class="eaddon-cmp-bar__thumb"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true" focusable="false" style="display:block;padding:25%;box-sizing:border-box;fill:none;stroke:#9ca3af;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>'
+			. '<button type="button" class="eaddon-cmp-bar__remove" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>';
 	}
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$editing  = $this->is_editing();
 
-		Imagint_Compare::print_config();
+		Eaddon_Compare::print_config();
 
-		$max      = Imagint_Compare::max_items();
+		$max      = Eaddon_Compare::max_items();
 		$top      = 'top' === $settings['position'];
 		$has_link = ! empty( $settings['compare_page']['url'] );
 		$show_slots = 'yes' === $settings['show_slots'];
 
-		$classes = array( 'imagint-cmp-bar', $top ? 'imagint-cmp-bar--top' : 'imagint-cmp-bar--bottom' );
+		$classes = array( 'eaddon-cmp-bar', $top ? 'eaddon-cmp-bar--top' : 'eaddon-cmp-bar--bottom' );
 		if ( $editing ) {
 			$classes[] = 'is-preview';
 			$classes[] = 'is-visible';
@@ -600,52 +600,52 @@ class Elementor_Compare_Bar_Widget extends Imagint_Base_Widget {
 		);
 
 		$go_tag = $has_link ? 'a' : 'span';
-		$this->add_render_attribute( 'go', 'class', array( 'imagint-cmp-bar__go', 'is-disabled' ) );
+		$this->add_render_attribute( 'go', 'class', array( 'eaddon-cmp-bar__go', 'is-disabled' ) );
 		if ( $has_link ) {
 			$this->add_link_attributes( 'go', $settings['compare_page'] );
 			$this->add_render_attribute( 'go', 'aria-disabled', 'true' );
 		}
 
 		echo '<div ' . $this->get_render_attribute_string( 'bar' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the attribute string.
-		echo '<div class="imagint-cmp-bar__main">';
+		echo '<div class="eaddon-cmp-bar__main">';
 
 		$count_text = trim( (string) $settings['text_count'] );
 		if ( ( 'yes' === $settings['show_title'] && '' !== trim( (string) $settings['title'] ) ) || '' !== $count_text ) {
-			echo '<div class="imagint-cmp-bar__info">';
+			echo '<div class="eaddon-cmp-bar__info">';
 			if ( 'yes' === $settings['show_title'] && '' !== trim( (string) $settings['title'] ) ) {
-				echo '<span class="imagint-cmp-bar__title">' . esc_html( $settings['title'] ) . '</span>';
+				echo '<span class="eaddon-cmp-bar__title">' . esc_html( $settings['title'] ) . '</span>';
 			}
 			if ( '' !== $count_text ) {
 				$preview_count = str_replace( array( '{n}', '{max}' ), array( '2', (string) $max ), $count_text );
-				echo '<span class="imagint-cmp-bar__count">' . esc_html( $editing ? $preview_count : '' ) . '</span>';
+				echo '<span class="eaddon-cmp-bar__count">' . esc_html( $editing ? $preview_count : '' ) . '</span>';
 			}
 			echo '</div>';
 		}
 
-		echo '<ul class="imagint-cmp-bar__items">';
+		echo '<ul class="eaddon-cmp-bar__items">';
 		if ( $editing ) {
 			echo $this->sample_item() . $this->sample_item(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup.
 			if ( $show_slots ) {
 				for ( $i = 2; $i < $max; $i++ ) {
-					echo '<li class="imagint-cmp-bar__slot" aria-hidden="true"></li>';
+					echo '<li class="eaddon-cmp-bar__slot" aria-hidden="true"></li>';
 				}
 			}
 		}
 		echo '</ul>';
 
-		echo '<div class="imagint-cmp-bar__actions">';
+		echo '<div class="eaddon-cmp-bar__actions">';
 		if ( 'yes' === $settings['show_clear'] ) {
-			echo '<button type="button" class="imagint-cmp-bar__clear" data-cmp-clear>' . esc_html( $settings['clear_text'] ) . '</button>';
+			echo '<button type="button" class="eaddon-cmp-bar__clear" data-cmp-clear>' . esc_html( $settings['clear_text'] ) . '</button>';
 		}
 		echo '<' . $go_tag . ' ' . $this->get_render_attribute_string( 'go' ) . '>' . esc_html( $settings['go_text'] ) . '</' . $go_tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the attribute string; the tag is a fixed choice.
 		echo '</div>';
 
 		echo '</div>';
-		echo '<div class="imagint-cmp-bar__notice" role="status" hidden></div>';
+		echo '<div class="eaddon-cmp-bar__notice" role="status" hidden></div>';
 		echo '</div>';
 
 		if ( $editing && ! $has_link ) {
-			echo '<div class="imagint-cmp-notice">' . esc_html__( 'Choose the Compare Page in the Bar section, so the button knows where to go. On the live site the bar only shows after a visitor picked a product, and stays at the edge of the screen.', 'elementor-addon' ) . '</div>';
+			echo '<div class="eaddon-cmp-notice">' . esc_html__( 'Choose the Compare Page in the Bar section, so the button knows where to go. On the live site the bar only shows after a visitor picked a product, and stays at the edge of the screen.', 'elementor-addon' ) . '</div>';
 		}
 	}
 }

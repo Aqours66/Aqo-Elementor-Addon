@@ -118,22 +118,22 @@ class FormLogicTest extends TestCase {
 	 * @dataProvider condition_cases
 	 */
 	public function test_one_rule( $op, array $vals, $target, $expected ) {
-		$this->assertSame( $expected, Imagint_Form_Handler::condition_test( $op, $vals, $target ) );
+		$this->assertSame( $expected, Eaddon_Form_Handler::condition_test( $op, $vals, $target ) );
 	}
 
 	public function test_text_comparison_works_for_non_english_letters() {
 		if ( ! function_exists( 'mb_strtolower' ) ) {
 			$this->markTestSkipped( 'mbstring is not installed.' );
 		}
-		$this->assertTrue( Imagint_Form_Handler::condition_test( 'eq', array( 'ÉCOLE' ), 'école' ) );
-		$this->assertTrue( Imagint_Form_Handler::condition_test( 'contains', array( '马来西亚 Johor' ), 'JOHOR' ) );
+		$this->assertTrue( Eaddon_Form_Handler::condition_test( 'eq', array( 'ÉCOLE' ), 'école' ) );
+		$this->assertTrue( Eaddon_Form_Handler::condition_test( 'contains', array( '马来西亚 Johor' ), 'JOHOR' ) );
 	}
 
 	public function test_the_operators_are_the_ones_the_browser_script_knows() {
 		// form.js has the same eight; adding one here without teaching the script (or the other way round) must be a decision.
 		$this->assertSame(
 			array( 'eq', 'neq', 'contains', 'ncontains', 'gt', 'lt', 'empty', 'nempty' ),
-			array_keys( Imagint_Form_Handler::condition_operators() )
+			array_keys( Eaddon_Form_Handler::condition_operators() )
 		);
 	}
 
@@ -142,7 +142,7 @@ class FormLogicTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_without_any_logic_every_field_is_visible() {
-		$vis = Imagint_Form_Handler::field_visibility( array( self::field( 'f_a' ), self::field( 'f_b' ) ), array() );
+		$vis = Eaddon_Form_Handler::field_visibility( array( self::field( 'f_a' ), self::field( 'f_b' ) ), array() );
 		$this->assertSame( array( 'f_a' => true, 'f_b' => true ), $vis );
 	}
 
@@ -151,9 +151,9 @@ class FormLogicTest extends TestCase {
 			self::field( 'f_a' ),
 			self::field( 'f_b', self::logic( 'show', 'all', array( self::rule( 'f_a', 'eq', 'yes' ) ) ) ),
 		);
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'yes' ) ) )['f_b'] );
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'no' ) ) )['f_b'] );
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $fields, array() )['f_b'], 'the other field was never sent' );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'yes' ) ) )['f_b'] );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'no' ) ) )['f_b'] );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $fields, array() )['f_b'], 'the other field was never sent' );
 	}
 
 	public function test_hide_when_another_field_matches() {
@@ -161,9 +161,9 @@ class FormLogicTest extends TestCase {
 			self::field( 'f_a' ),
 			self::field( 'f_b', self::logic( 'hide', 'all', array( self::rule( 'f_a', 'eq', 'yes' ) ) ) ),
 		);
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'yes' ) ) )['f_b'] );
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'no' ) ) )['f_b'] );
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $fields, array() )['f_b'], 'nothing sent, so the hide rule does not match' );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'yes' ) ) )['f_b'] );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'no' ) ) )['f_b'] );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $fields, array() )['f_b'], 'nothing sent, so the hide rule does not match' );
 	}
 
 	public function test_all_versus_any() {
@@ -175,10 +175,10 @@ class FormLogicTest extends TestCase {
 		$one  = array( 'f_a' => array( 'x' ), 'f_b' => array( 'nope' ) );
 		$none = array( 'f_a' => array( 'no' ), 'f_b' => array( 'nope' ) );
 
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $all, $both )['f_c'] );
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $all, $one )['f_c'], 'all: one of two is not enough' );
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $any, $one )['f_c'], 'any: one of two is enough' );
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $any, $none )['f_c'] );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $all, $both )['f_c'] );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $all, $one )['f_c'], 'all: one of two is not enough' );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $any, $one )['f_c'], 'any: one of two is enough' );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $any, $none )['f_c'] );
 	}
 
 	public function test_a_hidden_field_counts_as_empty_for_the_fields_that_depend_on_it() {
@@ -190,11 +190,11 @@ class FormLogicTest extends TestCase {
 		);
 
 		// The visitor typed z in B, then changed A so B is hidden: the old z must not keep C open.
-		$vis = Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'y' ), 'f_b' => array( 'z' ) ) );
+		$vis = Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'y' ), 'f_b' => array( 'z' ) ) );
 		$this->assertFalse( $vis['f_b'] );
 		$this->assertFalse( $vis['f_c'], 'B is hidden, so its leftover value is ignored' );
 
-		$vis = Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'x' ), 'f_b' => array( 'z' ) ) );
+		$vis = Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'x' ), 'f_b' => array( 'z' ) ) );
 		$this->assertTrue( $vis['f_b'] );
 		$this->assertTrue( $vis['f_c'] );
 	}
@@ -205,7 +205,7 @@ class FormLogicTest extends TestCase {
 			self::field( 'f_b', self::logic( 'show', 'all', array( self::rule( 'f_a', 'eq', 'x' ) ) ) ),
 			self::field( 'f_c', self::logic( 'show', 'all', array( self::rule( 'f_b', 'empty' ) ) ) ),
 		);
-		$vis = Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'y' ), 'f_b' => array( 'left over' ) ) );
+		$vis = Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'y' ), 'f_b' => array( 'left over' ) ) );
 		$this->assertFalse( $vis['f_b'] );
 		$this->assertTrue( $vis['f_c'] );
 	}
@@ -217,8 +217,8 @@ class FormLogicTest extends TestCase {
 		$d = self::field( 'f_d', self::logic( 'show', 'all', array( self::rule( 'f_c', 'nempty' ) ) ) );
 
 		$values = array( 'f_a' => array( 'x' ), 'f_b' => array( '1' ), 'f_c' => array( '2' ), 'f_d' => array( '3' ) );
-		$normal = Imagint_Form_Handler::field_visibility( array( $a, $b, $c, $d ), $values );
-		$flip   = Imagint_Form_Handler::field_visibility( array( $d, $c, $b, $a ), $values );
+		$normal = Eaddon_Form_Handler::field_visibility( array( $a, $b, $c, $d ), $values );
+		$flip   = Eaddon_Form_Handler::field_visibility( array( $d, $c, $b, $a ), $values );
 
 		$this->assertSame( array( 'f_a' => true, 'f_b' => true, 'f_c' => true, 'f_d' => true ), $normal );
 		$this->assertEquals( $normal, $flip, 'a field listed before the one it depends on still ends up right' );
@@ -231,7 +231,7 @@ class FormLogicTest extends TestCase {
 		$b = self::field( 'f_b', self::logic( 'show', 'all', array( self::rule( 'f_a', 'eq', 'x' ) ) ) );
 		$a = self::field( 'f_a' );
 
-		$vis = Imagint_Form_Handler::field_visibility( array( $c, $b, $a ), array( 'f_a' => array( 'y' ), 'f_b' => array( 'left over' ) ) );
+		$vis = Eaddon_Form_Handler::field_visibility( array( $c, $b, $a ), array( 'f_a' => array( 'y' ), 'f_b' => array( 'left over' ) ) );
 		$this->assertSame( array( 'f_c' => true, 'f_b' => false, 'f_a' => true ), $vis );
 	}
 
@@ -242,10 +242,10 @@ class FormLogicTest extends TestCase {
 		);
 
 		// Nothing typed: both stay shut (each waits for the other), and the answer comes back.
-		$this->assertSame( array( 'f_a' => false, 'f_b' => false ), Imagint_Form_Handler::field_visibility( $fields, array() ) );
+		$this->assertSame( array( 'f_a' => false, 'f_b' => false ), Eaddon_Form_Handler::field_visibility( $fields, array() ) );
 
 		// Both filled in: both stay open. Either way it ends.
-		$vis = Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( '1' ), 'f_b' => array( '1' ) ) );
+		$vis = Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( '1' ), 'f_b' => array( '1' ) ) );
 		$this->assertSame( array( 'f_a' => true, 'f_b' => true ), $vis );
 	}
 
@@ -254,8 +254,8 @@ class FormLogicTest extends TestCase {
 			self::field( 'f_a' ),
 			self::field( 'f_b', self::logic( 'show', 'all', array( self::rule( 'f_a', 'contains', 'beta' ) ) ) ),
 		);
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'alpha', 'beta-plan' ) ) )['f_b'] );
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'alpha' ) ) )['f_b'] );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'alpha', 'beta-plan' ) ) )['f_b'] );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a' => array( 'alpha' ) ) )['f_b'] );
 	}
 
 	/* ================================================================
@@ -263,7 +263,7 @@ class FormLogicTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_a_rule_is_pointed_at_the_other_field_by_its_field_key() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1', array( 'field_key' => 'country' ) ),
 				self::row(
@@ -295,7 +295,7 @@ class FormLogicTest extends TestCase {
 			'cond_op_1'    => 'eq',
 			'cond_value_1' => 'x',
 		);
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1' ),
 				self::row( 'b2', array_merge( $base, array( 'cond_action' => 'hide', 'cond_match' => 'any' ) ) ),
@@ -317,7 +317,7 @@ class FormLogicTest extends TestCase {
 				'cond_value_1' => 'x',
 			);
 		};
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1' ),
 				self::row( 'b2', $cond( 'key_b2' ) ),     // Itself.
@@ -329,7 +329,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_valid_rules_survive_when_a_bad_one_is_dropped() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1' ),
 				self::row(
@@ -350,7 +350,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_an_unknown_operator_falls_back_to_equals() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1' ),
 				self::row( 'b2', array( 'cond_enable' => 'yes', 'cond_field_1' => 'key_a1', 'cond_op_1' => 'drop table', 'cond_value_1' => 'x' ) ),
@@ -360,7 +360,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_a_field_key_with_dashes_matches_its_underscore_form() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1', array( 'field_key' => 'my-field' ) ),
 				self::row( 'b2', array( 'cond_enable' => 'yes', 'cond_field_1' => 'my-field', 'cond_op_1' => 'nempty' ) ),
@@ -376,8 +376,8 @@ class FormLogicTest extends TestCase {
 			$many[ 'cond_field_' . $n ] = 'key_a1';
 			$many[ 'cond_op_' . $n ]    = 'nempty';
 		}
-		$fields = Imagint_Form_Handler::normalize_fields( array( self::row( 'a1' ), self::row( 'b2', $many ) ) );
-		$this->assertCount( Imagint_Form_Handler::MAX_RULES, $fields[1]['logic']['rules'] );
+		$fields = Eaddon_Form_Handler::normalize_fields( array( self::row( 'a1' ), self::row( 'b2', $many ) ) );
+		$this->assertCount( Eaddon_Form_Handler::MAX_RULES, $fields[1]['logic']['rules'] );
 
 		$gap = array(
 			'cond_enable'  => 'yes',
@@ -387,13 +387,13 @@ class FormLogicTest extends TestCase {
 			'cond_field_3' => 'key_a1',
 			'cond_op_3'    => 'nempty',
 		);
-		$fields = Imagint_Form_Handler::normalize_fields( array( self::row( 'a1' ), self::row( 'b2', $gap ) ) );
+		$fields = Eaddon_Form_Handler::normalize_fields( array( self::row( 'a1' ), self::row( 'b2', $gap ) ) );
 		$this->assertCount( 1, $fields[1]['logic']['rules'], 'rules after an empty one are not read (the editor fills them in order)' );
 	}
 
 	public function test_logic_needs_the_switch_and_never_applies_to_hidden_fields() {
 		$rule   = array( 'cond_field_1' => 'key_a1', 'cond_op_1' => 'nempty' );
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1' ),
 				self::row( 'b2', $rule ),                                                                        // Switch not on.
@@ -408,14 +408,14 @@ class FormLogicTest extends TestCase {
 
 	public function test_the_rules_the_editor_saves_give_the_visibility_the_visitor_sees() {
 		// A "Business" account asks for a company name; a "Personal" one asks nothing more.
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1', array( 'field_key' => 'account', 'field_type' => 'select', 'options' => "Personal\nBusiness" ) ),
 				self::row( 'b2', array( 'field_key' => 'company', 'cond_enable' => 'yes', 'cond_field_1' => 'account', 'cond_op_1' => 'eq', 'cond_value_1' => 'business' ) ),
 			)
 		);
-		$this->assertTrue( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a1' => array( 'Business' ) ) )['f_b2'] );
-		$this->assertFalse( Imagint_Form_Handler::field_visibility( $fields, array( 'f_a1' => array( 'Personal' ) ) )['f_b2'] );
+		$this->assertTrue( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a1' => array( 'Business' ) ) )['f_b2'] );
+		$this->assertFalse( Eaddon_Form_Handler::field_visibility( $fields, array( 'f_a1' => array( 'Personal' ) ) )['f_b2'] );
 	}
 
 	/* ================================================================
@@ -423,7 +423,7 @@ class FormLogicTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_field_keys_are_made_unique_and_made_up_when_missing() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1', array( 'field_key' => '', 'label' => 'Full Name' ) ),
 				self::row( 'b2', array( 'field_key' => '', 'label' => 'Full Name' ) ),
@@ -436,7 +436,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_rows_without_an_id_and_step_breaks_hold_no_field() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1' ),
 				array( 'field_type' => 'text', 'label' => 'No id' ),
@@ -448,7 +448,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_unknown_type_and_width_fall_back_and_required_is_read() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1', array( 'field_type' => 'not-a-type', 'field_width' => '77', 'required' => 'yes' ) ),
 				self::row( 'b2', array( 'field_width' => '50' ) ),
@@ -462,7 +462,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_a_range_slider_always_has_sane_bounds_and_a_start_inside_them() {
-		$fields = Imagint_Form_Handler::normalize_fields(
+		$fields = Eaddon_Form_Handler::normalize_fields(
 			array(
 				self::row( 'a1', array( 'field_type' => 'range', 'num_min' => '10', 'num_max' => '5' ) ),
 				self::row( 'b2', array( 'field_type' => 'range', 'num_min' => '0', 'num_max' => '10', 'default_value' => '99', 'range_step' => '0' ) ),
@@ -480,21 +480,21 @@ class FormLogicTest extends TestCase {
 	public function test_option_lines_split_into_label_and_value() {
 		$this->assertSame(
 			array( array( 'Red', 'Red' ), array( 'Blue', 'b' ), array( 'Green', 'g|x' ) ),
-			Imagint_Form_Handler::parse_options( "Red\r\n\n  Blue | b \n<b>Green</b>|g|x" )
+			Eaddon_Form_Handler::parse_options( "Red\r\n\n  Blue | b \n<b>Green</b>|g|x" )
 		);
-		$this->assertSame( array(), Imagint_Form_Handler::parse_options( " \n\n" ) );
+		$this->assertSame( array(), Eaddon_Form_Handler::parse_options( " \n\n" ) );
 	}
 
 	public function test_times_and_numbers_are_tidied() {
-		$this->assertSame( '09:05', Imagint_Form_Handler::clean_time( '9:5' ) );
-		$this->assertSame( '09:05', Imagint_Form_Handler::clean_time( ' 09:05:30 ' ) );
-		$this->assertSame( '', Imagint_Form_Handler::clean_time( '24:00' ) );
-		$this->assertSame( '', Imagint_Form_Handler::clean_time( 'late' ) );
+		$this->assertSame( '09:05', Eaddon_Form_Handler::clean_time( '9:5' ) );
+		$this->assertSame( '09:05', Eaddon_Form_Handler::clean_time( ' 09:05:30 ' ) );
+		$this->assertSame( '', Eaddon_Form_Handler::clean_time( '24:00' ) );
+		$this->assertSame( '', Eaddon_Form_Handler::clean_time( 'late' ) );
 
-		$this->assertSame( '12.5', Imagint_Form_Handler::trim_number( 12.50 ) );
-		$this->assertSame( '3', Imagint_Form_Handler::trim_number( 3.0 ) );
-		$this->assertSame( '0', Imagint_Form_Handler::trim_number( 0 ) );
-		$this->assertSame( '-2.25', Imagint_Form_Handler::trim_number( '-2.25' ) );
+		$this->assertSame( '12.5', Eaddon_Form_Handler::trim_number( 12.50 ) );
+		$this->assertSame( '3', Eaddon_Form_Handler::trim_number( 3.0 ) );
+		$this->assertSame( '0', Eaddon_Form_Handler::trim_number( 0 ) );
+		$this->assertSame( '-2.25', Eaddon_Form_Handler::trim_number( '-2.25' ) );
 	}
 
 	/* ================================================================
@@ -502,7 +502,7 @@ class FormLogicTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_fields_belong_to_the_step_break_above_them() {
-		$layout = Imagint_Form_Handler::step_layout(
+		$layout = Eaddon_Form_Handler::step_layout(
 			array(
 				self::row( 'a1' ),
 				self::row( 's1', array( 'field_type' => 'step', 'step_title' => 'Your details' ) ),
@@ -517,7 +517,7 @@ class FormLogicTest extends TestCase {
 	}
 
 	public function test_empty_steps_are_dropped_and_the_rest_renumbered() {
-		$layout = Imagint_Form_Handler::step_layout(
+		$layout = Eaddon_Form_Handler::step_layout(
 			array(
 				self::row( 's1', array( 'field_type' => 'step', 'step_title' => 'One' ) ),
 				self::row( 's2', array( 'field_type' => 'step', 'step_title' => 'Two' ) ),   // Two breaks in a row: this one names the step.

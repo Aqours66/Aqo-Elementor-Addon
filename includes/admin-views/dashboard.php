@@ -15,25 +15,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $widgets_url    = admin_url( 'admin.php?page=' . Admin_Menu::MENU_SLUG . '-widgets' );
 $extensions_url = add_query_arg( 'tab', 'extensions', $widgets_url );
-$templates_url  = $has_tpl ? admin_url( 'edit.php?post_type=' . Imagint_Theme_Builder::CPT ) : '';
-$new_tpl_url    = $has_tpl ? admin_url( 'post-new.php?post_type=' . Imagint_Theme_Builder::CPT ) : '';
+$templates_url  = $has_tpl ? admin_url( 'edit.php?post_type=' . Eaddon_Theme_Builder::CPT ) : '';
+$new_tpl_url    = $has_tpl ? admin_url( 'post-new.php?post_type=' . Eaddon_Theme_Builder::CPT ) : '';
 
 $pct = function ( $on, $all ) {
 	return $all > 0 ? (int) round( ( $on / $all ) * 100 ) : 0;
 };
 
 // Form entries (only when the Form handler is loaded).
-$has_forms     = class_exists( 'Imagint_Form_Handler' );
-$entries_url   = $has_forms ? admin_url( 'edit.php?post_type=' . Imagint_Form_Handler::CPT ) : '';
+$has_forms     = class_exists( 'Eaddon_Form_Handler' );
+$entries_url   = $has_forms ? admin_url( 'edit.php?post_type=' . Eaddon_Form_Handler::CPT ) : '';
 $entries_week  = 0;
 $entries_total = 0;
 $entries_days  = array(); // 'Y-m-d' => entries, oldest day first.
 if ( $has_forms ) {
-	$entry_counts  = wp_count_posts( Imagint_Form_Handler::CPT );
+	$entry_counts  = wp_count_posts( Eaddon_Form_Handler::CPT );
 	$entries_total = isset( $entry_counts->publish ) ? (int) $entry_counts->publish : 0;
 	$week_query    = new WP_Query(
 		array(
-			'post_type'              => Imagint_Form_Handler::CPT,
+			'post_type'              => Eaddon_Form_Handler::CPT,
 			'post_status'            => 'publish',
 			'posts_per_page'         => 500,
 			'fields'                 => 'ids',
@@ -62,7 +62,7 @@ $recent_templates = array();
 if ( $has_forms ) {
 	$recent_q = new WP_Query(
 		array(
-			'post_type'              => Imagint_Form_Handler::CPT,
+			'post_type'              => Eaddon_Form_Handler::CPT,
 			'post_status'            => 'publish',
 			'posts_per_page'         => 5,
 			'orderby'                => 'date',
@@ -76,15 +76,15 @@ if ( $has_forms ) {
 			'title'  => get_the_title( $entry ),
 			'url'    => get_edit_post_link( $entry->ID, 'raw' ),
 			'time'   => (int) get_post_time( 'U', true, $entry ),
-			'failed' => '1' === (string) get_post_meta( $entry->ID, Imagint_Form_Handler::META_PROBLEM, true ),
+			'failed' => '1' === (string) get_post_meta( $entry->ID, Eaddon_Form_Handler::META_PROBLEM, true ),
 		);
 	}
 }
 if ( $has_tpl ) {
-	$tpl_types  = Imagint_Theme_Builder::types();
+	$tpl_types  = Eaddon_Theme_Builder::types();
 	$recent_tpl = new WP_Query(
 		array(
-			'post_type'              => Imagint_Theme_Builder::CPT,
+			'post_type'              => Eaddon_Theme_Builder::CPT,
 			'post_status'            => array( 'publish', 'draft' ),
 			'posts_per_page'         => 5,
 			'orderby'                => 'modified',
@@ -94,7 +94,7 @@ if ( $has_tpl ) {
 		)
 	);
 	foreach ( $recent_tpl->posts as $tpl ) {
-		$tpl_type           = (string) get_post_meta( $tpl->ID, Imagint_Theme_Builder::META_TYPE, true );
+		$tpl_type           = (string) get_post_meta( $tpl->ID, Eaddon_Theme_Builder::META_TYPE, true );
 		$recent_templates[] = array(
 			'title' => get_the_title( $tpl ),
 			'url'   => get_edit_post_link( $tpl->ID, 'raw' ),
@@ -125,22 +125,22 @@ if ( class_exists( 'Dark_Mode' ) ) {
 		'url'   => admin_url( 'admin.php?page=' . Dark_Mode::PAGE_SLUG ),
 	);
 }
-if ( class_exists( 'Imagint_Extend_Custom_JS' ) ) {
+if ( class_exists( 'Eaddon_Extend_Custom_JS' ) ) {
 	$actions[] = array(
 		'label' => __( 'Custom JS & PHP', 'elementor-addon' ),
-		'url'   => admin_url( 'admin.php?page=' . Imagint_Extend_Custom_JS::PAGE_SLUG ),
+		'url'   => admin_url( 'admin.php?page=' . Eaddon_Extend_Custom_JS::PAGE_SLUG ),
 	);
 }
 
 /* translators: %s: plugin version */
-$subtitle = sprintf( __( 'Extra building blocks and tools for the Elementor page builder, made by Imagint. Version %s.', 'elementor-addon' ), ELEMENTOR_ADDON_VERSION );
+$subtitle = sprintf( __( 'Extra building blocks and tools for the Elementor page builder, made by Addon. Version %s.', 'elementor-addon' ), ELEMENTOR_ADDON_VERSION );
 
 $eaa_cat_label = Admin_Menu::get_settings();
-$eaa_cat_label = ! empty( $eaa_cat_label['category_label'] ) ? $eaa_cat_label['category_label'] : __( 'Imagint Widgets', 'elementor-addon' );
+$eaa_cat_label = ! empty( $eaa_cat_label['category_label'] ) ? $eaa_cat_label['category_label'] : __( 'Addon Widgets', 'elementor-addon' );
 ?>
 <div class="wrap eaa-wrap eaa-dash">
 
-	<?php Admin_Menu::render_masthead( 'dashboard', __( 'Imagint Addons', 'elementor-addon' ), $subtitle, $actions ); ?>
+	<?php Admin_Menu::render_masthead( 'dashboard', __( 'Elementor Addon', 'elementor-addon' ), $subtitle, $actions ); ?>
 
 			<?php if ( ! empty( $still_used ) ) : ?>
 				<div class="eaa-callout is-warn" role="status">
@@ -314,7 +314,7 @@ $eaa_cat_label = ! empty( $eaa_cat_label['category_label'] ) ? $eaa_cat_label['c
 
 			<details class="eaa-intro eaa-corners">
 				<summary><?php esc_html_e( 'New here? What this plugin does and how to start', 'elementor-addon' ); ?></summary>
-				<p><?php esc_html_e( 'Imagint Addons gives Elementor (the drag-and-drop page builder) extra building blocks, called widgets, such as sliders, galleries, forms, maps and menus. You do not need to write any code.', 'elementor-addon' ); ?></p>
+				<p><?php esc_html_e( 'Elementor Addon gives Elementor (the drag-and-drop page builder) extra building blocks, called widgets, such as sliders, galleries, forms, maps and menus. You do not need to write any code.', 'elementor-addon' ); ?></p>
 				<ol>
 					<li>
 						<?php
@@ -336,7 +336,4 @@ $eaa_cat_label = ! empty( $eaa_cat_label['category_label'] ) ? $eaa_cat_label['c
 				</ol>
 			</details>
 
-	<p class="eaa-dash-foot">
-		<a href="https://imagint.my" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Imagint website', 'elementor-addon' ); ?></a>
-	</p>
 </div>

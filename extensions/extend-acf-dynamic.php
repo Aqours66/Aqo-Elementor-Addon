@@ -4,10 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint ACF Dynamic Tags
+ * Addon ACF Dynamic Tags
  *
  * Also adds built-in Post / Site tags (Post URL, Post Title, Featured Image...)
- * in the "Imagint Post" group.
+ * in the "Addon Post" group.
  *
  * Adds ACF (and plain custom field) dynamic tags to Elementor's own dynamic
  * icon (the little database icon next to a control), so any widget control that
@@ -20,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * In a Loop Item template the editor shows the "Preview post" chosen in the
  * template settings; on the site each loop post supplies its own value.
  */
-class Imagint_Extend_ACF_Dynamic {
+class Eaddon_Extend_ACF_Dynamic {
 
-	const GROUP = 'imagint-acf';
+	const GROUP = 'eaddon-acf';
 
 	public function __construct() {
 		add_action( 'elementor/dynamic_tags/register', array( $this, 'register' ) );
@@ -37,28 +37,28 @@ class Imagint_Extend_ACF_Dynamic {
 		require_once __DIR__ . '/acf-dynamic/off-canvas-tag.php';
 
 		$manager->register_group(
-			'imagint-post',
-			array( 'title' => __( 'Imagint Post', 'elementor-addon' ) )
+			'eaddon-post',
+			array( 'title' => __( 'Addon Post', 'elementor-addon' ) )
 		);
 		$manager->register_group(
 			self::GROUP,
-			array( 'title' => __( 'Imagint ACF', 'elementor-addon' ) )
+			array( 'title' => __( 'Addon ACF', 'elementor-addon' ) )
 		);
 
 		$manager->register_group(
-			'imagint-popup',
-			array( 'title' => __( 'Imagint Popup', 'elementor-addon' ) )
+			'eaddon-popup',
+			array( 'title' => __( 'Addon Popup', 'elementor-addon' ) )
 		);
-		$manager->register( new Imagint_Popup_Tag() );
+		$manager->register( new Eaddon_Popup_Tag() );
 
-		foreach ( imagint_post_tag_classes() as $class ) {
+		foreach ( eaddon_post_tag_classes() as $class ) {
 			$manager->register( new $class() );
 		}
-		$manager->register( new Imagint_Reading_Time_Tag() );
-		$manager->register( new Imagint_Page_URL_Tag() );
-		$manager->register( new Imagint_Off_Canvas_Close_Tag() );
+		$manager->register( new Eaddon_Reading_Time_Tag() );
+		$manager->register( new Eaddon_Page_URL_Tag() );
+		$manager->register( new Eaddon_Off_Canvas_Close_Tag() );
 
-		foreach ( imagint_acf_tag_classes() as $class ) {
+		foreach ( eaddon_acf_tag_classes() as $class ) {
 			$manager->register( new $class() );
 		}
 
@@ -68,14 +68,14 @@ class Imagint_Extend_ACF_Dynamic {
 			require_once __DIR__ . '/acf-dynamic/product-tags.php';
 
 			$manager->register_group(
-				'imagint-product',
-				array( 'title' => __( 'Imagint Product', 'elementor-addon' ) )
+				'eaddon-product',
+				array( 'title' => __( 'Addon Product', 'elementor-addon' ) )
 			);
-			foreach ( imagint_product_tag_classes() as $class ) {
+			foreach ( eaddon_product_tag_classes() as $class ) {
 				$manager->register( new $class() );
 			}
 		}
 	}
 }
 
-new Imagint_Extend_ACF_Dynamic();
+new Eaddon_Extend_ACF_Dynamic();

@@ -178,7 +178,7 @@
         }
         root.addEventListener('elementor/frontend/init', function () {
             if (root.elementorFrontend && root.elementorFrontend.hooks) {
-                root.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_data_table.default', function ($scope) {
+                root.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_data_table.default', function ($scope) {
                     var el = $scope && $scope[0] ? $scope[0].querySelector('.idt-wrap') : null;
                     if (el) {
                         el.removeAttribute('data-idt-ready');

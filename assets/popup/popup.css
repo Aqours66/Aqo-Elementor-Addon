@@ -2,7 +2,7 @@
    The popup is always in the page but invisible (visibility, not display:none),
    so Elementor widgets inside it can measure themselves before it opens. */
 
-.imagint-popup {
+.eaddon-popup {
 	--ip-w: 600px;
 	--ip-ms: 300ms;
 	--ip-overlay: rgba(0, 0, 0, 0.6);
@@ -30,42 +30,42 @@
 	transition: visibility 0s linear var(--ip-ms);
 }
 
-.imagint-popup *,
-.imagint-popup *::before,
-.imagint-popup *::after {
+.eaddon-popup *,
+.eaddon-popup *::before,
+.eaddon-popup *::after {
 	box-sizing: border-box;
 }
 
-.imagint-popup.is-open {
+.eaddon-popup.is-open {
 	visibility: visible;
 	transition-delay: 0s;
 }
 
 /* ---- Position ---- */
-.imagint-popup--pos-top { align-items: flex-start; }
-.imagint-popup--pos-bottom { align-items: flex-end; }
-.imagint-popup--pos-bottom-left { align-items: flex-end; justify-content: flex-start; }
-.imagint-popup--pos-bottom-right { align-items: flex-end; justify-content: flex-end; }
+.eaddon-popup--pos-top { align-items: flex-start; }
+.eaddon-popup--pos-bottom { align-items: flex-end; }
+.eaddon-popup--pos-bottom-left { align-items: flex-end; justify-content: flex-start; }
+.eaddon-popup--pos-bottom-right { align-items: flex-end; justify-content: flex-end; }
 
-.imagint-popup--pos-left,
-.imagint-popup--pos-right {
+.eaddon-popup--pos-left,
+.eaddon-popup--pos-right {
 	--ip-gap: 0px;
 	align-items: stretch;
 }
 
-.imagint-popup--pos-left { justify-content: flex-start; }
-.imagint-popup--pos-right { justify-content: flex-end; }
+.eaddon-popup--pos-left { justify-content: flex-start; }
+.eaddon-popup--pos-right { justify-content: flex-end; }
 
 /* Slides that start at a screen edge travel the full size of the popup. */
-.imagint-popup--pos-top,
-.imagint-popup--pos-bottom,
-.imagint-popup--pos-left,
-.imagint-popup--pos-right {
+.eaddon-popup--pos-top,
+.eaddon-popup--pos-bottom,
+.eaddon-popup--pos-left,
+.eaddon-popup--pos-right {
 	--ip-slide: 100%;
 }
 
 /* ---- Overlay ---- */
-.imagint-popup__overlay {
+.eaddon-popup__overlay {
 	position: absolute;
 	top: 0;
 	right: 0;
@@ -77,12 +77,12 @@
 	transition: opacity var(--ip-ms) ease;
 }
 
-.imagint-popup.is-open .imagint-popup__overlay {
+.eaddon-popup.is-open .eaddon-popup__overlay {
 	opacity: 1;
 }
 
 /* ---- Box ---- */
-.imagint-popup__box {
+.eaddon-popup__box {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -96,12 +96,12 @@
 	transition: opacity var(--ip-ms) ease, transform var(--ip-ms) ease;
 }
 
-.imagint-popup.is-open .imagint-popup__box {
+.eaddon-popup.is-open .eaddon-popup__box {
 	opacity: 1;
 	transform: none;
 }
 
-.imagint-popup__content {
+.eaddon-popup__content {
 	flex: 1 1 auto;
 	min-height: 0;
 	overflow: auto;
@@ -111,33 +111,33 @@
 	border-radius: var(--ip-radius);
 }
 
-.imagint-popup.has-shadow .imagint-popup__content {
+.eaddon-popup.has-shadow .eaddon-popup__content {
 	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-.imagint-popup--pos-left .imagint-popup__box,
-.imagint-popup--pos-right .imagint-popup__box {
+.eaddon-popup--pos-left .eaddon-popup__box,
+.eaddon-popup--pos-right .eaddon-popup__box {
 	height: 100%;
 	max-height: none;
 }
 
-.imagint-popup--pos-left .imagint-popup__content,
-.imagint-popup--pos-right .imagint-popup__content {
+.eaddon-popup--pos-left .eaddon-popup__content,
+.eaddon-popup--pos-right .eaddon-popup__content {
 	border-radius: 0;
 }
 
 /* The content never needs the page's outer spacing. */
-.imagint-popup__content > .elementor { margin: 0; }
+.eaddon-popup__content > .elementor { margin: 0; }
 
 /* ---- Animations (the starting point; .is-open moves to none) ---- */
-.imagint-popup--anim-zoom { --ip-from: scale(0.9); }
-.imagint-popup--anim-slide-up { --ip-from: translateY(var(--ip-slide)); }
-.imagint-popup--anim-slide-down { --ip-from: translateY(calc(var(--ip-slide) * -1)); }
-.imagint-popup--anim-slide-left { --ip-from: translateX(var(--ip-slide)); }
-.imagint-popup--anim-slide-right { --ip-from: translateX(calc(var(--ip-slide) * -1)); }
+.eaddon-popup--anim-zoom { --ip-from: scale(0.9); }
+.eaddon-popup--anim-slide-up { --ip-from: translateY(var(--ip-slide)); }
+.eaddon-popup--anim-slide-down { --ip-from: translateY(calc(var(--ip-slide) * -1)); }
+.eaddon-popup--anim-slide-left { --ip-from: translateX(var(--ip-slide)); }
+.eaddon-popup--anim-slide-right { --ip-from: translateX(calc(var(--ip-slide) * -1)); }
 
 /* ---- Close button (colors are fixed so the theme's hover / focus colors never leak in) ---- */
-.imagint-popup .imagint-popup__close {
+.eaddon-popup .eaddon-popup__close {
 	position: absolute;
 	z-index: 3;
 	top: 10px;
@@ -163,23 +163,23 @@
 	transition: transform 0.15s ease;
 }
 
-.imagint-popup .imagint-popup__close:hover,
-.imagint-popup .imagint-popup__close:focus,
-.imagint-popup .imagint-popup__close:active {
+.eaddon-popup .eaddon-popup__close:hover,
+.eaddon-popup .eaddon-popup__close:focus,
+.eaddon-popup .eaddon-popup__close:active {
 	background: var(--ip-close-bg);
 	color: var(--ip-close-color);
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 	text-decoration: none;
 }
 
-.imagint-popup .imagint-popup__close:hover { transform: scale(1.08); }
+.eaddon-popup .eaddon-popup__close:hover { transform: scale(1.08); }
 
-.imagint-popup .imagint-popup__close:focus-visible {
+.eaddon-popup .eaddon-popup__close:focus-visible {
 	outline: 2px solid var(--ip-close-color);
 	outline-offset: 2px;
 }
 
-.imagint-popup .imagint-popup__close svg {
+.eaddon-popup .eaddon-popup__close svg {
 	display: block;
 	width: 14px;
 	height: 14px;
@@ -187,39 +187,39 @@
 	stroke: currentColor;
 }
 
-.imagint-popup--close-outside:not(.imagint-popup--pos-left):not(.imagint-popup--pos-right) .imagint-popup__close {
+.eaddon-popup--close-outside:not(.eaddon-popup--pos-left):not(.eaddon-popup--pos-right) .eaddon-popup__close {
 	top: -16px;
 	right: -16px;
 }
 
 /* ---- Page behind ---- */
-html.imagint-popup-lock {
+html.eaddon-popup-lock {
 	overflow: hidden;
 	padding-right: var(--ip-sbw, 0px);
 }
 
 /* ---- Phones ---- */
 @media (max-width: 767px) {
-	.imagint-popup { --ip-gap: 12px; }
-	.imagint-popup--pos-left .imagint-popup__box,
-	.imagint-popup--pos-right .imagint-popup__box { width: min(var(--ip-w), 92%); }
-	.imagint-popup--close-outside:not(.imagint-popup--pos-left):not(.imagint-popup--pos-right) .imagint-popup__close {
+	.eaddon-popup { --ip-gap: 12px; }
+	.eaddon-popup--pos-left .eaddon-popup__box,
+	.eaddon-popup--pos-right .eaddon-popup__box { width: min(var(--ip-w), 92%); }
+	.eaddon-popup--close-outside:not(.eaddon-popup--pos-left):not(.eaddon-popup--pos-right) .eaddon-popup__close {
 		top: -10px;
 		right: -6px;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-popup,
-	.imagint-popup__box,
-	.imagint-popup__overlay { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
-	.imagint-popup__box { transform: none !important; }
+	.eaddon-popup,
+	.eaddon-popup__box,
+	.eaddon-popup__overlay { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+	.eaddon-popup__box { transform: none !important; }
 }
 
 /* ---- Elementor editor: the popup shown as its box ---- */
-body.imagint-tb-type-popup { background: #e4e7ef; }
+body.eaddon-tb-type-popup { background: #e4e7ef; }
 
-.imagint-popup-preview {
+.eaddon-popup-preview {
 	--ip-w: 600px;
 	--ip-bg: #fff;
 	--ip-radius: 8px;
@@ -232,7 +232,7 @@ body.imagint-tb-type-popup { background: #e4e7ef; }
 	box-sizing: border-box;
 }
 
-.imagint-popup-preview__box {
+.eaddon-popup-preview__box {
 	width: min(var(--ip-w), 100%);
 	padding: var(--ip-pad);
 	background: var(--ip-bg);
@@ -240,6 +240,6 @@ body.imagint-tb-type-popup { background: #e4e7ef; }
 	box-sizing: border-box;
 }
 
-.imagint-popup-preview.has-shadow .imagint-popup-preview__box {
+.eaddon-popup-preview.has-shadow .eaddon-popup-preview__box {
 	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }

@@ -1,8 +1,8 @@
 /**
- * Imagint Smooth Scroll.
+ * Addon Smooth Scroll.
  *
  * Starts one Lenis instance for the page, with the settings printed by
- * extend-smooth-scroll.php in window.imagintSmoothScroll:
+ * extend-smooth-scroll.php in window.eaddonSmoothScroll:
  *   { duration (ms), wheel (percent), touch (bool), anchors (bool), offset (px) }
  *
  *  - Off for visitors who prefer reduced motion.
@@ -11,13 +11,13 @@
  *  - #anchor links on the same page glide to their target, minus the offset.
  *  - Any box that must scroll on its own gets the attribute data-lenis-prevent.
  *
- * The instance is available as window.imagintLenis, and the event
- * "imagint-smooth-scroll:ready" is fired on document once it exists.
+ * The instance is available as window.eaddonLenis, and the event
+ * "eaddon-smooth-scroll:ready" is fired on document once it exists.
  */
 (function () {
 	'use strict';
 
-	var cfg = window.imagintSmoothScroll;
+	var cfg = window.eaddonSmoothScroll;
 	if (!cfg || typeof window.Lenis !== 'function') {
 		return;
 	}
@@ -44,7 +44,7 @@
 		return;
 	}
 
-	window.imagintLenis = lenis;
+	window.eaddonLenis = lenis;
 
 	/* ---- Pause while the page is locked ---- */
 	var locked = false;
@@ -150,10 +150,10 @@
 		reduce.addEventListener('change', function (ev) {
 			if (ev.matches) {
 				lenis.destroy();
-				window.imagintLenis = null;
+				window.eaddonLenis = null;
 			}
 		});
 	}
 
-	document.dispatchEvent(new CustomEvent('imagint-smooth-scroll:ready', { detail: { lenis: lenis } }));
+	document.dispatchEvent(new CustomEvent('eaddon-smooth-scroll:ready', { detail: { lenis: lenis } }));
 })();

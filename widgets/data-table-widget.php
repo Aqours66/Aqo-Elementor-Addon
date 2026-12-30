@@ -20,14 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Data_Table_Widget extends Imagint_Base_Widget {
+class Elementor_Data_Table_Widget extends Eaddon_Base_Widget {
 
 	const MAX_ROWS  = 2000;
 	const MAX_COLS  = 40;
 	const MAX_BYTES = 2097152; // 2 MB.
 
 	public function get_name() {
-		return 'imagint_data_table';
+		return 'eaddon_data_table';
 	}
 
 	public function get_title() {
@@ -687,7 +687,7 @@ class Elementor_Data_Table_Widget extends Imagint_Base_Widget {
 			return '';
 		}
 		$url = self::normalize_url( $url );
-		$key = 'imagint_dt_' . md5( $url );
+		$key = 'eaddon_dt_' . md5( $url );
 
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) && isset( $cached['body'] ) ) {

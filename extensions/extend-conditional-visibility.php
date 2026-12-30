@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Conditional Visibility
+ * Addon Conditional Visibility
  *
  * Adds an Advanced > Conditional Visibility section to widgets and containers.
  * The element is only printed in the page HTML when your rules say so
@@ -26,13 +26,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  *  - Browser (Chrome, Safari, Firefox, Edge...), from the visitor's User-Agent
  *  - Visitor country, from the country header your CDN or host adds (Cloudflare, CloudFront, GeoIP...),
  *    from WooCommerce's geolocation when it can answer without an outside lookup, or from the
- *    imagint_visitor_country filter
+ *    eaddon_visitor_country filter
  *  - First visit / returning visitor. A visit ends after 30 minutes without a page view
  *  - Traffic source (utm_source), from the link, or remembered for 30 days
  *
- * The last two rules use first-party cookies (imagint_seen, imagint_new, imagint_utm) written by a
+ * The last two rules use first-party cookies (eaddon_seen, eaddon_new, eaddon_utm) written by a
  * small script, so pages served from a cache count too. The script is only printed once the site uses
- * one of those rules. A consent tool can stop it with the imagint_cv_tracking filter.
+ * one of those rules. A consent tool can stop it with the eaddon_cv_tracking filter.
  *
  * Notes:
  *  - Inside the Elementor editor and preview everything is always shown, and
@@ -40,19 +40,19 @@ if ( ! defined( 'ABSPATH' ) ) {
  *  - Show/hide by screen size is also built into Elementor (Advanced > Responsive). That one only hides the
  *    element with CSS; the Device rule here leaves it out of the HTML for the wrong devices.
  *  - Administrators can test device, browser and country rules on the live page with
- *    ?imagint_device=mobile, ?imagint_browser=safari and ?imagint_country=SG.
+ *    ?eaddon_device=mobile, ?eaddon_browser=safari and ?eaddon_country=SG.
  *  - Elements with rules are marked as dynamic for Elementor's Element
  *    Caching, so they are evaluated on every request.
  *  - Rules that depend on the request (URL parameter, cookie, cart, device, browser, country, visit, source) tell page
  *    caches not to store the page (DONOTCACHEPAGE). Date/time rules change
  *    when the cache is refreshed.
  */
-class Imagint_Extend_Conditional_Visibility {
+class Eaddon_Extend_Conditional_Visibility {
 
-	const STYLE_HANDLE = 'imagint-cv-editor';
+	const STYLE_HANDLE = 'eaddon-cv-editor';
 
 	/** Set once the site uses a rule that needs the visitor cookies. */
-	const TRACK_OPTION = 'imagint_cv_track';
+	const TRACK_OPTION = 'eaddon_cv_track';
 
 	public function __construct() {
 		// Widgets.
@@ -88,8 +88,8 @@ class Imagint_Extend_Conditional_Visibility {
 		wp_enqueue_style( self::STYLE_HANDLE );
 		wp_add_inline_style(
 			self::STYLE_HANDLE,
-			'.elementor-editor-active .elementor-element.imagint-cv-yes{outline:1px dashed #a855f7;outline-offset:-1px}' .
-			'.elementor-editor-active .elementor-widget.imagint-cv-yes::after{content:"Conditional";position:absolute;top:0;right:0;z-index:5;padding:1px 6px;font:600 10px/1.6 sans-serif;color:#fff;background:#a855f7;border-radius:0 0 0 4px;pointer-events:none}'
+			'.elementor-editor-active .elementor-element.eaddon-cv-yes{outline:1px dashed #a855f7;outline-offset:-1px}' .
+			'.elementor-editor-active .elementor-widget.eaddon-cv-yes::after{content:"Conditional";position:absolute;top:0;right:0;z-index:5;padding:1px 6px;font:600 10px/1.6 sans-serif;color:#fff;background:#a855f7;border-radius:0 0 0 4px;pointer-events:none}'
 		);
 	}
 
@@ -111,11 +111,11 @@ class Imagint_Extend_Conditional_Visibility {
 	}
 
 	public function print_tracking_script() {
-		if ( ! get_option( self::TRACK_OPTION ) || $this->is_editor() || ! apply_filters( 'imagint_cv_tracking', true ) ) {
+		if ( ! get_option( self::TRACK_OPTION ) || $this->is_editor() || ! apply_filters( 'eaddon_cv_tracking', true ) ) {
 			return;
 		}
 		?>
-<script id="imagint-cv-visitor">
+<script id="eaddon-cv-visitor">
 (function () {
 	var d = document, secure = location.protocol === 'https:' ? '; Secure' : '';
 	function set(name, value, seconds) {
@@ -124,10 +124,10 @@ class Imagint_Extend_Conditional_Visibility {
 	function has(name) {
 		return ('; ' + d.cookie).indexOf('; ' + name + '=') > -1;
 	}
-	if (!has('imagint_seen') || has('imagint_new')) set('imagint_new', 1, 1800);
-	set('imagint_seen', 1, 31536000);
+	if (!has('eaddon_seen') || has('eaddon_new')) set('eaddon_new', 1, 1800);
+	set('eaddon_seen', 1, 31536000);
 	var utm = /[?&]utm_source=([^&#]+)/.exec(location.search);
-	if (utm) set('imagint_utm', utm[1].slice(0, 100).replace(/;/g, '%3B'), 2592000);
+	if (utm) set('eaddon_utm', utm[1].slice(0, 100).replace(/;/g, '%3B'), 2592000);
 })();
 </script>
 		<?php
@@ -186,8 +186,8 @@ class Imagint_Extend_Conditional_Visibility {
 	/** ISO code => name, from the country list the Form widget already has. */
 	private function country_options() {
 		$options = array();
-		if ( class_exists( 'Imagint_Form_Countries' ) ) {
-			foreach ( Imagint_Form_Countries::all() as $iso => $country ) {
+		if ( class_exists( 'Eaddon_Form_Countries' ) ) {
+			foreach ( Eaddon_Form_Countries::all() as $iso => $country ) {
 				$options[ $iso ] = $country['name'];
 			}
 		}
@@ -196,15 +196,15 @@ class Imagint_Extend_Conditional_Visibility {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_cv_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_cv_enable' ) ) ) {
 			return;
 		}
 
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_cv_enable' => 'yes' );
+		$on      = array( 'eaddon_cv_enable' => 'yes' );
 
 		$element->start_controls_section(
-			'imagint_cv_section',
+			'eaddon_cv_section',
 			array(
 				'label' => __( 'Conditional Visibility', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -212,7 +212,7 @@ class Imagint_Extend_Conditional_Visibility {
 		);
 
 		$element->add_control(
-			'imagint_cv_enable',
+			'eaddon_cv_enable',
 			array(
 				'label'        => __( 'Conditional Visibility', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -220,12 +220,12 @@ class Imagint_Extend_Conditional_Visibility {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-cv-',
+				'prefix_class' => 'eaddon-cv-',
 			)
 		);
 
 		$element->add_control(
-			'imagint_cv_action',
+			'eaddon_cv_action',
 			array(
 				'label'     => __( 'Action', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -239,7 +239,7 @@ class Imagint_Extend_Conditional_Visibility {
 		);
 
 		$element->add_control(
-			'imagint_cv_match',
+			'eaddon_cv_match',
 			array(
 				'label'     => __( 'Rules must match', 'elementor-addon' ),
 				'type'      => $manager::SELECT,
@@ -614,7 +614,7 @@ class Imagint_Extend_Conditional_Visibility {
 		);
 
 		$element->add_control(
-			'imagint_cv_rules',
+			'eaddon_cv_rules',
 			array(
 				'label'       => __( 'Rules', 'elementor-addon' ),
 				'type'        => $manager::REPEATER,
@@ -628,7 +628,7 @@ class Imagint_Extend_Conditional_Visibility {
 		);
 
 		$element->add_control(
-			'imagint_cv_admin_bypass',
+			'eaddon_cv_admin_bypass',
 			array(
 				'label'        => __( 'Administrators always see it', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -642,10 +642,10 @@ class Imagint_Extend_Conditional_Visibility {
 		);
 
 		$element->add_control(
-			'imagint_cv_note',
+			'eaddon_cv_note',
 			array(
 				'type'            => $manager::RAW_HTML,
-				'raw'             => esc_html__( 'The editor always shows everything. Check the real result on the live page (use a private window to test guests). URL parameter, cookie, cart, device, browser, country, visit and traffic source rules stop page caching for that page; date and time rules take effect when your cache refreshes. Administrators can test on the live page with ?imagint_device=mobile, ?imagint_browser=safari, ?imagint_country=SG or ?imagint_visit=returning.', 'elementor-addon' ),
+				'raw'             => esc_html__( 'The editor always shows everything. Check the real result on the live page (use a private window to test guests). URL parameter, cookie, cart, device, browser, country, visit and traffic source rules stop page caching for that page; date and time rules take effect when your cache refreshes. Administrators can test on the live page with ?eaddon_device=mobile, ?eaddon_browser=safari, ?eaddon_country=SG or ?eaddon_visit=returning.', 'elementor-addon' ),
 				'content_classes' => 'elementor-descriptor',
 				'condition'       => $on,
 			)
@@ -680,7 +680,7 @@ class Imagint_Extend_Conditional_Visibility {
 			return true;
 		}
 
-		if ( is_array( $raw_data ) && isset( $raw_data['settings']['imagint_cv_enable'] ) && 'yes' === $raw_data['settings']['imagint_cv_enable'] ) {
+		if ( is_array( $raw_data ) && isset( $raw_data['settings']['eaddon_cv_enable'] ) && 'yes' === $raw_data['settings']['eaddon_cv_enable'] ) {
 			return true;
 		}
 
@@ -692,11 +692,11 @@ class Imagint_Extend_Conditional_Visibility {
 			return $should_render;
 		}
 
-		if ( 'yes' !== $element->get_settings( 'imagint_cv_enable' ) ) {
+		if ( 'yes' !== $element->get_settings( 'eaddon_cv_enable' ) ) {
 			return $should_render;
 		}
 
-		$rules = $element->get_settings( 'imagint_cv_rules' );
+		$rules = $element->get_settings( 'eaddon_cv_rules' );
 		if ( empty( $rules ) || ! is_array( $rules ) ) {
 			return $should_render;
 		}
@@ -705,7 +705,7 @@ class Imagint_Extend_Conditional_Visibility {
 			return $should_render;
 		}
 
-		if ( 'yes' === $element->get_settings( 'imagint_cv_admin_bypass' ) && current_user_can( 'manage_options' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_cv_admin_bypass' ) && current_user_can( 'manage_options' ) ) {
 			return $should_render;
 		}
 
@@ -718,13 +718,13 @@ class Imagint_Extend_Conditional_Visibility {
 			$results[] = $result;
 		}
 
-		if ( 'any' === $element->get_settings( 'imagint_cv_match' ) ) {
+		if ( 'any' === $element->get_settings( 'eaddon_cv_match' ) ) {
 			$matched = in_array( true, $results, true );
 		} else {
 			$matched = ! in_array( false, $results, true );
 		}
 
-		if ( 'hide' === $element->get_settings( 'imagint_cv_action' ) ) {
+		if ( 'hide' === $element->get_settings( 'eaddon_cv_action' ) ) {
 			return ! $matched;
 		}
 
@@ -809,8 +809,8 @@ class Imagint_Extend_Conditional_Visibility {
 	}
 
 	/**
-	 * Lets an administrator test a rule on the live page: ?imagint_device=mobile, ?imagint_browser=safari,
-	 * ?imagint_country=SG. Returns the value when it is allowed, otherwise ''. Visitors cannot use it.
+	 * Lets an administrator test a rule on the live page: ?eaddon_device=mobile, ?eaddon_browser=safari,
+	 * ?eaddon_country=SG. Returns the value when it is allowed, otherwise ''. Visitors cannot use it.
 	 */
 	private function admin_override( $param, array $allowed ) {
 		if ( ! isset( $_GET[ $param ] ) || ! current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only changes what an administrator sees.
@@ -822,7 +822,7 @@ class Imagint_Extend_Conditional_Visibility {
 
 	/** desktop, tablet or mobile. */
 	private function visitor_device() {
-		$test = $this->admin_override( 'imagint_device', array_keys( $this->device_options() ) );
+		$test = $this->admin_override( 'eaddon_device', array_keys( $this->device_options() ) );
 		if ( '' !== $test ) {
 			return $test;
 		}
@@ -856,7 +856,7 @@ class Imagint_Extend_Conditional_Visibility {
 
 	/** chrome, safari, firefox, edge, opera, samsung, ie or other. */
 	private function visitor_browser() {
-		$test = $this->admin_override( 'imagint_browser', array_keys( $this->browser_options() ) );
+		$test = $this->admin_override( 'eaddon_browser', array_keys( $this->browser_options() ) );
 		if ( '' !== $test ) {
 			return $test;
 		}
@@ -903,7 +903,7 @@ class Imagint_Extend_Conditional_Visibility {
 		foreach ( array_keys( $this->country_options() ) as $iso ) {
 			$allowed[] = strtolower( $iso );
 		}
-		$test = $this->admin_override( 'imagint_country', $allowed );
+		$test = $this->admin_override( 'eaddon_country', $allowed );
 		if ( '' !== $test ) {
 			return strtoupper( $test );
 		}
@@ -954,7 +954,7 @@ class Imagint_Extend_Conditional_Visibility {
 		 *
 		 * @param string $code Two-letter country code found so far, or ''.
 		 */
-		$code = apply_filters( 'imagint_visitor_country', $code );
+		$code = apply_filters( 'eaddon_visitor_country', $code );
 		$code = is_string( $code ) ? strtoupper( substr( trim( $code ), 0, 2 ) ) : '';
 
 		$cached = preg_match( '/^[A-Z]{2}$/', $code ) ? $code : '';
@@ -976,10 +976,10 @@ class Imagint_Extend_Conditional_Visibility {
 	}
 
 	private function rule_visit( $rule ) {
-		$state = $this->admin_override( 'imagint_visit', array( 'first', 'returning' ) );
+		$state = $this->admin_override( 'eaddon_visit', array( 'first', 'returning' ) );
 		if ( '' === $state ) {
-			// imagint_new lives only as long as the first visit does.
-			$state = isset( $_COOKIE['imagint_seen'] ) && ! isset( $_COOKIE['imagint_new'] ) ? 'returning' : 'first';
+			// eaddon_new lives only as long as the first visit does.
+			$state = isset( $_COOKIE['eaddon_seen'] ) && ! isset( $_COOKIE['eaddon_new'] ) ? 'returning' : 'first';
 		}
 		return ( isset( $rule['visit_state'] ) && 'returning' === $rule['visit_state'] ? 'returning' : 'first' ) === $state;
 	}
@@ -989,9 +989,9 @@ class Imagint_Extend_Conditional_Visibility {
 		$source = array();
 		if ( ! empty( $_GET['utm_source'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$source['utm_source'] = $_GET['utm_source']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- only compared, never printed.
-		} elseif ( ! empty( $_COOKIE['imagint_utm'] ) && ( ! isset( $rule['utm_memory'] ) || 'page' !== $rule['utm_memory'] ) ) {
+		} elseif ( ! empty( $_COOKIE['eaddon_utm'] ) && ( ! isset( $rule['utm_memory'] ) || 'page' !== $rule['utm_memory'] ) ) {
 			// The script stores the value as it appears in the link, still URL-encoded.
-			$source['utm_source'] = urldecode( (string) $_COOKIE['imagint_utm'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- only compared, never printed.
+			$source['utm_source'] = urldecode( (string) $_COOKIE['eaddon_utm'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- only compared, never printed.
 		}
 
 		$rule['param_key'] = 'utm_source';
@@ -1319,4 +1319,4 @@ class Imagint_Extend_Conditional_Visibility {
 	}
 }
 
-new Imagint_Extend_Conditional_Visibility();
+new Eaddon_Extend_Conditional_Visibility();

@@ -15,17 +15,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Post_Tag_Trait {
+trait Eaddon_Post_Tag_Trait {
 
 	public function get_group() {
-		return 'imagint-post';
+		return 'eaddon-post';
 	}
 
 	/** The current post; in a template (editor) the preview post. */
 	protected function context_post() {
 		$post = get_post();
-		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'imagint_template' ), true ) ) {
-			return class_exists( 'Imagint_Theme_Builder' ) ? Imagint_Theme_Builder::preview_post_for( $post ) : null;
+		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'eaddon_template' ), true ) ) {
+			return class_exists( 'Eaddon_Theme_Builder' ) ? Eaddon_Theme_Builder::preview_post_for( $post ) : null;
 		}
 		return $post ? $post : null;
 	}
@@ -33,11 +33,11 @@ trait Imagint_Post_Tag_Trait {
 
 /* ---------------- URL tags ---------------- */
 
-class Imagint_Post_Tag_URL extends Data_Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_URL extends Data_Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-url';
+		return 'eaddon-post-url';
 	}
 
 	public function get_title() {
@@ -54,11 +54,11 @@ class Imagint_Post_Tag_URL extends Data_Tag {
 	}
 }
 
-class Imagint_Post_Tag_Author_URL extends Data_Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Author_URL extends Data_Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-author-url';
+		return 'eaddon-post-author-url';
 	}
 
 	public function get_title() {
@@ -75,11 +75,11 @@ class Imagint_Post_Tag_Author_URL extends Data_Tag {
 	}
 }
 
-class Imagint_Post_Tag_Image_URL extends Data_Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Image_URL extends Data_Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-image-url';
+		return 'eaddon-post-image-url';
 	}
 
 	public function get_title() {
@@ -97,11 +97,11 @@ class Imagint_Post_Tag_Image_URL extends Data_Tag {
 	}
 }
 
-class Imagint_Post_Tag_Site_URL extends Data_Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Site_URL extends Data_Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-site-url';
+		return 'eaddon-site-url';
 	}
 
 	public function get_title() {
@@ -119,11 +119,11 @@ class Imagint_Post_Tag_Site_URL extends Data_Tag {
 
 /* ---------------- Image ---------------- */
 
-class Imagint_Post_Tag_Image extends Data_Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Image extends Data_Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-image';
+		return 'eaddon-post-image';
 	}
 
 	public function get_title() {
@@ -163,11 +163,11 @@ class Imagint_Post_Tag_Image extends Data_Tag {
 
 /* ---------------- Text tags ---------------- */
 
-class Imagint_Post_Tag_Title extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Title extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-title';
+		return 'eaddon-post-title';
 	}
 
 	public function get_title() {
@@ -186,11 +186,11 @@ class Imagint_Post_Tag_Title extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Excerpt extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Excerpt extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-excerpt';
+		return 'eaddon-post-excerpt';
 	}
 
 	public function get_title() {
@@ -209,11 +209,11 @@ class Imagint_Post_Tag_Excerpt extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Date extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Date extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-date';
+		return 'eaddon-post-date';
 	}
 
 	public function get_title() {
@@ -287,11 +287,11 @@ class Imagint_Post_Tag_Date extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Author extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Author extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-author';
+		return 'eaddon-post-author';
 	}
 
 	public function get_title() {
@@ -310,11 +310,11 @@ class Imagint_Post_Tag_Author extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Terms extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Terms extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-post-terms';
+		return 'eaddon-post-terms';
 	}
 
 	public function get_title() {
@@ -372,11 +372,11 @@ class Imagint_Post_Tag_Terms extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Site_Title extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Site_Title extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-site-title';
+		return 'eaddon-site-title';
 	}
 
 	public function get_title() {
@@ -392,11 +392,11 @@ class Imagint_Post_Tag_Site_Title extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Today extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Today extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-today';
+		return 'eaddon-today';
 	}
 
 	public function get_title() {
@@ -427,11 +427,11 @@ class Imagint_Post_Tag_Today extends Tag {
 	}
 }
 
-class Imagint_Post_Tag_Search_Query extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Search_Query extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-search-query';
+		return 'eaddon-search-query';
 	}
 
 	public function get_title() {
@@ -449,17 +449,17 @@ class Imagint_Post_Tag_Search_Query extends Tag {
 		}
 		// Only while a template is designed: show a sample so the heading is not empty.
 		$post = get_post();
-		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'imagint_template' ), true ) ) {
+		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'eaddon_template' ), true ) ) {
 			esc_html_e( 'your search', 'elementor-addon' );
 		}
 	}
 }
 
-class Imagint_Post_Tag_Search_Count extends Tag {
-	use Imagint_Post_Tag_Trait;
+class Eaddon_Post_Tag_Search_Count extends Tag {
+	use Eaddon_Post_Tag_Trait;
 
 	public function get_name() {
-		return 'imagint-search-count';
+		return 'eaddon-search-count';
 	}
 
 	public function get_title() {
@@ -477,28 +477,28 @@ class Imagint_Post_Tag_Search_Count extends Tag {
 			return;
 		}
 		$post = get_post();
-		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'imagint_template' ), true ) ) {
+		if ( $post && in_array( $post->post_type, array( 'elementor_library', 'eaddon_template' ), true ) ) {
 			echo esc_html( number_format_i18n( 12 ) );
 		}
 	}
 }
 
 /** Classes the extension registers. */
-function imagint_post_tag_classes() {
+function eaddon_post_tag_classes() {
 	return array(
-		'Imagint_Post_Tag_URL',
-		'Imagint_Post_Tag_Author_URL',
-		'Imagint_Post_Tag_Image_URL',
-		'Imagint_Post_Tag_Site_URL',
-		'Imagint_Post_Tag_Image',
-		'Imagint_Post_Tag_Title',
-		'Imagint_Post_Tag_Excerpt',
-		'Imagint_Post_Tag_Date',
-		'Imagint_Post_Tag_Author',
-		'Imagint_Post_Tag_Terms',
-		'Imagint_Post_Tag_Site_Title',
-		'Imagint_Post_Tag_Today',
-		'Imagint_Post_Tag_Search_Query',
-		'Imagint_Post_Tag_Search_Count',
+		'Eaddon_Post_Tag_URL',
+		'Eaddon_Post_Tag_Author_URL',
+		'Eaddon_Post_Tag_Image_URL',
+		'Eaddon_Post_Tag_Site_URL',
+		'Eaddon_Post_Tag_Image',
+		'Eaddon_Post_Tag_Title',
+		'Eaddon_Post_Tag_Excerpt',
+		'Eaddon_Post_Tag_Date',
+		'Eaddon_Post_Tag_Author',
+		'Eaddon_Post_Tag_Terms',
+		'Eaddon_Post_Tag_Site_Title',
+		'Eaddon_Post_Tag_Today',
+		'Eaddon_Post_Tag_Search_Query',
+		'Eaddon_Post_Tag_Search_Count',
 	);
 }

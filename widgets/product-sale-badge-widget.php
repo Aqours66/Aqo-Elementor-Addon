@@ -20,13 +20,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Sale_Badge_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
-	use Imagint_Product_Data_Widget;
+	use Eaddon_Product_Context;
+	use Eaddon_Product_Data_Widget;
 
 	public function get_name() {
-		return 'imagint_product_sale_badge';
+		return 'eaddon_product_sale_badge';
 	}
 
 	public function get_title() {
@@ -109,7 +109,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-badge' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-badge' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -118,7 +118,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pd-badge' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd-badge' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -126,7 +126,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'badge_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-badge',
+				'selector' => '{{WRAPPER}} .eaddon-pd-badge',
 			)
 		);
 
@@ -134,7 +134,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'badge_border',
-				'selector' => '{{WRAPPER}} .imagint-pd-badge',
+				'selector' => '{{WRAPPER}} .eaddon-pd-badge',
 			)
 		);
 
@@ -144,7 +144,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Border Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd-badge' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd-badge' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -154,7 +154,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd-badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd-badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -168,7 +168,7 @@ class Elementor_Product_Sale_Badge_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$html = Imagint_Product_Data::badge_html(
+		$html = Eaddon_Product_Data::badge_html(
 			$product,
 			array(
 				'type'           => isset( $s['badge_type'] ) ? $s['badge_type'] : 'text',

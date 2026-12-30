@@ -13,7 +13,7 @@ const { read } = require('./helpers');
 
 const SOURCES = ['assets/page-transitions/page-transitions.js', 'assets/page-transitions/page-transitions.min.js'];
 
-function boot(src, { cls = 'imagint-pt imagint-pt--fade', cfg = { duration: 150, exclude: '' }, html = '' } = {}) {
+function boot(src, { cls = 'eaddon-pt eaddon-pt--fade', cfg = { duration: 150, exclude: '' }, html = '' } = {}) {
 	const state = { navigations: 0 };
 	const vc = new VirtualConsole();
 	vc.on('jsdomError', (e) => {
@@ -28,7 +28,7 @@ function boot(src, { cls = 'imagint-pt imagint-pt--fade', cfg = { duration: 150,
 		virtualConsole: vc,
 	});
 	const win = dom.window;
-	win.imagintPageTransitions = cfg;
+	win.eaddonPageTransitions = cfg;
 	win.eval(read(src));
 	return { win, state };
 }
@@ -46,8 +46,8 @@ for (const src of SOURCES) {
 		const { win, state } = boot(src, { html: '<a id="a" href="/contact/">Contact</a>' });
 		const ev = click(win, win.document.getElementById('a'));
 		assert.equal(ev.defaultPrevented, true);
-		assert.ok(win.document.documentElement.classList.contains('imagint-pt-leave'));
-		assert.match(win.sessionStorage.getItem('imagint_pt'), /^\d+$/);
+		assert.ok(win.document.documentElement.classList.contains('eaddon-pt-leave'));
+		assert.match(win.sessionStorage.getItem('eaddon_pt'), /^\d+$/);
 		assert.equal(state.navigations, 0, 'it waits for the cover to close');
 		await wait(260);
 		assert.equal(state.navigations, 1);
@@ -79,8 +79,8 @@ for (const src of SOURCES) {
 			const ev = click(win, win.document.getElementById(id));
 			assert.equal(ev.defaultPrevented, false, `${id} should not use the effect`);
 		}
-		assert.equal(win.document.documentElement.classList.contains('imagint-pt-leave'), false);
-		assert.equal(win.sessionStorage.getItem('imagint_pt'), null);
+		assert.equal(win.document.documentElement.classList.contains('eaddon-pt-leave'), false);
+		assert.equal(win.sessionStorage.getItem('eaddon_pt'), null);
 	});
 
 	test(`${src}: Ctrl, Cmd, Shift, Alt and a right click are left alone`, () => {
@@ -96,17 +96,17 @@ for (const src of SOURCES) {
 		const a = win.document.getElementById('a');
 		a.addEventListener('click', (e) => e.preventDefault());
 		click(win, a);
-		assert.equal(win.document.documentElement.classList.contains('imagint-pt-leave'), false);
+		assert.equal(win.document.documentElement.classList.contains('eaddon-pt-leave'), false);
 	});
 
 	test(`${src}: a page that starts covered is lifted again`, async () => {
-		const { win } = boot(src, { cls: 'imagint-pt imagint-pt--slide imagint-pt-in' });
+		const { win } = boot(src, { cls: 'eaddon-pt eaddon-pt--slide eaddon-pt-in' });
 		await wait(120);
 		const cl = win.document.documentElement.classList;
-		assert.equal(cl.contains('imagint-pt-in'), false);
-		assert.ok(cl.contains('imagint-pt-out'));
+		assert.equal(cl.contains('eaddon-pt-in'), false);
+		assert.ok(cl.contains('eaddon-pt-out'));
 		await wait(400);
-		assert.equal(cl.contains('imagint-pt-out'), false);
+		assert.equal(cl.contains('eaddon-pt-out'), false);
 	});
 
 	test(`${src}: nothing happens when the head script did not switch the effect on`, () => {
@@ -117,11 +117,11 @@ for (const src of SOURCES) {
 	test(`${src}: coming back from the back/forward cache clears the cover`, () => {
 		const { win } = boot(src, { html: '<a id="a" href="/contact/">x</a>' });
 		click(win, win.document.getElementById('a'));
-		assert.ok(win.document.documentElement.classList.contains('imagint-pt-leave'));
+		assert.ok(win.document.documentElement.classList.contains('eaddon-pt-leave'));
 		const ev = new win.Event('pageshow');
 		ev.persisted = true;
 		win.dispatchEvent(ev);
-		assert.equal(win.document.documentElement.classList.contains('imagint-pt-leave'), false);
+		assert.equal(win.document.documentElement.classList.contains('eaddon-pt-leave'), false);
 		// ...and a second click works again.
 		assert.equal(click(win, win.document.getElementById('a')).defaultPrevented, true);
 	});

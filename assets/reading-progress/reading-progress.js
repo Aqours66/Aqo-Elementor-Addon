@@ -3,7 +3,7 @@
     'use strict';
 
     // Used when "Post content" is chosen; the first match in the page wins.
-    const CONTENT_SELECTOR = '.imagint-post-content, .elementor-widget-theme-post-content, .entry-content';
+    const CONTENT_SELECTOR = '.eaddon-post-content, .elementor-widget-theme-post-content, .entry-content';
 
     function clamp(n) {
         return n < 0 ? 0 : n > 1 ? 1 : n;
@@ -29,9 +29,9 @@
         if (!root || root.dataset.rpwReady === 'true') return;
         root.dataset.rpwReady = 'true';
 
-        const bar = root.querySelector('.imagint-rpw__bar');
-        const track = root.querySelector('.imagint-rpw__track');
-        const label = root.querySelector('.imagint-rpw__label');
+        const bar = root.querySelector('.eaddon-rpw__bar');
+        const track = root.querySelector('.eaddon-rpw__track');
+        const label = root.querySelector('.eaddon-rpw__label');
         if (!bar) return;
 
         function paint(p) {
@@ -50,7 +50,7 @@
 
         // A fixed bar inside an animated or transformed container would be positioned
         // against that container instead of the screen, so it lives directly in <body>.
-        if (!root.classList.contains('imagint-rpw--inline') && root.parentNode !== document.body) {
+        if (!root.classList.contains('eaddon-rpw--inline') && root.parentNode !== document.body) {
             document.body.appendChild(root);
         }
 
@@ -92,8 +92,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_reading_progress.default', function ($scope) {
-            initProgress($scope[0].querySelector('.imagint-rpw'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_reading_progress.default', function ($scope) {
+            initProgress($scope[0].querySelector('.eaddon-rpw'));
         });
     }
 

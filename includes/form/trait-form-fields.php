@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Form_Fields_Trait {
+trait Eaddon_Form_Fields_Trait {
 
 	/* =====================================================
 	 * Field helpers (shared with the widget)
@@ -404,13 +404,13 @@ trait Imagint_Form_Fields_Trait {
 			$cols = isset( $item['choice_cols'] ) ? absint( $item['choice_cols'] ) : 3;
 			$cols = ( $cols >= 1 && $cols <= 6 ) ? $cols : 3;
 
-			$only_cc = $is_cc && isset( $item['country_only'] ) ? Imagint_Form_Countries::parse_codes( $item['country_only'] ) : array();
-			$pref_cc = $is_cc && isset( $item['country_pref'] ) ? Imagint_Form_Countries::parse_codes( $item['country_pref'] ) : array();
+			$only_cc = $is_cc && isset( $item['country_only'] ) ? Eaddon_Form_Countries::parse_codes( $item['country_only'] ) : array();
+			$pref_cc = $is_cc && isset( $item['country_pref'] ) ? Eaddon_Form_Countries::parse_codes( $item['country_pref'] ) : array();
 			$def_cc  = ( $is_cc && ! empty( $item['country_default'] ) && 'auto' !== $item['country_default'] ) ? strtoupper( (string) $item['country_default'] ) : '';
 			if ( $is_cc && '' === $def_cc ) {
-				$def_cc = Imagint_Form_Countries::site_default();
+				$def_cc = Eaddon_Form_Countries::site_default();
 			}
-			if ( $is_cc && null === Imagint_Form_Countries::get( $def_cc ) ) {
+			if ( $is_cc && null === Eaddon_Form_Countries::get( $def_cc ) ) {
 				$def_cc = 'US';
 			}
 			if ( $is_cc && $only_cc && ! in_array( $def_cc, $only_cc, true ) ) {
@@ -453,8 +453,8 @@ trait Imagint_Form_Fields_Trait {
 				'rows'        => ( $rows >= 2 && $rows <= 20 ) ? $rows : 5,
 				'inline'      => isset( $item['inline_options'] ) && 'yes' === $item['inline_options'],
 				'autocomplete' => 'text' === $type ? self::guess_autocomplete( $key ) : '',
-				'file_exts'   => $is_file ? Imagint_Form_Uploads::parse_extensions( isset( $item['file_exts'] ) ? $item['file_exts'] : '' ) : ( $is_sign ? array( 'png' ) : array() ),
-				'file_max'    => $is_file ? Imagint_Form_Uploads::max_bytes( isset( $item['file_max_mb'] ) ? $item['file_max_mb'] : 5 ) : ( $is_sign ? Imagint_Form_Uploads::max_bytes( 1 ) : 0 ),
+				'file_exts'   => $is_file ? Eaddon_Form_Uploads::parse_extensions( isset( $item['file_exts'] ) ? $item['file_exts'] : '' ) : ( $is_sign ? array( 'png' ) : array() ),
+				'file_max'    => $is_file ? Eaddon_Form_Uploads::max_bytes( isset( $item['file_max_mb'] ) ? $item['file_max_mb'] : 5 ) : ( $is_sign ? Eaddon_Form_Uploads::max_bytes( 1 ) : 0 ),
 				'multiple'    => $is_file && isset( $item['file_multiple'] ) && 'yes' === $item['file_multiple'],
 				'max_files'   => ( $max_files >= 1 && $max_files <= 10 ) ? $max_files : 3,
 				'logic'       => null,

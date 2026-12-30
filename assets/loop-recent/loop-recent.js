@@ -4,7 +4,7 @@
  * Two jobs:
  *
  *  1. On a product page, remember the product in a first-party cookie
- *     (imagint_recent, newest first). Written here, in the browser, so it also
+ *     (eaddon_recent, newest first). Written here, in the browser, so it also
  *     works when the product page comes from a page cache.
  *
  *  2. A Loop Grid / Carousel whose source is "Recently viewed" is printed as an
@@ -16,7 +16,7 @@
 ( function ( $ ) {
 	'use strict';
 
-	var COOKIE = 'imagint_recent';
+	var COOKIE = 'eaddon_recent';
 	var DAYS   = 30;
 
 	/* ---------------- 1. remember the product ---------------- */
@@ -34,7 +34,7 @@
 	}
 
 	function track() {
-		var cfg = window.imagintRecent;
+		var cfg = window.eaddonRecent;
 		if ( ! cfg || ! cfg.id ) {
 			return;
 		}
@@ -87,7 +87,7 @@
 		var widget = shell.closest( '.elementor-widget' ) || shell.parentNode;
 
 		var body = new FormData();
-		body.append( 'action', 'imagint_loop_page' );
+		body.append( 'action', 'eaddon_loop_page' );
 		body.append( 'mode', 'full' );
 		body.append( 'post_id', shell.getAttribute( 'data-doc-id' ) || '' );
 		body.append( 'widget_id', shell.getAttribute( 'data-widget-id' ) || '' );
@@ -132,8 +132,8 @@
 
 	function register() {
 		var hooks = window.elementorFrontend.hooks;
-		hooks.addAction( 'frontend/element_ready/imagint_loop_grid.default', scan );
-		hooks.addAction( 'frontend/element_ready/imagint_loop_carousel.default', scan );
+		hooks.addAction( 'frontend/element_ready/eaddon_loop_grid.default', scan );
+		hooks.addAction( 'frontend/element_ready/eaddon_loop_carousel.default', scan );
 	}
 
 	track();

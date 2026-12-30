@@ -189,7 +189,7 @@ function taxonomy_exists( $taxonomy ) {
 
 function apply_filters( $tag, $value ) {
 	// The type index (a saved count per type) needs a database; look templates up directly.
-	if ( 'imagint_tb_use_type_index' === $tag ) {
+	if ( 'eaddon_tb_use_type_index' === $tag ) {
 		return false;
 	}
 	return $value;
@@ -235,17 +235,17 @@ function get_post_meta( $post_id, $key = '', $single = false ) {
 		return '';
 	}
 	switch ( $key ) {
-		case '_imagint_tb_type':
+		case '_eaddon_tb_type':
 			return $tpl['type'];
-		case '_imagint_tb_conditions':
+		case '_eaddon_tb_conditions':
 			return $tpl['conditions'];
-		case '_imagint_tb_priority':
+		case '_eaddon_tb_priority':
 			return $tpl['priority'];
 		case '_elementor_edit_mode':
 			return $tpl['edit_mode'];
 		case '_elementor_data':
 			return $tpl['woo_widget']
-				? '[{"id":"a1b2c3d","elType":"widget","widgetType":"imagint_woo_page","settings":[],"elements":[]}]'
+				? '[{"id":"a1b2c3d","elType":"widget","widgetType":"eaddon_woo_page","settings":[],"elements":[]}]'
 				: '[{"id":"a1b2c3d","elType":"widget","widgetType":"heading","settings":[],"elements":[]}]';
 	}
 	return '';

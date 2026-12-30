@@ -5,7 +5,7 @@
  * The "Buy now" button of the WooCommerce Add to Cart widget adds the product to the cart in the
  * normal WooCommerce way and then sends the visitor straight to the checkout (or the cart).
  *
- * The button only adds `imagint_buy_now=1` (checkout) or `imagint_buy_now=2` (cart) to the
+ * The button only adds `eaddon_buy_now=1` (checkout) or `eaddon_buy_now=2` (cart) to the
  * add-to-cart request. The address to go to is always worked out here, from WooCommerce's own
  * pages, so the request can never send a visitor to another site.
  *
@@ -20,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Buy_Now {
+class Eaddon_Buy_Now {
 
-	const PARAM = 'imagint_buy_now';
+	const PARAM = 'eaddon_buy_now';
 
 	/** Where the button sends the visitor. 1 = checkout, 2 = cart. */
 	const GO_CHECKOUT = '1';

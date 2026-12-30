@@ -2,10 +2,10 @@
 /**
  * Section Template Widget
  *
- * Shows a reusable Section: a block you design once in Imagint Addons >
+ * Shows a reusable Section: a block you design once in Elementor Addon >
  * Templates (type "Section") and then place wherever you like. Edit the section
  * and every place that shows it changes. The same section can be shown with the
- * [imagint_section id="123"] shortcode.
+ * [eaddon_section id="123"] shortcode.
  *
  * @package Elementor_Addon
  */
@@ -16,10 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
+class Elementor_Section_Template_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_section_template';
+		return 'eaddon_section_template';
 	}
 
 	public function get_title() {
@@ -37,8 +37,8 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 	/** Published Section templates, id => title. */
 	private function section_options() {
 		$options = array( '' => __( '— Select a section —', 'elementor-addon' ) );
-		if ( class_exists( 'Imagint_Theme_Builder' ) ) {
-			foreach ( Imagint_Theme_Builder::get_sections() as $id => $title ) {
+		if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
+			foreach ( Eaddon_Theme_Builder::get_sections() as $id => $title ) {
 				$options[ (string) $id ] = $title;
 			}
 		}
@@ -73,7 +73,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'raw'             => sprintf(
 					/* translators: 1: opening link tag, 2: closing link tag */
 					esc_html__( 'No sections yet? %1$sCreate one%2$s: choose the type "Section" and design it with Elementor.', 'elementor-addon' ),
-					'<a href="' . esc_url( admin_url( 'post-new.php?post_type=imagint_template&imagint_type=section' ) ) . '" target="_blank" rel="noopener">',
+					'<a href="' . esc_url( admin_url( 'post-new.php?post_type=eaddon_template&eaddon_type=section' ) ) . '" target="_blank" rel="noopener">',
 					'</a>'
 				),
 				'content_classes' => 'elementor-descriptor',
@@ -98,7 +98,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-section' => 'max-width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -109,7 +109,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Position', 'elementor-addon' ),
 				'type'  => Controls_Manager::CHOOSE,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-section' => '{{VALUE}}',
 				),
 				'options' => array(
 					'left' => array( 'title' => __( 'Left', 'elementor-addon' ), 'icon' => 'eicon-text-align-left' ),
@@ -128,8 +128,8 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
-					'{{WRAPPER}} .imagint-section > .elementor' => 'width: 100%;',
+					'{{WRAPPER}} .eaddon-section' => 'min-height: {{SIZE}}{{UNIT}}; display: flex; flex-direction: column;',
+					'{{WRAPPER}} .eaddon-section > .elementor' => 'width: 100%;',
 				),
 			)
 		);
@@ -140,7 +140,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Vertical Position', 'elementor-addon' ),
 				'type'  => Controls_Manager::CHOOSE,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-section' => '{{VALUE}}',
 				),
 				'options' => array(
 					'top' => array( 'title' => __( 'Top', 'elementor-addon' ), 'icon' => 'eicon-v-align-top' ),
@@ -159,7 +159,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section > .elementor' => 'display: flex; flex-direction: column; gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-section > .elementor' => 'display: flex; flex-direction: column; gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -178,7 +178,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			\Elementor\Group_Control_Background::get_type(),
 			array(
 				'name'     => 'box_background',
-				'selector' => '{{WRAPPER}} .imagint-section',
+				'selector' => '{{WRAPPER}} .eaddon-section',
 			)
 		);
 
@@ -186,7 +186,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			\Elementor\Group_Control_Border::get_type(),
 			array(
 				'name'     => 'box_border',
-				'selector' => '{{WRAPPER}} .imagint-section',
+				'selector' => '{{WRAPPER}} .eaddon-section',
 			)
 		);
 
@@ -197,7 +197,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;',
+					'{{WRAPPER}} .eaddon-section' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;',
 				),
 			)
 		);
@@ -206,7 +206,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'box_shadow',
-				'selector' => '{{WRAPPER}} .imagint-section',
+				'selector' => '{{WRAPPER}} .eaddon-section',
 			)
 		);
 
@@ -217,7 +217,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-section' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -229,7 +229,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-section' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -259,7 +259,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Alignment', 'elementor-addon' ),
 				'type'  => Controls_Manager::CHOOSE,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section, {{WRAPPER}} .imagint-section .elementor-widget' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section, {{WRAPPER}} .eaddon-section .elementor-widget' => 'text-align: {{VALUE}};',
 				),
 				'options' => array(
 					'left' => array( 'title' => __( 'Left', 'elementor-addon' ), 'icon' => 'eicon-text-align-left' ),
@@ -273,7 +273,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sec_heading_typography',
-				'selector' => '{{WRAPPER}} .imagint-section .elementor-widget .elementor-heading-title, {{WRAPPER}} .imagint-section .elementor-widget h1, {{WRAPPER}} .imagint-section .elementor-widget h2, {{WRAPPER}} .imagint-section .elementor-widget h3, {{WRAPPER}} .imagint-section .elementor-widget h4, {{WRAPPER}} .imagint-section .elementor-widget h5, {{WRAPPER}} .imagint-section .elementor-widget h6',
+				'selector' => '{{WRAPPER}} .eaddon-section .elementor-widget .elementor-heading-title, {{WRAPPER}} .eaddon-section .elementor-widget h1, {{WRAPPER}} .eaddon-section .elementor-widget h2, {{WRAPPER}} .eaddon-section .elementor-widget h3, {{WRAPPER}} .eaddon-section .elementor-widget h4, {{WRAPPER}} .eaddon-section .elementor-widget h5, {{WRAPPER}} .eaddon-section .elementor-widget h6',
 				'label'    => __( 'Heading Typography', 'elementor-addon' ),
 			)
 		);
@@ -284,7 +284,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Heading Color', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget .elementor-heading-title, {{WRAPPER}} .imagint-section .elementor-widget h1, {{WRAPPER}} .imagint-section .elementor-widget h2, {{WRAPPER}} .imagint-section .elementor-widget h3, {{WRAPPER}} .imagint-section .elementor-widget h4, {{WRAPPER}} .imagint-section .elementor-widget h5, {{WRAPPER}} .imagint-section .elementor-widget h6' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget .elementor-heading-title, {{WRAPPER}} .eaddon-section .elementor-widget h1, {{WRAPPER}} .eaddon-section .elementor-widget h2, {{WRAPPER}} .eaddon-section .elementor-widget h3, {{WRAPPER}} .eaddon-section .elementor-widget h4, {{WRAPPER}} .eaddon-section .elementor-widget h5, {{WRAPPER}} .eaddon-section .elementor-widget h6' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -293,7 +293,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sec_text_typography',
-				'selector' => '{{WRAPPER}} .imagint-section .elementor-widget-text-editor, {{WRAPPER}} .imagint-section .elementor-widget p, {{WRAPPER}} .imagint-section .elementor-widget li',
+				'selector' => '{{WRAPPER}} .eaddon-section .elementor-widget-text-editor, {{WRAPPER}} .eaddon-section .elementor-widget p, {{WRAPPER}} .eaddon-section .elementor-widget li',
 				'label'    => __( 'Body Typography', 'elementor-addon' ),
 			)
 		);
@@ -304,7 +304,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Body Color', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget-text-editor, {{WRAPPER}} .imagint-section .elementor-widget p, {{WRAPPER}} .imagint-section .elementor-widget li' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget-text-editor, {{WRAPPER}} .eaddon-section .elementor-widget p, {{WRAPPER}} .eaddon-section .elementor-widget li' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -315,7 +315,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Link Color', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget a:not(.elementor-button)' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget a:not(.elementor-button)' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -326,7 +326,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Link Color (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget a:not(.elementor-button):hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget a:not(.elementor-button):hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -345,7 +345,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sec_btn_typography',
-				'selector' => '{{WRAPPER}} .imagint-section .elementor-widget .elementor-button',
+				'selector' => '{{WRAPPER}} .eaddon-section .elementor-widget .elementor-button',
 			)
 		);
 
@@ -355,7 +355,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Text Color', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget .elementor-button, {{WRAPPER}} .imagint-section .elementor-widget .elementor-button svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget .elementor-button, {{WRAPPER}} .eaddon-section .elementor-widget .elementor-button svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 				),
 			)
 		);
@@ -366,7 +366,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Background', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget .elementor-button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget .elementor-button' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -377,7 +377,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Text Color (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget .elementor-button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget .elementor-button:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -388,7 +388,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'label' => __( 'Background (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget .elementor-button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget .elementor-button:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -400,7 +400,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-section .elementor-widget .elementor-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-section .elementor-widget .elementor-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -418,7 +418,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 		if ( ! $this->is_editing() && ! current_user_can( 'edit_posts' ) ) {
 			return;
 		}
-		echo '<div class="imagint-section-note" style="padding:12px 14px;border:1px dashed #9ca3af;border-radius:8px;font-size:13px;color:#6b7280;">'
+		echo '<div class="eaddon-section-note" style="padding:12px 14px;border:1px dashed #9ca3af;border-radius:8px;font-size:13px;color:#6b7280;">'
 			. esc_html( $text )
 			. '</div>';
 	}
@@ -427,7 +427,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 		$s  = $this->get_settings_for_display();
 		$id = isset( $s['section_id'] ) ? absint( $s['section_id'] ) : 0;
 
-		if ( ! class_exists( 'Imagint_Theme_Builder' ) ) {
+		if ( ! class_exists( 'Eaddon_Theme_Builder' ) ) {
 			return;
 		}
 
@@ -436,7 +436,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$html = Imagint_Theme_Builder::render_section( $id );
+		$html = Eaddon_Theme_Builder::render_section( $id );
 		if ( '' === $html ) {
 			$this->note( __( 'Section Template: this section is not published, is empty, or contains itself, so nothing is shown.', 'elementor-addon' ) );
 			return;
@@ -446,7 +446,7 @@ class Elementor_Section_Template_Widget extends Imagint_Base_Widget {
 
 		if ( $this->is_editing() ) {
 			printf(
-				'<p class="imagint-section-edit" style="margin:6px 0 0;font-size:12px;"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
+				'<p class="eaddon-section-edit" style="margin:6px 0 0;font-size:12px;"><a href="%1$s" target="_blank" rel="noopener">%2$s</a></p>',
 				esc_url( admin_url( 'post.php?post=' . $id . '&action=elementor' ) ),
 				esc_html__( 'Edit this section', 'elementor-addon' )
 			);

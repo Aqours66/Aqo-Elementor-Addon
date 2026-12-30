@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Loop_Query_Card_Style {
+trait Eaddon_Loop_Query_Card_Style {
 
 	/* ------------------------------------------------------------
 	 * Controls: built-in card styling
@@ -439,7 +439,7 @@ trait Imagint_Loop_Query_Card_Style {
 				'label'     => __( 'Filled Star Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
-				'selectors' => array( '{{WRAPPER}} .ilc-card .imagint-pd-stars' => '--pd-star-on: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .ilc-card .eaddon-pd-stars' => '--pd-star-on: {{VALUE}};' ),
 			)
 		);
 
@@ -448,7 +448,7 @@ trait Imagint_Loop_Query_Card_Style {
 			array(
 				'label'     => __( 'Empty Star Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .ilc-card .imagint-pd-stars' => '--pd-star-off: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .ilc-card .eaddon-pd-stars' => '--pd-star-off: {{VALUE}};' ),
 			)
 		);
 
@@ -458,7 +458,7 @@ trait Imagint_Loop_Query_Card_Style {
 				'label'     => __( 'Badge Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
-				'selectors' => array( '{{WRAPPER}} .ilc-card__badge .imagint-pd-badge' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .ilc-card__badge .eaddon-pd-badge' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -467,7 +467,7 @@ trait Imagint_Loop_Query_Card_Style {
 			array(
 				'label'     => __( 'Badge Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .ilc-card__badge .imagint-pd-badge' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .ilc-card__badge .eaddon-pd-badge' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -476,7 +476,7 @@ trait Imagint_Loop_Query_Card_Style {
 			array(
 				'name'     => 'card_badge_typo',
 				'label'    => __( 'Badge Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .ilc-card__badge .imagint-pd-badge',
+				'selector' => '{{WRAPPER}} .ilc-card__badge .eaddon-pd-badge',
 			)
 		);
 

@@ -1,30 +1,30 @@
 /* Table of Contents widget */
 
 /* ---------- Sticky (the position itself comes from the widget's Position control) ---------- */
-.elementor-widget-imagint_toc {
-	--imagint-toc-ab: 0px;
-	top: calc(var(--imagint-toc-top, 100px) + var(--imagint-toc-ab));
+.elementor-widget-eaddon_toc {
+	--eaddon-toc-ab: 0px;
+	top: calc(var(--eaddon-toc-top, 100px) + var(--eaddon-toc-ab));
 }
 
-body.admin-bar .elementor-widget-imagint_toc {
-	--imagint-toc-ab: 32px;
+body.admin-bar .elementor-widget-eaddon_toc {
+	--eaddon-toc-ab: 32px;
 }
 
 @media (max-width: 782px) {
-	body.admin-bar .elementor-widget-imagint_toc {
-		--imagint-toc-ab: 46px;
+	body.admin-bar .elementor-widget-eaddon_toc {
+		--eaddon-toc-ab: 46px;
 	}
 }
 
 @media (max-width: 600px) {
 	/* The admin bar scrolls away on small screens. */
-	body.admin-bar .elementor-widget-imagint_toc {
-		--imagint-toc-ab: 0px;
+	body.admin-bar .elementor-widget-eaddon_toc {
+		--eaddon-toc-ab: 0px;
 	}
 }
 
 /* ---------- Box ---------- */
-.imagint-toc {
+.eaddon-toc {
 	--toc-accent: #6a4df0;
 	--toc-ind-w: 2px;
 	--toc-gap: 5px;
@@ -38,37 +38,37 @@ body.admin-bar .elementor-widget-imagint_toc {
 	background: #fff;
 }
 
-.imagint-toc *,
-.imagint-toc *::before,
-.imagint-toc *::after {
+.eaddon-toc *,
+.eaddon-toc *::before,
+.eaddon-toc *::after {
 	box-sizing: border-box;
 }
 
 /* Hidden until the script has found the headings, and when there are too few. */
-.imagint-toc.is-pending:not(.is-editor),
-.imagint-toc.is-empty {
+.eaddon-toc.is-pending:not(.is-editor),
+.eaddon-toc.is-empty {
 	display: none;
 }
 
 /* ---------- Title bar ---------- */
-.imagint-toc__head {
+.eaddon-toc__head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
 }
 
-.imagint-toc__title {
+.eaddon-toc__title {
 	font-weight: 700;
 	font-size: 1.05em;
 	line-height: 1.3;
 }
 
-.imagint-toc.is-collapsible .imagint-toc__head {
+.eaddon-toc.is-collapsible .eaddon-toc__head {
 	cursor: pointer;
 }
 
-.imagint-toc .imagint-toc__toggle {
+.eaddon-toc .eaddon-toc__toggle {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -90,23 +90,23 @@ body.admin-bar .elementor-widget-imagint_toc {
 	appearance: none;
 }
 
-.imagint-toc .imagint-toc__toggle[hidden] {
+.eaddon-toc .eaddon-toc__toggle[hidden] {
 	display: none;
 }
 
-.imagint-toc .imagint-toc__toggle:hover,
-.imagint-toc .imagint-toc__toggle:focus {
+.eaddon-toc .eaddon-toc__toggle:hover,
+.eaddon-toc .eaddon-toc__toggle:focus {
 	background: transparent;
 	color: var(--toc-toggle, inherit);
 }
 
-.imagint-toc .imagint-toc__toggle:focus-visible {
+.eaddon-toc .eaddon-toc__toggle:focus-visible {
 	outline: 2px solid var(--toc-accent);
 	outline-offset: 1px;
 }
 
 /* Arrow drawn with borders: points up while open, down while folded. */
-.imagint-toc__chevron {
+.eaddon-toc__chevron {
 	display: block;
 	width: var(--toc-chev);
 	height: var(--toc-chev);
@@ -117,12 +117,12 @@ body.admin-bar .elementor-widget-imagint_toc {
 	transition: transform 0.25s ease, margin 0.25s ease;
 }
 
-.imagint-toc.is-collapsed .imagint-toc__chevron {
+.eaddon-toc.is-collapsed .eaddon-toc__chevron {
 	margin-top: calc(var(--toc-chev) * -0.3);
 	transform: rotate(45deg);
 }
 
-.imagint-toc__sr {
+.eaddon-toc__sr {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -135,56 +135,56 @@ body.admin-bar .elementor-widget-imagint_toc {
 }
 
 /* ---------- Body (animated fold) ---------- */
-.imagint-toc__body {
+.eaddon-toc__body {
 	display: grid;
 	grid-template-rows: 1fr;
 	visibility: visible;
 	transition: grid-template-rows 0.25s ease, visibility 0s linear 0s;
 }
 
-.imagint-toc.is-collapsed .imagint-toc__body {
+.eaddon-toc.is-collapsed .eaddon-toc__body {
 	grid-template-rows: 0fr;
 	visibility: hidden;
 	transition: grid-template-rows 0.25s ease, visibility 0s linear 0.25s;
 }
 
-.imagint-toc.is-instant .imagint-toc__body,
-.imagint-toc.is-instant .imagint-toc__chevron {
+.eaddon-toc.is-instant .eaddon-toc__body,
+.eaddon-toc.is-instant .eaddon-toc__chevron {
 	transition: none;
 }
 
-.imagint-toc__inner {
+.eaddon-toc__inner {
 	min-height: 0;
 	overflow: hidden;
 }
 
 /* A long list scrolls inside the box instead of running off the screen. */
-.imagint-toc--limit .imagint-toc__inner {
-	max-height: calc(100vh - var(--imagint-toc-top, 100px) - var(--imagint-toc-ab, 0px) - 90px);
+.eaddon-toc--limit .eaddon-toc__inner {
+	max-height: calc(100vh - var(--eaddon-toc-top, 100px) - var(--eaddon-toc-ab, 0px) - 90px);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 }
 
 /* ---------- List ---------- */
-.imagint-toc .imagint-toc__list {
+.eaddon-toc .eaddon-toc__list {
 	margin: 0;
 	padding: 12px 0 0;
 	list-style: none;
-	counter-reset: imagint-toc;
+	counter-reset: eaddon-toc;
 }
 
-.imagint-toc .imagint-toc__list .imagint-toc__list {
+.eaddon-toc .eaddon-toc__list .eaddon-toc__list {
 	padding: 0 0 0 var(--toc-indent);
 }
 
-.imagint-toc__item {
+.eaddon-toc__item {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	counter-increment: imagint-toc;
+	counter-increment: eaddon-toc;
 }
 
-.imagint-toc .imagint-toc__link {
+.eaddon-toc .eaddon-toc__link {
 	display: block;
 	padding: var(--toc-gap) 10px var(--toc-gap) 12px;
 	border-inline-start: var(--toc-ind-w) solid transparent;
@@ -197,67 +197,67 @@ body.admin-bar .elementor-widget-imagint_toc {
 	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.imagint-toc .imagint-toc__link:hover {
+.eaddon-toc .eaddon-toc__link:hover {
 	text-decoration: none;
 }
 
-.imagint-toc .imagint-toc__link:focus-visible {
+.eaddon-toc .eaddon-toc__link:focus-visible {
 	outline: 2px solid var(--toc-accent);
 	outline-offset: -2px;
 }
 
 /* The line marks the section being read. */
-.imagint-toc .imagint-toc__item.is-active > .imagint-toc__link {
+.eaddon-toc .eaddon-toc__item.is-active > .eaddon-toc__link {
 	border-inline-start-color: var(--toc-accent);
 	color: var(--toc-accent);
 	font-weight: 600;
 }
 
 /* ---------- Bullets / numbers ---------- */
-.imagint-toc--list-bullets .imagint-toc__link::before,
-.imagint-toc--list-numbers .imagint-toc__link::before,
-.imagint-toc--list-nested .imagint-toc__link::before {
+.eaddon-toc--list-bullets .eaddon-toc__link::before,
+.eaddon-toc--list-numbers .eaddon-toc__link::before,
+.eaddon-toc--list-nested .eaddon-toc__link::before {
 	color: var(--toc-marker, currentColor);
 	opacity: 0.8;
 	font-variant-numeric: tabular-nums;
 }
 
-.imagint-toc--list-bullets .imagint-toc__link::before {
+.eaddon-toc--list-bullets .eaddon-toc__link::before {
 	content: "\2022\00a0\00a0";
 }
 
-.imagint-toc--list-numbers .imagint-toc__link::before {
-	content: counter(imagint-toc) ".\00a0";
+.eaddon-toc--list-numbers .eaddon-toc__link::before {
+	content: counter(eaddon-toc) ".\00a0";
 }
 
-.imagint-toc--list-nested .imagint-toc__link::before {
-	content: counters(imagint-toc, ".") ".\00a0";
+.eaddon-toc--list-nested .eaddon-toc__link::before {
+	content: counters(eaddon-toc, ".") ".\00a0";
 }
 
 /* ---------- Targets ---------- */
-.imagint-toc-target:focus {
+.eaddon-toc-target:focus {
 	outline: none;
 }
 
 /* ---------- Motion / print ---------- */
 @media (prefers-reduced-motion: reduce) {
-	.imagint-toc__body,
-	.imagint-toc__chevron,
-	.imagint-toc .imagint-toc__link {
+	.eaddon-toc__body,
+	.eaddon-toc__chevron,
+	.eaddon-toc .eaddon-toc__link {
 		transition: none;
 	}
 }
 
 @media print {
-	.elementor-widget-imagint_toc {
+	.elementor-widget-eaddon_toc {
 		position: static !important;
 	}
 
-	.imagint-toc__toggle {
+	.eaddon-toc__toggle {
 		display: none !important;
 	}
 
-	.imagint-toc.is-collapsed .imagint-toc__body {
+	.eaddon-toc.is-collapsed .eaddon-toc__body {
 		grid-template-rows: 1fr;
 		visibility: visible;
 	}

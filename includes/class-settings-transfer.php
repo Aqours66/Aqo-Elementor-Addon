@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Settings_Transfer {
 
 	const FORMAT    = 1;
-	const PLUGIN_ID = 'imagint-addons';
+	const PLUGIN_ID = 'eaddon-addons';
 	const MAX_BYTES = 524288; // 512 KB is far more than these settings ever need.
 
 	public function init() {
@@ -83,7 +83,7 @@ class Settings_Transfer {
 				return $int( 0, DAY_IN_SECONDS );
 			// WooCommerce tab: the features that are off (known names only) and the Wishlist / Compare / Recently viewed options.
 			case 'woo_off':
-				return implode( ',', array_values( array_intersect( array_keys( Imagint_Woo_Settings::features() ), array_filter( array_map( 'sanitize_key', explode( ',', $value ) ) ) ) ) );
+				return implode( ',', array_values( array_intersect( array_keys( Eaddon_Woo_Settings::features() ), array_filter( array_map( 'sanitize_key', explode( ',', $value ) ) ) ) ) );
 			case 'wl_storage':
 				return $pick( array( 'auto', 'cookie' ) );
 			case 'wl_max':
@@ -134,7 +134,7 @@ class Settings_Transfer {
 			case 'sk_radius':
 				return '' === $value ? '' : $int( 0, 40 );
 			case 'sk_shadow':
-				return '' === $value ? '' : $pick( array_keys( Imagint_Style_Kit::shadows() ) );
+				return '' === $value ? '' : $pick( array_keys( Eaddon_Style_Kit::shadows() ) );
 			case 'btt_position':
 				return $pick( array( 'right', 'left' ) );
 			case 'btt_shape':
@@ -195,7 +195,7 @@ class Settings_Transfer {
 				return $int( 20, 80 );
 			// Cookie consent. The pasted scripts are never imported: code from a file is not code a person typed.
 			case 'cc_layout':
-				return $pick( Imagint_Cookie_Consent::layouts() );
+				return $pick( Eaddon_Cookie_Consent::layouts() );
 			case 'cc_fab_pos':
 				return $pick( array( 'left', 'right' ) );
 			case 'cc_title':
@@ -274,7 +274,7 @@ class Settings_Transfer {
 		check_admin_referer( Admin_Menu::NONCE_ACTION );
 
 		$doc  = self::build_export( ! empty( $_POST['include_secrets'] ) );
-		$name = 'imagint-addons-settings-' . wp_date( 'Y-m-d' ) . '.json';
+		$name = 'eaddon-addons-settings-' . wp_date( 'Y-m-d' ) . '.json';
 
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
@@ -305,7 +305,7 @@ class Settings_Transfer {
 			'nofile'   => __( 'Choose a settings file (.json) first.', 'elementor-addon' ),
 			'upload'   => __( 'The file could not be uploaded. Try again.', 'elementor-addon' ),
 			'toolarge' => __( 'That file is too large to be a settings export.', 'elementor-addon' ),
-			'invalid'  => __( 'That file is not a valid Imagint Addons settings export.', 'elementor-addon' ),
+			'invalid'  => __( 'That file is not a valid Elementor Addon settings export.', 'elementor-addon' ),
 			'newer'    => __( 'That file was made by a newer version of the plugin. Update this site first.', 'elementor-addon' ),
 			'nothing'  => __( 'Nothing was imported. Tick at least one part to import.', 'elementor-addon' ),
 		);

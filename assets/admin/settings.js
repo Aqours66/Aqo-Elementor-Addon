@@ -1,5 +1,5 @@
 /**
- * Imagint Addons: tabs of the Settings and WooCommerce screens.
+ * Elementor Addon: tabs of the Settings and WooCommerce screens.
  * Without JavaScript the tabs are normal links (?tab=...) and still work.
  */
 (function () {

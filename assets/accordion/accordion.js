@@ -13,14 +13,14 @@
 
         // Direct children only, so an accordion inside a panel is left alone
         const items = Array.prototype.filter.call(acc.children, function (el) {
-            return el.classList.contains('imagint-acc__item');
+            return el.classList.contains('eaddon-acc__item');
         });
 
         function triggerOf(item) {
             const heading = Array.prototype.find.call(item.children, function (el) {
-                return el.classList.contains('imagint-acc__heading');
+                return el.classList.contains('eaddon-acc__heading');
             });
-            return heading ? heading.querySelector('.imagint-acc__trigger') : null;
+            return heading ? heading.querySelector('.eaddon-acc__trigger') : null;
         }
 
         const triggers = items.map(triggerOf);
@@ -105,8 +105,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_accordion.default', function ($scope) {
-            initAccordion($scope[0].querySelector('.imagint-acc'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_accordion.default', function ($scope) {
+            initAccordion($scope[0].querySelector('.eaddon-acc'));
         });
     }
 

@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
+class Elementor_Site_Logo_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_site_logo';
+		return 'eaddon_site_logo';
 	}
 
 	public function get_title() {
@@ -170,7 +170,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-logo' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-logo' => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -187,7 +187,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 					'vw' => array( 'min' => 5, 'max' => 100 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-logo img' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-logo img' => 'width: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'source' => array( 'site_logo', 'custom' ) ),
 			)
@@ -205,7 +205,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 					'vw' => array( 'min' => 5, 'max' => 100 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-logo img' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-logo img' => 'max-width: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'source' => array( 'site_logo', 'custom' ) ),
 			)
@@ -221,9 +221,9 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 20, 'max' => 600 ),
 					'%'  => array( 'min' => 5, 'max' => 100 ),
 				),
-				'description' => __( 'Makes the logo smaller (or bigger) once a header from Imagint Addons → Templates has changed on scroll. Leave empty to keep the same size.', 'elementor-addon' ),
+				'description' => __( 'Makes the logo smaller (or bigger) once a header from Elementor Addon → Templates has changed on scroll. Leave empty to keep the same size.', 'elementor-addon' ),
 				'selectors'   => array(
-					'.imagint-tb-header.is-scrolled {{WRAPPER}} .imagint-logo img' => 'width: {{SIZE}}{{UNIT}};',
+					'.eaddon-tb-header.is-scrolled {{WRAPPER}} .eaddon-logo img' => 'width: {{SIZE}}{{UNIT}};',
 				),
 				'condition'   => array( 'source' => array( 'site_logo', 'custom' ) ),
 			)
@@ -236,7 +236,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0.1, 'max' => 1, 'step' => 0.05 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-logo img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-logo img' => 'opacity: {{SIZE}};',
 				),
 				'condition' => array( 'source' => array( 'site_logo', 'custom' ) ),
 			)
@@ -249,7 +249,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0.1, 'max' => 1, 'step' => 0.05 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-logo__link:hover img' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-logo__link:hover img' => 'opacity: {{SIZE}};',
 				),
 				'condition' => array( 'source' => array( 'site_logo', 'custom' ) ),
 			)
@@ -262,7 +262,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-logo img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-logo img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array( 'source' => array( 'site_logo', 'custom' ) ),
 			)
@@ -284,7 +284,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .imagint-logo__title',
+				'selector' => '{{WRAPPER}} .eaddon-logo__title',
 			)
 		);
 
@@ -294,7 +294,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Title Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-logo__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-logo__title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -305,7 +305,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Title Colour On Hover', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-logo__link:hover .imagint-logo__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-logo__link:hover .eaddon-logo__title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -315,7 +315,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'tagline_typography',
 				'label'     => __( 'Tagline Typography', 'elementor-addon' ),
-				'selector'  => '{{WRAPPER}} .imagint-logo__tagline',
+				'selector'  => '{{WRAPPER}} .eaddon-logo__tagline',
 				'separator' => 'before',
 			)
 		);
@@ -326,7 +326,7 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Tagline Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-logo__tagline' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-logo__tagline' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -366,24 +366,24 @@ class Elementor_Site_Logo_Widget extends Imagint_Base_Widget {
 		$image    = $this->get_image_html( $settings );
 
 		if ( '' !== $image ) {
-			$inner = '<span class="imagint-logo__img">' . $image . '</span>';
+			$inner = '<span class="eaddon-logo__img">' . $image . '</span>';
 		} else {
-			$inner = '<span class="imagint-logo__text"><span class="imagint-logo__title">' . esc_html( $name ) . '</span>';
+			$inner = '<span class="eaddon-logo__text"><span class="eaddon-logo__title">' . esc_html( $name ) . '</span>';
 			if ( 'yes' === $settings['show_tagline'] ) {
 				$tagline = get_bloginfo( 'description' );
 				if ( '' !== $tagline ) {
-					$inner .= '<span class="imagint-logo__tagline">' . esc_html( $tagline ) . '</span>';
+					$inner .= '<span class="eaddon-logo__tagline">' . esc_html( $tagline ) . '</span>';
 				}
 			}
 			$inner .= '</span>';
 		}
 
-		echo '<div class="imagint-logo">';
+		echo '<div class="eaddon-logo">';
 
 		if ( 'none' === $settings['link_to'] ) {
-			echo '<span class="imagint-logo__link">' . $inner . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+			echo '<span class="eaddon-logo__link">' . $inner . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		} else {
-			$this->add_render_attribute( 'logo_link', 'class', 'imagint-logo__link' );
+			$this->add_render_attribute( 'logo_link', 'class', 'eaddon-logo__link' );
 
 			if ( 'custom' === $settings['link_to'] && ! empty( $settings['custom_link']['url'] ) ) {
 				$this->add_link_attributes( 'logo_link', $settings['custom_link'] );

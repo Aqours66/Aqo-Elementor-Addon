@@ -1,43 +1,43 @@
 /* Search Form widget */
-.imagint-sf {
-	--imagint-sf-radius: 6px;
+.eaddon-sf {
+	--eaddon-sf-radius: 6px;
 	position: relative;
 	width: 100%;
 	box-sizing: border-box;
 }
 
-.imagint-sf *,
-.imagint-sf *::before,
-.imagint-sf *::after {
+.eaddon-sf *,
+.eaddon-sf *::before,
+.eaddon-sf *::after {
 	box-sizing: border-box;
 }
 
-.imagint-sf__form {
+.eaddon-sf__form {
 	display: flex;
 	align-items: stretch;
 	gap: 8px;
 	margin: 0;
 }
 
-.imagint-sf--joined .imagint-sf__form {
+.eaddon-sf--joined .eaddon-sf__form {
 	gap: 0;
 }
 
-.imagint-sf__field {
+.eaddon-sf__field {
 	position: relative;
 	display: flex;
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
-.imagint-sf__input {
+.eaddon-sf__input {
 	flex: 1 1 auto;
 	width: 100%;
 	min-width: 0;
 	margin: 0;
 	padding: 12px 14px;
 	border: 1px solid #cfd4da;
-	border-radius: var(--imagint-sf-radius);
+	border-radius: var(--eaddon-sf-radius);
 	background-color: #fff;
 	color: #1f2937;
 	font: inherit;
@@ -49,26 +49,26 @@
 	transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.imagint-sf--clearable .imagint-sf__input {
+.eaddon-sf--clearable .eaddon-sf__input {
 	padding-right: 2.6em;
 }
 
-.imagint-sf__input:focus {
+.eaddon-sf__input:focus {
 	border-color: #6b7280;
 }
 
-.imagint-sf__input::-webkit-search-cancel-button,
-.imagint-sf__input::-webkit-search-decoration {
+.eaddon-sf__input::-webkit-search-cancel-button,
+.eaddon-sf__input::-webkit-search-decoration {
 	-webkit-appearance: none;
 	display: none;
 }
 
-.imagint-sf--joined .imagint-sf__input {
-	border-radius: var(--imagint-sf-radius) 0 0 var(--imagint-sf-radius);
+.eaddon-sf--joined .eaddon-sf__input {
+	border-radius: var(--eaddon-sf-radius) 0 0 var(--eaddon-sf-radius);
 }
 
-.imagint-sf__clear,
-.imagint-sf__clear[type]:where(:hover, :focus) {
+.eaddon-sf__clear,
+.eaddon-sf__clear[type]:where(:hover, :focus) {
 	position: absolute;
 	top: 50%;
 	right: 8px;
@@ -89,16 +89,16 @@
 	transform: translateY(-50%);
 }
 
-.imagint-sf__clear:hover {
+.eaddon-sf__clear:hover {
 	color: #111827;
 }
 
-.imagint-sf__clear[hidden] {
+.eaddon-sf__clear[hidden] {
 	display: none;
 }
 
-.imagint-sf__btn,
-.imagint-sf__btn[type]:where(:hover, :focus) {
+.eaddon-sf__btn,
+.eaddon-sf__btn[type]:where(:hover, :focus) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -107,7 +107,7 @@
 	margin: 0;
 	padding: 12px 20px;
 	border: 0 solid transparent;
-	border-radius: var(--imagint-sf-radius);
+	border-radius: var(--eaddon-sf-radius);
 	background-color: #1f2937;
 	color: #fff;
 	font: inherit;
@@ -116,32 +116,32 @@
 	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.imagint-sf__btn:hover,
-.imagint-sf__btn:focus-visible {
+.eaddon-sf__btn:hover,
+.eaddon-sf__btn:focus-visible {
 	background-color: #111827;
 	color: #fff;
 }
 
-.imagint-sf--joined .imagint-sf__btn {
-	border-radius: 0 var(--imagint-sf-radius) var(--imagint-sf-radius) 0;
+.eaddon-sf--joined .eaddon-sf__btn {
+	border-radius: 0 var(--eaddon-sf-radius) var(--eaddon-sf-radius) 0;
 }
 
-.imagint-sf__btn .imagint-sf__icon {
+.eaddon-sf__btn .eaddon-sf__icon {
 	line-height: 1;
 }
 
-.imagint-sf__btn svg {
+.eaddon-sf__btn svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
-.imagint-sf__btn svg[fill="none"] {
+.eaddon-sf__btn svg[fill="none"] {
 	fill: none;
 }
 
 /* Live suggestions */
-.imagint-sf__results {
+.eaddon-sf__results {
 	position: absolute;
 	top: calc(100% + 6px);
 	left: 0;
@@ -155,11 +155,11 @@
 	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
-.imagint-sf__results[hidden] {
+.eaddon-sf__results[hidden] {
 	display: none;
 }
 
-.imagint-sf__item {
+.eaddon-sf__item {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -170,28 +170,28 @@
 	cursor: pointer;
 }
 
-.imagint-sf__item:hover,
-.imagint-sf__item.is-active {
+.eaddon-sf__item:hover,
+.eaddon-sf__item.is-active {
 	background-color: #f3f4f6;
 }
 
-.imagint-sf__title {
+.eaddon-sf__title {
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
 
-.imagint-sf__type {
+.eaddon-sf__type {
 	flex: 0 0 auto;
 	color: #6b7280;
 	font-size: 0.8em;
 }
 
-.imagint-sf__msg {
+.eaddon-sf__msg {
 	padding: 12px 14px;
 	color: #6b7280;
 }
 
-.imagint-sf__all {
+.eaddon-sf__all {
 	display: block;
 	padding: 10px 14px;
 	border-top: 1px solid #eef0f3;
@@ -200,7 +200,7 @@
 	text-decoration: none;
 }
 
-.imagint-sf__all:hover {
+.eaddon-sf__all:hover {
 	background-color: #f3f4f6;
 }
 
@@ -208,24 +208,24 @@
    Themes such as Hello Elementor style button:hover / :focus / :active (red
    #c36 background + white text). These rules (button.class + state) outrank
    the theme but stay below Elementor's style controls, so user colours still win. */
-button.imagint-sf__clear,
-button.imagint-sf__clear:hover,
-button.imagint-sf__clear:focus,
-button.imagint-sf__clear:active {
+button.eaddon-sf__clear,
+button.eaddon-sf__clear:hover,
+button.eaddon-sf__clear:focus,
+button.eaddon-sf__clear:active {
 	background: transparent;
 	color: #6b7280;
 	box-shadow: none;
 }
 
-button.imagint-sf__clear:hover,
-button.imagint-sf__clear:focus-visible {
+button.eaddon-sf__clear:hover,
+button.eaddon-sf__clear:focus-visible {
 	color: #111827;
 }
 
 /* Reduced motion: drop the colour/shadow transitions for users who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
-	.imagint-sf__input,
-	.imagint-sf__btn {
+	.eaddon-sf__input,
+	.eaddon-sf__btn {
 		transition: none;
 	}
 }

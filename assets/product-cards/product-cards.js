@@ -1,5 +1,5 @@
 /**
- * Imagint product cards: the Recently Viewed Products and Cart Cross-sells widgets.
+ * Addon product cards: the Recently Viewed Products and Cart Cross-sells widgets.
  *
  *  - Recently viewed is printed empty (it is different for every visitor, and the
  *    page may come from a cache). This script asks the server for the cards, which
@@ -9,13 +9,13 @@
  *    the offer, and the offer follows what is left in the cart.
  *  - In the Elementor editor nothing is requested: the sample cards are only for styling.
  *
- * Event: "imagint_product_cards_loaded" on document.body, with the widget element.
- * Event: "imagint_pc_request" on the widget element asks for fresh cards now.
+ * Event: "eaddon_product_cards_loaded" on document.body, with the widget element.
+ * Event: "eaddon_pc_request" on the widget element asks for fresh cards now.
  */
 ( function ( $ ) {
 	'use strict';
 
-	var SELECTOR = '[data-imagint-pc]';
+	var SELECTOR = '[data-eaddon-pc]';
 	var CART_EVENTS = 'updated_cart_totals updated_wc_div added_to_cart removed_from_cart';
 
 	function inEditor() {
@@ -23,7 +23,7 @@
 	}
 
 	function fill( root, data ) {
-		var list = root.querySelector( '.imagint-pc__list' );
+		var list = root.querySelector( '.eaddon-pc__list' );
 		if ( ! list ) {
 			return;
 		}
@@ -32,7 +32,7 @@
 		root.removeAttribute( 'aria-busy' );
 		root.classList.toggle( 'is-empty', '' === html );
 		root.hidden = '' === html && '1' === root.getAttribute( 'data-hide-empty' );
-		$( document.body ).trigger( 'imagint_product_cards_loaded', [ root ] );
+		$( document.body ).trigger( 'eaddon_product_cards_loaded', [ root ] );
 	}
 
 	function request( root ) {
@@ -95,7 +95,7 @@
 		}
 
 		// Ask for the cards on demand (the Mini Cart does this when its panel opens).
-		root.addEventListener( 'imagint_pc_request', function () {
+		root.addEventListener( 'eaddon_pc_request', function () {
 			request( root );
 		} );
 

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Popup_Form {
+trait Eaddon_TB_Popup_Form {
 
 	/** Small helper: one labelled field of the popup settings grid. */
 	private function popup_field( $label, $inner, $show = '', $hint = '' ) {
@@ -19,7 +19,7 @@ trait Imagint_TB_Popup_Form {
 		if ( '' !== $show ) {
 			$attr = ' data-show-for="' . esc_attr( $show ) . '"';
 		}
-		echo '<div class="imagint-tb-pfield"' . $attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $attr is escaped above.
+		echo '<div class="eaddon-tb-pfield"' . $attr . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $attr is escaped above.
 		if ( '' !== $label ) {
 			echo '<label>' . esc_html( $label ) . '</label>';
 		}
@@ -31,7 +31,7 @@ trait Imagint_TB_Popup_Form {
 	}
 
 	private function popup_select( $name, array $options, $current, $id = '' ) {
-		$out = '<select name="imagint_tb_popup[' . esc_attr( $name ) . ']"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '>';
+		$out = '<select name="eaddon_tb_popup[' . esc_attr( $name ) . ']"' . ( '' !== $id ? ' id="' . esc_attr( $id ) . '"' : '' ) . '>';
 		foreach ( $options as $value => $label ) {
 			$out .= '<option value="' . esc_attr( $value ) . '"' . selected( (string) $current, (string) $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
@@ -39,15 +39,15 @@ trait Imagint_TB_Popup_Form {
 	}
 
 	private function popup_number( $name, $value, $min, $max, $suffix = '' ) {
-		return '<span class="imagint-tb-pinline"><input type="number" class="small-text" name="imagint_tb_popup[' . esc_attr( $name ) . ']" value="' . esc_attr( $value ) . '" min="' . esc_attr( $min ) . '" max="' . esc_attr( $max ) . '" step="1">' . ( '' !== $suffix ? ' <span>' . esc_html( $suffix ) . '</span>' : '' ) . '</span>';
+		return '<span class="eaddon-tb-pinline"><input type="number" class="small-text" name="eaddon_tb_popup[' . esc_attr( $name ) . ']" value="' . esc_attr( $value ) . '" min="' . esc_attr( $min ) . '" max="' . esc_attr( $max ) . '" step="1">' . ( '' !== $suffix ? ' <span>' . esc_html( $suffix ) . '</span>' : '' ) . '</span>';
 	}
 
 	private function popup_color( $name, $value ) {
-		return '<input type="color" name="imagint_tb_popup[' . esc_attr( $name ) . ']" value="' . esc_attr( $value ) . '">';
+		return '<input type="color" name="eaddon_tb_popup[' . esc_attr( $name ) . ']" value="' . esc_attr( $value ) . '">';
 	}
 
 	private function popup_check( $name, $checked, $label, $hint = '' ) {
-		return '<label class="imagint-tb-check"><input type="checkbox" name="imagint_tb_popup[' . esc_attr( $name ) . ']" value="1"' . checked( (bool) $checked, true, false ) . '><span>' . esc_html( $label ) . ( '' !== $hint ? ' <small>' . esc_html( $hint ) . '</small>' : '' ) . '</span></label>';
+		return '<label class="eaddon-tb-check"><input type="checkbox" name="eaddon_tb_popup[' . esc_attr( $name ) . ']" value="1"' . checked( (bool) $checked, true, false ) . '><span>' . esc_html( $label ) . ( '' !== $hint ? ' <small>' . esc_html( $hint ) . '</small>' : '' ) . '</span></label>';
 	}
 
 	/** The preset library: cards that fill the When / How often / Look / Closing fields (nothing is saved until Update). */
@@ -57,11 +57,11 @@ trait Imagint_TB_Popup_Form {
 			return;
 		}
 		?>
-		<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'Preset library', 'elementor-addon' ); ?></h4>
-		<p class="imagint-tb-note">
+		<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'Preset library', 'elementor-addon' ); ?></h4>
+		<p class="eaddon-tb-note">
 			<?php esc_html_e( 'Pick a starting point. It fills in the trigger, how often, look and closing settings below, so you can still change anything. Where to show it, devices, visitors, URL / referrer rules, the schedule and the statistics are not touched. Nothing is saved until you click Update.', 'elementor-addon' ); ?>
 		</p>
-		<div class="imagint-tb-presets" role="group" aria-label="<?php esc_attr_e( 'Popup presets', 'elementor-addon' ); ?>">
+		<div class="eaddon-tb-presets" role="group" aria-label="<?php esc_attr_e( 'Popup presets', 'elementor-addon' ); ?>">
 			<?php
 			foreach ( $presets as $key => $preset ) {
 				if ( ! is_array( $preset ) || empty( $preset['label'] ) ) {
@@ -70,20 +70,20 @@ trait Imagint_TB_Popup_Form {
 				$values = self::popup_preset_values( $preset );
 				$pos    = $values['position'];
 				?>
-				<button type="button" class="imagint-tb-preset" data-preset="<?php echo esc_attr( $key ); ?>" data-values="<?php echo esc_attr( wp_json_encode( $values ) ); ?>">
-					<span class="imagint-tb-preset__thumb imagint-tb-preset__thumb--<?php echo esc_attr( $pos ); ?><?php echo $values['overlay'] ? ' has-overlay' : ''; ?>" aria-hidden="true">
-						<span class="imagint-tb-preset__shape"></span>
+				<button type="button" class="eaddon-tb-preset" data-preset="<?php echo esc_attr( $key ); ?>" data-values="<?php echo esc_attr( wp_json_encode( $values ) ); ?>">
+					<span class="eaddon-tb-preset__thumb eaddon-tb-preset__thumb--<?php echo esc_attr( $pos ); ?><?php echo $values['overlay'] ? ' has-overlay' : ''; ?>" aria-hidden="true">
+						<span class="eaddon-tb-preset__shape"></span>
 					</span>
-					<span class="imagint-tb-preset__name"><?php echo esc_html( $preset['label'] ); ?></span>
+					<span class="eaddon-tb-preset__name"><?php echo esc_html( $preset['label'] ); ?></span>
 					<?php if ( ! empty( $preset['desc'] ) ) : ?>
-						<span class="imagint-tb-preset__desc"><?php echo esc_html( $preset['desc'] ); ?></span>
+						<span class="eaddon-tb-preset__desc"><?php echo esc_html( $preset['desc'] ); ?></span>
 					<?php endif; ?>
 				</button>
 				<?php
 			}
 			?>
 		</div>
-		<p class="imagint-tb-preset-status description" role="status" aria-live="polite"></p>
+		<p class="eaddon-tb-preset-status description" role="status" aria-live="polite"></p>
 		<?php
 	}
 
@@ -92,42 +92,42 @@ trait Imagint_TB_Popup_Form {
 		$s = self::popup_settings( $post->ID );
 		$id = (int) $post->ID;
 		?>
-		<section class="imagint-tb-section imagint-tb-field imagint-tb-popup-only">
-			<h3 class="imagint-tb-title"><?php esc_html_e( 'Popup settings', 'elementor-addon' ); ?></h3>
-			<p class="imagint-tb-note">
-				<?php esc_html_e( 'Build the popup content with Elementor (click Edit with Elementor). The page it appears on is chosen under "Where to show it". Any link or button can also open it: in its Link field click the dynamic (database) icon and pick Imagint Popup > Popup, or set the link to the address below, or give the element the CSS class below. A link or button inside the popup with the link #imagint-popup-close (or the CSS class imagint-popup-close) closes it.', 'elementor-addon' ); ?>
+		<section class="eaddon-tb-section eaddon-tb-field eaddon-tb-popup-only">
+			<h3 class="eaddon-tb-title"><?php esc_html_e( 'Popup settings', 'elementor-addon' ); ?></h3>
+			<p class="eaddon-tb-note">
+				<?php esc_html_e( 'Build the popup content with Elementor (click Edit with Elementor). The page it appears on is chosen under "Where to show it". Any link or button can also open it: in its Link field click the dynamic (database) icon and pick Addon Popup > Popup, or set the link to the address below, or give the element the CSS class below. A link or button inside the popup with the link #eaddon-popup-close (or the CSS class eaddon-popup-close) closes it.', 'elementor-addon' ); ?>
 			</p>
-			<div class="imagint-tb-pcodes">
-				<span><?php esc_html_e( 'Open link', 'elementor-addon' ); ?> <code>#imagint-popup-<?php echo esc_html( $id ); ?></code></span>
-				<span><?php esc_html_e( 'CSS class', 'elementor-addon' ); ?> <code>imagint-popup-open-<?php echo esc_html( $id ); ?></code></span>
+			<div class="eaddon-tb-pcodes">
+				<span><?php esc_html_e( 'Open link', 'elementor-addon' ); ?> <code>#eaddon-popup-<?php echo esc_html( $id ); ?></code></span>
+				<span><?php esc_html_e( 'CSS class', 'elementor-addon' ); ?> <code>eaddon-popup-open-<?php echo esc_html( $id ); ?></code></span>
 			</div>
 
 			<?php $this->render_popup_presets(); ?>
 
-			<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'When to open', 'elementor-addon' ); ?></h4>
-			<div class="imagint-tb-pgrid">
+			<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'When to open', 'elementor-addon' ); ?></h4>
+			<div class="eaddon-tb-pgrid">
 				<?php
-				$this->popup_field( __( 'Trigger', 'elementor-addon' ), $this->popup_select( 'trigger', self::popup_triggers(), $s['trigger'], 'imagint_tb_popup_trigger' ) );
+				$this->popup_field( __( 'Trigger', 'elementor-addon' ), $this->popup_select( 'trigger', self::popup_triggers(), $s['trigger'], 'eaddon_tb_popup_trigger' ) );
 				$this->popup_field( __( 'Open after', 'elementor-addon' ), $this->popup_number( 'delay', $s['delay'], 0, 300, __( 'seconds', 'elementor-addon' ) ), 'trigger:load' );
 				$this->popup_field( __( 'Open after scrolling', 'elementor-addon' ), $this->popup_number( 'scroll', $s['scroll'], 1, 100, '%' ), 'trigger:scroll', __( 'Share of the page that has been scrolled.', 'elementor-addon' ) );
 				$this->popup_field( __( 'Open after no activity for', 'elementor-addon' ), $this->popup_number( 'inactive', $s['inactive'], 1, 3600, __( 'seconds', 'elementor-addon' ) ), 'trigger:inactive' );
 				$this->popup_field(
 					__( 'Element to watch (CSS selector)', 'elementor-addon' ),
-					'<input type="text" class="regular-text" name="imagint_tb_popup[view_selector]" value="' . esc_attr( $s['view_selector'] ) . '" placeholder="#pricing, .footer-cta">',
+					'<input type="text" class="regular-text" name="eaddon_tb_popup[view_selector]" value="' . esc_attr( $s['view_selector'] ) . '" placeholder="#pricing, .footer-cta">',
 					'trigger:visible',
 					__( 'Opens when the first element that matches is scrolled into view.', 'elementor-addon' )
 				);
 				$this->popup_field(
 					__( 'Also open from this CSS selector', 'elementor-addon' ),
-					'<input type="text" class="regular-text" name="imagint_tb_popup[selector]" value="' . esc_attr( $s['selector'] ) . '" placeholder=".my-button, #pricing-cta">',
+					'<input type="text" class="regular-text" name="eaddon_tb_popup[selector]" value="' . esc_attr( $s['selector'] ) . '" placeholder=".my-button, #pricing-cta">',
 					'',
 					__( 'Optional. Clicking any element that matches opens the popup, whatever the trigger above.', 'elementor-addon' )
 				);
 				?>
 			</div>
 
-			<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'How often', 'elementor-addon' ); ?></h4>
-			<div class="imagint-tb-pgrid">
+			<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'How often', 'elementor-addon' ); ?></h4>
+			<div class="eaddon-tb-pgrid">
 				<?php
 				$this->popup_field(
 					__( 'Show it', 'elementor-addon' ),
@@ -141,23 +141,23 @@ trait Imagint_TB_Popup_Form {
 							'confirm' => __( 'Until the visitor confirms (age gate)', 'elementor-addon' ),
 						),
 						$s['freq'],
-						'imagint_tb_popup_freq'
+						'eaddon_tb_popup_freq'
 					),
 					'',
-					__( 'Counted when the popup opens by itself. Opening it from a link always works. Saving the popup again starts the count over for everyone. "Until the visitor confirms" counts only when they click a button with the class imagint-popup-confirm (or a link to #imagint-popup-confirm) inside the popup, so a reload does not skip it.', 'elementor-addon' )
+					__( 'Counted when the popup opens by itself. Opening it from a link always works. Saving the popup again starts the count over for everyone. "Until the visitor confirms" counts only when they click a button with the class eaddon-popup-confirm (or a link to #eaddon-popup-confirm) inside the popup, so a reload does not skip it.', 'elementor-addon' )
 				);
 				$this->popup_field( __( 'Wait', 'elementor-addon' ), $this->popup_number( 'days', $s['days'], 1, 365, __( 'days', 'elementor-addon' ) ), 'freq:days,confirm' );
 				?>
 			</div>
 
-			<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'Who sees it', 'elementor-addon' ); ?></h4>
-			<div class="imagint-tb-pgrid">
+			<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'Who sees it', 'elementor-addon' ); ?></h4>
+			<div class="eaddon-tb-pgrid">
 				<?php
 				$devices = '';
 				foreach ( array( 'desktop' => __( 'Desktop', 'elementor-addon' ), 'tablet' => __( 'Tablet', 'elementor-addon' ), 'mobile' => __( 'Mobile', 'elementor-addon' ) ) as $key => $label ) {
-					$devices .= '<label class="imagint-tb-pcheck"><input type="checkbox" name="imagint_tb_popup[devices][]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $s['devices'], true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
+					$devices .= '<label class="eaddon-tb-pcheck"><input type="checkbox" name="eaddon_tb_popup[devices][]" value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $s['devices'], true ), true, false ) . '> ' . esc_html( $label ) . '</label>';
 				}
-				$this->popup_field( __( 'Devices', 'elementor-addon' ), '<span class="imagint-tb-pinline">' . $devices . '</span>', '', __( 'Mobile is up to 767 px wide, tablet up to 1024 px.', 'elementor-addon' ) );
+				$this->popup_field( __( 'Devices', 'elementor-addon' ), '<span class="eaddon-tb-pinline">' . $devices . '</span>', '', __( 'Mobile is up to 767 px wide, tablet up to 1024 px.', 'elementor-addon' ) );
 				$this->popup_field(
 					__( 'Visitors', 'elementor-addon' ),
 					$this->popup_select(
@@ -178,33 +178,33 @@ trait Imagint_TB_Popup_Form {
 				);
 				$this->popup_field(
 					__( 'Only with this URL parameter', 'elementor-addon' ),
-					'<input type="text" class="regular-text" name="imagint_tb_popup[url_param]" value="' . esc_attr( $s['url_param'] ) . '" placeholder="utm_campaign=spring">',
+					'<input type="text" class="regular-text" name="eaddon_tb_popup[url_param]" value="' . esc_attr( $s['url_param'] ) . '" placeholder="utm_campaign=spring">',
 					'',
 					__( 'Optional. Use name or name=value. Checked on the address of the current page.', 'elementor-addon' )
 				);
 				$this->popup_field(
 					__( 'Only from this referrer', 'elementor-addon' ),
-					'<input type="text" class="regular-text" name="imagint_tb_popup[referrer]" value="' . esc_attr( $s['referrer'] ) . '" placeholder="google, facebook.com">',
+					'<input type="text" class="regular-text" name="eaddon_tb_popup[referrer]" value="' . esc_attr( $s['referrer'] ) . '" placeholder="google, facebook.com">',
 					'',
 					__( 'Optional. The visitor arrived from a site whose address contains this. Remembered for the whole visit.', 'elementor-addon' )
 				);
 				$this->popup_field(
 					__( 'Start showing on', 'elementor-addon' ),
-					'<input type="datetime-local" name="imagint_tb_popup[start]" value="' . esc_attr( $s['start'] ) . '">',
+					'<input type="datetime-local" name="eaddon_tb_popup[start]" value="' . esc_attr( $s['start'] ) . '">',
 					'',
 					__( 'Optional. Uses the time zone of the site.', 'elementor-addon' )
 				);
 				$this->popup_field(
 					__( 'Stop showing on', 'elementor-addon' ),
-					'<input type="datetime-local" name="imagint_tb_popup[end]" value="' . esc_attr( $s['end'] ) . '">',
+					'<input type="datetime-local" name="eaddon_tb_popup[end]" value="' . esc_attr( $s['end'] ) . '">',
 					'',
 					__( 'Optional.', 'elementor-addon' )
 				);
 				?>
 			</div>
 
-			<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'Look', 'elementor-addon' ); ?></h4>
-			<div class="imagint-tb-pgrid">
+			<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'Look', 'elementor-addon' ); ?></h4>
+			<div class="eaddon-tb-pgrid">
 				<?php
 				$this->popup_field(
 					__( 'Position', 'elementor-addon' ),
@@ -224,7 +224,7 @@ trait Imagint_TB_Popup_Form {
 				);
 				$this->popup_field(
 					__( 'Width', 'elementor-addon' ),
-					'<span class="imagint-tb-pinline"><input type="number" class="small-text" name="imagint_tb_popup[width]" value="' . esc_attr( $s['width'] ) . '" min="1" max="2400" step="1"> '
+					'<span class="eaddon-tb-pinline"><input type="number" class="small-text" name="eaddon_tb_popup[width]" value="' . esc_attr( $s['width'] ) . '" min="1" max="2400" step="1"> '
 					. $this->popup_select( 'width_unit', array( 'px' => 'px', '%' => '%' ), $s['width_unit'] ) . '</span>',
 					'',
 					__( 'Never wider than the screen. Side panels are always full height.', 'elementor-addon' )
@@ -253,8 +253,8 @@ trait Imagint_TB_Popup_Form {
 				?>
 			</div>
 
-			<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'Overlay and closing', 'elementor-addon' ); ?></h4>
-			<div class="imagint-tb-pgrid">
+			<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'Overlay and closing', 'elementor-addon' ); ?></h4>
+			<div class="eaddon-tb-pgrid">
 				<?php
 				$this->popup_field( '', $this->popup_check( 'overlay', $s['overlay'], __( 'Dark overlay behind the popup', 'elementor-addon' ), __( 'Turn it off for banners and corner popups so the page stays usable.', 'elementor-addon' ) ) );
 				$this->popup_field( __( 'Overlay color', 'elementor-addon' ), $this->popup_color( 'overlay_color', $s['overlay_color'] ) );
@@ -280,16 +280,16 @@ trait Imagint_TB_Popup_Form {
 				?>
 			</div>
 
-			<h4 class="imagint-tb-ptitle"><?php esc_html_e( 'Statistics', 'elementor-addon' ); ?></h4>
+			<h4 class="eaddon-tb-ptitle"><?php esc_html_e( 'Statistics', 'elementor-addon' ); ?></h4>
 			<?php $st = self::popup_stats( $id ); ?>
-			<div class="imagint-tb-pgrid">
+			<div class="eaddon-tb-pgrid">
 				<?php
 				$this->popup_field( '', $this->popup_check( 'stats', $s['stats'], __( 'Count opens and clicks', 'elementor-addon' ), __( 'A click is any link or button inside the popup (not the close controls). Each is counted once per page view.', 'elementor-addon' ) ) );
 				$this->popup_field(
 					__( 'So far', 'elementor-addon' ),
 					'<span><strong>' . esc_html( number_format_i18n( $st['opens'] ) ) . '</strong> ' . esc_html__( 'opens', 'elementor-addon' ) . ' &middot; <strong>' . esc_html( number_format_i18n( $st['clicks'] ) ) . '</strong> ' . esc_html__( 'clicks', 'elementor-addon' ) . ' &middot; <strong>' . esc_html( $st['rate'] ) . '%</strong> ' . esc_html__( 'click rate', 'elementor-addon' ) . '</span>'
 				);
-				$this->popup_field( '', '<label class="imagint-tb-check"><input type="checkbox" name="imagint_tb_popup_reset" value="1"><span>' . esc_html__( 'Reset the numbers when I save', 'elementor-addon' ) . '</span></label>' );
+				$this->popup_field( '', '<label class="eaddon-tb-check"><input type="checkbox" name="eaddon_tb_popup_reset" value="1"><span>' . esc_html__( 'Reset the numbers when I save', 'elementor-addon' ) . '</span></label>' );
 				?>
 			</div>
 		</section>

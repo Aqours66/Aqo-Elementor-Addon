@@ -18,10 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
+class Elementor_Wishlist_Counter_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_wishlist_counter';
+		return 'eaddon_wishlist_counter';
 	}
 
 	public function get_title() {
@@ -167,7 +167,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 					'center' => 'center',
 					'right'  => 'flex-end',
 				),
-				'selectors'            => array( '{{WRAPPER}} .imagint-wl' => '--imagint-wl-align: {{VALUE}};' ),
+				'selectors'            => array( '{{WRAPPER}} .eaddon-wl' => '--eaddon-wl-align: {{VALUE}};' ),
 			)
 		);
 
@@ -181,7 +181,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 10, 'max' => 80 ),
 					'em' => array( 'min' => 0.5, 'max' => 5, 'step' => 0.1 ),
 				),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-counter' => '--imagint-wl-icon: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-counter' => '--eaddon-wl-icon: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -192,7 +192,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-counter' => '--imagint-wl-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-counter' => '--eaddon-wl-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -200,7 +200,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'text_typography',
-				'selector' => '{{WRAPPER}} .imagint-wl-counter__label, {{WRAPPER}} .imagint-wl-counter--inline .imagint-wl-counter__count',
+				'selector' => '{{WRAPPER}} .eaddon-wl-counter__label, {{WRAPPER}} .eaddon-wl-counter--inline .eaddon-wl-counter__count',
 			)
 		);
 
@@ -212,7 +212,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Icon And Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-wl-counter' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-wl-counter' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -223,7 +223,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Icon And Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} a.imagint-wl-counter:hover' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} a.eaddon-wl-counter:hover' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -247,7 +247,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'count_style' => 'badge' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-wl-counter--badge .imagint-wl-counter__count' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-wl-counter--badge .eaddon-wl-counter__count' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -257,7 +257,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'count_style' => 'badge' ),
-				'selectors' => array( '{{WRAPPER}} .imagint-wl-counter--badge .imagint-wl-counter__count' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-wl-counter--badge .eaddon-wl-counter__count' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -270,7 +270,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 12, 'max' => 40 ) ),
 				'condition'  => array( 'count_style' => 'badge' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-wl-counter--badge .imagint-wl-counter__count' => 'min-width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-wl-counter--badge .eaddon-wl-counter__count' => 'min-width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -283,7 +283,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => -30, 'max' => 30 ) ),
 				'condition'  => array( 'count_style' => 'badge' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-counter--badge .imagint-wl-counter__count' => 'right: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-counter--badge .eaddon-wl-counter__count' => 'right: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -295,7 +295,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => -30, 'max' => 30 ) ),
 				'condition'  => array( 'count_style' => 'badge' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wl-counter--badge .imagint-wl-counter__count' => 'top: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wl-counter--badge .eaddon-wl-counter__count' => 'top: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -303,7 +303,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'badge_typography',
-				'selector' => '{{WRAPPER}} .imagint-wl-counter__count',
+				'selector' => '{{WRAPPER}} .eaddon-wl-counter__count',
 			)
 		);
 
@@ -314,19 +314,19 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 		$settings = $this->get_settings_for_display();
 		$editing  = $this->is_editing();
 
-		Imagint_Wishlist::print_config();
+		Eaddon_Wishlist::print_config();
 
 		$show_count = 'yes' === $settings['show_count'];
 		$style      = ( isset( $settings['count_style'] ) && 'inline' === $settings['count_style'] ) ? 'inline' : 'badge';
 		$label      = trim( (string) $settings['label'] );
 		$has_link   = ! empty( $settings['link']['url'] );
 
-		$classes = array( 'imagint-wl-counter', 'imagint-wl-counter--' . $style, 'is-empty' );
+		$classes = array( 'eaddon-wl-counter', 'eaddon-wl-counter--' . $style, 'is-empty' );
 		if ( 'yes' === $settings['hide_zero'] ) {
-			$classes[] = 'imagint-wl-counter--hide-zero';
+			$classes[] = 'eaddon-wl-counter--hide-zero';
 		}
 		if ( 'yes' === $settings['bump'] ) {
-			$classes[] = 'imagint-wl-counter--bump';
+			$classes[] = 'eaddon-wl-counter--bump';
 		}
 
 		$this->add_render_attribute( 'counter', 'class', $classes );
@@ -345,20 +345,20 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 			Icons_Manager::render_icon( $settings['icon'], array( 'aria-hidden' => 'true' ) );
 			$icon = (string) ob_get_clean();
 		} else {
-			$icon = '<svg class="imagint-wl-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+			$icon = '<svg class="eaddon-wl-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
 		}
 
-		$count = $show_count ? '<span class="imagint-wl-counter__count" data-count="0">0</span>' : '';
+		$count = $show_count ? '<span class="eaddon-wl-counter__count" data-count="0">0</span>' : '';
 
-		echo '<div class="imagint-wl imagint-wl--counter">';
+		echo '<div class="eaddon-wl eaddon-wl--counter">';
 		echo '<' . $tag . ' ' . $this->get_render_attribute_string( 'counter' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the attribute string.
-		echo '<span class="imagint-wl-counter__icon">' . $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
+		echo '<span class="eaddon-wl-counter__icon">' . $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
 		if ( 'badge' === $style ) {
 			echo $count; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup.
 		}
 		echo '</span>';
 		if ( '' !== $label ) {
-			echo '<span class="imagint-wl-counter__label">' . esc_html( $label ) . '</span>';
+			echo '<span class="eaddon-wl-counter__label">' . esc_html( $label ) . '</span>';
 		}
 		if ( 'inline' === $style ) {
 			echo $count; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup.
@@ -367,7 +367,7 @@ class Elementor_Wishlist_Counter_Widget extends Imagint_Base_Widget {
 		echo '</div>';
 
 		if ( $editing && ! $has_link ) {
-			echo '<div class="imagint-wl-notice">' . esc_html__( 'Choose the Wishlist Page in the Counter section to make the counter a link.', 'elementor-addon' ) . '</div>';
+			echo '<div class="eaddon-wl-notice">' . esc_html__( 'Choose the Wishlist Page in the Counter section to make the counter a link.', 'elementor-addon' ) . '</div>';
 		}
 	}
 

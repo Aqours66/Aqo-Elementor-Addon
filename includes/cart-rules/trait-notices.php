@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Storefront: "spend X more" reminder and the payment method refresh on the classic checkout.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Notices {
+trait Eaddon_Cart_Rules_Notices {
 
 	/** Classic checkout: refresh the totals when the customer picks another payment method, so a rule that depends on it shows at once. */
 	public static function print_payment_refresh() {

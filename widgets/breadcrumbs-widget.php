@@ -19,12 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
+class Elementor_Breadcrumbs_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_breadcrumbs';
+		return 'eaddon_breadcrumbs';
 	}
 
 	public function get_title() {
@@ -259,8 +259,8 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__list, {{WRAPPER}} .imagint-bc__before' => 'justify-content: {{VALUE}};',
-					'{{WRAPPER}} .imagint-bc'                                          => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc__list, {{WRAPPER}} .eaddon-bc__before' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc'                                          => 'justify-content: {{VALUE}};',
 				),
 			)
 		);
@@ -269,7 +269,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'bc_typography',
-				'selector' => '{{WRAPPER}} .imagint-bc',
+				'selector' => '{{WRAPPER}} .eaddon-bc',
 			)
 		);
 
@@ -281,8 +281,8 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'   => array( 'size' => 8, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__list' => 'gap: 0.25em {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-bc__item' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bc__list' => 'gap: 0.25em {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bc__item' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -297,7 +297,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__link, {{WRAPPER}} .imagint-bc__link:visited' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc__link, {{WRAPPER}} .eaddon-bc__link:visited' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -312,7 +312,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Link Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__link:hover, {{WRAPPER}} .imagint-bc__link:focus-visible' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc__link:hover, {{WRAPPER}} .eaddon-bc__link:focus-visible' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -324,7 +324,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'selectors'    => array(
-					'{{WRAPPER}} .imagint-bc__link:hover' => 'text-decoration: underline;',
+					'{{WRAPPER}} .eaddon-bc__link:hover' => 'text-decoration: underline;',
 				),
 			)
 		);
@@ -340,7 +340,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__current' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc__current' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -351,7 +351,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Before Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__before' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc__before' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -362,7 +362,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Separator Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__sep' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-bc__sep' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -374,9 +374,9 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 6, 'max' => 40 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-bc__sep'      => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-bc__sep svg, {{WRAPPER}} .imagint-bc__home-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-bc__home-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bc__sep'      => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bc__sep svg, {{WRAPPER}} .eaddon-bc__home-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bc__home-icon' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -636,8 +636,8 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 	 */
 	private function editor_crumbs( array $settings ) {
 		$tpl = get_post();
-		if ( $tpl && class_exists( 'Imagint_Theme_Builder' ) && Imagint_Theme_Builder::CPT === $tpl->post_type ) {
-			$type = get_post_meta( $tpl->ID, Imagint_Theme_Builder::META_TYPE, true );
+		if ( $tpl && class_exists( 'Eaddon_Theme_Builder' ) && Eaddon_Theme_Builder::CPT === $tpl->post_type ) {
+			$type = get_post_meta( $tpl->ID, Eaddon_Theme_Builder::META_TYPE, true );
 			if ( 'search' === $type ) {
 				/* translators: %s: search words */
 				return array( array( sprintf( __( 'Search results for “%s”', 'elementor-addon' ), __( 'example', 'elementor-addon' ) ), null ) );
@@ -717,7 +717,7 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 		}
 
 		$limit = ! empty( $settings['title_limit'] ) ? absint( $settings['title_limit'] ) : 0;
-		$sep   = '<span class="imagint-bc__sep" aria-hidden="true">' . $this->separator_html( $settings ) . '</span>';
+		$sep   = '<span class="eaddon-bc__sep" aria-hidden="true">' . $this->separator_html( $settings ) . '</span>';
 		$last  = count( $trail ) - 1;
 		$items = '';
 		$ld    = array();
@@ -736,25 +736,25 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 			if ( $is_home && ! empty( $settings['home_icon']['value'] ) ) {
 				ob_start();
 				Icons_Manager::render_icon( $settings['home_icon'], array( 'aria-hidden' => 'true' ) );
-				$icon = '<span class="imagint-bc__home-icon">' . ob_get_clean() . '</span>';
+				$icon = '<span class="eaddon-bc__home-icon">' . ob_get_clean() . '</span>';
 			}
 
-			$text    = '<span class="imagint-bc__text">' . esc_html( $label ) . '</span>';
+			$text    = '<span class="eaddon-bc__text">' . esc_html( $label ) . '</span>';
 			$content = $icon . $text;
 
 			$linked = $url && ( ! $is_last || 'yes' === $settings['current_link'] );
 
 			if ( $linked ) {
-				$cls  = 'imagint-bc__link' . ( $is_last ? ' imagint-bc__current' : '' );
+				$cls  = 'eaddon-bc__link' . ( $is_last ? ' eaddon-bc__current' : '' );
 				$attr = $is_last ? ' aria-current="page"' : '';
 				$body = '<a class="' . esc_attr( $cls ) . '" href="' . esc_url( $url ) . '"' . $attr . '>' . $content . '</a>';
 			} elseif ( $is_last ) {
-				$body = '<span class="imagint-bc__current" aria-current="page">' . $content . '</span>';
+				$body = '<span class="eaddon-bc__current" aria-current="page">' . $content . '</span>';
 			} else {
-				$body = '<span class="imagint-bc__static">' . $content . '</span>';
+				$body = '<span class="eaddon-bc__static">' . $content . '</span>';
 			}
 
-			$items .= '<li class="imagint-bc__item' . ( $is_last ? ' is-last' : '' ) . '">' . $body . ( $is_last ? '' : $sep ) . '</li>';
+			$items .= '<li class="eaddon-bc__item' . ( $is_last ? ' is-last' : '' ) . '">' . $body . ( $is_last ? '' : $sep ) . '</li>';
 
 			$entry = array(
 				'@type'    => 'ListItem',
@@ -773,10 +773,10 @@ class Elementor_Breadcrumbs_Widget extends Imagint_Base_Widget {
 
 		$before = '';
 		if ( ! empty( $settings['before_text'] ) ) {
-			$before = '<span class="imagint-bc__before">' . esc_html( $settings['before_text'] ) . '</span>';
+			$before = '<span class="eaddon-bc__before">' . esc_html( $settings['before_text'] ) . '</span>';
 		}
 
-		echo '<nav class="imagint-bc" aria-label="' . esc_attr__( 'Breadcrumbs', 'elementor-addon' ) . '">' . $before . '<ol class="imagint-bc__list">' . $items . '</ol></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
+		echo '<nav class="eaddon-bc" aria-label="' . esc_attr__( 'Breadcrumbs', 'elementor-addon' ) . '">' . $before . '<ol class="eaddon-bc__list">' . $items . '</ol></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
 
 		// Structured data: front end only, and once per page even with several widgets.
 		static $printed = false;

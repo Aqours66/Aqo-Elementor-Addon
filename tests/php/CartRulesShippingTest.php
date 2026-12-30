@@ -49,16 +49,16 @@ class CartRulesShippingTest extends TestCase {
 		}
 		eaa_stub_reset();
 		eaa_cr_reset();
-		Imagint_Cart_Rules::init();
+		Eaddon_Cart_Rules::init();
 		$GLOBALS['eaa_shop']['cart'] = array( array( 'data' => new EAA_Product( 100 ), 'quantity' => 1, 'product_id' => 1 ) );
 	}
 
 	private static function save( array ...$rules ) {
 		$out = array();
 		foreach ( $rules as $i => $rule ) {
-			$out[] = array_merge( Imagint_Cart_Rules::blank_rule(), array( 'uid' => "r$i" ), $rule );
+			$out[] = array_merge( Eaddon_Cart_Rules::blank_rule(), array( 'uid' => "r$i" ), $rule );
 		}
-		$GLOBALS['eaa_stub']['options'][ Imagint_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $out );
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Cart_Rules::OPTION ] = array( 'stack' => 'best', 'rules' => $out );
 	}
 
 	private static function free( array $over = array() ) {

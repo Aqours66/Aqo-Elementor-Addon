@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * Imagint Custom JS (per element)
+ * Addon Custom JS (per element)
  *
  * A JavaScript box in the Advanced tab of every widget and container. The code runs on the live site
  * for that element only, once for each copy of it on the page (a Loop Grid card, for example).
@@ -21,12 +21,12 @@ if (!defined('ABSPATH')) exit;
  *  - Each script sits in its own <script> tag, so a typing mistake in one does not stop the others.
  *  - An error while the script runs is written to the browser console and stops only that script.
  *
- * The site-wide JavaScript manager (Imagint Addons > Custom JS) is separate.
+ * The site-wide JavaScript manager (Elementor Addon > Custom JS) is separate.
  */
-class Imagint_Extend_Element_JS
+class Eaddon_Extend_Element_JS
 {
-    const CONTROL = 'imagint_element_js';
-    const SWITCH  = 'imagint_element_js_on';
+    const CONTROL = 'eaddon_element_js';
+    const SWITCH  = 'eaddon_element_js_on';
 
     /** @var array element id => code, printed once in the footer. */
     private static $scripts = [];
@@ -63,8 +63,8 @@ class Imagint_Extend_Element_JS
         // Register only once per element
         if (!empty($element->get_controls(self::CONTROL))) return;
 
-        $element->start_controls_section('imagint_element_js_section', [
-            'label' => __('Imagint Custom JS', 'elementor-addon'),
+        $element->start_controls_section('eaddon_element_js_section', [
+            'label' => __('Addon Custom JS', 'elementor-addon'),
             'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
         ]);
 
@@ -88,7 +88,7 @@ class Imagint_Extend_Element_JS
             'condition'   => [self::SWITCH => 'yes'],
         ]);
 
-        $element->add_control('imagint_element_js_description', [
+        $element->add_control('eaddon_element_js_description', [
             'raw'             => __('Runs on the live site, not inside the editor: use Preview to test it. Two variables are ready to use: <code>element</code> (this element) and <code>$element</code> (the same, with jQuery). Example:', 'elementor-addon')
                 . '<pre>element.addEventListener(\'click\', function () {' . "\n" . '  console.log(\'clicked\');' . "\n" . '});</pre>',
             'type'            => \Elementor\Controls_Manager::RAW_HTML,
@@ -148,24 +148,24 @@ class Imagint_Extend_Element_JS
     {
         if (empty(self::$scripts) || $this->in_editor()) return;
 
-        echo "\n<script id=\"imagint-element-js-store\">window.imagintElementJS=window.imagintElementJS||{};</script>\n";
+        echo "\n<script id=\"eaddon-element-js-store\">window.eaddonElementJS=window.eaddonElementJS||{};</script>\n";
 
         foreach (self::$scripts as $id => $code) {
-            echo "<script id=\"imagint-element-js-" . esc_attr($id) . "\">\n"
-                . 'window.imagintElementJS[' . wp_json_encode($id) . ']=function(element,$element){' . "\n"
+            echo "<script id=\"eaddon-element-js-" . esc_attr($id) . "\">\n"
+                . 'window.eaddonElementJS[' . wp_json_encode($id) . ']=function(element,$element){' . "\n"
                 . $code // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JS written by a user with unfiltered_html, made safe by clean_js()
                 . "\n};\n</script>\n";
         }
 
-        echo "<script id=\"imagint-element-js-runner\">\n"
-            . "(function(){function go(){var m=window.imagintElementJS||{},id,list,i,f;"
+        echo "<script id=\"eaddon-element-js-runner\">\n"
+            . "(function(){function go(){var m=window.eaddonElementJS||{},id,list,i,f;"
             . "for(id in m){if(!Object.prototype.hasOwnProperty.call(m,id)||typeof m[id]!=='function'){continue;}"
             . "list=document.querySelectorAll('.elementor-element[data-id=\"'+id+'\"]');"
             . "for(i=0;i<list.length;i++){try{m[id].call(list[i],list[i],window.jQuery?window.jQuery(list[i]):null);}"
-            . "catch(e){if(window.console){console.error('Imagint Custom JS ('+id+'):',e);}}}}}"
+            . "catch(e){if(window.console){console.error('Addon Custom JS ('+id+'):',e);}}}}}"
             . "if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}})();\n"
             . "</script>\n";
     }
 }
 
-new Imagint_Extend_Element_JS();
+new Eaddon_Extend_Element_JS();

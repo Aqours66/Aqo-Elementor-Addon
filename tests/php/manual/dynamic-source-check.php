@@ -31,7 +31,7 @@ function acf_get_fields($g){ return [
 ]; }
 require dirname( __DIR__, 3 ) . '/includes/trait-dynamic-source.php';
 
-class W { use \Imagint_Dynamic_Source;
+class W { use \Eaddon_Dynamic_Source;
   public $controls=[];
   protected function start_controls_section($id,$a){} protected function end_controls_section(){}
   protected function add_control($id,$a){ $this->controls[$id]=$a; }

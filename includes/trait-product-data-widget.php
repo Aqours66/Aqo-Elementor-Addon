@@ -3,7 +3,7 @@
  * Product data widget trait
  *
  * Small helpers shared by the single-value product widgets (Price, Rating,
- * Sale Badge, Stock, Meta). Used together with Imagint_Product_Context, which
+ * Sale Badge, Stock, Meta). Used together with Eaddon_Product_Context, which
  * decides WHICH product a widget shows.
  *
  * @package Elementor_Addon
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Product_Data_Widget {
+trait Eaddon_Product_Data_Widget {
 
 	/**
 	 * Responsive alignment control (text-align on the widget's own box).
@@ -48,7 +48,7 @@ trait Imagint_Product_Data_Widget {
 					'center' => 'center; --pd-self: center',
 					'right'  => 'right; --pd-self: flex-end',
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-pd' => 'text-align: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pd' => 'text-align: {{VALUE}};' ),
 			)
 		);
 	}
@@ -61,13 +61,13 @@ trait Imagint_Product_Data_Widget {
 	 */
 	protected function pd_product( array $settings ) {
 		if ( ! $this->product_ctx_has_woocommerce() ) {
-			echo Imagint_Product_Data::editor_notice( __( 'WooCommerce is not active, so there is no product to show.', 'elementor-addon' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+			echo Eaddon_Product_Data::editor_notice( __( 'WooCommerce is not active, so there is no product to show.', 'elementor-addon' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
 			return null;
 		}
 
 		$product = $this->resolve_product_for_widget( $settings );
 		if ( ! $product ) {
-			echo Imagint_Product_Data::editor_notice( __( 'No product found. Place this widget on a product, in a Loop Item or Single Product template, or choose "A specific product".', 'elementor-addon' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
+			echo Eaddon_Product_Data::editor_notice( __( 'No product found. Place this widget on a product, in a Loop Item or Single Product template, or choose "A specific product".', 'elementor-addon' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.
 			return null;
 		}
 		return $product;
@@ -88,10 +88,10 @@ trait Imagint_Product_Data_Widget {
 			$tag = 'div';
 		}
 		printf(
-			'<%1$s class="imagint-pd imagint-pd--%2$s">%3$s</%1$s>',
+			'<%1$s class="eaddon-pd eaddon-pd--%2$s">%3$s</%1$s>',
 			esc_attr( $tag ),
 			esc_attr( $modifier ),
-			$html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts by Imagint_Product_Data.
+			$html // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts by Eaddon_Product_Data.
 		);
 	}
 }

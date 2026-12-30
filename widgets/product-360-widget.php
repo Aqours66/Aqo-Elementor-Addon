@@ -24,15 +24,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_360_Widget extends Imagint_Base_Widget {
+class Elementor_Product_360_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	/** Most pictures used (more makes the page heavy for no gain). */
 	const MAX_FRAMES = 120;
 
 	public function get_name() {
-		return 'imagint_product_360';
+		return 'eaddon_product_360';
 	}
 
 	public function get_title() {
@@ -218,7 +218,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 					'3 / 4'  => '3:4',
 					'16 / 9' => '16:9',
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-360' => 'aspect-ratio: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-360' => 'aspect-ratio: {{VALUE}};' ),
 			)
 		);
 
@@ -227,7 +227,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-360' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-360' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -238,7 +238,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-360' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-360' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -252,7 +252,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 					'contain' => __( 'Show the whole picture', 'elementor-addon' ),
 					'cover'   => __( 'Fill the box', 'elementor-addon' ),
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-360__img' => 'object-fit: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-360__img' => 'object-fit: {{VALUE}};' ),
 			)
 		);
 
@@ -271,7 +271,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text And Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-360' => '--i360-fg: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-360' => '--i360-fg: {{VALUE}};' ),
 			)
 		);
 
@@ -280,7 +280,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Button And Hint Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-360' => '--i360-bg: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-360' => '--i360-bg: {{VALUE}};' ),
 			)
 		);
 
@@ -289,7 +289,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Loading Bar Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-360' => '--i360-accent: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-360' => '--i360-accent: {{VALUE}};' ),
 			)
 		);
 
@@ -297,7 +297,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'hint_typography',
-				'selector' => '{{WRAPPER}} .imagint-360__hint',
+				'selector' => '{{WRAPPER}} .eaddon-360__hint',
 			)
 		);
 
@@ -334,14 +334,14 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 		if ( 'gallery' === $settings['frames_source'] ) {
 			if ( ! $this->product_ctx_has_woocommerce() ) {
 				if ( $is_edit ) {
-					echo '<div class="imagint-360-notice">' . esc_html__( 'WooCommerce Product 360 View: WooCommerce is not active. Install it, or choose "Pictures I choose".', 'elementor-addon' ) . '</div>';
+					echo '<div class="eaddon-360-notice">' . esc_html__( 'WooCommerce Product 360 View: WooCommerce is not active. Install it, or choose "Pictures I choose".', 'elementor-addon' ) . '</div>';
 				}
 				return;
 			}
 			$product = $this->resolve_product_for_widget( $settings );
 			if ( ! $product ) {
 				if ( $is_edit ) {
-					echo '<div class="imagint-360-notice">' . esc_html__( 'WooCommerce Product 360 View: no product found. Use it on a product page or in a Single Product template, or choose "A specific product".', 'elementor-addon' ) . '</div>';
+					echo '<div class="eaddon-360-notice">' . esc_html__( 'WooCommerce Product 360 View: no product found. Use it on a product page or in a Single Product template, or choose "A specific product".', 'elementor-addon' ) . '</div>';
 				}
 				return;
 			}
@@ -353,7 +353,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 
 		if ( $count < 3 ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-360-notice">' . esc_html__( 'WooCommerce Product 360 View needs at least 3 pictures taken around the product. Add more pictures to the product gallery, or choose "Pictures I choose".', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-360-notice">' . esc_html__( 'WooCommerce Product 360 View needs at least 3 pictures taken around the product. Add more pictures to the product gallery, or choose "Pictures I choose".', 'elementor-addon' ) . '</div>';
 			} elseif ( 1 === $count || 2 === $count ) {
 				echo wp_get_attachment_image( $ids[0], $size ); // A single picture is better than nothing.
 			}
@@ -378,7 +378,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 			$size,
 			false,
 			array(
-				'class'    => 'imagint-360__img',
+				'class'    => 'eaddon-360__img',
 				'alt'      => $name,
 				'decoding' => 'async',
 				'draggable' => 'false',
@@ -388,7 +388,7 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 		$this->add_render_attribute(
 			'box',
 			array(
-				'class'                => 'imagint-360',
+				'class'                => 'eaddon-360',
 				'role'                 => 'group',
 				'aria-roledescription' => '360 view',
 				'aria-label'           => '' !== $name ? sprintf( /* translators: %s: product name */ __( '%s: 360 degree view', 'elementor-addon' ), $name ) : __( '360 degree view', 'elementor-addon' ),
@@ -403,12 +403,12 @@ class Elementor_Product_360_Widget extends Imagint_Base_Widget {
 		?>
 		<div <?php $this->print_render_attribute_string( 'box' ); ?>>
 			<?php echo $first; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup. ?>
-			<span class="imagint-360__progress" aria-hidden="true"><i></i></span>
+			<span class="eaddon-360__progress" aria-hidden="true"><i></i></span>
 			<?php if ( '' !== trim( (string) $settings['hint'] ) ) : ?>
-				<span class="imagint-360__hint" aria-hidden="true"><?php echo esc_html( $settings['hint'] ); ?></span>
+				<span class="eaddon-360__hint" aria-hidden="true"><?php echo esc_html( $settings['hint'] ); ?></span>
 			<?php endif; ?>
 			<?php if ( 'yes' === $settings['show_button'] ) : ?>
-				<button type="button" class="imagint-360__play" aria-pressed="false" aria-label="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-label-play="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause', 'elementor-addon' ); ?>"></button>
+				<button type="button" class="eaddon-360__play" aria-pressed="false" aria-label="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-label-play="<?php esc_attr_e( 'Play', 'elementor-addon' ); ?>" data-label-pause="<?php esc_attr_e( 'Pause', 'elementor-addon' ); ?>"></button>
 			<?php endif; ?>
 		</div>
 		<?php

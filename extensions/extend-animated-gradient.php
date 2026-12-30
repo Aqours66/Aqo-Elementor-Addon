@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Animated Gradient Background
+ * Addon Animated Gradient Background
  *
  * Adds Advanced > Animated Gradient Background to containers (and legacy sections):
  * a background of two to four colours that keeps moving. Two styles: "Flow" (the
@@ -14,9 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * CSS variable, so it also animates live in the Elementor editor.
  * assets/animated-gradient/animated-gradient.css does the rest.
  */
-class Imagint_Extend_Animated_Gradient {
+class Eaddon_Extend_Animated_Gradient {
 
-	const STYLE_HANDLE = 'imagint-animated-gradient';
+	const STYLE_HANDLE = 'eaddon-animated-gradient';
 
 	public function __construct() {
 		add_action( 'elementor/element/after_section_end', array( $this, 'register_container_controls' ), 999, 2 );
@@ -44,34 +44,34 @@ class Imagint_Extend_Animated_Gradient {
 	 * @return string CSS
 	 */
 	public static function device_css( $mobile_max = null, $tablet_max = null ) {
-		$p = 'imagint-iag';
+		$p = 'eaddon-iag';
 
 		// !important: this has to beat the container's own Style > Background.
-		$css = Imagint_Device_Switch::gate_css(
+		$css = Eaddon_Device_Switch::gate_css(
 			$p,
 			array(
-				'.imagint-iag-yes%g'                            => '--iag-stops:var(--iag-c1,#ee7752),var(--iag-c2,#e73c7e),var(--iag-c3,var(--iag-c2,#e73c7e)),var(--iag-c4,var(--iag-c3,var(--iag-c2,#e73c7e)));background-image:linear-gradient(var(--iag-angle-start,135deg),var(--iag-stops)) !important;background-size:300% 300% !important;background-repeat:no-repeat !important',
+				'.eaddon-iag-yes%g'                            => '--iag-stops:var(--iag-c1,#ee7752),var(--iag-c2,#e73c7e),var(--iag-c3,var(--iag-c2,#e73c7e)),var(--iag-c4,var(--iag-c3,var(--iag-c2,#e73c7e)));background-image:linear-gradient(var(--iag-angle-start,135deg),var(--iag-stops)) !important;background-size:300% 300% !important;background-repeat:no-repeat !important',
 				// Spin: the whole gradient turns round, so the same colours sweep past every corner.
-				'.imagint-iag-yes.imagint-iag-style-spin%g' => 'background-image:linear-gradient(calc(var(--iag-angle-start,135deg) + var(--iag-turn)),var(--iag-stops),var(--iag-c1,#ee7752)) !important;background-size:100% 100% !important',
+				'.eaddon-iag-yes.eaddon-iag-style-spin%g' => 'background-image:linear-gradient(calc(var(--iag-angle-start,135deg) + var(--iag-turn)),var(--iag-stops),var(--iag-c1,#ee7752)) !important;background-size:100% 100% !important',
 			),
 			'',
 			$mobile_max,
 			$tablet_max
 		);
 		// The movement is left out for visitors who ask for less motion (they get the still gradient).
-		$css .= Imagint_Device_Switch::gate_css(
+		$css .= Eaddon_Device_Switch::gate_css(
 			$p,
 			array(
-				'.imagint-iag-yes%g'                            => 'animation:imagint-iag-flow var(--iag-speed,12s) ease-in-out infinite',
-				'.imagint-iag-yes.imagint-iag-style-spin%g' => 'animation:imagint-iag-spin var(--iag-speed,12s) linear infinite',
+				'.eaddon-iag-yes%g'                            => 'animation:eaddon-iag-flow var(--iag-speed,12s) ease-in-out infinite',
+				'.eaddon-iag-yes.eaddon-iag-style-spin%g' => 'animation:eaddon-iag-spin var(--iag-speed,12s) linear infinite',
 			),
 			'(prefers-reduced-motion: no-preference)',
 			$mobile_max,
 			$tablet_max
 		);
 		// "Keep Still On Phones" comes last so it wins over the movement above.
-		$ranges = Imagint_Device_Switch::ranges( $mobile_max, $tablet_max );
-		$css   .= '@media ' . $ranges['mobile'] . '{.imagint-iag-yes.imagint-iag-still-mobile-yes{animation:none}}';
+		$ranges = Eaddon_Device_Switch::ranges( $mobile_max, $tablet_max );
+		$css   .= '@media ' . $ranges['mobile'] . '{.eaddon-iag-yes.eaddon-iag-still-mobile-yes{animation:none}}';
 
 		return $css;
 	}
@@ -82,7 +82,7 @@ class Imagint_Extend_Animated_Gradient {
 	}
 
 	public function maybe_enqueue_style( $element ) {
-		if ( 'yes' === $element->get_settings( 'imagint_iag_enable' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_iag_enable' ) ) {
 			$this->enqueue_style();
 		}
 	}
@@ -98,36 +98,36 @@ class Imagint_Extend_Animated_Gradient {
 	}
 
 	public function register_controls( $element ) {
-		if ( ! empty( $element->get_controls( 'imagint_iag_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_iag_enable' ) ) ) {
 			return;
 		}
 		$manager = \Elementor\Controls_Manager::class;
-		$on      = array( 'imagint_iag_enable' => 'yes' );
+		$on      = array( 'eaddon_iag_enable' => 'yes' );
 
 		$element->start_controls_section(
-			'imagint_iag_section',
+			'eaddon_iag_section',
 			array(
 				'label' => __( 'Animated Gradient Background', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
 			)
 		);
 
-		Imagint_Motion_Presets::add_control( $element, 'gradient' );
+		Eaddon_Motion_Presets::add_control( $element, 'gradient' );
 
 		$element->add_control(
-			'imagint_iag_enable',
+			'eaddon_iag_enable',
 			array(
 				'label'        => __( 'Enable Animated Gradient', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-iag-',
+				'prefix_class' => 'eaddon-iag-',
 				'description'  => __( 'Replaces this container\'s background (Style > Background) with a moving gradient. Content on top stays as it is.', 'elementor-addon' ),
 			)
 		);
 
 		$element->add_control(
-			'imagint_iag_style',
+			'eaddon_iag_style',
 			array(
 				'label'        => __( 'Motion', 'elementor-addon' ),
 				'type'         => $manager::SELECT,
@@ -136,7 +136,7 @@ class Imagint_Extend_Animated_Gradient {
 					'spin' => __( 'Spin (the angle turns round)', 'elementor-addon' ),
 				),
 				'default'      => 'flow',
-				'prefix_class' => 'imagint-iag-style-',
+				'prefix_class' => 'eaddon-iag-style-',
 				'condition'    => $on,
 			)
 		);
@@ -160,11 +160,11 @@ class Imagint_Extend_Animated_Gradient {
 			if ( '3' === $n ) {
 				$args['label'] = __( 'Color 3 (optional)', 'elementor-addon' );
 			}
-			$element->add_control( 'imagint_iag_c' . $n, $args );
+			$element->add_control( 'eaddon_iag_c' . $n, $args );
 		}
 
 		$element->add_control(
-			'imagint_iag_angle',
+			'eaddon_iag_angle',
 			array(
 				'label'       => __( 'Angle (degrees)', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -178,7 +178,7 @@ class Imagint_Extend_Animated_Gradient {
 		);
 
 		$element->add_control(
-			'imagint_iag_speed',
+			'eaddon_iag_speed',
 			array(
 				'label'       => __( 'One Loop Takes (seconds)', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -191,22 +191,22 @@ class Imagint_Extend_Animated_Gradient {
 		);
 
 		$element->add_control(
-			'imagint_iag_stop_mobile',
+			'eaddon_iag_stop_mobile',
 			array(
 				'label'        => __( 'Keep Still On Phones', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-iag-still-mobile-',
+				'prefix_class' => 'eaddon-iag-still-mobile-',
 				'description'  => __( 'Shows the colours without moving them on small screens (saves battery).', 'elementor-addon' ),
 				'condition'    => $on,
 			)
 		);
 
-		Imagint_Device_Switch::add_controls( $element, 'imagint_iag_', 'imagint-iag', $on );
+		Eaddon_Device_Switch::add_controls( $element, 'eaddon_iag_', 'eaddon-iag', $on );
 
 		$element->end_controls_section();
 	}
 }
 
-new Imagint_Extend_Animated_Gradient();
+new Eaddon_Extend_Animated_Gradient();

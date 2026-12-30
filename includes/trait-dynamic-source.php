@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Dynamic_Source {
+trait Eaddon_Dynamic_Source {
 
 	/* ------------------------------------------------------------
 	 * Controls
@@ -40,7 +40,7 @@ trait Imagint_Dynamic_Source {
 		$fields  = isset( $cfg['fields'] ) ? $cfg['fields'] : array();
 
 		$this->start_controls_section(
-			'imagint_dynamic_section',
+			'eaddon_dynamic_section',
 			array(
 				'label' => __( 'Content Source', 'elementor-addon' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
@@ -442,7 +442,7 @@ trait Imagint_Dynamic_Source {
 	 * become a way to read private data. Allowed: empty (current post), a
 	 * published and not password-protected post ID, or an ACF options page.
 	 * Blocked: draft/private/protected posts and user_/term_/comment_ targets.
-	 * Developers can widen this with the 'imagint_dyn_acf_allow_target' filter.
+	 * Developers can widen this with the 'eaddon_dyn_acf_allow_target' filter.
 	 *
 	 * @param string $target Raw value from the widget.
 	 * @return int|string|false|null False = current post, null = not allowed.
@@ -463,7 +463,7 @@ trait Imagint_Dynamic_Source {
 			$allowed = $target;
 		}
 
-		return apply_filters( 'imagint_dyn_acf_allow_target', $allowed, $target );
+		return apply_filters( 'eaddon_dyn_acf_allow_target', $allowed, $target );
 	}
 
 	/* ------------------------------------------------------------

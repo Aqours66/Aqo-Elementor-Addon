@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Form_Actions_Trait {
+trait Eaddon_Form_Actions_Trait {
 
 	/* =====================================================
 	 * Webhooks: signed, tracked, retried
@@ -17,11 +17,11 @@ trait Imagint_Form_Actions_Trait {
 
 	/**
 	 * The key that signs every webhook request. A site owner can pin it in wp-config.php with
-	 * define( 'IMAGINT_FORM_WEBHOOK_SECRET', '...' ); otherwise one is created on first use.
+	 * define( 'EADDON_FORM_WEBHOOK_SECRET', '...' ); otherwise one is created on first use.
 	 */
 	public static function webhook_secret() {
-		if ( defined( 'IMAGINT_FORM_WEBHOOK_SECRET' ) && '' !== (string) IMAGINT_FORM_WEBHOOK_SECRET ) {
-			return (string) IMAGINT_FORM_WEBHOOK_SECRET;
+		if ( defined( 'EADDON_FORM_WEBHOOK_SECRET' ) && '' !== (string) EADDON_FORM_WEBHOOK_SECRET ) {
+			return (string) EADDON_FORM_WEBHOOK_SECRET;
 		}
 		$secret = get_option( self::OPTION_SECRET, '' );
 		if ( ! is_string( $secret ) || strlen( $secret ) < 32 ) {
@@ -156,10 +156,10 @@ trait Imagint_Form_Actions_Trait {
 
 	/**
 	 * One signed POST. Headers:
-	 *   X-Imagint-Event      form.submitted
-	 *   X-Imagint-Delivery   id that stays the same on every retry (use it to ignore duplicates)
-	 *   X-Imagint-Timestamp  unix time of this attempt
-	 *   X-Imagint-Signature  sha256=HMAC-SHA256( timestamp + "." + raw body, secret )
+	 *   X-Addon-Event      form.submitted
+	 *   X-Addon-Delivery   id that stays the same on every retry (use it to ignore duplicates)
+	 *   X-Addon-Timestamp  unix time of this attempt
+	 *   X-Addon-Signature  sha256=HMAC-SHA256( timestamp + "." + raw body, secret )
 	 *
 	 * @return array { ok: bool, code: int, error: string }
 	 */
@@ -200,10 +200,10 @@ trait Imagint_Form_Actions_Trait {
 				'redirection' => $t['sheets'] ? 0 : 3,
 				'headers'     => array(
 					'Content-Type'        => 'application/json',
-					'X-Imagint-Event'     => 'form.submitted',
-					'X-Imagint-Delivery'  => $delivery_id,
-					'X-Imagint-Timestamp' => $ts,
-					'X-Imagint-Signature' => 'sha256=' . hash_hmac( 'sha256', $ts . '.' . $body, self::webhook_secret() ),
+					'X-Addon-Event'     => 'form.submitted',
+					'X-Addon-Delivery'  => $delivery_id,
+					'X-Addon-Timestamp' => $ts,
+					'X-Addon-Signature' => 'sha256=' . hash_hmac( 'sha256', $ts . '.' . $body, self::webhook_secret() ),
 				),
 				'body'        => $body,
 			)
@@ -338,7 +338,7 @@ trait Imagint_Form_Actions_Trait {
 		if ( 'mailchimp' === $kind ) {
 			$hash   = md5( strtolower( $email ) );
 			$auth   = array(
-				'Authorization' => 'Basic ' . base64_encode( 'imagint:' . $cfg['key'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+				'Authorization' => 'Basic ' . base64_encode( 'eaddon:' . $cfg['key'] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 				'Content-Type'  => 'application/json',
 			);
 			$member = array(
@@ -450,7 +450,7 @@ trait Imagint_Form_Actions_Trait {
 				wp_schedule_single_event( time() + self::RETRY_DELAYS[0], self::HOOK_RETRY, array( (int) $submission_id, (string) $key ) );
 			} else {
 				$entry['status'] = 'failed'; // Nothing stored to retry from, or a retry cannot help.
-				error_log( 'Imagint form: webhook "' . $t['label'] . '" failed (' . $res['error'] . ').' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				error_log( 'Addon form: webhook "' . $t['label'] . '" failed (' . $res['error'] . ').' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			}
 
 			$status[ $key ] = $entry;
@@ -493,7 +493,7 @@ trait Imagint_Form_Actions_Trait {
 			$e['attempts'] = 0;
 		}
 
-		$settings = $this->form_settings( (int) get_post_meta( $submission_id, '_imagint_form_page', true ), (string) get_post_meta( $submission_id, self::META_WIDGET, true ) );
+		$settings = $this->form_settings( (int) get_post_meta( $submission_id, '_eaddon_form_page', true ), (string) get_post_meta( $submission_id, self::META_WIDGET, true ) );
 		$targets  = is_array( $settings ) ? $this->webhook_targets( $settings ) : array();
 
 		if ( ! isset( $targets[ $key ] ) || empty( $e['h'] ) || self::target_hash( $targets[ $key ] ) !== $e['h'] ) {
@@ -503,8 +503,8 @@ trait Imagint_Form_Actions_Trait {
 			$values = get_post_meta( $submission_id, self::META_VALUES, true );
 			$res    = $this->deliver_webhook(
 				$targets[ $key ],
-				(string) get_post_meta( $submission_id, '_imagint_form_name', true ),
-				(string) get_post_meta( $submission_id, '_imagint_form_url', true ),
+				(string) get_post_meta( $submission_id, '_eaddon_form_name', true ),
+				(string) get_post_meta( $submission_id, '_eaddon_form_url', true ),
 				is_array( $values ) ? $values : array(),
 				isset( $e['when'] ) ? (string) $e['when'] : gmdate( 'c' ),
 				isset( $e['id'] ) ? (string) $e['id'] : wp_generate_uuid4()
@@ -570,7 +570,7 @@ trait Imagint_Form_Actions_Trait {
 		}
 
 		$data = $this->find_element( (array) $document->get_elements_data(), $widget_id );
-		if ( ! $data || ( $data['elType'] ?? '' ) !== 'widget' || ( $data['widgetType'] ?? '' ) !== 'imagint_form' ) {
+		if ( ! $data || ( $data['elType'] ?? '' ) !== 'widget' || ( $data['widgetType'] ?? '' ) !== 'eaddon_form' ) {
 			return null;
 		}
 

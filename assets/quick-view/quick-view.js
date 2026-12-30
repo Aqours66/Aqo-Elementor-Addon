@@ -261,7 +261,7 @@ var inertEls = [];
 		}
 
 		dialog.focus();
-		$(document.body).trigger('imagint_quick_view_loaded', [$content]);
+		$(document.body).trigger('eaddon_quick_view_loaded', [$content]);
 	}
 
 	/* ---------------- Pictures ---------------- */

@@ -51,13 +51,13 @@
     }
 
     function init(box) {
-        if (box.imagintReady) return;
-        box.imagintReady = true;
+        if (box.eaddonReady) return;
+        box.eaddonReady = true;
 
-        var $ = function (c) { return box.querySelector('.imagint-ap__' + c); };
+        var $ = function (c) { return box.querySelector('.eaddon-ap__' + c); };
         var audio = $('audio'), ui = $('ui'), play = $('play'), seek = $('seek');
         if (!audio || !ui || !play) return;
-        var tracks = [].slice.call(box.querySelectorAll('.imagint-ap__track'));
+        var tracks = [].slice.call(box.querySelectorAll('.eaddon-ap__track'));
         var skip = parseInt(box.getAttribute('data-skip'), 10) || 15;
         var loop = !!box.getAttribute('data-loop');
         var autonext = !!box.getAttribute('data-autonext');
@@ -151,7 +151,7 @@
 
         on(audio, 'play', function () {
             // Only one sound at a time on the page.
-            [].forEach.call(document.querySelectorAll('audio.imagint-ap__audio'), function (other) {
+            [].forEach.call(document.querySelectorAll('audio.eaddon-ap__audio'), function (other) {
                 if (other !== audio) other.pause();
             });
             state();
@@ -185,7 +185,7 @@
     }
 
     function boot(root) {
-        [].forEach.call((root || document).querySelectorAll('.imagint-ap'), init);
+        [].forEach.call((root || document).querySelectorAll('.eaddon-ap'), init);
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(); });
@@ -193,7 +193,7 @@
 
     function hook() {
         if (window.elementorFrontend && window.elementorFrontend.hooks) {
-            window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_audio_player.default', function ($scope) {
+            window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_audio_player.default', function ($scope) {
                 boot($scope[0]);
             });
         }

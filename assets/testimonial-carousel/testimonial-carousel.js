@@ -236,7 +236,7 @@
         }
         root.addEventListener('elementor/frontend/init', function () {
             if (root.elementorFrontend && root.elementorFrontend.hooks) {
-                root.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_testimonial_carousel.default', function ($scope) {
+                root.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_testimonial_carousel.default', function ($scope) {
                     var el = $scope && $scope[0] ? $scope[0].querySelector('.itc-wrap') : null;
                     if (el) {
                         el.removeAttribute('data-itc-ready');

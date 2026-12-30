@@ -4,7 +4,7 @@
  *
  * Behind Cloudflare, REMOTE_ADDR is Cloudflare's own address, so many visitors would share one limit.
  * The CF-Connecting-IP header is believed only when the request really comes from Cloudflare,
- * otherwise anyone could fake it. Other proxies: use the `imagint_client_ip` filter.
+ * otherwise anyone could fake it. Other proxies: use the `eaddon_client_ip` filter.
  *
  * @package elementor-addon
  */
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Client_IP {
+class Eaddon_Client_IP {
 
 	// https://www.cloudflare.com/ips
 	const CLOUDFLARE = array(
@@ -30,7 +30,7 @@ class Imagint_Client_IP {
 		if ( filter_var( $cf, FILTER_VALIDATE_IP ) && self::is_cloudflare( $ip ) ) {
 			$ip = $cf;
 		}
-		return (string) apply_filters( 'imagint_client_ip', $ip );
+		return (string) apply_filters( 'eaddon_client_ip', $ip );
 	}
 
 	public static function is_cloudflare( $ip ) {

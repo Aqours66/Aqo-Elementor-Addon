@@ -23,12 +23,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
+class Elementor_Bottom_Nav_Widget extends Eaddon_Base_Widget {
 
-	const BAR = '{{WRAPPER}} .imagint-bn';
+	const BAR = '{{WRAPPER}} .eaddon-bn';
 
 	public function get_name() {
-		return 'imagint_bottom_nav';
+		return 'eaddon_bottom_nav';
 	}
 
 	public function get_title() {
@@ -264,7 +264,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => array( self::BAR . ' .imagint-bn__nav' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( self::BAR . ' .eaddon-bn__nav' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -274,7 +274,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#e5e7eb',
-				'selectors' => array( self::BAR . ' .imagint-bn__nav' => 'border-color: {{VALUE}};' ),
+				'selectors' => array( self::BAR . ' .eaddon-bn__nav' => 'border-color: {{VALUE}};' ),
 			)
 		);
 
@@ -286,7 +286,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 44, 'max' => 120 ) ),
 				'default'    => array( 'size' => 62, 'unit' => 'px' ),
-				'selectors'  => array( self::BAR . ' .imagint-bn__item' => 'min-height: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( self::BAR . ' .eaddon-bn__item' => 'min-height: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -299,7 +299,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'size' => 14, 'unit' => 'px' ),
 				'condition'  => array( 'bar_style' => 'float' ),
-				'selectors'  => array( self::BAR . '.imagint-bn--float' => '--imagint-bn-offset: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( self::BAR . '.eaddon-bn--float' => '--eaddon-bn-offset: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -312,7 +312,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 50 ) ),
 				'default'    => array( 'size' => 30, 'unit' => 'px' ),
 				'condition'  => array( 'bar_style' => 'float' ),
-				'selectors'  => array( self::BAR . '.imagint-bn--float .imagint-bn__nav' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( self::BAR . '.eaddon-bn--float .eaddon-bn__nav' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -320,7 +320,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'bar_shadow',
-				'selector' => self::BAR . ' .imagint-bn__nav',
+				'selector' => self::BAR . ' .eaddon-bn__nav',
 			)
 		);
 
@@ -351,7 +351,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#6b7280',
-				'selectors' => array( self::BAR . ' a.imagint-bn__item' => 'color: {{VALUE}};' ),
+				'selectors' => array( self::BAR . ' a.eaddon-bn__item' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -362,8 +362,8 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#2563eb',
 				'selectors' => array(
-					self::BAR . ' a.imagint-bn__item.is-active, ' . self::BAR . ' a.imagint-bn__item:hover, ' . self::BAR . ' a.imagint-bn__item:focus-visible' => 'color: {{VALUE}};',
-					self::BAR . ' .imagint-bn__item.is-active::before' => 'background-color: {{VALUE}};',
+					self::BAR . ' a.eaddon-bn__item.is-active, ' . self::BAR . ' a.eaddon-bn__item:hover, ' . self::BAR . ' a.eaddon-bn__item:focus-visible' => 'color: {{VALUE}};',
+					self::BAR . ' .eaddon-bn__item.is-active::before' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -375,7 +375,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => 'rgba(37,99,235,0.12)',
 				'condition' => array( 'indicator' => 'pill' ),
-				'selectors' => array( self::BAR . '.imagint-bn--ind-pill .imagint-bn__item.is-active .imagint-bn__icon' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( self::BAR . '.eaddon-bn--ind-pill .eaddon-bn__item.is-active .eaddon-bn__icon' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -388,8 +388,8 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 14, 'max' => 40 ) ),
 				'default'    => array( 'size' => 22, 'unit' => 'px' ),
 				'selectors'  => array(
-					self::BAR . ' .imagint-bn__icon' => 'font-size: {{SIZE}}{{UNIT}};',
-					self::BAR . ' .imagint-bn__icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					self::BAR . ' .eaddon-bn__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					self::BAR . ' .eaddon-bn__icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -398,7 +398,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'label_typography',
-				'selector'  => self::BAR . ' .imagint-bn__label',
+				'selector'  => self::BAR . ' .eaddon-bn__label',
 				'condition' => array( 'show_labels' => 'yes' ),
 			)
 		);
@@ -420,7 +420,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ef4444',
-				'selectors' => array( self::BAR . ' .imagint-mc__count' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( self::BAR . ' .eaddon-mc__count' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -430,7 +430,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => array( self::BAR . ' .imagint-mc__count' => 'color: {{VALUE}};' ),
+				'selectors' => array( self::BAR . ' .eaddon-mc__count' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -513,9 +513,9 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 		$ind     = isset( $s['indicator'] ) && in_array( $s['indicator'], array( 'line', 'pill', 'none' ), true ) ? $s['indicator'] : 'line';
 		$labels  = 'yes' === ( $s['show_labels'] ?? 'yes' );
 
-		$classes = array( 'imagint-bn', 'imagint-bn--' . $visible, 'imagint-bn--ind-' . $ind );
+		$classes = array( 'eaddon-bn', 'eaddon-bn--' . $visible, 'eaddon-bn--ind-' . $ind );
 		if ( $float ) {
-			$classes[] = 'imagint-bn--float';
+			$classes[] = 'eaddon-bn--float';
 		}
 		if ( $editing ) {
 			$classes[] = 'is-editor';
@@ -556,9 +556,9 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 		?>
 		<div <?php $this->print_render_attribute_string( 'bar' ); ?>>
 			<?php if ( $editing ) : ?>
-				<div class="imagint-bn__note"><?php echo esc_html__( 'Mobile Bottom Nav: on the live site this bar is fixed to the bottom of the screen.', 'elementor-addon' ); ?></div>
+				<div class="eaddon-bn__note"><?php echo esc_html__( 'Mobile Bottom Nav: on the live site this bar is fixed to the bottom of the screen.', 'elementor-addon' ); ?></div>
 			<?php endif; ?>
-			<nav class="imagint-bn__nav" aria-label="<?php echo esc_attr( $aria ); ?>">
+			<nav class="eaddon-bn__nav" aria-label="<?php echo esc_attr( $aria ); ?>">
 				<?php
 				foreach ( $items as $i => $it ) {
 					$is_cart = 'yes' === ( $it['is_cart'] ?? '' );
@@ -576,7 +576,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 					$this->add_render_attribute(
 						$key,
 						array(
-							'class' => array( 'imagint-bn__item', $active ? 'is-active' : '' ),
+							'class' => array( 'eaddon-bn__item', $active ? 'is-active' : '' ),
 							'href'  => esc_url( $url ),
 						)
 					);
@@ -601,7 +601,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 					}
 					?>
 					<a <?php $this->print_render_attribute_string( $key ); ?>>
-						<span class="imagint-bn__icon">
+						<span class="eaddon-bn__icon">
 							<?php
 							if ( ! empty( $it['icon']['value'] ) ) {
 								Icons_Manager::render_icon( $it['icon'], array( 'aria-hidden' => 'true' ) );
@@ -612,7 +612,7 @@ class Elementor_Bottom_Nav_Widget extends Imagint_Base_Widget {
 							?>
 						</span>
 						<?php if ( $labels && '' !== $text ) : ?>
-							<span class="imagint-bn__label"><?php echo esc_html( $text ); ?></span>
+							<span class="eaddon-bn__label"><?php echo esc_html( $text ); ?></span>
 						<?php endif; ?>
 					</a>
 					<?php

@@ -13,8 +13,8 @@
  *  - the colour variables
  *
  * Filters:
- *   imagint_cookie_consent_categories ( array $cats ) change the optional categories (id => label, desc).
- *   imagint_cookie_consent_strings    ( array $t )     change any text shown to the visitor.
+ *   eaddon_cookie_consent_categories ( array $cats ) change the optional categories (id => label, desc).
+ *   eaddon_cookie_consent_strings    ( array $t )     change any text shown to the visitor.
  *
  * @package Elementor_Addon
  */
@@ -23,10 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Cookie_Consent {
+class Eaddon_Cookie_Consent {
 
 	/** First-party cookie that holds the visitor's choice. Strictly necessary, so it is set without asking. */
-	const COOKIE = 'imagint_consent';
+	const COOKIE = 'eaddon_consent';
 
 	/** Longest block of pasted scripts kept for one category. */
 	const MAX_SCRIPTS = 20000;
@@ -101,7 +101,7 @@ class Imagint_Cookie_Consent {
 				);
 			}
 		}
-		$out = apply_filters( 'imagint_cookie_consent_categories', $out );
+		$out = apply_filters( 'eaddon_cookie_consent_categories', $out );
 		return is_array( $out ) ? $out : array();
 	}
 
@@ -137,7 +137,7 @@ class Imagint_Cookie_Consent {
 			'allow'      => __( 'Allow %s cookies', 'elementor-addon' ),
 		);
 
-		$t = apply_filters( 'imagint_cookie_consent_strings', $t );
+		$t = apply_filters( 'eaddon_cookie_consent_strings', $t );
 		return is_array( $t ) ? $t : array();
 	}
 
@@ -166,7 +166,7 @@ class Imagint_Cookie_Consent {
 	}
 
 	/**
-	 * Settings for the front-end script (window.imagintCookieConsent).
+	 * Settings for the front-end script (window.eaddonCookieConsent).
 	 *
 	 * @param array $o Settings.
 	 * @return array
@@ -224,7 +224,7 @@ class Imagint_Cookie_Consent {
 		$radius = isset( $o['cc_radius'] ) && is_numeric( $o['cc_radius'] ) ? max( 0, min( 40, (int) $o['cc_radius'] ) ) : 12;
 
 		return sprintf(
-			':root{--imagint-cc-bg:%1$s;--imagint-cc-text:%2$s;--imagint-cc-accent:%3$s;--imagint-cc-on-accent:%4$s;--imagint-cc-radius:%5$dpx}',
+			':root{--eaddon-cc-bg:%1$s;--eaddon-cc-text:%2$s;--eaddon-cc-accent:%3$s;--eaddon-cc-on-accent:%4$s;--eaddon-cc-radius:%5$dpx}',
 			$hex( 'cc_bg', '#ffffff' ),
 			$hex( 'cc_text', '#1f2937' ),
 			$hex( 'cc_accent', '#111827' ),
@@ -275,8 +275,8 @@ class Imagint_Cookie_Consent {
 			$out[] = preg_replace_callback(
 				'#^<script\b([^>]*)>#i',
 				function ( $m ) use ( $category ) {
-					$attrs = preg_replace( '#\s(?:type|data-imagint-consent)\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $m[1] );
-					return '<script' . $attrs . ' type="text/plain" data-imagint-consent="' . $category . '">';
+					$attrs = preg_replace( '#\s(?:type|data-eaddon-consent)\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)#i', '', $m[1] );
+					return '<script' . $attrs . ' type="text/plain" data-eaddon-consent="' . $category . '">';
 				},
 				$tag,
 				1

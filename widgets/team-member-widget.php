@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Team_Member_Widget extends Imagint_Base_Widget {
+class Elementor_Team_Member_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_team_member';
+		return 'eaddon_team_member';
 	}
 
 	public function get_title() {
@@ -593,7 +593,7 @@ class Elementor_Team_Member_Widget extends Imagint_Base_Widget {
 			}
 		}
 
-		Imagint_Person_Schema::render(
+		Eaddon_Person_Schema::render(
 			array(
 				'name'        => isset( $s['name'] ) ? $s['name'] : '',
 				'job_title'   => isset( $s['role'] ) ? $s['role'] : '',

@@ -9,7 +9,7 @@
  * free gifts, next-order coupons). Costs, minimum order, hidden shipping methods and tax exemption are
  * restrictions or charges, so they are never skipped.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  *
  * @package Elementor_Addon
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Priority {
+trait Eaddon_Cart_Rules_Priority {
 
 	/** Can a higher "stop" rule skip this one? Only offers can be skipped. */
 	private static function is_stoppable( array $rule ) {

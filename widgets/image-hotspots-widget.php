@@ -21,9 +21,9 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 
-class Elementor_Image_Hotspots_Widget extends Imagint_Base_Widget {
+class Elementor_Image_Hotspots_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -48,7 +48,7 @@ class Elementor_Image_Hotspots_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_image_hotspots';
+		return 'eaddon_image_hotspots';
 	}
 
 	public function get_title() {

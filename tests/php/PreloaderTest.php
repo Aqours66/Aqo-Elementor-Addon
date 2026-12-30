@@ -21,7 +21,7 @@ class PreloaderTest extends TestCase {
 	}
 
 	private function pl() {
-		return new Imagint_Extend_Preloader();
+		return new Eaddon_Extend_Preloader();
 	}
 
 	private function head() {
@@ -61,7 +61,7 @@ class PreloaderTest extends TestCase {
 		$this->assertSame( '', $this->markup() );
 
 		$GLOBALS['eaa_f']['is_admin']                           = false;
-		$GLOBALS['eaa_f']['filters']['imagint_preloader_enabled'] = false;
+		$GLOBALS['eaa_f']['filters']['eaddon_preloader_enabled'] = false;
 		$this->assertSame( '', $this->markup() );
 		$this->assertSame( '', $this->head() );
 	}
@@ -83,15 +83,15 @@ class PreloaderTest extends TestCase {
 
 		$this->assertStringStartsWith( '<script>', $js );
 		$this->assertStringContainsString( 'prefers-reduced-motion: reduce', $js, 'less motion: no cover' );
-		$this->assertStringContainsString( 'sessionStorage.getItem("imagint_pt")', $js, 'arrived by a page transition: no cover' );
-		$this->assertStringContainsString( 'd.classList.add("imagint-pl")', $js );
-		$this->assertStringContainsString( 'true&&sessionStorage.getItem("imagint_pl")', $js, 'once per session is the default' );
+		$this->assertStringContainsString( 'sessionStorage.getItem("eaddon_pt")', $js, 'arrived by a page transition: no cover' );
+		$this->assertStringContainsString( 'd.classList.add("eaddon-pl")', $js );
+		$this->assertStringContainsString( 'true&&sessionStorage.getItem("eaddon_pl")', $js, 'once per session is the default' );
 		$this->assertStringContainsString( '7500', $js, 'the failsafe is the longest wait (6000) plus 1500' );
 	}
 
 	public function test_every_page_load_can_be_chosen() {
 		$this->settings( array( 'pl_once' => '' ) );
-		$this->assertStringContainsString( 'false&&sessionStorage.getItem("imagint_pl")', $this->head() );
+		$this->assertStringContainsString( 'false&&sessionStorage.getItem("eaddon_pl")', $this->head() );
 	}
 
 	public function test_the_failsafe_follows_the_longest_wait() {
@@ -100,7 +100,7 @@ class PreloaderTest extends TestCase {
 	}
 
 	public function test_numbers_and_choices_stay_inside_their_limits() {
-		$o = Imagint_Extend_Preloader::options( array( 'pl_enabled' => 'yes', 'pl_min' => 99999, 'pl_max' => 5, 'pl_size' => 1, 'pl_style' => 'confetti', 'pl_exit' => 'explode', 'pl_scope' => 'nowhere', 'pl_bg' => 'red', 'pl_color' => '#abc' ) );
+		$o = Eaddon_Extend_Preloader::options( array( 'pl_enabled' => 'yes', 'pl_min' => 99999, 'pl_max' => 5, 'pl_size' => 1, 'pl_style' => 'confetti', 'pl_exit' => 'explode', 'pl_scope' => 'nowhere', 'pl_bg' => 'red', 'pl_color' => '#abc' ) );
 
 		$this->assertSame( 5000, $o['min'] );
 		$this->assertSame( 1000, $o['max'] );
@@ -114,30 +114,30 @@ class PreloaderTest extends TestCase {
 
 	public function test_each_style_prints_its_own_animation() {
 		$expect = array(
-			'spinner' => 'imagint-pl-ring',
-			'dots'    => 'imagint-pl-dots',
-			'bar'     => 'imagint-pl-bar',
-			'pulse'   => 'imagint-pl-pulse',
-			'counter' => 'data-imagint-pl-count',
+			'spinner' => 'eaddon-pl-ring',
+			'dots'    => 'eaddon-pl-dots',
+			'bar'     => 'eaddon-pl-bar',
+			'pulse'   => 'eaddon-pl-pulse',
+			'counter' => 'data-eaddon-pl-count',
 		);
 		foreach ( $expect as $style => $needle ) {
 			$this->settings( array( 'pl_style' => $style ) );
 			$html = $this->markup();
 			$this->assertStringContainsString( $needle, $html, $style );
-			$this->assertStringContainsString( 'imagint-pl--' . $style, $html );
-			$this->assertStringContainsString( 'id="imagint-preloader"', $html );
+			$this->assertStringContainsString( 'eaddon-pl--' . $style, $html );
+			$this->assertStringContainsString( 'id="eaddon-preloader"', $html );
 		}
 	}
 
 	public function test_the_curtain_exit_adds_two_panels_and_the_others_do_not() {
 		$this->settings( array( 'pl_exit' => 'curtain' ) );
-		$this->assertSame( 2, substr_count( $this->markup(), 'imagint-pl-panel ' ) );
+		$this->assertSame( 2, substr_count( $this->markup(), 'eaddon-pl-panel ' ) );
 
 		foreach ( array( 'fade', 'slide' ) as $exit ) {
 			$this->settings( array( 'pl_exit' => $exit ) );
 			$html = $this->markup();
-			$this->assertStringNotContainsString( 'imagint-pl-panel', $html, $exit );
-			$this->assertStringContainsString( 'imagint-pl-exit--' . $exit, $html );
+			$this->assertStringNotContainsString( 'eaddon-pl-panel', $html, $exit );
+			$this->assertStringContainsString( 'eaddon-pl-exit--' . $exit, $html );
 		}
 	}
 
@@ -145,20 +145,20 @@ class PreloaderTest extends TestCase {
 		$this->settings( array() );
 		$html = $this->markup();
 		$this->assertStringContainsString( 'role="status"', $html );
-		$this->assertStringContainsString( 'imagint-pl-sr">Loading<', $html );
-		$this->assertStringContainsString( 'imagint-pl-ring" aria-hidden="true"', $html );
+		$this->assertStringContainsString( 'eaddon-pl-sr">Loading<', $html );
+		$this->assertStringContainsString( 'eaddon-pl-ring" aria-hidden="true"', $html );
 	}
 
 	public function test_colours_and_size_are_passed_as_css_variables() {
 		$this->settings( array( 'pl_bg' => '#101010', 'pl_color' => '#ff0066', 'pl_size' => '96' ) );
 		$html = $this->markup();
-		$this->assertStringContainsString( '--imagint-pl-bg:#101010;--imagint-pl-fg:#ff0066;--imagint-pl-size:96px', $html );
+		$this->assertStringContainsString( '--eaddon-pl-bg:#101010;--eaddon-pl-fg:#ff0066;--eaddon-pl-size:96px', $html );
 	}
 
 	public function test_a_logo_and_a_text_are_shown_and_cannot_break_the_page() {
 		$this->settings( array( 'pl_logo' => 'https://example.test/logo.png', 'pl_text' => 'Loading <b>now</b> "&"' ) );
 		$html = $this->markup();
-		$this->assertStringContainsString( '<img class="imagint-pl-logo" src="https://example.test/logo.png" alt=""', $html );
+		$this->assertStringContainsString( '<img class="eaddon-pl-logo" src="https://example.test/logo.png" alt=""', $html );
 		$this->assertStringNotContainsString( '<b>', $html, 'tags are removed from the text' );
 		$this->assertStringContainsString( 'Loading now &quot;&amp;&quot;', $html );
 	}
@@ -172,18 +172,18 @@ class PreloaderTest extends TestCase {
 
 	public function test_a_long_text_is_cut() {
 		$this->settings( array( 'pl_text' => str_repeat( 'x', 200 ) ) );
-		$this->assertSame( 60, strlen( Imagint_Extend_Preloader::options( $GLOBALS['eaa_stub']['settings'] )['text'] ) );
+		$this->assertSame( 60, strlen( Eaddon_Extend_Preloader::options( $GLOBALS['eaa_stub']['settings'] )['text'] ) );
 	}
 
 	public function test_assets_and_script_settings_are_enqueued_when_it_runs() {
 		$this->settings( array( 'pl_min' => '900', 'pl_max' => '4000', 'pl_once' => '' ) );
 		$this->pl()->enqueue_assets();
 
-		$this->assertTrue( wp_script_is( 'imagint-preloader' ) );
-		$this->assertArrayHasKey( 'imagint-preloader-style', $GLOBALS['eaa_f']['styles'] );
+		$this->assertTrue( wp_script_is( 'eaddon-preloader' ) );
+		$this->assertArrayHasKey( 'eaddon-preloader-style', $GLOBALS['eaa_f']['styles'] );
 
-		$code = $GLOBALS['eaa_f']['inline']['imagint-preloader'][0];
+		$code = $GLOBALS['eaa_f']['inline']['eaddon-preloader'][0];
 		$this->assertSame( 'before', $code[1] );
-		$this->assertSame( 'window.imagintPreloader={"min":900,"max":4000,"once":false,"exitMs":650};', $code[0] );
+		$this->assertSame( 'window.eaddonPreloader={"min":900,"max":4000,"once":false,"exitMs":650};', $code[0] );
 	}
 }

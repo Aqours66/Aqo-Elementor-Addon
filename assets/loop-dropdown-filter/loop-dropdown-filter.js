@@ -4,7 +4,7 @@
  * Pick a category and / or a sort order and the linked Loop Grid / Loop
  * Carousel is replaced, over AJAX, by the same widget with that term and
  * sort applied. The server reads the loop widget's saved settings (see
- * Imagint_Loop_Ajax); only the term id and the sort key come from the browser.
+ * Eaddon_Loop_Ajax); only the term id and the sort key come from the browser.
  *
  * Runs through Elementor's element_ready hook. In the editor the dropdowns
  * only change their look (the editor shows unsaved settings, the server does not).
@@ -200,12 +200,12 @@
 			root.classList.add( 'is-loading' );
 			target.root.classList.add( 'is-loading' );
 			target.root.setAttribute( 'aria-busy', 'true' );
-			if ( window.ImagintLoop && target.root.classList.contains( 'ilg' ) ) {
-				window.ImagintLoop.skeletonOn( target.root, true );
+			if ( window.EaddonLoop && target.root.classList.contains( 'ilg' ) ) {
+				window.EaddonLoop.skeletonOn( target.root, true );
 			}
 
 			var body = new FormData();
-			body.append( 'action', 'imagint_loop_page' );
+			body.append( 'action', 'eaddon_loop_page' );
 			body.append( 'mode', 'full' );
 			body.append( 'post_id', cfg.doc );
 			body.append( 'widget_id', cfg.widgetId );
@@ -250,8 +250,8 @@
 					if ( mine === seq ) {
 						restore( previous );
 						writeUrl( previous );
-						if ( window.ImagintLoop && target.root.classList.contains( 'ilg' ) ) {
-							window.ImagintLoop.skeletonOff( target.root );
+						if ( window.EaddonLoop && target.root.classList.contains( 'ilg' ) ) {
+							window.EaddonLoop.skeletonOff( target.root );
 						}
 						target.root.classList.remove( 'is-loading' );
 						target.root.removeAttribute( 'aria-busy' );
@@ -306,7 +306,7 @@
 	}
 
 	function register() {
-		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_loop_dropdown_filter.default', init );
+		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_loop_dropdown_filter.default', init );
 	}
 
 	if ( window.elementorFrontend && window.elementorFrontend.hooks ) {

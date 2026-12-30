@@ -20,10 +20,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
+class Elementor_Star_Rating_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_star_rating';
+		return 'eaddon_star_rating';
 	}
 
 	public function get_title() {
@@ -199,7 +199,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sr' => 'justify-content: {{VALUE}}; --sr-ai: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sr' => 'justify-content: {{VALUE}}; --sr-ai: {{VALUE}};',
 				),
 			)
 		);
@@ -214,7 +214,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 8, 'max' => 80 ),
 					'em' => array( 'min' => 0.5, 'max' => 5, 'step' => 0.1 ),
 				),
-				'selectors'  => array( '{{WRAPPER}} .imagint-sr' => '--sr-size: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-sr' => '--sr-size: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -228,7 +228,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 0, 'max' => 30 ),
 					'em' => array( 'min' => 0, 'max' => 2, 'step' => 0.05 ),
 				),
-				'selectors'  => array( '{{WRAPPER}} .imagint-sr' => '--sr-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-sr' => '--sr-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -237,7 +237,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Filled Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-sr' => '--sr-on: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-sr' => '--sr-on: {{VALUE}};' ),
 			)
 		);
 
@@ -246,7 +246,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Empty Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-sr' => '--sr-off: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-sr' => '--sr-off: {{VALUE}};' ),
 			)
 		);
 
@@ -257,7 +257,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-sr' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-sr' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -278,7 +278,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-sr__text' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-sr__text' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -286,7 +286,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'text_typo',
-				'selector' => '{{WRAPPER}} .imagint-sr__text',
+				'selector' => '{{WRAPPER}} .eaddon-sr__text',
 			)
 		);
 
@@ -306,7 +306,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-sr__caption' => 'color: {{VALUE}}; opacity: 1;' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-sr__caption' => 'color: {{VALUE}}; opacity: 1;' ),
 			)
 		);
 
@@ -314,7 +314,7 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'caption_typo',
-				'selector' => '{{WRAPPER}} .imagint-sr__caption',
+				'selector' => '{{WRAPPER}} .eaddon-sr__caption',
 			)
 		);
 
@@ -366,9 +366,9 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			$text = str_replace( array( '{rating}', '{max}' ), array( $rating_txt, $max_txt ), $format );
 		}
 
-		$classes = 'imagint-sr imagint-sr--' . $shape;
+		$classes = 'eaddon-sr eaddon-sr--' . $shape;
 		if ( $show_text && ( 'below' === $position || 'above' === $position ) ) {
-			$classes .= ' imagint-sr--col';
+			$classes .= ' eaddon-sr--col';
 		}
 
 		$label = sprintf(
@@ -388,9 +388,9 @@ class Elementor_Star_Rating_Widget extends Imagint_Base_Widget {
 			number_format( $frac, 3, '.', '' )
 		);
 
-		$text_html    = '' !== $text ? '<span class="imagint-sr__text" aria-hidden="true">' . esc_html( $text ) . '</span>' : '';
-		$caption_html = '' !== $caption ? '<span class="imagint-sr__caption" aria-hidden="true">' . esc_html( $caption ) . '</span>' : '';
-		$stars_html   = '<span class="imagint-sr__stars" aria-hidden="true"><span class="imagint-sr__fill"></span></span>';
+		$text_html    = '' !== $text ? '<span class="eaddon-sr__text" aria-hidden="true">' . esc_html( $text ) . '</span>' : '';
+		$caption_html = '' !== $caption ? '<span class="eaddon-sr__caption" aria-hidden="true">' . esc_html( $caption ) . '</span>' : '';
+		$stars_html   = '<span class="eaddon-sr__stars" aria-hidden="true"><span class="eaddon-sr__fill"></span></span>';
 
 		echo '<div class="' . esc_attr( $classes ) . '" role="img" aria-label="' . esc_attr( $label ) . '" style="' . esc_attr( $style ) . '">';
 

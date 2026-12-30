@@ -1,25 +1,25 @@
 /**
- * Imagint Variation Swatches.
+ * Addon Variation Swatches.
  *
  * Size, shape and the colour of the chosen swatch come from Settings >
- * Variation swatches (CSS variables printed on each .imagint-sw). The rules
+ * Variation swatches (CSS variables printed on each .eaddon-sw). The rules
  * below reset the theme's own button colours (many themes paint every button
  * on hover) and keep the real dropdown hidden once the script runs.
  */
 
-.imagint-sw {
-	--imagint-sw-size: 36px;
-	--imagint-sw-on: #111827;
+.eaddon-sw {
+	--eaddon-sw-size: 36px;
+	--eaddon-sw-on: #111827;
 	display: block;
 	margin: 4px 0;
 }
 
 /* Until the script has run the dropdown is shown as usual, and the swatches are not. */
-.imagint-sw:not(.is-ready) .imagint-sw__list {
+.eaddon-sw:not(.is-ready) .eaddon-sw__list {
 	display: none;
 }
 
-.imagint-sw.is-ready .imagint-sw__select {
+.eaddon-sw.is-ready .eaddon-sw__select {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -31,7 +31,7 @@
 	border: 0;
 }
 
-.imagint-sw__list {
+.eaddon-sw__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -41,20 +41,20 @@
 	list-style: none;
 }
 
-.imagint-sw__li {
+.eaddon-sw__li {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.imagint-sw .imagint-sw__item {
+.eaddon-sw .eaddon-sw__item {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
-	min-width: var(--imagint-sw-size);
-	height: var(--imagint-sw-size);
+	min-width: var(--eaddon-sw-size);
+	height: var(--eaddon-sw-size);
 	margin: 0;
 	padding: 0;
 	border: 1px solid #d1d5db;
@@ -74,52 +74,52 @@
 	transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
 }
 
-.imagint-sw .imagint-sw__item:hover,
-.imagint-sw .imagint-sw__item:focus {
+.eaddon-sw .eaddon-sw__item:hover,
+.eaddon-sw .eaddon-sw__item:focus {
 	background: #ffffff;
-	border-color: var(--imagint-sw-on);
+	border-color: var(--eaddon-sw-on);
 	color: #111827;
 	box-shadow: none;
 }
 
-.imagint-sw .imagint-sw__item:focus-visible {
-	outline: 2px solid var(--imagint-sw-on);
+.eaddon-sw .eaddon-sw__item:focus-visible {
+	outline: 2px solid var(--eaddon-sw-on);
 	outline-offset: 3px;
 }
 
 /* ---- Colour and picture swatches ---- */
 
-.imagint-sw .imagint-sw__item--color,
-.imagint-sw .imagint-sw__item--image {
-	width: var(--imagint-sw-size);
+.eaddon-sw .eaddon-sw__item--color,
+.eaddon-sw .eaddon-sw__item--image {
+	width: var(--eaddon-sw-size);
 	padding: 3px;
 }
 
-.imagint-sw--circle .imagint-sw__item--color,
-.imagint-sw--circle .imagint-sw__item--image {
+.eaddon-sw--circle .eaddon-sw__item--color,
+.eaddon-sw--circle .eaddon-sw__item--image {
 	border-radius: 50%;
 }
 
-.imagint-sw--rounded .imagint-sw__item--color,
-.imagint-sw--rounded .imagint-sw__item--image {
+.eaddon-sw--rounded .eaddon-sw__item--color,
+.eaddon-sw--rounded .eaddon-sw__item--image {
 	border-radius: 8px;
 }
 
-.imagint-sw--square .imagint-sw__item--color,
-.imagint-sw--square .imagint-sw__item--image {
+.eaddon-sw--square .eaddon-sw__item--color,
+.eaddon-sw--square .eaddon-sw__item--image {
 	border-radius: 0;
 }
 
-.imagint-sw__dot {
+.eaddon-sw__dot {
 	display: block;
 	width: 100%;
 	height: 100%;
 	border-radius: inherit;
-	background-color: var(--imagint-sw-c, #cccccc);
+	background-color: var(--eaddon-sw-c, #cccccc);
 	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
-.imagint-sw__item--image img {
+.eaddon-sw__item--image img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -130,40 +130,40 @@
 
 /* ---- Text buttons ---- */
 
-.imagint-sw .imagint-sw__item--label {
+.eaddon-sw .eaddon-sw__item--label {
 	padding: 0 14px;
 }
 
-.imagint-sw__text {
+.eaddon-sw__text {
 	display: block;
 	white-space: nowrap;
 }
 
 /* ---- The chosen swatch ---- */
 
-.imagint-sw .imagint-sw__item.is-selected {
-	border-color: var(--imagint-sw-on);
-	box-shadow: 0 0 0 1px var(--imagint-sw-on);
+.eaddon-sw .eaddon-sw__item.is-selected {
+	border-color: var(--eaddon-sw-on);
+	box-shadow: 0 0 0 1px var(--eaddon-sw-on);
 }
 
-.imagint-sw .imagint-sw__item--label.is-selected,
-.imagint-sw .imagint-sw__item--label.is-selected:hover,
-.imagint-sw .imagint-sw__item--label.is-selected:focus {
-	background: var(--imagint-sw-on);
+.eaddon-sw .eaddon-sw__item--label.is-selected,
+.eaddon-sw .eaddon-sw__item--label.is-selected:hover,
+.eaddon-sw .eaddon-sw__item--label.is-selected:focus {
+	background: var(--eaddon-sw-on);
 	color: #ffffff;
 }
 
 /* ---- Combinations that are not available ---- */
 
-.imagint-sw .imagint-sw__item.is-unavailable {
+.eaddon-sw .eaddon-sw__item.is-unavailable {
 	cursor: not-allowed;
 }
 
-.imagint-sw--na-cross .imagint-sw__item.is-unavailable {
+.eaddon-sw--na-cross .eaddon-sw__item.is-unavailable {
 	opacity: 0.45;
 }
 
-.imagint-sw--na-cross .imagint-sw__item.is-unavailable::before {
+.eaddon-sw--na-cross .eaddon-sw__item.is-unavailable::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -172,18 +172,18 @@
 	pointer-events: none;
 }
 
-.imagint-sw--na-blur .imagint-sw__item.is-unavailable {
+.eaddon-sw--na-blur .eaddon-sw__item.is-unavailable {
 	opacity: 0.35;
 	filter: blur(0.6px) grayscale(0.6);
 }
 
-.imagint-sw--na-hide .imagint-sw__li:has(.is-unavailable) {
+.eaddon-sw--na-hide .eaddon-sw__li:has(.is-unavailable) {
 	display: none;
 }
 
 /* ---- Tooltip with the name ---- */
 
-.imagint-sw--tip .imagint-sw__item::after {
+.eaddon-sw--tip .eaddon-sw__item::after {
 	content: attr(data-label);
 	position: absolute;
 	left: 50%;
@@ -204,8 +204,8 @@
 	pointer-events: none;
 }
 
-.imagint-sw--tip .imagint-sw__item:hover::after,
-.imagint-sw--tip .imagint-sw__item:focus-visible::after {
+.eaddon-sw--tip .eaddon-sw__item:hover::after,
+.eaddon-sw--tip .eaddon-sw__item:focus-visible::after {
 	opacity: 1;
 	visibility: visible;
 	transform: translate(-50%, 0);
@@ -213,11 +213,11 @@
 }
 
 /* A text button already shows its name. */
-.imagint-sw--tip .imagint-sw__item--label::after {
+.eaddon-sw--tip .eaddon-sw__item--label::after {
 	display: none;
 }
 
-.imagint-sw__sr {
+.eaddon-sw__sr {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -229,14 +229,14 @@
 	border: 0;
 }
 
-.imagint-sw__value {
+.eaddon-sw__value {
 	font-weight: 400;
 	opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-sw .imagint-sw__item,
-	.imagint-sw--tip .imagint-sw__item::after {
+	.eaddon-sw .eaddon-sw__item,
+	.eaddon-sw--tip .eaddon-sw__item::after {
 		transition: none;
 	}
 }

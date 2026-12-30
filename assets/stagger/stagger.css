@@ -1,4 +1,4 @@
-/* Imagint Stagger Children.
+/* Addon Stagger Children.
    The container's children are tagged .isg-c by stagger.js and start in their "from" look.
    When the container comes into view each child gets .isg-in with its own delay (--isg-t),
    so they settle one after the other. The tag is removed again afterwards, so the children's

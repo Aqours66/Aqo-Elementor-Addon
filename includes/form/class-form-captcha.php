@@ -2,12 +2,12 @@
 /**
  * Form captcha (Google reCAPTCHA v2 / v3, Cloudflare Turnstile, hCaptcha)
  *
- * Keys live in Imagint Addons > Settings (or in wp-config.php, which wins over the saved ones):
+ * Keys live in Elementor Addon > Settings (or in wp-config.php, which wins over the saved ones):
  *
- *   reCAPTCHA v2   IMAGINT_RECAPTCHA_V2_SITE_KEY / IMAGINT_RECAPTCHA_V2_SECRET_KEY
- *   reCAPTCHA v3   IMAGINT_RECAPTCHA_V3_SITE_KEY / IMAGINT_RECAPTCHA_V3_SECRET_KEY
- *   Turnstile      IMAGINT_TURNSTILE_SITE_KEY    / IMAGINT_TURNSTILE_SECRET_KEY
- *   hCaptcha       IMAGINT_HCAPTCHA_SITE_KEY     / IMAGINT_HCAPTCHA_SECRET_KEY
+ *   reCAPTCHA v2   EADDON_RECAPTCHA_V2_SITE_KEY / EADDON_RECAPTCHA_V2_SECRET_KEY
+ *   reCAPTCHA v3   EADDON_RECAPTCHA_V3_SITE_KEY / EADDON_RECAPTCHA_V3_SECRET_KEY
+ *   Turnstile      EADDON_TURNSTILE_SITE_KEY    / EADDON_TURNSTILE_SECRET_KEY
+ *   hCaptcha       EADDON_HCAPTCHA_SITE_KEY     / EADDON_HCAPTCHA_SECRET_KEY
  *
  * The secret key is only ever used on the server; the browser gets the site key.
  *
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Form_Captcha {
+class Eaddon_Form_Captcha {
 
 	const VERIFY_URL           = 'https://www.google.com/recaptcha/api/siteverify';
 	const VERIFY_URL_TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -60,11 +60,11 @@ class Imagint_Form_Captcha {
 		switch ( $provider ) {
 			case 'v2':
 			case 'v3':
-				return array( 'IMAGINT_RECAPTCHA_' . strtoupper( $provider ), 'recaptcha_' . $provider );
+				return array( 'EADDON_RECAPTCHA_' . strtoupper( $provider ), 'recaptcha_' . $provider );
 			case 'turnstile':
-				return array( 'IMAGINT_TURNSTILE', 'turnstile' );
+				return array( 'EADDON_TURNSTILE', 'turnstile' );
 			case 'hcaptcha':
-				return array( 'IMAGINT_HCAPTCHA', 'hcaptcha' );
+				return array( 'EADDON_HCAPTCHA', 'hcaptcha' );
 		}
 		return null;
 	}
@@ -96,7 +96,7 @@ class Imagint_Form_Captcha {
 	}
 
 	/** True only when the provider confirms the token (and, for reCAPTCHA v3, a good enough score for our action). */
-	public static function verify( $provider, $token, $min_score = 0.5, $action = 'imagint_form' ) {
+	public static function verify( $provider, $token, $min_score = 0.5, $action = 'eaddon_form' ) {
 		if ( ! self::is_provider( $provider ) ) {
 			return false;
 		}

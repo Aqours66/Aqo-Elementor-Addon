@@ -15,12 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
+class Elementor_Whatsapp_Order_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_whatsapp_order';
+		return 'eaddon_whatsapp_order';
 	}
 
 	public function get_title() {
@@ -36,11 +36,11 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 	}
 
 	public function get_script_depends() {
-		return array( 'imagint-whatsapp-order-script' );
+		return array( 'eaddon-whatsapp-order-script' );
 	}
 
 	public function get_style_depends() {
-		return array( 'imagint-whatsapp-order-style' );
+		return array( 'eaddon-whatsapp-order-style' );
 	}
 
 	private function default_template() {
@@ -96,7 +96,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 					'center' => array( 'title' => __( 'Center', 'elementor-addon' ), 'icon' => 'eicon-text-align-center' ),
 					'right'  => array( 'title' => __( 'Right', 'elementor-addon' ), 'icon' => 'eicon-text-align-right' ),
 				),
-				'selectors' => array( '{{WRAPPER}} .imagint-wao' => 'text-align: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-wao' => 'text-align: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_section();
@@ -114,7 +114,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'typography',
-				'selector' => '{{WRAPPER}} .imagint-wao__btn',
+				'selector' => '{{WRAPPER}} .eaddon-wao__btn',
 			)
 		);
 		foreach ( array(
@@ -128,7 +128,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => $c[0],
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-wao__btn' . $c[1] => $c[2] . ': {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-wao__btn' . $c[1] => $c[2] . ': {{VALUE}};' ),
 				)
 			);
 		}
@@ -139,7 +139,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wao__btn' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wao__btn' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 		$this->add_responsive_control(
@@ -148,7 +148,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-wao__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-wao__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 		$this->end_controls_section();
@@ -165,7 +165,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 
 		if ( ! $product || '' === $number ) {
 			if ( $this->product_ctx_editing() ) {
-				echo '<div class="imagint-wao__notice">' . esc_html__( 'WhatsApp Order Button: type a WhatsApp number, and use it on a product page or template (or choose "A specific product"). Visitors see nothing until then.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-wao__notice">' . esc_html__( 'WhatsApp Order Button: type a WhatsApp number, and use it on a product page or template (or choose "A specific product"). Visitors see nothing until then.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -198,7 +198,7 @@ class Elementor_Whatsapp_Order_Widget extends Imagint_Base_Widget {
 		}
 
 		printf(
-			'<div class="imagint-wao"><a class="elementor-button imagint-wao__btn" href="%1$s" target="_blank" rel="noopener nofollow" data-product-id="%2$d" data-template="%3$s" data-values="%4$s" data-choose="%5$s">%6$s</a><p class="imagint-wao__msg" role="alert" hidden></p></div>',
+			'<div class="eaddon-wao"><a class="elementor-button eaddon-wao__btn" href="%1$s" target="_blank" rel="noopener nofollow" data-product-id="%2$d" data-template="%3$s" data-values="%4$s" data-choose="%5$s">%6$s</a><p class="eaddon-wao__msg" role="alert" hidden></p></div>',
 			esc_url( 'https://wa.me/' . $number . '?text=' . rawurlencode( implode( "\n", $lines ) ) ),
 			(int) $product->get_id(),
 			esc_attr( $template ),

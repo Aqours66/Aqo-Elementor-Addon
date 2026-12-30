@@ -1,5 +1,5 @@
 /**
- * Imagint WooCommerce Add to Cart.
+ * Addon WooCommerce Add to Cart.
  *
  * WooCommerce itself adds the product (its "wc-add-to-cart" script handles the
  * .ajax_add_to_cart button, refreshes the cart and fires "added_to_cart").
@@ -21,23 +21,23 @@
 	}
 
 	function init($scope) {
-		var $root = $scope.find('.imagint-atc').first();
-		if (!$root.length || $root.data('imagintAtc')) {
+		var $root = $scope.find('.eaddon-atc').first();
+		if (!$root.length || $root.data('eaddonAtc')) {
 			return;
 		}
-		$root.data('imagintAtc', true);
+		$root.data('eaddonAtc', true);
 
 		var isEdit = !!(window.elementorFrontend && window.elementorFrontend.isEditMode && window.elementorFrontend.isEditMode());
-		var $btn = $root.find('.imagint-atc__btn').first();
-		var $label = $btn.find('.imagint-atc__label').first();
-		var $input = $root.find('.imagint-atc__qty-input').first();
-		var $buy = $root.find('a.imagint-atc__btn--buy').first();
-		var ns = '.imagintAtc' + Math.floor(Math.random() * 1e9);
+		var $btn = $root.find('.eaddon-atc__btn').first();
+		var $label = $btn.find('.eaddon-atc__label').first();
+		var $input = $root.find('.eaddon-atc__qty-input').first();
+		var $buy = $root.find('a.eaddon-atc__btn--buy').first();
+		var ns = '.eaddonAtc' + Math.floor(Math.random() * 1e9);
 		var timer = null;
 
 		// In the editor a click must never add a product or leave the page.
 		if (isEdit) {
-			$root.on('click', '.imagint-atc__btn', function (e) {
+			$root.on('click', '.eaddon-atc__btn', function (e) {
 				e.preventDefault();
 				e.stopPropagation();
 			});
@@ -85,7 +85,7 @@
 				}
 			};
 
-			$root.on('click', '.imagint-atc__qty-btn', function () {
+			$root.on('click', '.eaddon-atc__qty-btn', function () {
 				var dir = parseInt($(this).attr('data-dir'), 10) || 0;
 				sync((parseFloat($input.val()) || min) + dir * step);
 			});
@@ -152,6 +152,6 @@
 	}
 
 	$(window).on('elementor/frontend/init', function () {
-		window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_add_to_cart.default', init);
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_add_to_cart.default', init);
 	});
 })(jQuery);

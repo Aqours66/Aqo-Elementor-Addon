@@ -13,10 +13,10 @@ const { settle } = require('./fake-clock');
 const SOURCES = ['assets/gift-card/gift-card.js', 'assets/gift-card/gift-card.min.js'];
 
 function boot(src, reply) {
-	const dom = new JSDOM('<html><body><form data-imagint-gc-balance><input name="code"><button type="submit">Check</button><p class="imagint-gc-balance-result"></p></form></body></html>', { url: 'https://shop.test/', runScripts: 'outside-only' });
+	const dom = new JSDOM('<html><body><form data-eaddon-gc-balance><input name="code"><button type="submit">Check</button><p class="eaddon-gc-balance-result"></p></form></body></html>', { url: 'https://shop.test/', runScripts: 'outside-only' });
 	const win = dom.window;
 	const calls = [];
-	win.imagintGiftCard = { url: '/wp-admin/admin-ajax.php', nonce: 'N1', error: 'Oops' };
+	win.eaddonGiftCard = { url: '/wp-admin/admin-ajax.php', nonce: 'N1', error: 'Oops' };
 	win.fetch = (url, init) => {
 		calls.push({ url, body: init.body });
 		return reply instanceof Error ? Promise.reject(reply) : Promise.resolve({ json: () => Promise.resolve(reply) });
@@ -25,7 +25,7 @@ function boot(src, reply) {
 	const form = win.document.querySelector('form');
 	return {
 		calls,
-		out: () => win.document.querySelector('.imagint-gc-balance-result'),
+		out: () => win.document.querySelector('.eaddon-gc-balance-result'),
 		submit: (code) => {
 			form.elements.code.value = code;
 			form.dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }));
@@ -39,7 +39,7 @@ for (const src of SOURCES) {
 		t.submit('  GC-AAAA-BBBB-CCCC ');
 		await settle();
 		assert.equal(t.calls.length, 1);
-		assert.equal(t.calls[0].body.get('action'), 'imagint_gc_balance');
+		assert.equal(t.calls[0].body.get('action'), 'eaddon_gc_balance');
 		assert.equal(t.calls[0].body.get('nonce'), 'N1');
 		assert.equal(t.calls[0].body.get('code'), 'GC-AAAA-BBBB-CCCC', 'trimmed');
 		assert.equal(t.out().textContent, 'Balance: $25.00');

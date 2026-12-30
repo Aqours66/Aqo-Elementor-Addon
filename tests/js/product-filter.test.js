@@ -13,7 +13,7 @@ const { JSDOM } = require('jsdom');
 const { ROOT, read } = require('./helpers');
 
 const JQUERY = fs.readFileSync(path.join(ROOT, 'node_modules', 'jquery', 'dist', 'jquery.js'), 'utf8');
-const HOOK = 'frontend/element_ready/imagint_product_filter.default';
+const HOOK = 'frontend/element_ready/eaddon_product_filter.default';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const LOOP = '<div class="elementor-widget" data-id="abc"><div class="ilg" id="products" data-widget-id="abc" data-doc-id="7" data-ctx="0">OLD</div></div>';
@@ -82,7 +82,7 @@ for (const src of ['assets/product-filter/product-filter.js', 'assets/product-fi
 		assert.equal(t.calls.length, 1);
 		const body = t.calls[0].body;
 		assert.equal(t.calls[0].url, '/wp-admin/admin-ajax.php');
-		assert.equal(body.get('action'), 'imagint_loop_page');
+		assert.equal(body.get('action'), 'eaddon_loop_page');
 		assert.equal(body.get('mode'), 'full');
 		assert.equal(body.get('post_id'), '7');
 		assert.equal(body.get('widget_id'), 'abc');
@@ -326,10 +326,10 @@ test('the Loop Grid forwards the product filter when it loads more', () => {
 test('the Product Filters widget is wired in everywhere it has to be', () => {
 	assert.match(read('includes/class-assets-loader.php'), /'product-filter-script'[\s\S]*?assets\/product-filter\/product-filter\.js/);
 	assert.match(read('includes/class-assets-loader.php'), /'product-filter-style'[\s\S]*?assets\/product-filter\/product-filter\.css/);
-	assert.match(read('widgets/product-filter-widget.php'), /get_name\(\)[\s\S]*?'imagint_product_filter'/);
+	assert.match(read('widgets/product-filter-widget.php'), /get_name\(\)[\s\S]*?'eaddon_product_filter'/);
 	assert.match(read('includes/class-admin-menu.php'), /'product-filter-widget'\s*=> 'store'/);
 	assert.match(read('includes/class-elementor-addon.php'), /class-product-filter\.php/);
-	assert.match(read('includes/class-loop-ajax.php'), /Imagint_Product_Filter::normalize/);
+	assert.match(read('includes/class-loop-ajax.php'), /Eaddon_Product_Filter::normalize/);
 	for (const f of ['assets/product-filter/product-filter.css', 'assets/product-filter/product-filter.min.css']) {
 		assert.match(read(f), /prefers-reduced-motion:\s*reduce/, f);
 	}
@@ -612,7 +612,7 @@ for (const src of ['assets/product-filter/product-filter.js', 'assets/product-fi
 test('the server answers the counts request and builds the numbers with every other filter applied', () => {
 	const ajax = read('includes/class-loop-ajax.php');
 	assert.match(ajax, /'counts' === \$mode_in/);
-	assert.match(ajax, /Imagint_Product_Filter::normalize_facets/);
+	assert.match(ajax, /Eaddon_Product_Filter::normalize_facets/);
 	assert.match(ajax, /render_filtered_for_ajax\( \$post_id, \$ctx, \$facets, \$counts_only \)/);
 	// Counts are part of the cache key, so a response without them is never served for a request with them.
 	assert.match(ajax, /\$pf,\s*\$facets,\s*\$counts_only \? 1 : 0/);

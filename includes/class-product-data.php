@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Product_Data {
+class Eaddon_Product_Data {
 
 	/** Is WooCommerce loaded? */
 	public static function has_woocommerce() {
@@ -60,7 +60,7 @@ class Imagint_Product_Data {
 		if ( ! current_user_can( 'edit_posts' ) || ! self::editing() ) {
 			return '';
 		}
-		return '<div class="imagint-pd-notice">' . esc_html( $message ) . '</div>';
+		return '<div class="eaddon-pd-notice">' . esc_html( $message ) . '</div>';
 	}
 
 	/**
@@ -118,7 +118,7 @@ class Imagint_Product_Data {
 		if ( '' === trim( $html ) ) {
 			return '';
 		}
-		return '<span class="imagint-pd-price">' . wp_kses_post( $html ) . '</span>';
+		return '<span class="eaddon-pd-price">' . wp_kses_post( $html ) . '</span>';
 	}
 
 	/* ------------------------------------------------------------
@@ -195,7 +195,7 @@ class Imagint_Product_Data {
 			$label = __( 'Sale!', 'elementor-addon' );
 		}
 
-		$class = 'imagint-pd-badge' . ( $on_sale ? '' : ' imagint-pd-badge--preview' );
+		$class = 'eaddon-pd-badge' . ( $on_sale ? '' : ' eaddon-pd-badge--preview' );
 		return '<span class="' . esc_attr( $class ) . '">' . esc_html( $label ) . '</span>';
 	}
 
@@ -312,8 +312,8 @@ class Imagint_Product_Data {
 			$label = __( 'Not rated yet', 'elementor-addon' );
 		}
 
-		$out  = '<span class="imagint-pd-rating">';
-		$out .= '<span class="imagint-pd-stars" role="img" aria-label="' . esc_attr( $label ) . '" style="--pd-rating:' . esc_attr( number_format( min( 5, max( 0, $average ) ), 2, '.', '' ) ) . '"></span>';
+		$out  = '<span class="eaddon-pd-rating">';
+		$out .= '<span class="eaddon-pd-stars" role="img" aria-label="' . esc_attr( $label ) . '" style="--pd-rating:' . esc_attr( number_format( min( 5, max( 0, $average ) ), 2, '.', '' ) ) . '"></span>';
 
 		if ( $args['show_count'] && $count > 0 ) {
 			$format = '' !== trim( (string) $args['count_format'] ) ? (string) $args['count_format'] : '({count})';
@@ -322,9 +322,9 @@ class Imagint_Product_Data {
 			$hint = preg_match( '/\p{L}/u', $text ) ? '' : '<span class="elementor-screen-only"> ' . esc_html( _n( 'customer review', 'customer reviews', $count, 'elementor-addon' ) ) . '</span>';
 
 			if ( $args['link'] ) {
-				$out .= '<a class="imagint-pd-rating__count" href="' . esc_url( self::reviews_url( $product ) ) . '">' . $text . $hint . '</a>';
+				$out .= '<a class="eaddon-pd-rating__count" href="' . esc_url( self::reviews_url( $product ) ) . '">' . $text . $hint . '</a>';
 			} else {
-				$out .= '<span class="imagint-pd-rating__count">' . $text . $hint . '</span>';
+				$out .= '<span class="eaddon-pd-rating__count">' . $text . $hint . '</span>';
 			}
 		}
 
@@ -386,9 +386,9 @@ class Imagint_Product_Data {
 			return '';
 		}
 
-		$out = '<span class="imagint-pd-stock imagint-pd-stock--' . esc_attr( $state ) . '">';
+		$out = '<span class="eaddon-pd-stock eaddon-pd-stock--' . esc_attr( $state ) . '">';
 		if ( $args['dot'] ) {
-			$out .= '<span class="imagint-pd-stock__dot" aria-hidden="true"></span>';
+			$out .= '<span class="eaddon-pd-stock__dot" aria-hidden="true"></span>';
 		}
 		return $out . esc_html( $text ) . '</span>';
 	}
@@ -406,11 +406,11 @@ class Imagint_Product_Data {
 	 * @return string
 	 */
 	public static function meta_row( $key, $label, $value_html ) {
-		$out = '<span class="imagint-pd-meta__row imagint-pd-meta__row--' . esc_attr( sanitize_html_class( $key ) ) . '">';
+		$out = '<span class="eaddon-pd-meta__row eaddon-pd-meta__row--' . esc_attr( sanitize_html_class( $key ) ) . '">';
 		if ( '' !== trim( (string) $label ) ) {
-			$out .= '<span class="imagint-pd-meta__label">' . esc_html( $label ) . '</span> ';
+			$out .= '<span class="eaddon-pd-meta__label">' . esc_html( $label ) . '</span> ';
 		}
-		return $out . '<span class="imagint-pd-meta__value">' . $value_html . '</span></span>';
+		return $out . '<span class="eaddon-pd-meta__value">' . $value_html . '</span></span>';
 	}
 
 	/**

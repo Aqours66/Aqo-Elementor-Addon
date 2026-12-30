@@ -7,15 +7,15 @@
 	'use strict';
 
 	document.addEventListener( 'click', function ( e ) {
-		var btn = e.target && e.target.closest ? e.target.closest( '.imagint-mq-pause' ) : null;
+		var btn = e.target && e.target.closest ? e.target.closest( '.eaddon-mq-pause' ) : null;
 		if ( ! btn ) {
 			return;
 		}
-		var wrap = btn.closest( '.imagint-mq-wrap' );
+		var wrap = btn.closest( '.eaddon-mq-wrap' );
 		if ( ! wrap ) {
 			return;
 		}
-		var paused = wrap.classList.toggle( 'imagint-mq-paused' );
+		var paused = wrap.classList.toggle( 'eaddon-mq-paused' );
 		btn.setAttribute( 'aria-pressed', paused ? 'true' : 'false' );
 		btn.setAttribute( 'aria-label', paused ? ( btn.getAttribute( 'data-label-play' ) || 'Play animation' ) : ( btn.getAttribute( 'data-label-pause' ) || 'Pause animation' ) );
 	} );

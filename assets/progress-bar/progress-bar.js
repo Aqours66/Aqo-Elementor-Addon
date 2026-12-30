@@ -1,5 +1,5 @@
 /**
- * Imagint Progress Bar
+ * Addon Progress Bar
  *
  * Bars and circles are drawn by CSS from the --ipb-value variable, so without this script (or with
  * reduced motion) they show their final value. This script adds the animation:
@@ -152,7 +152,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_progress_bar.default', function ( $scope ) {
+		elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_progress_bar.default', function ( $scope ) {
 			ProgressBar( $scope[ 0 ].querySelector( '.ipb' ) );
 		} );
 	}

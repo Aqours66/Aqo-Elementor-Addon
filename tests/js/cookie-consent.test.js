@@ -24,7 +24,7 @@ const CATS = [
 	{ id: 'marketing', label: 'Marketing', desc: 'm' },
 ];
 const base = (over = {}) => ({
-	name: 'imagint_consent', version: '1.abcd', days: 180, layout: 'bar-bottom', reject: true, fab: true, fabPos: 'left',
+	name: 'eaddon_consent', version: '1.abcd', days: 180, layout: 'bar-bottom', reject: true, fab: true, fabPos: 'left',
 	gcm: true, necessary: { label: 'Necessary', desc: 'n' }, cats: CATS, t: T, ...over,
 });
 const stored = (c, over = {}) => encodeURIComponent(JSON.stringify({ v: '1.abcd', t: Date.now(), c, ...over }));
@@ -35,13 +35,13 @@ function boot(src, { cfg = base(), cookie = '', html = '', gtag = true } = {}) {
 	});
 	const win = dom.window;
 	if (cookie) {
-		win.document.cookie = `imagint_consent=${cookie}; path=/`;
+		win.document.cookie = `eaddon_consent=${cookie}; path=/`;
 	}
 	win.dataLayer = [];
 	if (gtag) {
 		win.gtag = function () { win.dataLayer.push(arguments); };
 	}
-	win.imagintCookieConsent = cfg;
+	win.eaddonCookieConsent = cfg;
 	win.eval(read(src));
 	return win;
 }
@@ -50,25 +50,25 @@ function boot(src, { cfg = base(), cookie = '', html = '', gtag = true } = {}) {
 const plain = (x) => JSON.parse(JSON.stringify(x));
 const q = (win, sel) => win.document.querySelector(sel);
 const cookieData = (win) => {
-	const m = /imagint_consent=([^;]+)/.exec(win.document.cookie);
+	const m = /eaddon_consent=([^;]+)/.exec(win.document.cookie);
 	return m ? JSON.parse(decodeURIComponent(m[1])) : null;
 };
 const click = (win, el) => el.dispatchEvent(new win.MouseEvent('click', { bubbles: true, cancelable: true }));
-const btn = (win, text) => Array.from(win.document.querySelectorAll('.imagint-cc__btn')).find((b) => b.textContent === text);
+const btn = (win, text) => Array.from(win.document.querySelectorAll('.eaddon-cc__btn')).find((b) => b.textContent === text);
 
 for (const src of SOURCES) {
 	test(`${src}: with no choice the notice shows first in the page, with equal Accept and Reject`, () => {
 		const win = boot(src);
-		const root = q(win, '.imagint-cc');
+		const root = q(win, '.eaddon-cc');
 		assert.ok(root && !root.hidden);
 		assert.equal(win.document.body.firstElementChild, root, 'first in the page for keyboard users');
-		assert.equal(q(win, '.imagint-cc__panel').getAttribute('role'), 'dialog');
+		assert.equal(q(win, '.eaddon-cc__panel').getAttribute('role'), 'dialog');
 		const accept = btn(win, 'Accept all');
 		const reject = btn(win, 'Reject all');
 		assert.ok(accept && reject && btn(win, 'Customize'));
 		assert.equal(accept.className, reject.className, 'refusing looks exactly like accepting');
-		assert.equal(win.imagintConsent.get(), null);
-		assert.equal(q(win, '.imagint-cc-fab'), null, 'no cookie button while the notice is open');
+		assert.equal(win.eaddonConsent.get(), null);
+		assert.equal(q(win, '.eaddon-cc-fab'), null, 'no cookie button while the notice is open');
 	});
 
 	test(`${src}: the Reject button can be left out`, () => {
@@ -79,31 +79,31 @@ for (const src of SOURCES) {
 	test(`${src}: Accept all saves every category, closes the notice and shows the cookie button`, () => {
 		const win = boot(src);
 		click(win, btn(win, 'Accept all'));
-		assert.ok(q(win, '.imagint-cc').hidden);
+		assert.ok(q(win, '.eaddon-cc').hidden);
 		const data = cookieData(win);
 		assert.deepEqual(data.c, { preferences: 1, analytics: 1, marketing: 1 });
 		assert.equal(data.v, '1.abcd');
-		assert.equal(win.imagintConsent.has('marketing'), true);
-		assert.ok(q(win, '.imagint-cc-fab') && !q(win, '.imagint-cc-fab').hidden);
+		assert.equal(win.eaddonConsent.has('marketing'), true);
+		assert.ok(q(win, '.eaddon-cc-fab') && !q(win, '.eaddon-cc-fab').hidden);
 	});
 
 	test(`${src}: Reject all saves nothing optional`, () => {
 		const win = boot(src);
 		click(win, btn(win, 'Reject all'));
 		assert.deepEqual(plain(cookieData(win).c), { preferences: 0, analytics: 0, marketing: 0 });
-		assert.equal(win.imagintConsent.has('analytics'), false);
-		assert.equal(win.imagintConsent.has('necessary'), true);
+		assert.equal(win.eaddonConsent.has('analytics'), false);
+		assert.equal(win.eaddonConsent.has('necessary'), true);
 	});
 
 	test(`${src}: preferences start unticked, necessary is locked, Save keeps only what was ticked`, () => {
 		const win = boot(src);
 		click(win, btn(win, 'Customize'));
-		assert.equal(q(win, '.imagint-cc').getAttribute('data-view'), 'prefs');
-		assert.equal(q(win, '.imagint-cc__panel').getAttribute('aria-modal'), 'true');
-		const boxes = win.document.querySelectorAll('.imagint-cc__switch');
+		assert.equal(q(win, '.eaddon-cc').getAttribute('data-view'), 'prefs');
+		assert.equal(q(win, '.eaddon-cc__panel').getAttribute('aria-modal'), 'true');
+		const boxes = win.document.querySelectorAll('.eaddon-cc__switch');
 		assert.equal(boxes.length, 3);
 		boxes.forEach((b) => assert.equal(b.checked, false, 'nothing ticked in advance'));
-		assert.ok(q(win, '.imagint-cc__always'));
+		assert.ok(q(win, '.eaddon-cc__always'));
 		boxes[1].checked = true;
 		click(win, btn(win, 'Save choices'));
 		assert.deepEqual(plain(cookieData(win).c), { preferences: 0, analytics: 1, marketing: 0 });
@@ -113,18 +113,18 @@ for (const src of SOURCES) {
 		const win = boot(src);
 		click(win, btn(win, 'Customize'));
 		win.document.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-		assert.equal(q(win, '.imagint-cc').getAttribute('data-view'), 'notice');
+		assert.equal(q(win, '.eaddon-cc').getAttribute('data-view'), 'notice');
 		assert.equal(cookieData(win), null);
 	});
 
 	test(`${src}: a saved choice is applied without showing the notice, and the cookie button reopens the preferences`, () => {
 		const win = boot(src, { cookie: stored({ preferences: 0, analytics: 1, marketing: 0 }) });
-		assert.equal(q(win, '.imagint-cc'), null, 'no notice');
-		assert.deepEqual(plain(win.imagintConsent.get()), { necessary: true, preferences: false, analytics: true, marketing: false });
-		click(win, q(win, '.imagint-cc-fab'));
-		const root = q(win, '.imagint-cc');
+		assert.equal(q(win, '.eaddon-cc'), null, 'no notice');
+		assert.deepEqual(plain(win.eaddonConsent.get()), { necessary: true, preferences: false, analytics: true, marketing: false });
+		click(win, q(win, '.eaddon-cc-fab'));
+		const root = q(win, '.eaddon-cc');
 		assert.equal(root.getAttribute('data-view'), 'prefs');
-		const boxes = win.document.querySelectorAll('.imagint-cc__switch');
+		const boxes = win.document.querySelectorAll('.eaddon-cc__switch');
 		assert.equal(boxes[1].checked, true, 'shows the saved choice');
 		assert.equal(boxes[0].checked, false);
 	});
@@ -136,48 +136,48 @@ for (const src of SOURCES) {
 			'not-json',
 		]) {
 			const win = boot(src, { cookie });
-			assert.ok(q(win, '.imagint-cc'), 'asks again');
-			assert.equal(win.imagintConsent.get(), null);
+			assert.ok(q(win, '.eaddon-cc'), 'asks again');
+			assert.equal(win.eaddonConsent.get(), null);
 		}
 	});
 
 	test(`${src}: scripts wait for their category, run in order once allowed, and only once`, () => {
-		const html = '<script type="text/plain" data-imagint-consent="analytics">window.order=(window.order||[]).concat("a1")</script>' +
-			'<script type="text/plain" data-imagint-consent="analytics">window.order=(window.order||[]).concat("a2")</script>' +
-			'<script type="text/plain" data-imagint-consent="marketing">window.order=(window.order||[]).concat("m")</script>';
+		const html = '<script type="text/plain" data-eaddon-consent="analytics">window.order=(window.order||[]).concat("a1")</script>' +
+			'<script type="text/plain" data-eaddon-consent="analytics">window.order=(window.order||[]).concat("a2")</script>' +
+			'<script type="text/plain" data-eaddon-consent="marketing">window.order=(window.order||[]).concat("m")</script>';
 		const win = boot(src, { html });
 		assert.equal(win.order, undefined, 'nothing runs before a choice');
 		win.document.querySelectorAll('script[type="text/plain"]').forEach((s) => assert.ok(s.type === 'text/plain'));
 		click(win, btn(win, 'Customize'));
-		win.document.querySelectorAll('.imagint-cc__switch')[1].checked = true;
+		win.document.querySelectorAll('.eaddon-cc__switch')[1].checked = true;
 		click(win, btn(win, 'Save choices'));
 		assert.deepEqual(plain(win.order), ['a1', 'a2'], 'only the allowed category, in order');
-		click(win, q(win, '.imagint-cc-fab'));
+		click(win, q(win, '.eaddon-cc-fab'));
 		click(win, btn(win, 'Save choices'));
 		assert.deepEqual(plain(win.order), ['a1', 'a2'], 'not run twice');
 	});
 
 	test(`${src}: an embed shows an Allow button, and loads after the visitor allows its category`, () => {
-		const win = boot(src, { html: '<iframe id="f" data-imagint-consent="marketing" data-src="https://video.example/embed/1"></iframe>' });
+		const win = boot(src, { html: '<iframe id="f" data-eaddon-consent="marketing" data-src="https://video.example/embed/1"></iframe>' });
 		const frame = q(win, '#f');
 		assert.equal(frame.getAttribute('src'), null);
 		assert.equal(frame.style.display, 'none');
-		const holder = q(win, '.imagint-cc-embed');
+		const holder = q(win, '.eaddon-cc-embed');
 		assert.match(holder.textContent, /marketing cookies/);
 		click(win, holder.querySelector('button'));
 		assert.equal(frame.getAttribute('src'), 'https://video.example/embed/1');
-		assert.equal(q(win, '.imagint-cc-embed'), null);
+		assert.equal(q(win, '.eaddon-cc-embed'), null);
 		assert.deepEqual(plain(cookieData(win).c), { preferences: 0, analytics: 0, marketing: 1 });
 	});
 
 	test(`${src}: Consent Mode gets an update, the dataLayer an event, and the document an event`, () => {
 		const win = boot(src);
 		let detail = null;
-		win.document.addEventListener('imagint:consent', (e) => { detail = e.detail; });
+		win.document.addEventListener('eaddon:consent', (e) => { detail = e.detail; });
 		let heard = null;
-		win.imagintConsent.onChange((c) => { heard = c; });
+		win.eaddonConsent.onChange((c) => { heard = c; });
 		click(win, btn(win, 'Customize'));
-		const boxes = win.document.querySelectorAll('.imagint-cc__switch');
+		const boxes = win.document.querySelectorAll('.eaddon-cc__switch');
 		boxes[1].checked = true;
 		click(win, btn(win, 'Save choices'));
 		const update = win.dataLayer.find((a) => a[0] === 'consent' && a[1] === 'update');
@@ -186,7 +186,7 @@ for (const src of SOURCES) {
 			ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
 			analytics_storage: 'granted', functionality_storage: 'denied', personalization_storage: 'denied',
 		});
-		assert.ok(win.dataLayer.find((e) => e && e.event === 'imagint_consent'));
+		assert.ok(win.dataLayer.find((e) => e && e.event === 'eaddon_consent'));
 		assert.equal(detail.categories.analytics, true);
 		assert.equal(heard.marketing, false);
 	});
@@ -194,20 +194,20 @@ for (const src of SOURCES) {
 	test(`${src}: a trigger class, attribute or #cookie-settings link opens the preferences`, () => {
 		const win = boot(src, {
 			cookie: stored({ analytics: 1 }),
-			html: '<a id="a" href="#cookie-settings">x</a><button id="b" class="imagint-cookie-settings">y</button><span id="c" data-imagint-cookie-settings>z</span>',
+			html: '<a id="a" href="#cookie-settings">x</a><button id="b" class="eaddon-cookie-settings">y</button><span id="c" data-eaddon-cookie-settings>z</span>',
 		});
 		for (const id of ['a', 'b', 'c']) {
 			click(win, q(win, '#' + id));
-			assert.equal(q(win, '.imagint-cc').getAttribute('data-view'), 'prefs', id);
+			assert.equal(q(win, '.eaddon-cc').getAttribute('data-view'), 'prefs', id);
 			win.document.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-			assert.ok(q(win, '.imagint-cc').hidden, id + ' closes');
+			assert.ok(q(win, '.eaddon-cc').hidden, id + ' closes');
 		}
 	});
 
 	test(`${src}: only the text of the settings is used, never HTML`, () => {
 		const win = boot(src, { cfg: base({ t: { ...T, title: '<img src=x onerror=window.pwned=1>' } }) });
-		assert.equal(q(win, '.imagint-cc__title').textContent, '<img src=x onerror=window.pwned=1>');
-		assert.equal(q(win, '.imagint-cc img'), null);
+		assert.equal(q(win, '.eaddon-cc__title').textContent, '<img src=x onerror=window.pwned=1>');
+		assert.equal(q(win, '.eaddon-cc img'), null);
 	});
 }
 
@@ -216,9 +216,9 @@ for (const src of HEADS) {
 		const dom = new JSDOM('<!doctype html><html><body></body></html>', { url: 'https://example.test/', runScripts: 'outside-only' });
 		const win = dom.window;
 		if (cookie) {
-			win.document.cookie = `imagint_consent=${cookie}; path=/`;
+			win.document.cookie = `eaddon_consent=${cookie}; path=/`;
 		}
-		win.imagintConsentHead = { name: 'imagint_consent', version: '1.abcd', days: 180 };
+		win.eaddonConsentHead = { name: 'eaddon_consent', version: '1.abcd', days: 180 };
 		win.eval(read(src));
 		return win.dataLayer.map((a) => Array.from(a));
 	};

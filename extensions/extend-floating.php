@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-class Imagint_Extend_Floating
+class Eaddon_Extend_Floating
 {
     public function __construct()
     {
@@ -22,10 +22,10 @@ class Imagint_Extend_Floating
     public function register_controls($element, $args)
     {
         // Register only once per element
-        if (!empty($element->get_controls('imagint_enable_floating'))) return;
+        if (!empty($element->get_controls('eaddon_enable_floating'))) return;
 
         $element->start_controls_section(
-            'imagint_floating_section',
+            'eaddon_floating_section',
             [
                 'label' => __('Floating Effect', 'elementor-addon'),
                 'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
@@ -34,7 +34,7 @@ class Imagint_Extend_Floating
 
         // Enable Floating
         $element->add_control(
-            'imagint_enable_floating',
+            'eaddon_enable_floating',
             [
                 'label'        => __('Enable Floating', 'elementor-addon'),
                 'type'         => \Elementor\Controls_Manager::SWITCHER,
@@ -47,102 +47,102 @@ class Imagint_Extend_Floating
 
         // Horizontal Floating
         $element->add_control(
-            'imagint_enable_horizontal',
+            'eaddon_enable_horizontal',
             [
                 'label'        => __('Horizontal Floating', 'elementor-addon'),
                 'type'         => \Elementor\Controls_Manager::SWITCHER,
                 'return_value' => 'yes',
-                'condition'    => ['imagint_enable_floating' => 'yes'],
+                'condition'    => ['eaddon_enable_floating' => 'yes'],
             ]
         );
 
         // Left Offset (desktop only)
         $element->add_control(
-            'imagint_float_left',
+            'eaddon_float_left',
             [
                 'label'       => __('Left Offset (px)', 'elementor-addon'),
                 'type'        => \Elementor\Controls_Manager::NUMBER,
                 'default'     => 0,
                 'condition'   => [
-                    'imagint_enable_floating'   => 'yes',
-                    'imagint_enable_horizontal' => 'yes',
+                    'eaddon_enable_floating'   => 'yes',
+                    'eaddon_enable_horizontal' => 'yes',
                 ],
             ]
         );
 
         // Right Offset (desktop only)
         $element->add_control(
-            'imagint_float_right',
+            'eaddon_float_right',
             [
                 'label'       => __('Right Offset (px)', 'elementor-addon'),
                 'type'        => \Elementor\Controls_Manager::NUMBER,
                 'default'     => 0,
                 'condition'   => [
-                    'imagint_enable_floating'   => 'yes',
-                    'imagint_enable_horizontal' => 'yes',
+                    'eaddon_enable_floating'   => 'yes',
+                    'eaddon_enable_horizontal' => 'yes',
                 ],
             ]
         );
 
         // Vertical Floating
         $element->add_control(
-            'imagint_enable_vertical',
+            'eaddon_enable_vertical',
             [
                 'label'        => __('Vertical Floating', 'elementor-addon'),
                 'type'         => \Elementor\Controls_Manager::SWITCHER,
                 'return_value' => 'yes',
-                'condition'    => ['imagint_enable_floating' => 'yes'],
+                'condition'    => ['eaddon_enable_floating' => 'yes'],
             ]
         );
 
         // Top Offset (desktop only)
         $element->add_control(
-            'imagint_float_top',
+            'eaddon_float_top',
             [
                 'label'       => __('Top Offset (px)', 'elementor-addon'),
                 'type'        => \Elementor\Controls_Manager::NUMBER,
                 'default'     => 0,
                 'condition'   => [
-                    'imagint_enable_floating' => 'yes',
-                    'imagint_enable_vertical' => 'yes',
+                    'eaddon_enable_floating' => 'yes',
+                    'eaddon_enable_vertical' => 'yes',
                 ],
             ]
         );
 
         // Bottom Offset (desktop only)
         $element->add_control(
-            'imagint_float_bottom',
+            'eaddon_float_bottom',
             [
                 'label'       => __('Bottom Offset (px)', 'elementor-addon'),
                 'type'        => \Elementor\Controls_Manager::NUMBER,
                 'default'     => 0,
                 'condition'   => [
-                    'imagint_enable_floating' => 'yes',
-                    'imagint_enable_vertical' => 'yes',
+                    'eaddon_enable_floating' => 'yes',
+                    'eaddon_enable_vertical' => 'yes',
                 ],
             ]
         );
 
         // Speed
         $element->add_control(
-            'imagint_float_speed',
+            'eaddon_float_speed',
             [
                 'label'     => __('Speed (seconds)', 'elementor-addon'),
                 'type'      => \Elementor\Controls_Manager::SLIDER,
                 'range'     => ['px' => ['min' => 1, 'max' => 20, 'step' => 0.1]],
                 'default'   => ['size' => 5],
-                'condition' => ['imagint_enable_floating' => 'yes'],
+                'condition' => ['eaddon_enable_floating' => 'yes'],
             ]
         );
 
         // Hover Only
         $element->add_control(
-            'imagint_float_hover_only',
+            'eaddon_float_hover_only',
             [
                 'label'        => __('Hover Only', 'elementor-addon'),
                 'type'         => \Elementor\Controls_Manager::SWITCHER,
                 'return_value' => 'yes',
-                'condition'    => ['imagint_enable_floating' => 'yes'],
+                'condition'    => ['eaddon_enable_floating' => 'yes'],
             ]
         );
 
@@ -152,14 +152,14 @@ class Imagint_Extend_Floating
     public function add_floating_attributes($element)
     {
         // Cheap check first: most widgets do not use Floating, so do not parse all their settings for nothing.
-        if ( 'yes' !== $element->get_settings( 'imagint_enable_floating' ) ) {
+        if ( 'yes' !== $element->get_settings( 'eaddon_enable_floating' ) ) {
             return;
         }
 
         $settings = $element->get_settings_for_display();
 
         // Check if floating is enabled
-        if ( empty( $settings['imagint_enable_floating'] ) || 'yes' !== $settings['imagint_enable_floating'] ) {
+        if ( empty( $settings['eaddon_enable_floating'] ) || 'yes' !== $settings['eaddon_enable_floating'] ) {
             return;
         }
 
@@ -169,23 +169,23 @@ class Imagint_Extend_Floating
         }
 
         // Safely extract settings with proper defaults and type casting
-        $left_offset   = isset( $settings['imagint_float_left'] ) ? (int) $settings['imagint_float_left'] : 0;
-        $right_offset  = isset( $settings['imagint_float_right'] ) ? (int) $settings['imagint_float_right'] : 0;
-        $top_offset    = isset( $settings['imagint_float_top'] ) ? (int) $settings['imagint_float_top'] : 0;
-        $bottom_offset = isset( $settings['imagint_float_bottom'] ) ? (int) $settings['imagint_float_bottom'] : 0;
+        $left_offset   = isset( $settings['eaddon_float_left'] ) ? (int) $settings['eaddon_float_left'] : 0;
+        $right_offset  = isset( $settings['eaddon_float_right'] ) ? (int) $settings['eaddon_float_right'] : 0;
+        $top_offset    = isset( $settings['eaddon_float_top'] ) ? (int) $settings['eaddon_float_top'] : 0;
+        $bottom_offset = isset( $settings['eaddon_float_bottom'] ) ? (int) $settings['eaddon_float_bottom'] : 0;
 
         // Handle speed setting which is an array with 'size' key
         $speed = '5s';
-        if ( isset( $settings['imagint_float_speed'] ) && is_array( $settings['imagint_float_speed'] ) ) {
-            $speed_value = isset( $settings['imagint_float_speed']['size'] ) 
-                ? floatval( $settings['imagint_float_speed']['size'] ) 
+        if ( isset( $settings['eaddon_float_speed'] ) && is_array( $settings['eaddon_float_speed'] ) ) {
+            $speed_value = isset( $settings['eaddon_float_speed']['size'] ) 
+                ? floatval( $settings['eaddon_float_speed']['size'] ) 
                 : 5;
             $speed = $speed_value . 's';
         }
 
         // Hover only: set the class here (the old JS looked for the class on
         // descendants of the wrapper, so it never matched the wrapper itself)
-        $hover_only = isset( $settings['imagint_float_hover_only'] ) && 'yes' === $settings['imagint_float_hover_only'];
+        $hover_only = isset( $settings['eaddon_float_hover_only'] ) && 'yes' === $settings['eaddon_float_hover_only'];
 
         $vars = array(
             '--float-x-start' => $left_offset . 'px',
@@ -196,7 +196,7 @@ class Imagint_Extend_Floating
         );
 
         $element->add_render_attribute( '_wrapper', array(
-            'class' => $hover_only ? 'imagint-floating-element hover-only' : 'imagint-floating-element',
+            'class' => $hover_only ? 'eaddon-floating-element hover-only' : 'eaddon-floating-element',
             'style' => $this->format_css_vars( $vars ),
         ) );
     }
@@ -211,4 +211,4 @@ class Imagint_Extend_Floating
     }
 }
 
-new Imagint_Extend_Floating();
+new Eaddon_Extend_Floating();

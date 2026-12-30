@@ -5,12 +5,12 @@
  * chose is restored straight away, so a returning visitor never has a denied first hit. The
  * banner script sends the update when a choice is made.
  *
- * Reads window.imagintConsentHead = { name, version, days }.
+ * Reads window.eaddonConsentHead = { name, version, days }.
  */
 (function () {
 	'use strict';
 
-	var cfg = window.imagintConsentHead;
+	var cfg = window.eaddonConsentHead;
 	if (!cfg) {
 		return;
 	}

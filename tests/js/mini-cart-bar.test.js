@@ -4,7 +4,7 @@
  * Mini Cart free-shipping bar: the arithmetic the script does every time the cart changes.
  *
  * The server draws the first paint (widgets/mini-cart-widget.php, render_free_shipping_bar) and the
- * script redraws it from the numbers in .imagint-mc__fs-data (includes/class-mini-cart-fragments.php,
+ * script redraws it from the numbers in .eaddon-mc__fs-data (includes/class-mini-cart-fragments.php,
  * tested in tests/php/MiniCartFreeShippingTest.php). The two repeat the same rules, so the cases here
  * are written as "cart numbers in, bar out": if the PHP side changes a rule, change it here too.
  * Runs the readable source and the minified build the same way.
@@ -17,7 +17,7 @@ const { JSDOM } = require('jsdom');
 const { ROOT, read } = require('./helpers');
 
 const JQUERY = fs.readFileSync(path.join(ROOT, 'node_modules', 'jquery', 'dist', 'jquery.js'), 'utf8');
-const HOOK = 'frontend/element_ready/imagint_mini_cart.default';
+const HOOK = 'frontend/element_ready/eaddon_mini_cart.default';
 const SOURCES = ['assets/mini-cart/mini-cart.js', 'assets/mini-cart/mini-cart.min.js'];
 
 const CURRENCY = { symbol: 'RM', decimals: 2, decimal: '.', thousand: ',', format: '%1$s%2$s' };
@@ -26,15 +26,15 @@ const CURRENCY = { symbol: 'RM', decimals: 2, decimal: '.', thousand: ',', forma
 function widget({ mode = 'custom', threshold = 100, discounts = 'no', showEmpty = 'no', currency = CURRENCY, cart = {} } = {}) {
 	const c = Object.assign({ subtotal: 0, net: 0, auto: 0, count: 0, needs: 1, coupon: 0 }, cart);
 	return (
-		'<div id="scope"><div class="imagint-mc imagint-mc--side">' +
-		'<button type="button" class="imagint-mc__trigger"></button><div class="imagint-mc__overlay" hidden></div>' +
-		'<div class="imagint-mc__panel" hidden>' +
-		`<div class="imagint-mc__fs" data-mode="${mode}" data-threshold="${threshold}" data-discounts="${discounts}" data-show-empty="${showEmpty}"` +
+		'<div id="scope"><div class="eaddon-mc eaddon-mc--side">' +
+		'<button type="button" class="eaddon-mc__trigger"></button><div class="eaddon-mc__overlay" hidden></div>' +
+		'<div class="eaddon-mc__panel" hidden>' +
+		`<div class="eaddon-mc__fs" data-mode="${mode}" data-threshold="${threshold}" data-discounts="${discounts}" data-show-empty="${showEmpty}"` +
 		' data-msg-progress="Add {amount} more to get free shipping!" data-msg-success="You have free shipping!"' +
 		` data-currency='${JSON.stringify(currency)}'>` +
-		`<span class="imagint-mc__fs-data" hidden data-subtotal="${c.subtotal}" data-net="${c.net}" data-auto="${c.auto}" data-count="${c.count}" data-needs="${c.needs}" data-coupon="${c.coupon}"></span>` +
-		'<div class="imagint-mc__fs-text">server text</div>' +
-		'<div class="imagint-mc__fs-track" role="progressbar" aria-valuenow="0"><span class="imagint-mc__fs-fill"></span></div>' +
+		`<span class="eaddon-mc__fs-data" hidden data-subtotal="${c.subtotal}" data-net="${c.net}" data-auto="${c.auto}" data-count="${c.count}" data-needs="${c.needs}" data-coupon="${c.coupon}"></span>` +
+		'<div class="eaddon-mc__fs-text">server text</div>' +
+		'<div class="eaddon-mc__fs-track" role="progressbar" aria-valuenow="0"><span class="eaddon-mc__fs-fill"></span></div>' +
 		'</div></div></div></div>'
 	);
 }
@@ -54,19 +54,19 @@ function boot(src, opts = {}) {
 /** What the visitor sees. */
 function bar(win) {
 	const $ = win.jQuery;
-	const $fs = $('.imagint-mc__fs');
+	const $fs = $('.eaddon-mc__fs');
 	return {
 		hidden: $fs.prop('hidden'),
 		unlocked: $fs.hasClass('is-unlocked'),
-		text: $fs.find('.imagint-mc__fs-text').text(),
-		now: $fs.find('.imagint-mc__fs-track').attr('aria-valuenow'),
-		width: $fs.find('.imagint-mc__fs-fill')[0].style.width,
+		text: $fs.find('.eaddon-mc__fs-text').text(),
+		now: $fs.find('.eaddon-mc__fs-track').attr('aria-valuenow'),
+		width: $fs.find('.eaddon-mc__fs-fill')[0].style.width,
 	};
 }
 
 /** The cart changed: WooCommerce swaps in new numbers and says so. */
 function cartChanged(win, cart) {
-	const $d = win.jQuery('.imagint-mc__fs-data');
+	const $d = win.jQuery('.eaddon-mc__fs-data');
 	for (const [k, v] of Object.entries(cart)) {
 		$d.attr('data-' + k, v);
 	}
@@ -156,7 +156,7 @@ for (const src of SOURCES) {
 
 	test(`bar (${src}): a broken currency setting does not break the bar`, () => {
 		const win = boot(src, { threshold: 100, cart: { subtotal: 60, count: 1 } });
-		win.jQuery('.imagint-mc__fs').attr('data-currency', '{not json');
+		win.jQuery('.eaddon-mc__fs').attr('data-currency', '{not json');
 		cartChanged(win, { subtotal: 70 });
 		assert.equal(bar(win).text, MORE('30.00'), 'plain number, two decimals');
 	});
@@ -178,7 +178,7 @@ for (const src of SOURCES) {
 	test(`bar (${src}): the other fragment events redraw it too`, () => {
 		for (const event of ['wc_fragments_loaded', 'updated_wc_div']) {
 			const win = boot(src, { threshold: 100, cart: { subtotal: 10, count: 1 } });
-			win.jQuery('.imagint-mc__fs-data').attr('data-subtotal', '90');
+			win.jQuery('.eaddon-mc__fs-data').attr('data-subtotal', '90');
 			win.jQuery(win.document.body).trigger(event);
 			assert.equal(bar(win).text, MORE('RM10.00'), event);
 		}

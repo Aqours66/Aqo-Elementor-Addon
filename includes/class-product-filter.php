@@ -17,7 +17,7 @@
  * visitor can narrow a list but never change what the loop queries.
  *
  * Filters:
- *   imagint_swatch_color_map ( array ) colour name (slug) => hex colour.
+ *   eaddon_swatch_color_map ( array ) colour name (slug) => hex colour.
  *
  * @package Elementor_Addon
  */
@@ -26,10 +26,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Product_Filter {
+class Eaddon_Product_Filter {
 
 	/** Term meta that holds the swatch colour of an attribute term. */
-	const SWATCH_META = 'imagint_swatch_color';
+	const SWATCH_META = 'eaddon_swatch_color';
 
 	/** Attributes one request may filter by. */
 	const MAX_ATTRS = 6;
@@ -299,7 +299,7 @@ class Imagint_Product_Filter {
 
 		if ( null !== $pf['min'] || null !== $pf['max'] ) {
 			// Read by price_clauses(), which loop_run_query() hooks around this one query.
-			$args['imagint_pf_price'] = array( $pf['min'], $pf['max'] );
+			$args['eaddon_pf_price'] = array( $pf['min'], $pf['max'] );
 		}
 
 		return $args;
@@ -316,7 +316,7 @@ class Imagint_Product_Filter {
 	public static function price_clauses( $clauses, $query ) {
 		global $wpdb;
 
-		$range = ( $query instanceof WP_Query ) ? $query->get( 'imagint_pf_price' ) : null;
+		$range = ( $query instanceof WP_Query ) ? $query->get( 'eaddon_pf_price' ) : null;
 		if ( ! is_array( $range ) || ! isset( $wpdb->wc_product_meta_lookup ) ) {
 			return $clauses;
 		}
@@ -333,8 +333,8 @@ class Imagint_Product_Filter {
 			}
 		}
 
-		$clauses['join']  .= " INNER JOIN {$wpdb->wc_product_meta_lookup} imagint_pf_lookup ON {$wpdb->posts}.ID = imagint_pf_lookup.product_id ";
-		$clauses['where'] .= $wpdb->prepare( ' AND NOT ( %f < imagint_pf_lookup.min_price OR %f > imagint_pf_lookup.max_price ) ', $max, $min ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder
+		$clauses['join']  .= " INNER JOIN {$wpdb->wc_product_meta_lookup} eaddon_pf_lookup ON {$wpdb->posts}.ID = eaddon_pf_lookup.product_id ";
+		$clauses['where'] .= $wpdb->prepare( ' AND NOT ( %f < eaddon_pf_lookup.min_price OR %f > eaddon_pf_lookup.max_price ) ', $max, $min ); // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnsupportedPlaceholder
 		return $clauses;
 	}
 
@@ -358,7 +358,7 @@ class Imagint_Product_Filter {
 			return null;
 		}
 
-		$key    = 'imagint_pf_bounds_' . md5( (string) get_option( Imagint_Loop_Ajax::CACHE_VERSION_OPTION, '0' ) . get_option( 'woocommerce_tax_display_shop', '' ) );
+		$key    = 'eaddon_pf_bounds_' . md5( (string) get_option( Eaddon_Loop_Ajax::CACHE_VERSION_OPTION, '0' ) . get_option( 'woocommerce_tax_display_shop', '' ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) && 2 === count( $cached ) ) {
 			// array( 0, 0 ) is the remembered answer "nothing to show".
@@ -425,7 +425,7 @@ class Imagint_Product_Filter {
 			'purple' => '#7c3aed',
 			'pink'   => '#ec4899',
 		);
-		return (array) apply_filters( 'imagint_swatch_color_map', $map );
+		return (array) apply_filters( 'eaddon_swatch_color_map', $map );
 	}
 
 	/**
@@ -467,8 +467,8 @@ class Imagint_Product_Filter {
 	public static function term_field_add() {
 		?>
 		<div class="form-field">
-			<label for="imagint-swatch-color"><?php esc_html_e( 'Swatch colour', 'elementor-addon' ); ?></label>
-			<input type="text" name="imagint_swatch_color" id="imagint-swatch-color" value="" placeholder="#c0392b" maxlength="7" style="width:120px">
+			<label for="eaddon-swatch-color"><?php esc_html_e( 'Swatch colour', 'elementor-addon' ); ?></label>
+			<input type="text" name="eaddon_swatch_color" id="eaddon-swatch-color" value="" placeholder="#c0392b" maxlength="7" style="width:120px">
 			<p><?php esc_html_e( 'Used by the Product Filters widget. Type a hex colour such as #c0392b. Leave empty to use the name (red, blue ...) or show a text button.', 'elementor-addon' ); ?></p>
 		</div>
 		<?php
@@ -478,9 +478,9 @@ class Imagint_Product_Filter {
 		$value = ( $term && ! empty( $term->term_id ) ) ? (string) get_term_meta( $term->term_id, self::SWATCH_META, true ) : '';
 		?>
 		<tr class="form-field">
-			<th scope="row"><label for="imagint-swatch-color"><?php esc_html_e( 'Swatch colour', 'elementor-addon' ); ?></label></th>
+			<th scope="row"><label for="eaddon-swatch-color"><?php esc_html_e( 'Swatch colour', 'elementor-addon' ); ?></label></th>
 			<td>
-				<input type="text" name="imagint_swatch_color" id="imagint-swatch-color" value="<?php echo esc_attr( $value ); ?>" placeholder="#c0392b" maxlength="7" style="width:120px">
+				<input type="text" name="eaddon_swatch_color" id="eaddon-swatch-color" value="<?php echo esc_attr( $value ); ?>" placeholder="#c0392b" maxlength="7" style="width:120px">
 				<p class="description"><?php esc_html_e( 'Used by the Product Filters widget. Type a hex colour such as #c0392b. Leave empty to use the name (red, blue ...) or show a text button.', 'elementor-addon' ); ?></p>
 			</td>
 		</tr>
@@ -489,10 +489,10 @@ class Imagint_Product_Filter {
 
 	public static function term_field_save( $term_id ) {
 		// WordPress has already checked the nonce of the term screen before these hooks run.
-		if ( ! isset( $_POST['imagint_swatch_color'] ) || ! current_user_can( 'edit_term', $term_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( ! isset( $_POST['eaddon_swatch_color'] ) || ! current_user_can( 'edit_term', $term_id ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			return;
 		}
-		$typed = trim( sanitize_text_field( wp_unslash( $_POST['imagint_swatch_color'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$typed = trim( sanitize_text_field( wp_unslash( $_POST['eaddon_swatch_color'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		// "c0392b" works as well as "#c0392b".
 		if ( '' !== $typed && '#' !== $typed[0] ) {
 			$typed = '#' . $typed;

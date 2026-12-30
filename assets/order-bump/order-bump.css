@@ -1,16 +1,16 @@
-.imagint-bumps { display: grid; gap: 10px; margin: 0 0 16px; text-align: left; }
-.imagint-bump { display: grid; grid-template-columns: auto 52px 1fr auto; align-items: center; gap: 12px; padding: 12px; border: 2px dashed var(--imagint-border, #c9ced6); border-radius: var(--imagint-radius, 8px); cursor: pointer; }
-.imagint-bump.is-ticked { border-style: solid; border-color: var(--imagint-primary, #1f2937); }
-.imagint-bump__box { width: 20px; height: 20px; margin: 0; }
-.imagint-bump .imagint-bump__img { width: 52px; height: 52px; object-fit: cover; border-radius: 4px; margin: 0; float: none; }
-.imagint-bump__text { line-height: 1.35; font-weight: 600; }
-.imagint-bump__price { white-space: nowrap; text-align: right; }
-.imagint-bump__price del { opacity: .6; display: block; font-size: .85em; }
-.imagint-bump__price ins { text-decoration: none; font-weight: 700; }
+.eaddon-bumps { display: grid; gap: 10px; margin: 0 0 16px; text-align: left; }
+.eaddon-bump { display: grid; grid-template-columns: auto 52px 1fr auto; align-items: center; gap: 12px; padding: 12px; border: 2px dashed var(--eaddon-border, #c9ced6); border-radius: var(--eaddon-radius, 8px); cursor: pointer; }
+.eaddon-bump.is-ticked { border-style: solid; border-color: var(--eaddon-primary, #1f2937); }
+.eaddon-bump__box { width: 20px; height: 20px; margin: 0; }
+.eaddon-bump .eaddon-bump__img { width: 52px; height: 52px; object-fit: cover; border-radius: 4px; margin: 0; float: none; }
+.eaddon-bump__text { line-height: 1.35; font-weight: 600; }
+.eaddon-bump__price { white-space: nowrap; text-align: right; }
+.eaddon-bump__price del { opacity: .6; display: block; font-size: .85em; }
+.eaddon-bump__price ins { text-decoration: none; font-weight: 700; }
 @media (max-width: 480px) {
-	.imagint-bump { grid-template-columns: auto 1fr auto; }
-	.imagint-bump .imagint-bump__img { display: none; }
+	.eaddon-bump { grid-template-columns: auto 1fr auto; }
+	.eaddon-bump .eaddon-bump__img { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-	.imagint-bump { transition: border-color .15s; }
+	.eaddon-bump { transition: border-color .15s; }
 }

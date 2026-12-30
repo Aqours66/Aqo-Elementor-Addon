@@ -19,12 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
+class Elementor_Post_Navigation_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Post_Context;
+	use Eaddon_Post_Context;
 
 	public function get_name() {
-		return 'imagint_post_navigation';
+		return 'eaddon_post_navigation';
 	}
 
 	public function get_title() {
@@ -270,7 +270,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav' => 'flex-direction: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-nav' => 'flex-direction: {{VALUE}};',
 				),
 			)
 		);
@@ -283,7 +283,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 120 ) ),
 				'default'   => array( 'size' => 16, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -296,7 +296,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'   => array( 'size' => 12, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__link' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__link' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -308,7 +308,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-nav__link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -317,7 +317,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'item_border',
-				'selector' => '{{WRAPPER}} .imagint-post-nav__link',
+				'selector' => '{{WRAPPER}} .eaddon-post-nav__link',
 			)
 		);
 
@@ -328,7 +328,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-nav__link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__link' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -355,7 +355,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__link' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-nav__link' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -366,7 +366,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Label', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__label' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-nav__label' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -377,7 +377,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Title', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-nav__title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -388,7 +388,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Arrow', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__arrow' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-post-nav__arrow' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -403,7 +403,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-post-nav__link:hover, {{WRAPPER}} a.imagint-post-nav__link:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-post-nav__link:hover, {{WRAPPER}} a.eaddon-post-nav__link:focus-visible' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -414,7 +414,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Label', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-post-nav__link:hover .imagint-post-nav__label, {{WRAPPER}} a.imagint-post-nav__link:focus-visible .imagint-post-nav__label' => 'color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-post-nav__link:hover .eaddon-post-nav__label, {{WRAPPER}} a.eaddon-post-nav__link:focus-visible .eaddon-post-nav__label' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -425,7 +425,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Title', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-post-nav__link:hover .imagint-post-nav__title, {{WRAPPER}} a.imagint-post-nav__link:focus-visible .imagint-post-nav__title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-post-nav__link:hover .eaddon-post-nav__title, {{WRAPPER}} a.eaddon-post-nav__link:focus-visible .eaddon-post-nav__title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -436,7 +436,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Arrow', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-post-nav__link:hover .imagint-post-nav__arrow, {{WRAPPER}} a.imagint-post-nav__link:focus-visible .imagint-post-nav__arrow' => 'color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-post-nav__link:hover .eaddon-post-nav__arrow, {{WRAPPER}} a.eaddon-post-nav__link:focus-visible .eaddon-post-nav__arrow' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -447,7 +447,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} a.imagint-post-nav__link:hover, {{WRAPPER}} a.imagint-post-nav__link:focus-visible' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} a.eaddon-post-nav__link:hover, {{WRAPPER}} a.eaddon-post-nav__link:focus-visible' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -465,7 +465,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'default'   => array( 'size' => 0.2 ),
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__link, {{WRAPPER}} .imagint-post-nav__label, {{WRAPPER}} .imagint-post-nav__title, {{WRAPPER}} .imagint-post-nav__arrow' => 'transition: color {{SIZE}}s, background-color {{SIZE}}s, border-color {{SIZE}}s;',
+					'{{WRAPPER}} .eaddon-post-nav__link, {{WRAPPER}} .eaddon-post-nav__label, {{WRAPPER}} .eaddon-post-nav__title, {{WRAPPER}} .eaddon-post-nav__arrow' => 'transition: color {{SIZE}}s, background-color {{SIZE}}s, border-color {{SIZE}}s;',
 				),
 			)
 		);
@@ -487,7 +487,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'label_typography',
 				'label'    => __( 'Label Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-post-nav__label',
+				'selector' => '{{WRAPPER}} .eaddon-post-nav__label',
 			)
 		);
 
@@ -496,7 +496,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'title_typography',
 				'label'    => __( 'Title Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-post-nav__title',
+				'selector' => '{{WRAPPER}} .eaddon-post-nav__title',
 			)
 		);
 
@@ -507,7 +507,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__text' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__text' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -532,8 +532,8 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 8, 'max' => 60 ) ),
 				'default'   => array( 'size' => 20, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__arrow'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-post-nav__arrow svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__arrow'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__arrow svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -551,7 +551,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'default'    => array( 'size' => 64, 'unit' => 'px' ),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-nav__thumb' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__thumb' => 'width: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'show_image' => 'yes' ),
 			)
@@ -565,7 +565,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 20, 'max' => 300 ) ),
 				'default'   => array( 'size' => 64, 'unit' => 'px' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-post-nav__thumb' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__thumb' => 'height: {{SIZE}}{{UNIT}};',
 				),
 				'condition' => array( 'show_image' => 'yes' ),
 			)
@@ -578,7 +578,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-post-nav__thumb' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-post-nav__thumb' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'condition'  => array( 'show_image' => 'yes' ),
 			)
@@ -678,7 +678,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 		} else {
 			$html = $fallback_svg;
 		}
-		return '<span class="imagint-post-nav__arrow" aria-hidden="true">' . $html . '</span>';
+		return '<span class="eaddon-post-nav__arrow" aria-hidden="true">' . $html . '</span>';
 	}
 
 	/**
@@ -694,7 +694,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 		$label   = '';
 		if ( 'yes' === $settings['show_label'] ) {
 			$text  = $is_prev ? $settings['prev_label'] : $settings['next_label'];
-			$label = '' !== (string) $text ? '<span class="imagint-post-nav__label">' . esc_html( $text ) . '</span>' : '';
+			$label = '' !== (string) $text ? '<span class="eaddon-post-nav__label">' . esc_html( $text ) . '</span>' : '';
 		}
 
 		$arrow = '';
@@ -706,14 +706,14 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 				: $this->arrow_html( isset( $settings['next_icon'] ) ? $settings['next_icon'] : array(), $svg_next );
 		}
 
-		$class = 'imagint-post-nav__item imagint-post-nav__item--' . $dir;
+		$class = 'eaddon-post-nav__item eaddon-post-nav__item--' . $dir;
 
 		// No neighbour: an inert placeholder, or nothing.
 		if ( ! $target ) {
 			if ( 'yes' !== $settings['show_empty'] ) {
 				return '';
 			}
-			return '<div class="' . esc_attr( $class ) . '"><span class="imagint-post-nav__link is-disabled" aria-disabled="true">' . $arrow . ( $label ? '<span class="imagint-post-nav__text">' . $label . '</span>' : '' ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			return '<div class="' . esc_attr( $class ) . '"><span class="eaddon-post-nav__link is-disabled" aria-disabled="true">' . $arrow . ( $label ? '<span class="eaddon-post-nav__text">' . $label . '</span>' : '' ) . '</span></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 		}
 
 		$thumb = '';
@@ -721,7 +721,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			$size = ! empty( $settings['image_size'] ) ? $settings['image_size'] : 'thumbnail';
 			$img  = has_post_thumbnail( $target ) ? get_the_post_thumbnail( $target, $size, array( 'loading' => 'lazy', 'alt' => '' ) ) : '';
 			if ( $img ) {
-				$thumb = '<span class="imagint-post-nav__thumb">' . $img . '</span>';
+				$thumb = '<span class="eaddon-post-nav__thumb">' . $img . '</span>';
 			}
 		}
 
@@ -732,10 +732,10 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			if ( $words > 0 ) {
 				$raw = wp_trim_words( $raw, $words, '…' );
 			}
-			$title = '<span class="imagint-post-nav__title">' . esc_html( wp_strip_all_tags( $raw ) ) . '</span>';
+			$title = '<span class="eaddon-post-nav__title">' . esc_html( wp_strip_all_tags( $raw ) ) . '</span>';
 		}
 
-		$text = ( $label || $title ) ? '<span class="imagint-post-nav__text">' . $label . $title . '</span>' : '';
+		$text = ( $label || $title ) ? '<span class="eaddon-post-nav__text">' . $label . $title . '</span>' : '';
 
 		// Without a visible label or title the link still needs a name for screen readers.
 		$aria = '';
@@ -743,7 +743,7 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			$aria = ' aria-label="' . esc_attr( ( $is_prev ? __( 'Previous post: ', 'elementor-addon' ) : __( 'Next post: ', 'elementor-addon' ) ) . wp_strip_all_tags( get_the_title( $target ) ) ) . '"';
 		}
 
-		return '<div class="' . esc_attr( $class ) . '"><a class="imagint-post-nav__link" href="' . esc_url( get_permalink( $target ) ) . '" rel="' . esc_attr( $dir ) . '"' . $aria . '>' . $arrow . $thumb . $text . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
+		return '<div class="' . esc_attr( $class ) . '"><a class="eaddon-post-nav__link" href="' . esc_url( get_permalink( $target ) ) . '" rel="' . esc_attr( $dir ) . '"' . $aria . '>' . $arrow . $thumb . $text . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
 	}
 
 	protected function render() {
@@ -765,6 +765,6 @@ class Elementor_Post_Navigation_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		echo '<nav class="imagint-post-nav" aria-label="' . esc_attr__( 'Post navigation', 'elementor-addon' ) . '">' . $out . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
+		echo '<nav class="eaddon-post-nav" aria-label="' . esc_attr__( 'Post navigation', 'elementor-addon' ) . '">' . $out . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part is escaped above.
 	}
 }

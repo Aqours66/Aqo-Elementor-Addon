@@ -14,14 +14,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Popup_Tag extends Data_Tag {
+class Eaddon_Popup_Tag extends Data_Tag {
 
 	public function get_name() {
-		return 'imagint-popup';
+		return 'eaddon-popup';
 	}
 
 	public function get_group() {
-		return 'imagint-popup';
+		return 'eaddon-popup';
 	}
 
 	public function get_title() {
@@ -34,8 +34,8 @@ class Imagint_Popup_Tag extends Data_Tag {
 
 	protected function register_controls() {
 		$options = array();
-		if ( class_exists( 'Imagint_Theme_Builder' ) ) {
-			foreach ( Imagint_Theme_Builder::get_popups() as $id => $title ) {
+		if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
+			foreach ( Eaddon_Theme_Builder::get_popups() as $id => $title ) {
 				/* translators: 1: popup title, 2: popup ID */
 				$options[ (string) $id ] = sprintf( __( '%1$s (#%2$d)', 'elementor-addon' ), $title, $id );
 			}
@@ -61,9 +61,9 @@ class Imagint_Popup_Tag extends Data_Tag {
 		$pick = isset( $s['popup'] ) ? (string) $s['popup'] : '';
 
 		if ( 'close' === $pick ) {
-			return '#imagint-popup-close';
+			return '#eaddon-popup-close';
 		}
 
-		return ctype_digit( $pick ) && (int) $pick > 0 ? '#imagint-popup-' . (int) $pick : '';
+		return ctype_digit( $pick ) && (int) $pick > 0 ? '#eaddon-popup-' . (int) $pick : '';
 	}
 }

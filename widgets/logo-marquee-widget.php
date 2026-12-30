@@ -20,9 +20,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Logo_Marquee_Widget extends Imagint_Base_Widget {
+class Elementor_Logo_Marquee_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -426,7 +426,7 @@ class Elementor_Logo_Marquee_Widget extends Imagint_Base_Widget {
 		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped
 		$show_pause = 'yes' === $settings['show_pause_button'];
 		if ( $show_pause ) {
-			echo '<div class="imagint-mq-wrap">';
+			echo '<div class="eaddon-mq-wrap">';
 		}
 		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '" data-speed="' . esc_attr( $speed ) . '" data-scroll-label="' . esc_attr__( 'Scrollable logo list', 'elementor-addon' ) . '">';
 		echo '<div class="lmq-track">';
@@ -435,7 +435,7 @@ class Elementor_Logo_Marquee_Widget extends Imagint_Base_Widget {
 		echo '</div></div>';
 		if ( $show_pause ) {
 			printf(
-				'<button type="button" class="imagint-mq-pause" aria-pressed="false" aria-label="%1$s" data-label-pause="%1$s" data-label-play="%2$s"><svg class="imagint-mq-icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="imagint-mq-icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg></button></div>',
+				'<button type="button" class="eaddon-mq-pause" aria-pressed="false" aria-label="%1$s" data-label-pause="%1$s" data-label-play="%2$s"><svg class="eaddon-mq-icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="eaddon-mq-icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg></button></div>',
 				esc_attr__( 'Pause animation', 'elementor-addon' ),
 				esc_attr__( 'Play animation', 'elementor-addon' )
 			);

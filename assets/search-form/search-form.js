@@ -12,10 +12,10 @@
 		if (!root || root.getAttribute('data-sf-ready')) return;
 		root.setAttribute('data-sf-ready', '1');
 
-		var form = root.querySelector('.imagint-sf__form');
-		var input = root.querySelector('.imagint-sf__input');
-		var clear = root.querySelector('.imagint-sf__clear');
-		var box = root.querySelector('.imagint-sf__results');
+		var form = root.querySelector('.eaddon-sf__form');
+		var input = root.querySelector('.eaddon-sf__input');
+		var clear = root.querySelector('.eaddon-sf__clear');
+		var box = root.querySelector('.eaddon-sf__results');
 		if (!form || !input) return;
 
 		var editing = !!(window.elementorFrontend && elementorFrontend.isEditMode && elementorFrontend.isEditMode());
@@ -40,7 +40,7 @@
 		var active = -1;
 
 		function items() {
-			return box ? box.querySelectorAll('.imagint-sf__item') : [];
+			return box ? box.querySelectorAll('.eaddon-sf__item') : [];
 		}
 
 		function close() {
@@ -76,7 +76,7 @@
 
 		function message(text) {
 			var m = document.createElement('div');
-			m.className = 'imagint-sf__msg';
+			m.className = 'eaddon-sf__msg';
 			m.textContent = text;
 			box.appendChild(m);
 		}
@@ -114,20 +114,20 @@
 
 			results.forEach(function (r, i) {
 				var a = document.createElement('a');
-				a.className = 'imagint-sf__item';
+				a.className = 'eaddon-sf__item';
 				a.href = r.url;
 				a.id = root.id + '-opt-' + i;
 				a.setAttribute('role', 'option');
 				a.setAttribute('aria-selected', 'false');
 
 				var t = document.createElement('span');
-				t.className = 'imagint-sf__title';
+				t.className = 'eaddon-sf__title';
 				t.textContent = decode(r.title || '') || r.url;
 				a.appendChild(t);
 
 				if (showType && r.subtype) {
 					var k = document.createElement('span');
-					k.className = 'imagint-sf__type';
+					k.className = 'eaddon-sf__type';
 					k.textContent = labels[r.subtype] || r.subtype;
 					a.appendChild(k);
 				}
@@ -137,7 +137,7 @@
 			var all = root.getAttribute('data-all');
 			if (all) {
 				var more = document.createElement('a');
-				more.className = 'imagint-sf__all';
+				more.className = 'eaddon-sf__all';
 				more.href = allUrl(q);
 				more.textContent = all;
 				box.appendChild(more);
@@ -227,7 +227,7 @@
 	}
 
 	function boot() {
-		Array.prototype.forEach.call(document.querySelectorAll('.imagint-sf'), init);
+		Array.prototype.forEach.call(document.querySelectorAll('.eaddon-sf'), init);
 	}
 
 	if (document.readyState === 'loading') {
@@ -238,8 +238,8 @@
 
 	// Elementor editor: runs each time the widget is (re)rendered in the preview.
 	function hookElementor() {
-		elementorFrontend.hooks.addAction('frontend/element_ready/imagint_search_form.default', function ($scope) {
-			var el = $scope && $scope[0] ? $scope[0].querySelector('.imagint-sf') : null;
+		elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_search_form.default', function ($scope) {
+			var el = $scope && $scope[0] ? $scope[0].querySelector('.eaddon-sf') : null;
 			init(el);
 		});
 	}

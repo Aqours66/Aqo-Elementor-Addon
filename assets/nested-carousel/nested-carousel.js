@@ -5,13 +5,13 @@
     'use strict';
 
     function init(root) {
-        if (!root || root.imagintCarousel) return;
-        root.imagintCarousel = true;
+        if (!root || root.eaddonCarousel) return;
+        root.eaddonCarousel = true;
 
-        var track = root.querySelector('.imagint-nc__track');
-        var prev = root.querySelector('.imagint-nc__arrow--prev');
-        var next = root.querySelector('.imagint-nc__arrow--next');
-        var dots = root.querySelector('.imagint-nc__dots');
+        var track = root.querySelector('.eaddon-nc__track');
+        var prev = root.querySelector('.eaddon-nc__arrow--prev');
+        var next = root.querySelector('.eaddon-nc__arrow--next');
+        var dots = root.querySelector('.eaddon-nc__dots');
         var loop = root.getAttribute('data-loop') === '1';
         var interval = parseInt(root.getAttribute('data-autoplay'), 10) || 0;
         var paused = false;
@@ -66,7 +66,7 @@
             while (dots.children.length < count) {
                 var dot = document.createElement('button');
                 dot.type = 'button';
-                dot.className = 'imagint-nc__dot';
+                dot.className = 'eaddon-nc__dot';
                 dot.setAttribute('aria-label', String(dots.children.length + 1));
                 dots.appendChild(dot);
             }
@@ -84,8 +84,8 @@
             });
         }
         track.addEventListener('scroll', function () {
-            window.clearTimeout(track.imagintTimer);
-            track.imagintTimer = window.setTimeout(paint, 80);
+            window.clearTimeout(track.eaddonTimer);
+            track.eaddonTimer = window.setTimeout(paint, 80);
         });
 
         // The editor adds slide containers after this runs, and widths change with the screen.
@@ -108,8 +108,8 @@
     }
 
     $(window).on('elementor/frontend/init', function () {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint-nested-carousel.default', function ($scope) {
-            init($scope[0].querySelector('.imagint-nc'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon-nested-carousel.default', function ($scope) {
+            init($scope[0].querySelector('.eaddon-nc'));
         });
     });
 })(jQuery);

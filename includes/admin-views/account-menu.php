@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 wp_enqueue_media(); // The "Upload your own" icon picker.
 
-$am_rows  = Imagint_Account_Menu::rows();
-$am_icons = Imagint_Account_Menu::icons();
+$am_rows  = Eaddon_Account_Menu::rows();
+$am_icons = Eaddon_Account_Menu::icons();
 $am_state = isset( $_GET['account_menu'] ) ? sanitize_key( wp_unslash( $_GET['account_menu'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a notice.
 
 /**
@@ -28,7 +28,7 @@ $am_render_row = function ( $row, $i ) use ( $am_icons ) {
 	$enabled = $blank ? true : ! empty( $row['enabled'] );
 	$icon    = $blank ? 'star' : $row['icon'];
 	$icon_id = $blank ? 0 : ( isset( $row['icon_id'] ) ? (int) $row['icon_id'] : 0 );
-	$icon_ur = $icon_id ? Imagint_Account_Menu::icon_url( $icon_id ) : '';
+	$icon_ur = $icon_id ? Eaddon_Account_Menu::icon_url( $icon_id ) : '';
 	$label   = $blank ? '' : ( $custom || $row['label'] !== $row['default'] ? $row['label'] : '' );
 	$key     = $blank ? '' : $row['key'];
 	$name    = 'tabs[' . $i . ']';
@@ -49,9 +49,9 @@ $am_render_row = function ( $row, $i ) use ( $am_icons ) {
 				<?php foreach ( $am_icons as $icon_key => $icon_label ) : ?>
 					<option value="<?php echo esc_attr( $icon_key ); ?>" <?php selected( $icon, $icon_key ); ?>><?php echo esc_html( $icon_label ); ?></option>
 				<?php endforeach; ?>
-				<option value="<?php echo esc_attr( Imagint_Account_Menu::ICON_CUSTOM ); ?>" <?php selected( $icon, Imagint_Account_Menu::ICON_CUSTOM ); ?>><?php esc_html_e( 'Upload your own…', 'elementor-addon' ); ?></option>
+				<option value="<?php echo esc_attr( Eaddon_Account_Menu::ICON_CUSTOM ); ?>" <?php selected( $icon, Eaddon_Account_Menu::ICON_CUSTOM ); ?>><?php esc_html_e( 'Upload your own…', 'elementor-addon' ); ?></option>
 			</select>
-			<span class="eaa-am-upload"<?php echo Imagint_Account_Menu::ICON_CUSTOM === $icon ? '' : ' hidden'; ?>>
+			<span class="eaa-am-upload"<?php echo Eaddon_Account_Menu::ICON_CUSTOM === $icon ? '' : ' hidden'; ?>>
 				<span class="eaa-am-preview"><?php if ( $icon_ur ) : ?><img src="<?php echo esc_url( $icon_ur ); ?>" alt="" /><?php endif; ?></span>
 				<button type="button" class="button eaa-am-pick"><?php esc_html_e( 'Choose image', 'elementor-addon' ); ?></button>
 				<input type="hidden" class="eaa-am-icon-id" name="<?php echo esc_attr( $name ); ?>[icon_id]" value="<?php echo esc_attr( $icon_id ); ?>" />
@@ -99,8 +99,8 @@ $am_render_row = function ( $row, $i ) use ( $am_icons ) {
 <?php endif; ?>
 
 <form method="post" id="eaa-account-menu" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="eaa-settings eaa-am">
-	<input type="hidden" name="action" value="imagint_account_menu_save" />
-	<?php wp_nonce_field( Imagint_Account_Menu::NONCE ); ?>
+	<input type="hidden" name="action" value="eaddon_account_menu_save" />
+	<?php wp_nonce_field( Eaddon_Account_Menu::NONCE ); ?>
 
 	<section class="eaa-list-group eaa-corners">
 		<header class="eaa-list-head">
@@ -122,7 +122,7 @@ $am_render_row = function ( $row, $i ) use ( $am_icons ) {
 		<div class="eaa-am-actions">
 			<button type="button" class="button" id="eaa-am-add"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span> <?php esc_html_e( 'Add a tab', 'elementor-addon' ); ?></button>
 			<button type="submit" class="button button-primary"><?php esc_html_e( 'Save menu', 'elementor-addon' ); ?></button>
-			<?php if ( Imagint_Account_Menu::is_customised() ) : ?>
+			<?php if ( Eaddon_Account_Menu::is_customised() ) : ?>
 				<button type="submit" name="reset_menu" value="1" class="button-link button-link-delete eaa-am-reset" data-confirm="<?php esc_attr_e( 'Go back to the WooCommerce default menu? Your own tabs will be deleted.', 'elementor-addon' ); ?>"><?php esc_html_e( 'Reset to default', 'elementor-addon' ); ?></button>
 			<?php endif; ?>
 		</div>

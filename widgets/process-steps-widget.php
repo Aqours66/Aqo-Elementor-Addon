@@ -23,9 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Process_Steps_Widget extends Imagint_Base_Widget {
+class Elementor_Process_Steps_Widget extends Eaddon_Base_Widget {
 
-	use \Imagint_Dynamic_Source;
+	use \Eaddon_Dynamic_Source;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -44,7 +44,7 @@ class Elementor_Process_Steps_Widget extends Imagint_Base_Widget {
 
 
 	public function get_name() {
-		return 'imagint_process_steps';
+		return 'eaddon_process_steps';
 	}
 
 	public function get_title() {

@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Imagint Glass & Gradient Border
+ * Addon Glass & Gradient Border
  *
  * Adds an Advanced > Glass & Gradient Border section to widgets and containers:
  *  - Glassmorphism: translucent background, backdrop blur, soft border and shadow.
@@ -15,9 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * the glass background, and set the glass border to none when using the
  * gradient border (otherwise you get two borders).
  */
-class Imagint_Extend_Glass {
+class Eaddon_Extend_Glass {
 
-	const HANDLE = 'imagint-glass';
+	const HANDLE = 'eaddon-glass';
 
 	public function __construct() {
 		// Widgets.
@@ -46,7 +46,7 @@ class Imagint_Extend_Glass {
 	}
 
 	public function maybe_enqueue_style( $element ) {
-		if ( 'yes' === $element->get_settings( 'imagint_glass_enable' ) || 'yes' === $element->get_settings( 'imagint_gborder_enable' ) ) {
+		if ( 'yes' === $element->get_settings( 'eaddon_glass_enable' ) || 'yes' === $element->get_settings( 'eaddon_gborder_enable' ) ) {
 			$this->enqueue_style();
 		}
 	}
@@ -64,27 +64,27 @@ class Imagint_Extend_Glass {
 
 	public function register_controls( $element, $args ) {
 		// Register only once per element.
-		if ( ! empty( $element->get_controls( 'imagint_glass_enable' ) ) ) {
+		if ( ! empty( $element->get_controls( 'eaddon_glass_enable' ) ) ) {
 			return;
 		}
 
 		$manager = \Elementor\Controls_Manager::class;
 
-		$glass_on   = array( 'imagint_glass_enable' => 'yes' );
-		$gborder_on = array( 'imagint_gborder_enable' => 'yes' );
-		$g          = '{{WRAPPER}}.imagint-glass-yes';
-		$ring       = '{{WRAPPER}}.imagint-gborder-yes::after';
+		$glass_on   = array( 'eaddon_glass_enable' => 'yes' );
+		$gborder_on = array( 'eaddon_gborder_enable' => 'yes' );
+		$g          = '{{WRAPPER}}.eaddon-glass-yes';
+		$ring       = '{{WRAPPER}}.eaddon-gborder-yes::after';
 
 		$either = array(
 			'relation' => 'or',
 			'terms'    => array(
-				array( 'name' => 'imagint_glass_enable', 'operator' => '==', 'value' => 'yes' ),
-				array( 'name' => 'imagint_gborder_enable', 'operator' => '==', 'value' => 'yes' ),
+				array( 'name' => 'eaddon_glass_enable', 'operator' => '==', 'value' => 'yes' ),
+				array( 'name' => 'eaddon_gborder_enable', 'operator' => '==', 'value' => 'yes' ),
 			),
 		);
 
 		$element->start_controls_section(
-			'imagint_glass_section',
+			'eaddon_glass_section',
 			array(
 				'label' => __( 'Glass & Gradient Border', 'elementor-addon' ),
 				'tab'   => $manager::TAB_ADVANCED,
@@ -95,7 +95,7 @@ class Imagint_Extend_Glass {
 		 * Glassmorphism
 		 * ------------------------------------------------------------- */
 		$element->add_control(
-			'imagint_glass_enable',
+			'eaddon_glass_enable',
 			array(
 				'label'        => __( 'Glass Effect', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -103,12 +103,12 @@ class Imagint_Extend_Glass {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-glass-',
+				'prefix_class' => 'eaddon-glass-',
 			)
 		);
 
 		$element->add_control(
-			'imagint_glass_bg',
+			'eaddon_glass_bg',
 			array(
 				'label'       => __( 'Glass Color', 'elementor-addon' ),
 				'type'        => $manager::COLOR,
@@ -122,7 +122,7 @@ class Imagint_Extend_Glass {
 		);
 
 		$element->add_responsive_control(
-			'imagint_glass_blur',
+			'eaddon_glass_blur',
 			array(
 				'label'       => __( 'Blur', 'elementor-addon' ),
 				'type'        => $manager::SLIDER,
@@ -132,13 +132,13 @@ class Imagint_Extend_Glass {
 				'description' => __( 'Set a lower blur on mobile for better performance.', 'elementor-addon' ),
 				'condition'   => $glass_on,
 				'selectors'   => array(
-					$g => '--imagint-blur: {{SIZE}}px;',
+					$g => '--eaddon-blur: {{SIZE}}px;',
 				),
 			)
 		);
 
 		$element->add_control(
-			'imagint_glass_saturate',
+			'eaddon_glass_saturate',
 			array(
 				'label'      => __( 'Saturation (%)', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -147,13 +147,13 @@ class Imagint_Extend_Glass {
 				'default'    => array( 'unit' => 'px', 'size' => 130 ),
 				'condition'  => $glass_on,
 				'selectors'  => array(
-					$g => '--imagint-sat: {{SIZE}}%;',
+					$g => '--eaddon-sat: {{SIZE}}%;',
 				),
 			)
 		);
 
 		$element->add_control(
-			'imagint_glass_bg_hover',
+			'eaddon_glass_bg_hover',
 			array(
 				'label'       => __( 'Hover Glass Color', 'elementor-addon' ),
 				'type'        => $manager::COLOR,
@@ -168,7 +168,7 @@ class Imagint_Extend_Glass {
 		$element->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			array(
-				'name'           => 'imagint_glass_border',
+				'name'           => 'eaddon_glass_border',
 				'selector'       => $g,
 				'condition'      => $glass_on,
 				'fields_options' => array(
@@ -190,7 +190,7 @@ class Imagint_Extend_Glass {
 		$element->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
-				'name'           => 'imagint_glass_shadow',
+				'name'           => 'eaddon_glass_shadow',
 				'selector'       => $g,
 				'condition'      => $glass_on,
 				'fields_options' => array(
@@ -212,14 +212,14 @@ class Imagint_Extend_Glass {
 		 * Gradient border
 		 * ------------------------------------------------------------- */
 		$element->add_control(
-			'imagint_gborder_hr',
+			'eaddon_gborder_hr',
 			array(
 				'type' => $manager::DIVIDER,
 			)
 		);
 
 		$element->add_control(
-			'imagint_gborder_enable',
+			'eaddon_gborder_enable',
 			array(
 				'label'        => __( 'Gradient Border', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -227,14 +227,14 @@ class Imagint_Extend_Glass {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-gborder-',
+				'prefix_class' => 'eaddon-gborder-',
 			)
 		);
 
 		$element->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
 			array(
-				'name'           => 'imagint_gborder_bg',
+				'name'           => 'eaddon_gborder_bg',
 				'label'          => __( 'Border Gradient', 'elementor-addon' ),
 				'types'          => array( 'gradient' ),
 				'selector'       => $ring,
@@ -251,7 +251,7 @@ class Imagint_Extend_Glass {
 		);
 
 		$element->add_control(
-			'imagint_gborder_width',
+			'eaddon_gborder_width',
 			array(
 				'label'      => __( 'Border Width', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -266,7 +266,7 @@ class Imagint_Extend_Glass {
 		);
 
 		$element->add_control(
-			'imagint_gborder_anim',
+			'eaddon_gborder_anim',
 			array(
 				'label'        => __( 'Animate Gradient', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -274,13 +274,13 @@ class Imagint_Extend_Glass {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-gborder-anim-',
+				'prefix_class' => 'eaddon-gborder-anim-',
 				'condition'    => $gborder_on,
 			)
 		);
 
 		$element->add_control(
-			'imagint_gborder_speed',
+			'eaddon_gborder_speed',
 			array(
 				'label'      => __( 'Animation Duration (s)', 'elementor-addon' ),
 				'type'       => $manager::SLIDER,
@@ -288,17 +288,17 @@ class Imagint_Extend_Glass {
 				'range'      => array( 'px' => array( 'min' => 1, 'max' => 20, 'step' => 0.5 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 6 ),
 				'condition'  => array(
-					'imagint_gborder_enable' => 'yes',
-					'imagint_gborder_anim'   => 'yes',
+					'eaddon_gborder_enable' => 'yes',
+					'eaddon_gborder_anim'   => 'yes',
 				),
 				'selectors'  => array(
-					'{{WRAPPER}}.imagint-gborder-anim-yes::after' => 'animation-duration: {{SIZE}}s;',
+					'{{WRAPPER}}.eaddon-gborder-anim-yes::after' => 'animation-duration: {{SIZE}}s;',
 				),
 			)
 		);
 
 		$element->add_control(
-			'imagint_gborder_hover',
+			'eaddon_gborder_hover',
 			array(
 				'label'        => __( 'Show on Hover Only', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -306,7 +306,7 @@ class Imagint_Extend_Glass {
 				'label_off'    => __( 'No', 'elementor-addon' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-gborder-hover-',
+				'prefix_class' => 'eaddon-gborder-hover-',
 				'condition'    => $gborder_on,
 			)
 		);
@@ -315,7 +315,7 @@ class Imagint_Extend_Glass {
 		 * Shared shape
 		 * ------------------------------------------------------------- */
 		$element->add_control(
-			'imagint_glass_shape_hr',
+			'eaddon_glass_shape_hr',
 			array(
 				'type'       => $manager::DIVIDER,
 				'conditions' => $either,
@@ -323,7 +323,7 @@ class Imagint_Extend_Glass {
 		);
 
 		$element->add_responsive_control(
-			'imagint_glass_radius',
+			'eaddon_glass_radius',
 			array(
 				'label'      => __( 'Border Radius', 'elementor-addon' ),
 				'type'       => $manager::DIMENSIONS,
@@ -344,7 +344,7 @@ class Imagint_Extend_Glass {
 		);
 
 		$element->add_control(
-			'imagint_glass_clip',
+			'eaddon_glass_clip',
 			array(
 				'label'        => __( 'Clip Content to Radius', 'elementor-addon' ),
 				'type'         => $manager::SWITCHER,
@@ -363,4 +363,4 @@ class Imagint_Extend_Glass {
 	}
 }
 
-new Imagint_Extend_Glass();
+new Eaddon_Extend_Glass();

@@ -30,7 +30,7 @@ class BackInStockTest extends TestCase {
 	/* ---------------- helpers ---------------- */
 
 	private static function meta( $id ) {
-		return get_post_meta( $id, Imagint_Back_In_Stock::META );
+		return get_post_meta( $id, Eaddon_Back_In_Stock::META );
 	}
 
 	private static function emails( $id ) {
@@ -45,7 +45,7 @@ class BackInStockTest extends TestCase {
 	/** Post a signup and return the answer. */
 	private static function subscribe( array $post ) {
 		$_POST = $post;
-		return eaa_s_reply( array( 'Imagint_Back_In_Stock', 'ajax_subscribe' ) );
+		return eaa_s_reply( array( 'Eaddon_Back_In_Stock', 'ajax_subscribe' ) );
 	}
 
 	/** A sold-out simple product 10. */
@@ -54,7 +54,7 @@ class BackInStockTest extends TestCase {
 	}
 
 	private static function rate_key() {
-		return Imagint_Back_In_Stock::RATE_PREFIX . md5( '203.0.113.9' );
+		return Eaddon_Back_In_Stock::RATE_PREFIX . md5( '203.0.113.9' );
 	}
 
 	/* ================================================================
@@ -73,7 +73,7 @@ class BackInStockTest extends TestCase {
 
 	public function test_the_hidden_trap_field_answers_yes_and_stores_nothing() {
 		self::sold_out();
-		$reply = self::subscribe( array( 'email' => 'bot@example.com', 'product_id' => '10', 'imagint_hp' => 'http://spam' ) );
+		$reply = self::subscribe( array( 'email' => 'bot@example.com', 'product_id' => '10', 'eaddon_hp' => 'http://spam' ) );
 
 		$this->assertTrue( $reply['ok'], 'a bot must learn nothing' );
 		$this->assertSame( 'subscribed', $reply['code'] );
@@ -191,7 +191,7 @@ class BackInStockTest extends TestCase {
 
 	public function test_the_rate_limit_is_per_visitor_and_can_be_changed() {
 		self::sold_out();
-		$GLOBALS['eaa_s']['filters']['imagint_bis_rate_limit'] = 2;
+		$GLOBALS['eaa_s']['filters']['eaddon_bis_rate_limit'] = 2;
 
 		$GLOBALS['eaa_s']['transients'][ self::rate_key() ] = 2;
 		$this->assertSame( 'rate', self::subscribe( array( 'email' => 'a@b.com', 'product_id' => '10' ) )['code'] );
@@ -209,7 +209,7 @@ class BackInStockTest extends TestCase {
 
 	public function test_a_product_keeps_a_limited_number_of_signups() {
 		self::sold_out();
-		$GLOBALS['eaa_s']['filters']['imagint_bis_max_per_product'] = 2;
+		$GLOBALS['eaa_s']['filters']['eaddon_bis_max_per_product'] = 2;
 
 		$this->assertTrue( self::subscribe( array( 'email' => 'a@b.com', 'product_id' => '10' ) )['ok'] );
 		$this->assertTrue( self::subscribe( array( 'email' => 'b@b.com', 'product_id' => '10' ) )['ok'] );
@@ -226,27 +226,27 @@ class BackInStockTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_a_restock_schedules_one_send_only_when_somebody_is_waiting() {
-		add_post_meta( 10, Imagint_Back_In_Stock::META, '100|a@b.com' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, '100|a@b.com' );
 
-		Imagint_Back_In_Stock::on_stock_status( 10, 'outofstock' );
-		Imagint_Back_In_Stock::on_stock_status( 10, 'onbackorder' );
-		Imagint_Back_In_Stock::on_stock_status( 0, 'instock' );
-		Imagint_Back_In_Stock::on_stock_status( 77, 'instock' ); // Nobody waits for 77.
+		Eaddon_Back_In_Stock::on_stock_status( 10, 'outofstock' );
+		Eaddon_Back_In_Stock::on_stock_status( 10, 'onbackorder' );
+		Eaddon_Back_In_Stock::on_stock_status( 0, 'instock' );
+		Eaddon_Back_In_Stock::on_stock_status( 77, 'instock' ); // Nobody waits for 77.
 		$this->assertSame( array(), $GLOBALS['eaa_s']['events'] );
 
-		Imagint_Back_In_Stock::on_stock_status( 10, 'instock' );
-		Imagint_Back_In_Stock::on_stock_status( 10, 'instock' ); // A bulk edit can fire it twice.
+		Eaddon_Back_In_Stock::on_stock_status( 10, 'instock' );
+		Eaddon_Back_In_Stock::on_stock_status( 10, 'instock' ); // A bulk edit can fire it twice.
 		$this->assertCount( 1, $GLOBALS['eaa_s']['events'] );
-		$this->assertSame( Imagint_Back_In_Stock::CRON, $GLOBALS['eaa_s']['events'][0][1] );
+		$this->assertSame( Eaddon_Back_In_Stock::CRON, $GLOBALS['eaa_s']['events'][0][1] );
 		$this->assertSame( array( 10 ), $GLOBALS['eaa_s']['events'][0][2] );
 	}
 
 	public function test_everyone_waiting_gets_one_email_and_leaves_the_list() {
 		eaa_s_product( 10, array( 'stock' => 'instock', 'name' => 'Blue Mug' ) );
-		add_post_meta( 10, Imagint_Back_In_Stock::META, '100|a@b.com' );
-		add_post_meta( 10, Imagint_Back_In_Stock::META, '200|c@d.com' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, '100|a@b.com' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, '200|c@d.com' );
 
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 
 		$this->assertSame( array( 'a@b.com', 'c@d.com' ), array_column( $GLOBALS['eaa_s']['mails'], 'to' ) );
 		$this->assertSame( array(), self::meta( 10 ) );
@@ -255,58 +255,58 @@ class BackInStockTest extends TestCase {
 		$mail = $GLOBALS['eaa_s']['mails'][0];
 		$this->assertSame( 'Blue Mug is back in stock', $mail['subject'] );
 		$this->assertStringContainsString( 'https://example.test/product/10', $mail['body'], 'a link to the product' );
-		$this->assertStringContainsString( 'imagint_bis_unsub=1', $mail['body'], 'and a way out' );
+		$this->assertStringContainsString( 'eaddon_bis_unsub=1', $mail['body'], 'and a way out' );
 		$this->assertStringContainsString( 'List-Unsubscribe:', implode( "\n", $mail['headers'] ) );
 
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 		$this->assertCount( 2, $GLOBALS['eaa_s']['mails'], 'running it again sends nothing new' );
 	}
 
 	public function test_nobody_is_emailed_when_the_product_is_not_for_sale_again() {
-		add_post_meta( 10, Imagint_Back_In_Stock::META, '100|a@b.com' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, '100|a@b.com' );
 
 		eaa_s_product( 10, array( 'stock' => 'outofstock' ) );
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 		$this->assertSame( array(), $GLOBALS['eaa_s']['mails'], 'sold out again before the email went out' );
 		$this->assertCount( 1, self::meta( 10 ), 'they keep waiting for the next restock' );
 
 		eaa_s_product( 10, array( 'stock' => 'instock' ) );
 		$GLOBALS['eaa_s']['posts'][10]['status'] = 'draft';
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 		$this->assertSame( array(), $GLOBALS['eaa_s']['mails'], 'taken off the shop' );
 
-		Imagint_Back_In_Stock::send_batch( 12345 ); // A product that is gone.
+		Eaddon_Back_In_Stock::send_batch( 12345 ); // A product that is gone.
 		$this->assertSame( array(), $GLOBALS['eaa_s']['mails'] );
 	}
 
 	public function test_a_variation_is_judged_by_the_status_of_its_product_page() {
 		eaa_s_product( 10, array( 'type' => 'variable', 'stock' => 'instock' ) );
 		eaa_s_product( 14, array( 'type' => 'variation', 'parent' => 10, 'stock' => 'instock' ) );
-		add_post_meta( 14, Imagint_Back_In_Stock::META, '100|a@b.com' );
+		add_post_meta( 14, Eaddon_Back_In_Stock::META, '100|a@b.com' );
 
 		$GLOBALS['eaa_s']['posts'][10]['status'] = 'private';
-		Imagint_Back_In_Stock::send_batch( 14 );
+		Eaddon_Back_In_Stock::send_batch( 14 );
 		$this->assertSame( array(), $GLOBALS['eaa_s']['mails'] );
 
 		$GLOBALS['eaa_s']['posts'][10]['status'] = 'publish';
-		Imagint_Back_In_Stock::send_batch( 14 );
+		Eaddon_Back_In_Stock::send_batch( 14 );
 		$this->assertSame( array( 'a@b.com' ), array_column( $GLOBALS['eaa_s']['mails'], 'to' ) );
 	}
 
 	public function test_a_big_list_goes_out_in_batches_with_the_next_one_scheduled() {
 		eaa_s_product( 10, array( 'stock' => 'instock' ) );
 		for ( $i = 1; $i <= 5; $i++ ) {
-			add_post_meta( 10, Imagint_Back_In_Stock::META, ( 100 + $i ) . "|p$i@b.com" );
+			add_post_meta( 10, Eaddon_Back_In_Stock::META, ( 100 + $i ) . "|p$i@b.com" );
 		}
-		$GLOBALS['eaa_s']['filters']['imagint_bis_batch_size'] = 2;
+		$GLOBALS['eaa_s']['filters']['eaddon_bis_batch_size'] = 2;
 
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 		$this->assertSame( array( 'p1@b.com', 'p2@b.com' ), array_column( $GLOBALS['eaa_s']['mails'], 'to' ) );
 		$this->assertSame( array( 'p3@b.com', 'p4@b.com', 'p5@b.com' ), self::emails( 10 ) );
 		$this->assertCount( 1, $GLOBALS['eaa_s']['events'] );
 		$this->assertSame( array( 10 ), $GLOBALS['eaa_s']['events'][0][2] );
 
-		Imagint_Back_In_Stock::send_batch( 10 ); // The scheduled run does not add a second event while one is waiting.
+		Eaddon_Back_In_Stock::send_batch( 10 ); // The scheduled run does not add a second event while one is waiting.
 		$this->assertCount( 1, $GLOBALS['eaa_s']['events'] );
 		$this->assertCount( 4, $GLOBALS['eaa_s']['mails'] );
 		$this->assertSame( array( 'p5@b.com' ), self::emails( 10 ) );
@@ -315,12 +315,12 @@ class BackInStockTest extends TestCase {
 	public function test_when_the_mail_fails_the_people_stay_on_the_list_and_no_loop_starts() {
 		eaa_s_product( 10, array( 'stock' => 'instock' ) );
 		for ( $i = 1; $i <= 3; $i++ ) {
-			add_post_meta( 10, Imagint_Back_In_Stock::META, ( 100 + $i ) . "|p$i@b.com" );
+			add_post_meta( 10, Eaddon_Back_In_Stock::META, ( 100 + $i ) . "|p$i@b.com" );
 		}
-		$GLOBALS['eaa_s']['filters']['imagint_bis_batch_size'] = 2;
+		$GLOBALS['eaa_s']['filters']['eaddon_bis_batch_size'] = 2;
 		$GLOBALS['eaa_s']['mail_ok']                           = false;
 
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 
 		$this->assertCount( 3, self::meta( 10 ), 'nobody was told, so nobody is removed' );
 		$this->assertGreaterThanOrEqual( time() + HOUR_IN_SECONDS - 5, $GLOBALS['eaa_s']['events'][0][0], 'a broken mail server is not retried every minute' );
@@ -329,11 +329,11 @@ class BackInStockTest extends TestCase {
 
 	public function test_a_broken_row_is_dropped_without_an_email() {
 		eaa_s_product( 10, array( 'stock' => 'instock' ) );
-		add_post_meta( 10, Imagint_Back_In_Stock::META, 'garbage' );
-		add_post_meta( 10, Imagint_Back_In_Stock::META, '100|not-an-email' );
-		add_post_meta( 10, Imagint_Back_In_Stock::META, '100|ok@b.com' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, 'garbage' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, '100|not-an-email' );
+		add_post_meta( 10, Eaddon_Back_In_Stock::META, '100|ok@b.com' );
 
-		Imagint_Back_In_Stock::send_batch( 10 );
+		Eaddon_Back_In_Stock::send_batch( 10 );
 
 		$this->assertSame( array( 'ok@b.com' ), array_column( $GLOBALS['eaa_s']['mails'], 'to' ) );
 		$this->assertSame( array(), self::meta( 10 ) );
@@ -341,25 +341,25 @@ class BackInStockTest extends TestCase {
 
 	public function test_the_email_texts_come_from_the_settings_with_the_defaults_filling_gaps() {
 		eaa_s_product( 10, array( 'stock' => 'instock', 'name' => 'Blue Mug' ) );
-		$GLOBALS['eaa_stub']['options'][ Imagint_Back_In_Stock::OPTION ] = array(
+		$GLOBALS['eaa_stub']['options'][ Eaddon_Back_In_Stock::OPTION ] = array(
 			'subject'      => 'Hooray: {product} @ {site}',
 			'heading'      => '',
 			'button_color' => 'red',            // Not a colour: the default is used.
 			'message'      => 'Grab {product} now',
 		);
 
-		$cfg = Imagint_Back_In_Stock::email_settings();
+		$cfg = Eaddon_Back_In_Stock::email_settings();
 		$this->assertSame( 'Good news!', $cfg['heading'], 'an empty field uses the default' );
 		$this->assertSame( '#111111', $cfg['button_color'] );
 
-		$mail = Imagint_Back_In_Stock::render_email( eaa_s_product( 10, array( 'stock' => 'instock', 'name' => 'Blue Mug' ) ), 'a@b.com' );
+		$mail = Eaddon_Back_In_Stock::render_email( eaa_s_product( 10, array( 'stock' => 'instock', 'name' => 'Blue Mug' ) ), 'a@b.com' );
 		$this->assertSame( 'Hooray: Blue Mug @ Test Shop', $mail['subject'] );
 		$this->assertStringContainsString( '<strong>Blue Mug</strong>', $mail['body'] );
 	}
 
 	public function test_a_product_name_cannot_inject_html_into_the_email() {
 		$product = eaa_s_product( 10, array( 'stock' => 'instock', 'name' => 'Mug <img src=x onerror=alert(1)> & Co' ) );
-		$mail    = Imagint_Back_In_Stock::render_email( $product, 'a@b.com' );
+		$mail    = Eaddon_Back_In_Stock::render_email( $product, 'a@b.com' );
 		$this->assertStringNotContainsString( '<img', $mail['body'] );
 		$this->assertStringContainsString( '&amp; Co', $mail['body'] );
 		$this->assertStringNotContainsString( '<', $mail['subject'] );
@@ -373,15 +373,15 @@ class BackInStockTest extends TestCase {
 	private static function click( $url ) {
 		parse_str( (string) parse_url( $url, PHP_URL_QUERY ), $query );
 		$_GET = $query;
-		return eaa_s_reply( array( 'Imagint_Back_In_Stock', 'maybe_unsubscribe' ) );
+		return eaa_s_reply( array( 'Eaddon_Back_In_Stock', 'maybe_unsubscribe' ) );
 	}
 
 	public function test_the_link_removes_only_that_address_from_that_product() {
-		add_post_meta( 7, Imagint_Back_In_Stock::META, '100|sam@example.com' );
-		add_post_meta( 7, Imagint_Back_In_Stock::META, '200|other@example.com' );
-		add_post_meta( 8, Imagint_Back_In_Stock::META, '300|sam@example.com' );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, '100|sam@example.com' );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, '200|other@example.com' );
+		add_post_meta( 8, Eaddon_Back_In_Stock::META, '300|sam@example.com' );
 
-		$reply = self::click( Imagint_Back_In_Stock::unsubscribe_url( 7, 'Sam@Example.com' ) );
+		$reply = self::click( Eaddon_Back_In_Stock::unsubscribe_url( 7, 'Sam@Example.com' ) );
 
 		$this->assertSame( 200, $reply['args']['response'] );
 		$this->assertSame( array( 'other@example.com' ), self::emails( 7 ) );
@@ -389,10 +389,10 @@ class BackInStockTest extends TestCase {
 	}
 
 	public function test_a_link_that_was_changed_does_nothing() {
-		add_post_meta( 7, Imagint_Back_In_Stock::META, '100|sam@example.com' );
-		add_post_meta( 8, Imagint_Back_In_Stock::META, '100|sam@example.com' );
-		add_post_meta( 7, Imagint_Back_In_Stock::META, '100|other@example.com' );
-		$url = Imagint_Back_In_Stock::unsubscribe_url( 7, 'sam@example.com' );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, '100|sam@example.com' );
+		add_post_meta( 8, Eaddon_Back_In_Stock::META, '100|sam@example.com' );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, '100|other@example.com' );
+		$url = Eaddon_Back_In_Stock::unsubscribe_url( 7, 'sam@example.com' );
 
 		$tampered = array(
 			'another product'  => str_replace( 'p=7', 'p=8', $url ),
@@ -411,10 +411,10 @@ class BackInStockTest extends TestCase {
 	}
 
 	public function test_a_page_view_without_the_link_parameters_is_left_alone() {
-		$_GET = array( 'imagint_bis_unsub' => '1', 'p' => '7' ); // Missing the address and the token.
-		$this->assertNull( eaa_s_reply( array( 'Imagint_Back_In_Stock', 'maybe_unsubscribe' ) ) );
+		$_GET = array( 'eaddon_bis_unsub' => '1', 'p' => '7' ); // Missing the address and the token.
+		$this->assertNull( eaa_s_reply( array( 'Eaddon_Back_In_Stock', 'maybe_unsubscribe' ) ) );
 		$_GET = array();
-		$this->assertNull( eaa_s_reply( array( 'Imagint_Back_In_Stock', 'maybe_unsubscribe' ) ) );
+		$this->assertNull( eaa_s_reply( array( 'Eaddon_Back_In_Stock', 'maybe_unsubscribe' ) ) );
 	}
 
 	/* ================================================================
@@ -422,40 +422,40 @@ class BackInStockTest extends TestCase {
 	 * ============================================================== */
 
 	public function test_the_number_of_days_is_kept_between_zero_and_ten_years() {
-		$this->assertSame( 0, Imagint_Back_In_Stock::keep_days(), 'default: keep until the email is sent' );
+		$this->assertSame( 0, Eaddon_Back_In_Stock::keep_days(), 'default: keep until the email is sent' );
 		foreach ( array( array( 30, 30 ), array( 99999, 3650 ), array( -5, 0 ), array( '45', 45 ) ) as $case ) {
-			Imagint_Back_In_Stock::set_keep_days( $case[0] );
-			$this->assertSame( $case[1], Imagint_Back_In_Stock::keep_days() );
+			Eaddon_Back_In_Stock::set_keep_days( $case[0] );
+			$this->assertSame( $case[1], Eaddon_Back_In_Stock::keep_days() );
 		}
 	}
 
 	public function test_the_daily_cleanup_exists_exactly_when_days_are_set() {
-		Imagint_Back_In_Stock::set_keep_days( 30 );
-		Imagint_Back_In_Stock::set_keep_days( 60 );
+		Eaddon_Back_In_Stock::set_keep_days( 30 );
+		Eaddon_Back_In_Stock::set_keep_days( 60 );
 		$this->assertCount( 1, $GLOBALS['eaa_s']['events'], 'changing the number does not add a second event' );
-		$this->assertSame( Imagint_Back_In_Stock::CLEANUP_CRON, $GLOBALS['eaa_s']['events'][0][1] );
+		$this->assertSame( Eaddon_Back_In_Stock::CLEANUP_CRON, $GLOBALS['eaa_s']['events'][0][1] );
 		$this->assertSame( 'daily', $GLOBALS['eaa_s']['events'][0][3] );
 
-		Imagint_Back_In_Stock::set_keep_days( 0 );
+		Eaddon_Back_In_Stock::set_keep_days( 0 );
 		$this->assertSame( array(), $GLOBALS['eaa_s']['events'] );
 	}
 
 	public function test_cleanup_removes_only_signups_older_than_the_chosen_days() {
 		$now = time();
-		add_post_meta( 7, Imagint_Back_In_Stock::META, ( $now - 40 * DAY_IN_SECONDS ) . '|old@b.com' );
-		add_post_meta( 7, Imagint_Back_In_Stock::META, ( $now - 29 * DAY_IN_SECONDS ) . '|recent@b.com' );
-		add_post_meta( 8, Imagint_Back_In_Stock::META, ( $now - 400 * DAY_IN_SECONDS ) . '|ancient@b.com' );
-		add_post_meta( 8, Imagint_Back_In_Stock::META, '0|unknown-time@b.com' ); // No known time: never removed by age.
-		Imagint_Back_In_Stock::set_keep_days( 30 );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, ( $now - 40 * DAY_IN_SECONDS ) . '|old@b.com' );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, ( $now - 29 * DAY_IN_SECONDS ) . '|recent@b.com' );
+		add_post_meta( 8, Eaddon_Back_In_Stock::META, ( $now - 400 * DAY_IN_SECONDS ) . '|ancient@b.com' );
+		add_post_meta( 8, Eaddon_Back_In_Stock::META, '0|unknown-time@b.com' ); // No known time: never removed by age.
+		Eaddon_Back_In_Stock::set_keep_days( 30 );
 
-		$this->assertSame( 2, Imagint_Back_In_Stock::cleanup() );
+		$this->assertSame( 2, Eaddon_Back_In_Stock::cleanup() );
 		$this->assertSame( array( 'recent@b.com' ), self::emails( 7 ) );
 		$this->assertSame( array( 'unknown-time@b.com' ), self::emails( 8 ) );
 	}
 
 	public function test_cleanup_does_nothing_while_every_signup_is_kept() {
-		add_post_meta( 7, Imagint_Back_In_Stock::META, '1000|ancient@b.com' );
-		$this->assertSame( 0, Imagint_Back_In_Stock::cleanup() );
+		add_post_meta( 7, Eaddon_Back_In_Stock::META, '1000|ancient@b.com' );
+		$this->assertSame( 0, Eaddon_Back_In_Stock::cleanup() );
 		$this->assertCount( 1, self::meta( 7 ) );
 	}
 }

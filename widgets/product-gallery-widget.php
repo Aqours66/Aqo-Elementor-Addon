@@ -8,13 +8,13 @@
  *  - Images: the product image plus the product gallery images.
  *  - Variable products: choosing an option (for example a colour) shows the image
  *    of that option, and going back to "Choose an option" restores the normal one.
- *  - Lightbox: the large image opens in the shared Imagint Lightbox, with all the
+ *  - Lightbox: the large image opens in the shared Addon Lightbox, with all the
  *    product images (on by default).
  *  - Thumbnails below, left, right or hidden, set separately for desktop, tablet
  *    and mobile.
  *
  * Which product? The current one (product page, Single Product template, Loop Grid
- * item) or one picked by ID. See Imagint_Product_Context.
+ * item) or one picked by ID. See Eaddon_Product_Context.
  *
  * @package Elementor_Addon
  */
@@ -28,13 +28,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Gallery_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Lightbox_Support;
-	use Imagint_Product_Context;
+	use Eaddon_Lightbox_Support;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_product_gallery';
+		return 'eaddon_product_gallery';
 	}
 
 	public function get_title() {
@@ -65,10 +65,10 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 	 * The lightbox gets the product images as a list (the images that are not
 	 * visible right now are still part of the gallery), and the big image opens it.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
-			'item'      => '.imagint-pg__slide',
-			'trigger'   => '.imagint-pg__slide',
+			'item'      => '.eaddon-pg__slide',
+			'trigger'   => '.eaddon-pg__slide',
 			'itemsAttr' => 'data-pg-items',
 		);
 	}
@@ -300,7 +300,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					'hidden' => '--pg-dir: column; --pg-tdir: row; --pg-contain: none; --pg-tdisplay: none; --pg-tox: auto; --pg-toy: hidden; --pg-tw: auto;',
 				),
 				'selectors'            => array(
-					'{{WRAPPER}} .imagint-pg' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-pg' => '{{VALUE}}',
 				),
 				'description'          => __( 'Set it for each screen size: for example on the left on desktop and below the image on mobile. With one image only, the thumbnails are hidden automatically.', 'elementor-addon' ),
 			)
@@ -315,7 +315,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 40, 'max' => 200 ) ),
 				'default'    => array( 'size' => 80, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-thumb: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-thumb: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -334,7 +334,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					'auto' => __( 'Original shape', 'elementor-addon' ),
 				),
 				'selectors'            => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-tratio: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-tratio: {{VALUE}};',
 				),
 			)
 		);
@@ -375,7 +375,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'default'    => array( 'size' => 2, 'unit' => 'px' ),
 				'condition'  => array( 'hover_zoom' => 'yes' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-zoom: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-zoom: {{SIZE}};',
 				),
 			)
 		);
@@ -461,7 +461,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					'16/9' => __( 'Wide (16:9)', 'elementor-addon' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-ratio: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-ratio: {{VALUE}};',
 				),
 			)
 		);
@@ -477,7 +477,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					'contain' => __( 'Show the whole image', 'elementor-addon' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-fit: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-fit: {{VALUE}};',
 				),
 			)
 		);
@@ -488,7 +488,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__stage' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg__stage' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -500,7 +500,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__stage' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__stage' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -509,7 +509,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'image_border',
-				'selector' => '{{WRAPPER}} .imagint-pg__stage',
+				'selector' => '{{WRAPPER}} .eaddon-pg__stage',
 			)
 		);
 
@@ -517,7 +517,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'image_shadow',
-				'selector' => '{{WRAPPER}} .imagint-pg__stage',
+				'selector' => '{{WRAPPER}} .eaddon-pg__stage',
 			)
 		);
 
@@ -530,7 +530,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'    => array( 'size' => 12, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -557,7 +557,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'size' => 10, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg' => '--pg-tgap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg' => '--pg-tgap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -569,7 +569,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__thumb' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__thumb' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -585,7 +585,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					'contain' => __( 'Show the whole image', 'elementor-addon' ),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__thumb img' => 'object-fit: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg__thumb img' => 'object-fit: {{VALUE}};',
 				),
 			)
 		);
@@ -602,7 +602,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0.1, 'max' => 1, 'step' => 0.05 ) ),
 				'default'   => array( 'size' => 0.65 ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__thumb' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-pg__thumb' => 'opacity: {{SIZE}};',
 				),
 			)
 		);
@@ -611,7 +611,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'thumb_border',
-				'selector' => '{{WRAPPER}} .imagint-pg__thumb',
+				'selector' => '{{WRAPPER}} .eaddon-pg__thumb',
 			)
 		);
 
@@ -627,7 +627,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'     => array( 'px' => array( 'min' => 0.1, 'max' => 1, 'step' => 0.05 ) ),
 				'default'   => array( 'size' => 1 ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__thumb:hover, {{WRAPPER}} .imagint-pg__thumb.is-active, {{WRAPPER}} .imagint-pg__thumb:focus-visible' => 'opacity: {{SIZE}};',
+					'{{WRAPPER}} .eaddon-pg__thumb:hover, {{WRAPPER}} .eaddon-pg__thumb.is-active, {{WRAPPER}} .eaddon-pg__thumb:focus-visible' => 'opacity: {{SIZE}};',
 				),
 			)
 		);
@@ -638,7 +638,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__thumb:hover, {{WRAPPER}} .imagint-pg__thumb.is-active' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg__thumb:hover, {{WRAPPER}} .eaddon-pg__thumb.is-active' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -669,7 +669,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 24, 'max' => 80 ) ),
 				'default'    => array( 'size' => 40, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__arrow' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; font-size: calc({{SIZE}}{{UNIT}} * 0.45);',
+					'{{WRAPPER}} .eaddon-pg__arrow' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; font-size: calc({{SIZE}}{{UNIT}} * 0.45);',
 				),
 			)
 		);
@@ -684,7 +684,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-pg__arrow' => 'color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-pg__arrow' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -695,7 +695,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-pg__arrow' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-pg__arrow' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -710,7 +710,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Icon Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-pg__arrow:hover, {{WRAPPER}} button.imagint-pg__arrow:focus-visible' => 'color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-pg__arrow:hover, {{WRAPPER}} button.eaddon-pg__arrow:focus-visible' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -721,7 +721,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} button.imagint-pg__arrow:hover, {{WRAPPER}} button.imagint-pg__arrow:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} button.eaddon-pg__arrow:hover, {{WRAPPER}} button.eaddon-pg__arrow:focus-visible' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -739,7 +739,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'default'    => array( 'size' => 50, 'unit' => '%' ),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__arrow' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__arrow' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -762,7 +762,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'badge_typography',
-				'selector' => '{{WRAPPER}} .imagint-pg__badge',
+				'selector' => '{{WRAPPER}} .eaddon-pg__badge',
 			)
 		);
 
@@ -772,7 +772,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__badge' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg__badge' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -783,7 +783,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pg__badge' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pg__badge' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -795,7 +795,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -808,7 +808,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__badge' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__badge' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -822,8 +822,8 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'    => array( 'size' => 12, 'unit' => 'px' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pg__badge' => 'inset-block-start: {{SIZE}}{{UNIT}}; inset-inline-start: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-pg__badge--end' => 'inset-inline-start: auto; inset-inline-end: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__badge' => 'inset-block-start: {{SIZE}}{{UNIT}}; inset-inline-start: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pg__badge--end' => 'inset-inline-start: auto; inset-inline-end: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -844,7 +844,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 
 		if ( ! $this->product_ctx_has_woocommerce() ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-pg-notice">' . esc_html__( 'WooCommerce Product Gallery: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-pg-notice">' . esc_html__( 'WooCommerce Product Gallery: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -853,7 +853,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 
 		if ( ! $product ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-pg-notice">' . esc_html__( 'WooCommerce Product Gallery: no product found. Use it on a product page or in a Single Product template, or choose "A specific product" and type its ID. Create a product first if your shop is empty.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-pg-notice">' . esc_html__( 'WooCommerce Product Gallery: no product found. Use it on a product page or in a Single Product template, or choose "A specific product" and type its ID. Create a product first if your shop is empty.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -866,15 +866,15 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 
 		$transition = 'slide' === $settings['transition'] ? 'slide' : 'fade';
 		$arrows     = in_array( $settings['arrows'], array( 'hover', 'always', 'none' ), true ) ? $settings['arrows'] : 'hover';
-		$use_lb     = $this->imagint_lightbox_enabled( $settings );
+		$use_lb     = $this->eaddon_lightbox_enabled( $settings );
 
 		$classes = array(
-			'imagint-pg',
-			'imagint-pg--' . $transition,
-			'imagint-pg--arrows-' . $arrows,
-			1 === $count || 0 === $count ? 'imagint-pg--single' : 'imagint-pg--multi',
-			$use_lb ? 'imagint-pg--lb' : '',
-			'yes' === $settings['hover_zoom'] ? 'imagint-pg--zoom' : '',
+			'eaddon-pg',
+			'eaddon-pg--' . $transition,
+			'eaddon-pg--arrows-' . $arrows,
+			1 === $count || 0 === $count ? 'eaddon-pg--single' : 'eaddon-pg--multi',
+			$use_lb ? 'eaddon-pg--lb' : '',
+			'yes' === $settings['hover_zoom'] ? 'eaddon-pg--zoom' : '',
 		);
 
 		$attrs = array(
@@ -913,13 +913,13 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 		echo '<div' . $attr_html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value escaped above.
 
 		/* ---- Large image ---- */
-		echo '<div class="imagint-pg__stage">';
-		echo '<div class="imagint-pg__track" aria-live="polite">';
+		echo '<div class="eaddon-pg__stage">';
+		echo '<div class="eaddon-pg__track" aria-live="polite">';
 
 		if ( 0 === $count ) {
 			// Product without images: WooCommerce's placeholder.
-			echo '<div class="imagint-pg__slide is-active">';
-			echo '<img class="imagint-pg__img" src="' . esc_url( wc_placeholder_img_src( $main_size ) ) . '" alt="' . esc_attr__( 'Awaiting product image', 'elementor-addon' ) . '" loading="eager" decoding="async">';
+			echo '<div class="eaddon-pg__slide is-active">';
+			echo '<img class="eaddon-pg__img" src="' . esc_url( wc_placeholder_img_src( $main_size ) ) . '" alt="' . esc_attr__( 'Awaiting product image', 'elementor-addon' ) . '" loading="eager" decoding="async">';
 			echo '</div>';
 		} else {
 			foreach ( $ids as $i => $id ) {
@@ -928,7 +928,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					$main_size,
 					false,
 					array(
-						'class'     => 'imagint-pg__img',
+						'class'     => 'eaddon-pg__img',
 						'alt'       => $this->image_alt( $id, $name ),
 						'loading'   => 0 === $i ? 'eager' : 'lazy',
 						'decoding'  => 'async',
@@ -936,7 +936,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 					)
 				);
 				printf(
-					'<div class="imagint-pg__slide%1$s" data-index="%2$d" data-image-id="%3$d" data-lb-index="%2$d" role="group" aria-roledescription="slide" aria-label="%4$s">%5$s</div>',
+					'<div class="eaddon-pg__slide%1$s" data-index="%2$d" data-image-id="%3$d" data-lb-index="%2$d" role="group" aria-roledescription="slide" aria-label="%4$s">%5$s</div>',
 					0 === $i ? ' is-active' : '',
 					(int) $i,
 					(int) $id,
@@ -950,8 +950,8 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 		echo '</div>'; // track.
 
 		if ( 'none' !== $arrows && $count > 1 ) {
-			echo '<button type="button" class="imagint-pg__arrow imagint-pg__arrow--prev" aria-label="' . esc_attr__( 'Previous image', 'elementor-addon' ) . '">' . $this->chevron() . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
-			echo '<button type="button" class="imagint-pg__arrow imagint-pg__arrow--next" aria-label="' . esc_attr__( 'Next image', 'elementor-addon' ) . '">' . $this->chevron() . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+			echo '<button type="button" class="eaddon-pg__arrow eaddon-pg__arrow--prev" aria-label="' . esc_attr__( 'Previous image', 'elementor-addon' ) . '">' . $this->chevron() . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+			echo '<button type="button" class="eaddon-pg__arrow eaddon-pg__arrow--next" aria-label="' . esc_attr__( 'Next image', 'elementor-addon' ) . '">' . $this->chevron() . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
 		}
 
 		// Sale badge.
@@ -966,18 +966,18 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 			if ( '' === $label ) {
 				$label = __( 'Sale!', 'elementor-addon' );
 			}
-			$side = 'end' === $settings['badge_position'] ? ' imagint-pg__badge--end' : '';
-			echo '<span class="imagint-pg__badge' . esc_attr( $side ) . '">' . esc_html( $label ) . '</span>';
+			$side = 'end' === $settings['badge_position'] ? ' eaddon-pg__badge--end' : '';
+			echo '<span class="eaddon-pg__badge' . esc_attr( $side ) . '">' . esc_html( $label ) . '</span>';
 		}
 
 		echo '</div>'; // stage.
 
 		/* ---- Thumbnails ---- */
 		if ( $count > 1 ) {
-			echo '<div class="imagint-pg__thumbs"><div class="imagint-pg__thumbs-list">';
+			echo '<div class="eaddon-pg__thumbs"><div class="eaddon-pg__thumbs-list">';
 			foreach ( $ids as $i => $id ) {
 				printf(
-					'<button type="button" class="imagint-pg__thumb%1$s" data-index="%2$d" data-image-id="%3$d" aria-label="%4$s"%5$s>%6$s</button>',
+					'<button type="button" class="eaddon-pg__thumb%1$s" data-index="%2$d" data-image-id="%3$d" aria-label="%4$s"%5$s>%6$s</button>',
 					0 === $i ? ' is-active' : '',
 					(int) $i,
 					(int) $id,
@@ -1000,7 +1000,7 @@ class Elementor_Product_Gallery_Widget extends Imagint_Base_Widget {
 			echo '</div></div>';
 		}
 
-		echo '</div>'; // .imagint-pg.
+		echo '</div>'; // .eaddon-pg.
 	}
 
 	/** Alt text of an image, falling back to the product name. */

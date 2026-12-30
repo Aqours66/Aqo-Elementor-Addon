@@ -2,12 +2,12 @@
 if (!defined('ABSPATH')) exit;
 
 /**
- * Imagint Magic Scroll
+ * Addon Magic Scroll
  *
  * Scroll-linked effects (vertical, horizontal, opacity, blur, rotate, scale, skew, 3D rotate, grayscale, clip reveal, presets)
  * for widgets and containers, modelled after Premium Addons "Magic Scroll".
  */
-class Imagint_Magic_Scroll
+class Eaddon_Magic_Scroll
 {
     public function __construct()
     {
@@ -64,8 +64,8 @@ class Imagint_Magic_Scroll
         $C  = \Elementor\Controls_Manager::class;
         $on = ['ims_enable' => 'yes'];
 
-        $element->start_controls_section('imagint_magic_scroll_section', [
-            'label' => __('Imagint Magic Scroll', 'elementor-addon'),
+        $element->start_controls_section('eaddon_magic_scroll_section', [
+            'label' => __('Addon Magic Scroll', 'elementor-addon'),
             'tab'   => $C::TAB_ADVANCED,
         ]);
 
@@ -514,4 +514,4 @@ class Imagint_Magic_Scroll
     }
 }
 
-new Imagint_Magic_Scroll();
+new Eaddon_Magic_Scroll();

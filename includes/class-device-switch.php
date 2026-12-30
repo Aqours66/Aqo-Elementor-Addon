@@ -7,7 +7,7 @@
  * own "Apply Effects On" list; this class is for the three that did not have one.
  *
  * How it works:
- *  - Every switch adds a class (prefix_class), for example imagint-hfx-off-tablet-yes, so the
+ *  - Every switch adds a class (prefix_class), for example eaddon-hfx-off-tablet-yes, so the
  *    Elementor editor shows the result live while you resize the preview.
  *  - The screen sizes come from the site's real Elementor breakpoints (custom breakpoints
  *    included), so the CSS printed here always agrees with the rest of the page.
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Device_Switch {
+class Eaddon_Device_Switch {
 
 	/** Devices that can be switched off, in the order they are shown. Desktop is always on. */
 	const SWITCHABLE = array( 'tablet', 'mobile' );
@@ -89,12 +89,12 @@ class Imagint_Device_Switch {
 		);
 	}
 
-	/** Name of the control that turns the effect off on a device, e.g. imagint_hfx_off_tablet. */
+	/** Name of the control that turns the effect off on a device, e.g. eaddon_hfx_off_tablet. */
 	public static function control_name( $control_prefix, $device ) {
 		return rtrim( $control_prefix, '_' ) . '_off_' . $device;
 	}
 
-	/** Class the switch puts on the element, e.g. imagint-hfx-off-tablet-yes. */
+	/** Class the switch puts on the element, e.g. eaddon-hfx-off-tablet-yes. */
 	public static function off_class( $class_prefix, $device ) {
 		return rtrim( $class_prefix, '-' ) . '-off-' . $device . '-yes';
 	}
@@ -103,8 +103,8 @@ class Imagint_Device_Switch {
 	 * Add the two switches to a section being built.
 	 *
 	 * @param object $element        The Elementor element.
-	 * @param string $control_prefix e.g. "imagint_hfx_".
-	 * @param string $class_prefix   e.g. "imagint-hfx".
+	 * @param string $control_prefix e.g. "eaddon_hfx_".
+	 * @param string $class_prefix   e.g. "eaddon-hfx".
 	 * @param array  $condition      Controls condition (the section's "enabled" switch).
 	 * @param array  $extra          Extra control arguments, for example 'conditions' for an "or" rule.
 	 */
@@ -139,7 +139,7 @@ class Imagint_Device_Switch {
 	 * Devices the effect is on for, from an element's settings.
 	 *
 	 * @param array  $settings       get_settings_for_display().
-	 * @param string $control_prefix e.g. "imagint_hfx_".
+	 * @param string $control_prefix e.g. "eaddon_hfx_".
 	 * @return string[] Some of desktop, tablet, mobile (desktop is always there).
 	 */
 	public static function allowed( $settings, $control_prefix ) {
@@ -178,7 +178,7 @@ class Imagint_Device_Switch {
 	/**
 	 * Rules that apply only where the effect is on.
 	 *
-	 * @param string   $class_prefix e.g. "imagint-hfx".
+	 * @param string   $class_prefix e.g. "eaddon-hfx".
 	 * @param string[] $rules        Selector => declarations. Put %g right after the class that
 	 *                               carries the effect; it becomes the off guard (or nothing on desktop).
 	 * @param string   $extra_media  Optional extra condition added to every block, e.g. "(hover: hover)".
@@ -201,7 +201,7 @@ class Imagint_Device_Switch {
 	/**
 	 * Rules that apply only where the effect is OFF (tablet and mobile).
 	 *
-	 * @param string   $class_prefix e.g. "imagint-hfx".
+	 * @param string   $class_prefix e.g. "eaddon-hfx".
 	 * @param string[] $rules        Selector => declarations. %c is the off class (with its dot).
 	 * @return string CSS
 	 */

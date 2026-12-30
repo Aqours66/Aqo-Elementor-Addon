@@ -15,10 +15,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
+class Elementor_Login_Register_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_login_register';
+		return 'eaddon_login_register';
 	}
 
 	public function get_title() {
@@ -60,7 +60,7 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => $label,
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-auth' => $var . ': {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-auth' => $var . ': {{VALUE}};' ),
 			)
 		);
 	}
@@ -98,7 +98,7 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'section_social', array( 'label' => __( 'Social Login', 'elementor-addon' ) ) );
-		$this->toggle( 'show_social', __( 'Social Buttons', 'elementor-addon' ), 'yes', array( 'description' => __( 'Needs keys in Imagint Addons > Settings > Forms.', 'elementor-addon' ) ) );
+		$this->toggle( 'show_social', __( 'Social Buttons', 'elementor-addon' ), 'yes', array( 'description' => __( 'Needs keys in Elementor Addon > Settings > Forms.', 'elementor-addon' ) ) );
 		$on = array( 'condition' => array( 'show_social' => 'yes' ) );
 		$this->text( 'social_divider', __( 'Divider Text', 'elementor-addon' ), __( 'or', 'elementor-addon' ), $on );
 		foreach ( array( 'google' => 'Google', 'facebook' => 'Facebook' ) as $provider => $name ) {
@@ -129,7 +129,7 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-auth' => '--ia-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-auth' => '--ia-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 		$this->add_responsive_control(
@@ -139,17 +139,17 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 4, 'max' => 40 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-auth' => '--ia-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-auth' => '--ia-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
-		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'typography', 'selector' => '{{WRAPPER}} .imagint-auth, {{WRAPPER}} .imagint-auth input, {{WRAPPER}} .imagint-auth button' ) );
+		$this->add_group_control( Group_Control_Typography::get_type(), array( 'name' => 'typography', 'selector' => '{{WRAPPER}} .eaddon-auth, {{WRAPPER}} .eaddon-auth input, {{WRAPPER}} .eaddon-auth button' ) );
 		$this->end_controls_section();
 	}
 
 	private function field( $form, $name, $label, $type, $autocomplete, $required = true ) {
-		$id = 'imagint-auth-' . $this->get_id() . '-' . $form . '-' . $name;
+		$id = 'eaddon-auth-' . $this->get_id() . '-' . $form . '-' . $name;
 		printf(
-			'<p class="imagint-auth__field"><label for="%1$s">%2$s</label><input type="%3$s" id="%1$s" name="%4$s" autocomplete="%5$s"%6$s></p>',
+			'<p class="eaddon-auth__field"><label for="%1$s">%2$s</label><input type="%3$s" id="%1$s" name="%4$s" autocomplete="%5$s"%6$s></p>',
 			esc_attr( $id ),
 			esc_html( $label ),
 			esc_attr( $type ),
@@ -161,41 +161,41 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 
 	private function open_form( $mode, $hidden, $redirect ) {
 		printf(
-			'<form class="imagint-auth__form" method="post" data-mode="%s"%s>',
+			'<form class="eaddon-auth__form" method="post" data-mode="%s"%s>',
 			esc_attr( $mode ),
 			$hidden ? ' hidden' : ''
 		);
 		printf( '<input type="hidden" name="mode" value="%s"><input type="hidden" name="redirect" value="%s">', esc_attr( $mode ), esc_url( $redirect ) );
-		echo '<input type="text" name="imagint_hp" class="imagint-auth__hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
+		echo '<input type="text" name="eaddon_hp" class="eaddon-auth__hp" tabindex="-1" autocomplete="off" aria-hidden="true">';
 	}
 
 	private function close_form( $button ) {
-		printf( '<button type="submit" class="imagint-auth__submit">%s</button></form>', esc_html( $button ) );
+		printf( '<button type="submit" class="eaddon-auth__submit">%s</button></form>', esc_html( $button ) );
 	}
 
 	private function social( array $s, $redirect, $editing ) {
-		if ( 'yes' !== ( isset( $s['show_social'] ) ? $s['show_social'] : 'yes' ) || ! class_exists( 'Imagint_Social_Login' ) ) {
+		if ( 'yes' !== ( isset( $s['show_social'] ) ? $s['show_social'] : 'yes' ) || ! class_exists( 'Eaddon_Social_Login' ) ) {
 			return;
 		}
-		$providers = Imagint_Social_Login::available();
+		$providers = Eaddon_Social_Login::available();
 		if ( ! $providers ) {
 			if ( $editing ) {
-				printf( '<p>%s</p>', esc_html__( 'Editor note: add Google or Facebook keys in Imagint Addons > Settings > Forms to show the social buttons.', 'elementor-addon' ) );
+				printf( '<p>%s</p>', esc_html__( 'Editor note: add Google or Facebook keys in Elementor Addon > Settings > Forms to show the social buttons.', 'elementor-addon' ) );
 			}
 			return;
 		}
-		echo '<div class="imagint-auth__social">';
+		echo '<div class="eaddon-auth__social">';
 		if ( ! empty( $s['social_divider'] ) ) {
-			printf( '<p class="imagint-auth__divider"><span>%s</span></p>', esc_html( $s['social_divider'] ) );
+			printf( '<p class="eaddon-auth__divider"><span>%s</span></p>', esc_html( $s['social_divider'] ) );
 		}
 		foreach ( $providers as $provider => $name ) {
 			/* translators: %s: Google or Facebook */
 			$label = ! empty( $s[ $provider . '_text' ] ) ? $s[ $provider . '_text' ] : sprintf( __( 'Continue with %s', 'elementor-addon' ), $name );
 			$logo  = ! empty( $s[ $provider . '_logo' ]['url'] ) ? sprintf( '<img src="%s" alt="" width="20" height="20">', esc_url( $s[ $provider . '_logo' ]['url'] ) ) : '';
 			printf(
-				'<a class="imagint-auth__provider imagint-auth__provider--%1$s" href="%2$s" rel="nofollow">%3$s<span>%4$s</span></a>',
+				'<a class="eaddon-auth__provider eaddon-auth__provider--%1$s" href="%2$s" rel="nofollow">%3$s<span>%4$s</span></a>',
 				esc_attr( $provider ),
-				esc_url( Imagint_Social_Login::start_url( $provider, $redirect ) ),
+				esc_url( Eaddon_Social_Login::start_url( $provider, $redirect ) ),
 				$logo, // phpcs:ignore WordPress.Security.EscapeOutput -- built above.
 				esc_html( $label )
 			);
@@ -210,7 +210,7 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 		if ( is_user_logged_in() && ! $editing ) {
 			if ( 'yes' === $s['show_logged_in'] ) {
 				printf(
-					'<div class="imagint-auth"><p>%s <a href="%s">%s</a></p></div>',
+					'<div class="eaddon-auth"><p>%s <a href="%s">%s</a></p></div>',
 					/* translators: %s: the visitor's name */
 					esc_html( sprintf( __( 'You are signed in as %s.', 'elementor-addon' ), wp_get_current_user()->display_name ) ),
 					esc_url( wp_logout_url( get_permalink() ? get_permalink() : home_url( '/' ) ) ),
@@ -220,30 +220,30 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$register = 'yes' === $s['show_register'] && class_exists( 'Imagint_Auth' ) && Imagint_Auth::can_register();
+		$register = 'yes' === $s['show_register'] && class_exists( 'Eaddon_Auth' ) && Eaddon_Auth::can_register();
 		$first    = $register && 'register' === $s['default_tab'] ? 'register' : 'login';
 		$redirect = ! empty( $s['redirect']['url'] ) ? $s['redirect']['url'] : '';
 
 		// Coming back from Google / Facebook without being signed in.
 		$notice = '';
-		if ( class_exists( 'Imagint_Social_Login' ) && isset( $_GET['imagint_social'], $_GET['imagint_provider'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$notice = Imagint_Social_Login::message( sanitize_key( wp_unslash( $_GET['imagint_social'] ) ), sanitize_key( wp_unslash( $_GET['imagint_provider'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( class_exists( 'Eaddon_Social_Login' ) && isset( $_GET['eaddon_social'], $_GET['eaddon_provider'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$notice = Eaddon_Social_Login::message( sanitize_key( wp_unslash( $_GET['eaddon_social'] ) ), sanitize_key( wp_unslash( $_GET['eaddon_provider'] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 		if ( '' !== $notice ) {
 			$first = 'login';
 		}
 
 		printf(
-			'<div class="imagint-auth" data-ajax="%s" data-fallback="%s"%s>',
+			'<div class="eaddon-auth" data-ajax="%s" data-fallback="%s"%s>',
 			esc_url( admin_url( 'admin-ajax.php', 'relative' ) ),
 			esc_url( wp_login_url() ),
 			$editing ? ' data-preview="1"' : ''
 		);
 
 		if ( $register ) {
-			echo '<div class="imagint-auth__tabs">';
+			echo '<div class="eaddon-auth__tabs">';
 			foreach ( array( 'login' => $s['login_label'], 'register' => $s['register_label'] ) as $mode => $label ) {
-				printf( '<button type="button" class="imagint-auth__tab" data-show="%s" aria-pressed="%s">%s</button>', esc_attr( $mode ), $mode === $first ? 'true' : 'false', esc_html( $label ) );
+				printf( '<button type="button" class="eaddon-auth__tab" data-show="%s" aria-pressed="%s">%s</button>', esc_attr( $mode ), $mode === $first ? 'true' : 'false', esc_html( $label ) );
 			}
 			echo '</div>';
 		}
@@ -252,12 +252,12 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 		$this->field( 'login', 'log', __( 'Username or email', 'elementor-addon' ), 'text', 'username' );
 		$this->field( 'login', 'pwd', __( 'Password', 'elementor-addon' ), 'password', 'current-password' );
 		if ( 'yes' === $s['show_remember'] || 'yes' === $s['show_lost'] ) {
-			echo '<div class="imagint-auth__row">';
+			echo '<div class="eaddon-auth__row">';
 			if ( 'yes' === $s['show_remember'] ) {
-				printf( '<label class="imagint-auth__check"><input type="checkbox" name="remember" value="1"> %s</label>', esc_html__( 'Remember me', 'elementor-addon' ) );
+				printf( '<label class="eaddon-auth__check"><input type="checkbox" name="remember" value="1"> %s</label>', esc_html__( 'Remember me', 'elementor-addon' ) );
 			}
 			if ( 'yes' === $s['show_lost'] ) {
-				printf( '<button type="button" class="imagint-auth__link" data-show="lost">%s</button>', esc_html__( 'Forgot password?', 'elementor-addon' ) );
+				printf( '<button type="button" class="eaddon-auth__link" data-show="lost">%s</button>', esc_html__( 'Forgot password?', 'elementor-addon' ) );
 			}
 			echo '</div>';
 		}
@@ -278,13 +278,13 @@ class Elementor_Login_Register_Widget extends Imagint_Base_Widget {
 		if ( 'yes' === $s['show_lost'] ) {
 			$this->open_form( 'lost', true, $redirect );
 			$this->field( 'lost', 'log', __( 'Username or email', 'elementor-addon' ), 'text', 'username' );
-			printf( '<div class="imagint-auth__row"><button type="button" class="imagint-auth__link" data-show="login">%s</button></div>', esc_html__( 'Back to sign in', 'elementor-addon' ) );
+			printf( '<div class="eaddon-auth__row"><button type="button" class="eaddon-auth__link" data-show="login">%s</button></div>', esc_html__( 'Back to sign in', 'elementor-addon' ) );
 			$this->close_form( __( 'Send reset link', 'elementor-addon' ) );
 		}
 
 		$this->social( $s, $redirect, $editing );
 
-		printf( '<p class="imagint-auth__message%s" role="status" aria-live="polite">%s</p>', '' !== $notice ? ' is-error' : '', esc_html( $notice ) );
+		printf( '<p class="eaddon-auth__message%s" role="status" aria-live="polite">%s</p>', '' !== $notice ? ' is-error' : '', esc_html( $notice ) );
 		if ( $editing && 'yes' === $s['show_register'] && ! $register ) {
 			printf( '<p>%s</p>', esc_html__( 'Editor note: registration is switched off in your site settings, so the Register tab is hidden.', 'elementor-addon' ) );
 		}

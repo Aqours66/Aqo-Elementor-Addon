@@ -1,5 +1,5 @@
 /**
- * Imagint Addons: Widgets manager screen.
+ * Elementor Addon: Widgets manager screen.
  * Tabs, search, category chips, On/Off filter, tile grid with a detail panel, bulk switches, live counts and an unsaved-changes bar.
  * Without JavaScript the page still works: tabs are normal links and every switch submits.
  */

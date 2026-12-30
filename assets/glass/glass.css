@@ -1,22 +1,22 @@
-/* Imagint Glass & Gradient Border */
+/* Addon Glass & Gradient Border */
 
 /* Glass: blur and saturation come from per-element variables */
-.imagint-glass-yes {
-  -webkit-backdrop-filter: blur(var(--imagint-blur, 12px)) saturate(var(--imagint-sat, 130%));
-  backdrop-filter: blur(var(--imagint-blur, 12px)) saturate(var(--imagint-sat, 130%));
+.eaddon-glass-yes {
+  -webkit-backdrop-filter: blur(var(--eaddon-blur, 12px)) saturate(var(--eaddon-sat, 130%));
+  backdrop-filter: blur(var(--eaddon-blur, 12px)) saturate(var(--eaddon-sat, 130%));
   transition: background-color 0.3s ease;
 }
 
 /* Browsers without backdrop-filter: use a more solid glass so text stays readable */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .imagint-glass-yes {
+  .eaddon-glass-yes {
     background-color: rgba(255, 255, 255, 0.85);
   }
 }
 
 /* Gradient border ring */
 
-.imagint-gborder-yes::after {
+.eaddon-gborder-yes::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -32,30 +32,30 @@
 }
 
 /* Animated flowing gradient */
-.imagint-gborder-anim-yes::after {
+.eaddon-gborder-anim-yes::after {
   background-size: 300% 300%;
-  animation: imagint-gborder-shift 6s linear infinite;
+  animation: eaddon-gborder-shift 6s linear infinite;
 }
 
-@keyframes imagint-gborder-shift {
+@keyframes eaddon-gborder-shift {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
 /* Show the border only on hover */
-.imagint-gborder-hover-yes::after {
+.eaddon-gborder-hover-yes::after {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-.imagint-gborder-hover-yes:hover::after {
+.eaddon-gborder-hover-yes:hover::after {
   opacity: 1;
 }
 
 /* Accessibility: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .imagint-gborder-anim-yes::after {
+  .eaddon-gborder-anim-yes::after {
     animation: none;
   }
 }

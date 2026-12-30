@@ -7,7 +7,7 @@
  * No Loop Item template is needed.
  *
  *  - Recently viewed: the visitor's own list, read from the cookie of the
- *    request (see Imagint_Recent_Products). The page prints an empty list and
+ *    request (see Eaddon_Recent_Products). The page prints an empty list and
  *    product-cards.js asks this class for the cards, so the widget also works
  *    on cached pages.
  *  - Cross-sells: what WooCommerce says goes with the products in the cart
@@ -20,7 +20,7 @@
  * products a visitor may see are ever returned.
  *
  * Filters:
- *   imagint_product_cards_ids ( int[], string $source, array $args ) change the products before they are shown.
+ *   eaddon_product_cards_ids ( int[], string $source, array $args ) change the products before they are shown.
  *
  * @package Elementor_Addon
  */
@@ -29,10 +29,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Product_Cards {
+class Eaddon_Product_Cards {
 
 	/** wc-ajax action. */
-	const ACTION = 'imagint_product_cards';
+	const ACTION = 'eaddon_product_cards';
 
 	/** Parts of a card that can be switched on or off. */
 	public static function parts() {
@@ -118,8 +118,8 @@ class Imagint_Product_Cards {
 		$ids    = array();
 
 		if ( 'recent' === $source ) {
-			if ( class_exists( 'Imagint_Recent_Products' ) ) {
-				$ids = Imagint_Recent_Products::ids( 40 );
+			if ( class_exists( 'Eaddon_Recent_Products' ) ) {
+				$ids = Eaddon_Recent_Products::ids( 40 );
 			}
 		} else {
 			$in_cart = self::cart_product_ids();
@@ -143,7 +143,7 @@ class Imagint_Product_Cards {
 			$ids = array_values( array_diff( $ids, array( (int) $args['exclude'] ) ) );
 		}
 
-		$ids = (array) apply_filters( 'imagint_product_cards_ids', $ids, $source, $args );
+		$ids = (array) apply_filters( 'eaddon_product_cards_ids', $ids, $source, $args );
 
 		// Only what a visitor may see (published, catalogue visibility, "hide out of stock").
 		$out = array();
@@ -190,7 +190,7 @@ class Imagint_Product_Cards {
 	 */
 	private static function button_html( $item ) {
 		if ( ! function_exists( 'woocommerce_template_loop_add_to_cart' ) ) {
-			return '<a class="button imagint-pc__btn" href="' . esc_url( $item->get_permalink() ) . '">' . esc_html( $item->add_to_cart_text() ) . '</a>';
+			return '<a class="button eaddon-pc__btn" href="' . esc_url( $item->get_permalink() ) . '">' . esc_html( $item->add_to_cart_text() ) . '</a>';
 		}
 		// WooCommerce's loop button reads the global product: set it for this card and put the old one back.
 		$saved = isset( $GLOBALS['product'] ) ? $GLOBALS['product'] : null;
@@ -221,28 +221,28 @@ class Imagint_Product_Cards {
 			$link  = $product->get_permalink();
 			$title = $product->get_name();
 
-			$html .= '<li class="imagint-pc__item"><div class="imagint-pc__card">';
+			$html .= '<li class="eaddon-pc__item"><div class="eaddon-pc__card">';
 
 			if ( in_array( 'image', $show, true ) ) {
 				// Decorative link: the title link below is the one for keyboards and screen readers.
-				$html .= '<a class="imagint-pc__media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $product->get_image( $args['size'], array( 'alt' => '' ) ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes its image markup.
+				$html .= '<a class="eaddon-pc__media" href="' . esc_url( $link ) . '" tabindex="-1" aria-hidden="true">' . $product->get_image( $args['size'], array( 'alt' => '' ) ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes its image markup.
 			}
 
-			$html .= '<div class="imagint-pc__body">';
+			$html .= '<div class="eaddon-pc__body">';
 			if ( in_array( 'title', $show, true ) ) {
-				$html .= '<h3 class="imagint-pc__title"><a href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';
+				$html .= '<h3 class="eaddon-pc__title"><a href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a></h3>';
 			}
 			if ( in_array( 'rating', $show, true ) && wc_review_ratings_enabled() && $product->get_average_rating() > 0 ) {
-				$html .= '<div class="imagint-pc__rating">' . wc_get_rating_html( $product->get_average_rating(), $product->get_rating_count() ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes it.
+				$html .= '<div class="eaddon-pc__rating">' . wc_get_rating_html( $product->get_average_rating(), $product->get_rating_count() ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes it.
 			}
 			if ( in_array( 'price', $show, true ) ) {
 				$price = $product->get_price_html();
 				if ( '' !== $price ) {
-					$html .= '<div class="imagint-pc__price">' . $price . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes its price markup.
+					$html .= '<div class="eaddon-pc__price">' . $price . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes its price markup.
 				}
 			}
 			if ( in_array( 'button', $show, true ) ) {
-				$html .= '<div class="imagint-pc__action">' . self::button_html( $product ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes its button.
+				$html .= '<div class="eaddon-pc__action">' . self::button_html( $product ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes its button.
 			}
 			$html .= '</div></div></li>';
 		}

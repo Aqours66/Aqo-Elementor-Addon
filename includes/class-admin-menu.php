@@ -3,7 +3,7 @@
  * Admin Menu Class
  *
  * Registers the plugin's admin dashboard, widgets manager, and settings
- * pages under a top-level "Imagint Addons" menu in the WP admin sidebar.
+ * pages under a top-level "Elementor Addon" menu in the WP admin sidebar.
  *
  * @package Elementor_Addon
  */
@@ -502,7 +502,7 @@ class Admin_Menu {
 			),
 			'section-template-widget'  => array(
 				'title'       => __( 'Section Template', 'elementor-addon' ),
-				'description' => __( 'Shows a reusable Section you built in Imagint Addons > Templates. Pick it from a list; change it once and it updates everywhere. The same section can also be shown with the [imagint_section] shortcode.', 'elementor-addon' ),
+				'description' => __( 'Shows a reusable Section you built in Elementor Addon > Templates. Pick it from a list; change it once and it updates everywhere. The same section can also be shown with the [eaddon_section] shortcode.', 'elementor-addon' ),
 				'icon'        => 'dashicons-layout',
 			),
 			'bottom-nav-widget'        => array(
@@ -718,22 +718,22 @@ class Admin_Menu {
 			),
 			'extend-smooth-scroll' => array(
 				'title'       => __( 'Smooth Scroll', 'elementor-addon' ),
-				'description' => __( 'Gives the whole site soft, eased mouse-wheel scrolling (the Lenis library). Switched on and tuned in Imagint Addons > Settings > Smooth scroll.', 'elementor-addon' ),
+				'description' => __( 'Gives the whole site soft, eased mouse-wheel scrolling (the Lenis library). Switched on and tuned in Elementor Addon > Settings > Smooth scroll.', 'elementor-addon' ),
 				'icon'        => 'dashicons-sort',
 			),
 			'extend-page-transitions' => array(
 				'title'       => __( 'Page Transitions', 'elementor-addon' ),
-				'description' => __( 'A fade, slide or curtain effect when a visitor moves from one page of your site to another. Switched on in Imagint Addons > Settings > Page transitions.', 'elementor-addon' ),
+				'description' => __( 'A fade, slide or curtain effect when a visitor moves from one page of your site to another. Switched on in Elementor Addon > Settings > Page transitions.', 'elementor-addon' ),
 				'icon'        => 'dashicons-controls-forward',
 			),
 			'extend-preloader' => array(
 				'title'       => __( 'Page Preloader', 'elementor-addon' ),
-				'description' => __( 'A loading cover (spinner, dots, progress bar, pulse or percentage counter, with your logo) that shows while the first page of a visit loads, then fades, slides or opens like a curtain. Switched on in Imagint Addons > Settings > Page preloader.', 'elementor-addon' ),
+				'description' => __( 'A loading cover (spinner, dots, progress bar, pulse or percentage counter, with your logo) that shows while the first page of a visit loads, then fades, slides or opens like a curtain. Switched on in Elementor Addon > Settings > Page preloader.', 'elementor-addon' ),
 				'icon'        => 'dashicons-update',
 			),
 			'extend-cookie-consent' => array(
 				'title'       => __( 'Cookie Consent', 'elementor-addon' ),
-				'description' => __( 'A cookie notice for the whole site (GDPR style): Accept all, Reject all and a preferences dialog by category. It holds back the scripts you choose until the visitor agrees and speaks Google Consent Mode. Switched on in Imagint Addons > Settings > Cookie consent.', 'elementor-addon' ),
+				'description' => __( 'A cookie notice for the whole site (GDPR style): Accept all, Reject all and a preferences dialog by category. It holds back the scripts you choose until the visitor agrees and speaks Google Consent Mode. Switched on in Elementor Addon > Settings > Cookie consent.', 'elementor-addon' ),
 				'icon'        => 'dashicons-privacy',
 			),
 		);
@@ -767,8 +767,8 @@ class Admin_Menu {
 
 	public function register_menu() {
 		add_menu_page(
-			__( 'Imagint Addons', 'elementor-addon' ),
-			__( 'Imagint Addons', 'elementor-addon' ),
+			__( 'Elementor Addon', 'elementor-addon' ),
+			__( 'Elementor Addon', 'elementor-addon' ),
 			'manage_options',
 			self::MENU_SLUG,
 			array( $this, 'render_dashboard' ),
@@ -814,7 +814,7 @@ class Admin_Menu {
 	}
 
 	/**
-	 * Put the Imagint Addons submenu in a fixed order, whichever part of the
+	 * Put the Elementor Addon submenu in a fixed order, whichever part of the
 	 * plugin registered its item first. Items not listed (Templates, Form
 	 * Submissions...) keep their relative order and go right after Widgets.
 	 */
@@ -1009,7 +1009,7 @@ class Admin_Menu {
 	public static function get_settings() {
 		$defaults = array(
 			// Translated only from init on: shop features read the settings on plugins_loaded.
-			'category_label'      => did_action( 'init' ) ? __( 'Imagint Widgets', 'elementor-addon' ) : 'Imagint Widgets',
+			'category_label'      => did_action( 'init' ) ? __( 'Addon Widgets', 'elementor-addon' ) : 'Addon Widgets',
 			'google_maps_api_key' => '',
 			'loop_cache_ttl'      => 300, // Seconds the Loop Grid "Load more" / filter responses are kept. 0 = off.
 			// Google reCAPTCHA for the Form widget (v2 = "I'm not a robot" checkbox, v3 = invisible).
@@ -1319,16 +1319,16 @@ class Admin_Menu {
 			'widgets'   => array( __( 'Widgets', 'elementor-addon' ), admin_url( 'admin.php?page=' . self::MENU_SLUG . '-widgets' ), 'dashicons-screenoptions' ),
 		);
 
-		if ( class_exists( 'Imagint_Theme_Builder' ) ) {
-			$items['templates'] = array( __( 'Templates', 'elementor-addon' ), admin_url( 'edit.php?post_type=' . Imagint_Theme_Builder::CPT ), 'dashicons-layout' );
+		if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
+			$items['templates'] = array( __( 'Templates', 'elementor-addon' ), admin_url( 'edit.php?post_type=' . Eaddon_Theme_Builder::CPT ), 'dashicons-layout' );
 		}
 
-		if ( class_exists( 'Imagint_Woo_Settings' ) ) {
-			$items['woocommerce'] = array( __( 'WooCommerce', 'elementor-addon' ), Imagint_Woo_Settings::page_url(), 'dashicons-cart' );
+		if ( class_exists( 'Eaddon_Woo_Settings' ) ) {
+			$items['woocommerce'] = array( __( 'WooCommerce', 'elementor-addon' ), Eaddon_Woo_Settings::page_url(), 'dashicons-cart' );
 		}
 
-		if ( class_exists( 'Imagint_Form_Handler' ) ) {
-			$items['submissions'] = array( __( 'Form Submissions', 'elementor-addon' ), admin_url( 'edit.php?post_type=' . Imagint_Form_Handler::CPT ), 'dashicons-email-alt' );
+		if ( class_exists( 'Eaddon_Form_Handler' ) ) {
+			$items['submissions'] = array( __( 'Form Submissions', 'elementor-addon' ), admin_url( 'edit.php?post_type=' . Eaddon_Form_Handler::CPT ), 'dashicons-email-alt' );
 		}
 
 		$items['settings'] = array( __( 'Settings', 'elementor-addon' ), admin_url( 'admin.php?page=' . self::MENU_SLUG . '-settings' ), 'dashicons-admin-settings' );
@@ -1367,7 +1367,7 @@ class Admin_Menu {
 					</div>
 				<?php endif; ?>
 			</div>
-			<nav class="eaa-nav" aria-label="<?php esc_attr_e( 'Imagint Addons', 'elementor-addon' ); ?>">
+			<nav class="eaa-nav" aria-label="<?php esc_attr_e( 'Elementor Addon', 'elementor-addon' ); ?>">
 				<?php foreach ( self::nav_items() as $key => $item ) : ?>
 					<a href="<?php echo esc_url( $item[1] ); ?>" class="eaa-nav-link<?php echo $key === $current ? ' is-current' : ''; ?>"<?php echo $key === $current ? ' aria-current="page"' : ''; ?>>
 						<span class="dashicons <?php echo esc_attr( $item[2] ); ?>" aria-hidden="true"></span>
@@ -1402,9 +1402,9 @@ class Admin_Menu {
 		// Templates (Theme Builder), when it is loaded.
 		$tpl_live  = 0;
 		$tpl_draft = 0;
-		$has_tpl   = class_exists( 'Imagint_Theme_Builder' );
+		$has_tpl   = class_exists( 'Eaddon_Theme_Builder' );
 		if ( $has_tpl ) {
-			$counts    = wp_count_posts( Imagint_Theme_Builder::CPT );
+			$counts    = wp_count_posts( Eaddon_Theme_Builder::CPT );
 			$tpl_live  = isset( $counts->publish ) ? (int) $counts->publish : 0;
 			$tpl_draft = isset( $counts->draft ) ? (int) $counts->draft : 0;
 		}
@@ -1623,7 +1623,7 @@ class Admin_Menu {
 		check_admin_referer( self::NONCE_ACTION );
 
 		// Changing the version makes every cached response unreachable straight away.
-		Imagint_Loop_Ajax::bump_cache_version();
+		Eaddon_Loop_Ajax::bump_cache_version();
 
 		wp_safe_redirect(
 			add_query_arg(
@@ -1760,12 +1760,12 @@ class Admin_Menu {
 
 		// Style kit. A colour is only kept when its box is ticked; an empty value means "use the widget's own look".
 		if ( isset( $_POST['sk_present'] ) ) {
-			foreach ( array_keys( Imagint_Style_Kit::color_fields() ) as $sk_key ) {
+			foreach ( array_keys( Eaddon_Style_Kit::color_fields() ) as $sk_key ) {
 				$settings[ $sk_key ] = ! empty( $_POST[ 'use_' . $sk_key ] ) ? $hex( $sk_key, '' ) : '';
 			}
 			$settings['sk_radius'] = ( isset( $_POST['sk_radius'] ) && '' !== $_POST['sk_radius'] ) ? $num( 'sk_radius', 0, 40, 0 ) : '';
 			$sk_shadow             = isset( $_POST['sk_shadow'] ) ? sanitize_key( wp_unslash( $_POST['sk_shadow'] ) ) : '';
-			$settings['sk_shadow'] = isset( Imagint_Style_Kit::shadows()[ $sk_shadow ] ) ? $sk_shadow : '';
+			$settings['sk_shadow'] = isset( Eaddon_Style_Kit::shadows()[ $sk_shadow ] ) ? $sk_shadow : '';
 		}
 
 		// Smooth Scroll. The hidden marker tells us the fields were on the form.
@@ -1808,7 +1808,7 @@ class Admin_Menu {
 		// Cookie Consent. The hidden marker tells us the fields were on the form.
 		if ( isset( $_POST['cc_present'] ) ) {
 			$settings['cc_enabled']        = ! empty( $_POST['cc_enabled'] ) ? 'yes' : '';
-			$settings['cc_layout']         = $pick( 'cc_layout', Imagint_Cookie_Consent::layouts(), 'bar-bottom' );
+			$settings['cc_layout']         = $pick( 'cc_layout', Eaddon_Cookie_Consent::layouts(), 'bar-bottom' );
 			$settings['cc_reject']         = ! empty( $_POST['cc_reject'] ) ? 'yes' : '';
 			$settings['cc_cat_preferences'] = ! empty( $_POST['cc_cat_preferences'] ) ? 'yes' : '';
 			$settings['cc_cat_analytics']  = ! empty( $_POST['cc_cat_analytics'] ) ? 'yes' : '';
@@ -1831,11 +1831,11 @@ class Admin_Menu {
 			$settings['cc_radius']         = $num( 'cc_radius', 0, 40, 12 );
 
 			// Pasted scripts run on the live site, so only a user who may post unfiltered HTML can change them.
-			// Anyone else keeps what is saved. Only <script> tags are kept (see Imagint_Cookie_Consent).
+			// Anyone else keeps what is saved. Only <script> tags are kept (see Eaddon_Cookie_Consent).
 			if ( current_user_can( 'unfiltered_html' ) ) {
 				foreach ( array( 'preferences', 'analytics', 'marketing' ) as $cc_cat ) {
 					$cc_field = 'cc_scripts_' . $cc_cat;
-					$settings[ $cc_field ] = isset( $_POST[ $cc_field ] ) ? Imagint_Cookie_Consent::clean_scripts( wp_unslash( $_POST[ $cc_field ] ) ) : '';
+					$settings[ $cc_field ] = isset( $_POST[ $cc_field ] ) ? Eaddon_Cookie_Consent::clean_scripts( wp_unslash( $_POST[ $cc_field ] ) ) : '';
 				}
 			}
 		}
@@ -1858,7 +1858,7 @@ class Admin_Menu {
 			$ticked = isset( $_POST['dup_types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['dup_types'] ) ) : array();
 
 			$settings['dup_enabled'] = ! empty( $_POST['dup_enabled'] ) ? 'yes' : '';
-			$settings['dup_off']     = implode( ',', array_values( array_diff( array_keys( Imagint_Duplicate_Post::all_types() ), $ticked ) ) );
+			$settings['dup_off']     = implode( ',', array_values( array_diff( array_keys( Eaddon_Duplicate_Post::all_types() ), $ticked ) ) );
 			$settings['dup_status']  = $pick( 'dup_status', array( 'draft', 'pending', 'same' ), 'draft' );
 			$settings['dup_suffix']  = isset( $_POST['dup_suffix'] ) ? substr( sanitize_text_field( wp_unslash( $_POST['dup_suffix'] ) ), 0, 40 ) : '(Copy)';
 			$settings['dup_after']   = $pick( 'dup_after', array( 'list', 'edit' ), 'list' );

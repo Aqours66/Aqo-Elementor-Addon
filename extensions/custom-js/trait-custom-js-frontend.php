@@ -9,7 +9,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-trait Imagint_Custom_JS_Frontend {
+trait Eaddon_Custom_JS_Frontend {
 
     public function print_header()
     {
@@ -25,9 +25,9 @@ trait Imagint_Custom_JS_Frontend {
     {
         if (is_admin() || is_feed()) return;
 
-        // Emergency kill switch: add define('IMAGINT_DISABLE_CUSTOM_JS', true); to
+        // Emergency kill switch: add define('EADDON_DISABLE_CUSTOM_JS', true); to
         // wp-config.php to stop every saved script from printing (e.g. after a hack).
-        if (defined('IMAGINT_DISABLE_CUSTOM_JS') && IMAGINT_DISABLE_CUSTOM_JS) return;
+        if (defined('EADDON_DISABLE_CUSTOM_JS') && EADDON_DISABLE_CUSTOM_JS) return;
 
         $in_editor = null; // evaluated lazily
 
@@ -42,7 +42,7 @@ trait Imagint_Custom_JS_Frontend {
                 if ($in_editor) continue;
             }
 
-            echo "\n<script id=\"imagint-custom-js-" . (int) $s['id'] . "\">\n" . $s['code'] . "\n</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- admin-authored JS (requires unfiltered_html)
+            echo "\n<script id=\"eaddon-custom-js-" . (int) $s['id'] . "\">\n" . $s['code'] . "\n</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- admin-authored JS (requires unfiltered_html)
         }
     }
 

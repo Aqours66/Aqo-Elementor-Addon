@@ -42,7 +42,7 @@ function acf_get_fields($g){ return array_merge(array_values($GLOBALS['ACF']), [
 require dirname( __DIR__, 3 ) . '/includes/class-loop-field-filter.php';
 require dirname( __DIR__, 3 ) . '/includes/class-loop-ajax.php';
 $ok=0;$bad=0; function t($n,$c){global $ok,$bad; if($c){$ok++;echo "PASS $n\n";}else{$bad++;echo "FAIL $n\n";}}
-$F='Imagint_Loop_Field_Filter';
+$F='Eaddon_Loop_Field_Filter';
 
 // keys
 t('key stable & 8 hex', $F::key_for('Red')===$F::key_for('Red') && preg_match('/^[a-f0-9]{8}$/',$F::key_for('Red')));
@@ -92,13 +92,13 @@ $cl=$F::clause($d,['%27 OR 1=1']);
 t('injection-ish key ignored', $cl===null);
 
 // ---- AJAX private method via reflection
-$ajax=new Imagint_Loop_Ajax; $m=new ReflectionMethod($ajax,'field_filter_clause'); $m->setAccessible(true);
+$ajax=new Eaddon_Loop_Ajax; $m=new ReflectionMethod($ajax,'field_filter_clause'); $m->setAccessible(true);
 $tree=[['id'=>'sec','elType'=>'section','elements'=>[['id'=>'colm','elType'=>'column','elements'=>[
-  ['id'=>'flt','elType'=>'widget','widgetType'=>'imagint_loop_filter','settings'=>['filter_by'=>'field','ff_acf'=>'color','multi_select'=>'yes','multi_relation'=>'and']],
-  ['id'=>'tax','elType'=>'widget','widgetType'=>'imagint_loop_filter','settings'=>[]],
+  ['id'=>'flt','elType'=>'widget','widgetType'=>'eaddon_loop_filter','settings'=>['filter_by'=>'field','ff_acf'=>'color','multi_select'=>'yes','multi_relation'=>'and']],
+  ['id'=>'tax','elType'=>'widget','widgetType'=>'eaddon_loop_filter','settings'=>[]],
   ['id'=>'oth','elType'=>'widget','widgetType'=>'heading','settings'=>['filter_by'=>'field','ff_key'=>'brand']],
-  ['id'=>'single','elType'=>'widget','widgetType'=>'imagint_loop_filter','settings'=>['filter_by'=>'field','ff_acf'=>'color']],
-  ['id'=>'priv','elType'=>'widget','widgetType'=>'imagint_loop_filter','settings'=>['filter_by'=>'field','ff_key'=>'_edit_lock']],
+  ['id'=>'single','elType'=>'widget','widgetType'=>'eaddon_loop_filter','settings'=>['filter_by'=>'field','ff_acf'=>'color']],
+  ['id'=>'priv','elType'=>'widget','widgetType'=>'eaddon_loop_filter','settings'=>['filter_by'=>'field','ff_key'=>'_edit_lock']],
 ]]]]];
 foreach([10,11,12] as $id) \Elementor\Plugin::$instance->documents->docs[$id]=new \Elementor\Doc($tree);
 $run=function($doc,$id,$keys) use($m,$ajax){ return $m->invoke($ajax,$doc,$id,$keys); };

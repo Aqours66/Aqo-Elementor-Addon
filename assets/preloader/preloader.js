@@ -1,33 +1,33 @@
 /*
  * Page Preloader (front end).
  *
- * The cover is shown by the class imagint-pl on <html>, which the small script printed in <head>
+ * The cover is shown by the class eaddon-pl on <html>, which the small script printed in <head>
  * adds before the first paint (and only when the visitor should see the preloader). This file
  *   - moves a progress value (0 to 1) forward while the page loads, for the bar and the counter,
  *   - waits for the window "load" event AND the minimum time,
  *   - gives up after the maximum time, so a slow or broken file never keeps the page covered,
- *   - starts the exit (class imagint-pl-out), then removes the cover and remembers (for this
+ *   - starts the exit (class eaddon-pl-out), then removes the cover and remembers (for this
  *     browser session) that it was shown, when the setting says "once per session".
  *
- * Settings come from window.imagintPreloader = { min, max, once, exitMs }.
- * Other scripts can end it early with: document.dispatchEvent(new Event('imagint-preloader:hide')).
- * When it is gone, document gets the event "imagint-preloader:done".
+ * Settings come from window.eaddonPreloader = { min, max, once, exitMs }.
+ * Other scripts can end it early with: document.dispatchEvent(new Event('eaddon-preloader:hide')).
+ * When it is gone, document gets the event "eaddon-preloader:done".
  */
 (function () {
 	'use strict';
 
-	var cfg = window.imagintPreloader || {};
+	var cfg = window.eaddonPreloader || {};
 	var root = document.documentElement;
-	var box = document.getElementById('imagint-preloader');
+	var box = document.getElementById('eaddon-preloader');
 
 	if (!box) {
-		root.classList.remove('imagint-pl');
+		root.classList.remove('eaddon-pl');
 		return;
 	}
 
 	// The head script did not start it (already seen this session, reduced motion, arrived by a page
 	// transition): take the unused markup out of the page.
-	if (!root.classList.contains('imagint-pl')) {
+	if (!root.classList.contains('eaddon-pl')) {
 		if (box.parentNode) {
 			box.parentNode.removeChild(box);
 		}
@@ -46,7 +46,7 @@
 	var maxMs = num(cfg.max, 6000, 1000, 15000);
 	var exitMs = num(cfg.exitMs, 650, 0, 2000);
 	var once = !!cfg.once;
-	var counter = box.querySelector('[data-imagint-pl-count]');
+	var counter = box.querySelector('[data-eaddon-pl-count]');
 
 	var start = Date.now();
 	var loaded = document.readyState === 'complete';
@@ -56,25 +56,25 @@
 
 	function paint() {
 		var shown = Math.round(progress * 100);
-		box.style.setProperty('--imagint-pl-p', String(progress));
+		box.style.setProperty('--eaddon-pl-p', String(progress));
 		if (counter) {
 			counter.textContent = String(shown);
 		}
 	}
 
 	function remove() {
-		root.classList.remove('imagint-pl');
-		root.classList.remove('imagint-pl-out');
+		root.classList.remove('eaddon-pl');
+		root.classList.remove('eaddon-pl-out');
 		if (box.parentNode) {
 			box.parentNode.removeChild(box);
 		}
 		if (once) {
 			try {
-				window.sessionStorage.setItem('imagint_pl', '1');
+				window.sessionStorage.setItem('eaddon_pl', '1');
 			} catch (e) {}
 		}
 		try {
-			document.dispatchEvent(new CustomEvent('imagint-preloader:done'));
+			document.dispatchEvent(new CustomEvent('eaddon-preloader:done'));
 		} catch (e) {}
 	}
 
@@ -88,7 +88,7 @@
 		paint();
 		// A short beat so the visitor sees 100% before the exit starts.
 		setTimeout(function () {
-			root.classList.add('imagint-pl-out');
+			root.classList.add('eaddon-pl-out');
 			setTimeout(remove, exitMs);
 		}, 120);
 	}
@@ -122,7 +122,7 @@
 		});
 	}
 
-	document.addEventListener('imagint-preloader:hide', function () {
+	document.addEventListener('eaddon-preloader:hide', function () {
 		finish();
 	});
 

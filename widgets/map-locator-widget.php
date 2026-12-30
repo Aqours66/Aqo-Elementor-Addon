@@ -39,13 +39,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/map-locator/trait-map-locator-content-controls.php';
 require_once __DIR__ . '/map-locator/trait-map-locator-style-controls.php';
 
-class Elementor_Map_Locator_Widget extends Imagint_Base_Widget {
+class Elementor_Map_Locator_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Map_Locator_Content_Controls;
-	use Imagint_Map_Locator_Style_Controls;
+	use Eaddon_Map_Locator_Content_Controls;
+	use Eaddon_Map_Locator_Style_Controls;
 
 	public function get_name() {
-		return 'imagint_map_locator';
+		return 'eaddon_map_locator';
 	}
 
 	public function get_title() {
@@ -324,8 +324,8 @@ class Elementor_Map_Locator_Widget extends Imagint_Base_Widget {
 			'provider'     => 'osm' === $settings['provider'] ? 'osm' : 'google',
 			'osmFallback'  => 'yes' === $settings['osm_fallback'],
 			// Load the map script only when the widget is near the screen. Always off inside the Elementor editor.
-			// Return false from the imagint_map_lazy_load filter to load maps immediately everywhere.
-			'lazy'         => ! $is_edit && (bool) apply_filters( 'imagint_map_lazy_load', true, $this->get_id() ),
+			// Return false from the eaddon_map_lazy_load filter to load maps immediately everywhere.
+			'lazy'         => ! $is_edit && (bool) apply_filters( 'eaddon_map_lazy_load', true, $this->get_id() ),
 			'leafletJs'    => ELEMENTOR_ADDON_URL . 'assets/vendor/leaflet/leaflet.js?ver=1.9.4',
 			'leafletCss'   => ELEMENTOR_ADDON_URL . 'assets/vendor/leaflet/leaflet.css?ver=1.9.4',
 			'apiKey'       => $api_key,
@@ -380,7 +380,7 @@ class Elementor_Map_Locator_Widget extends Imagint_Base_Widget {
 			'sheet'        => 'yes' === ( isset( $settings['mobile_sheet'] ) ? $settings['mobile_sheet'] : 'yes' ),
 			'highlight'    => 'yes' === ( isset( $settings['search_highlight'] ) ? $settings['search_highlight'] : 'yes' ),
 			'lang'         => determine_locale(),
-			'msgNoKey'     => __( 'Add a Google Maps API key in Imagint Addons > Settings (or in this widget) to show the map.', 'elementor-addon' ),
+			'msgNoKey'     => __( 'Add a Google Maps API key in Elementor Addon > Settings (or in this widget) to show the map.', 'elementor-addon' ),
 			'msgNoPins'    => __( 'No location could be placed on the map. Add coordinates (lat, lng), or check the addresses and that the Geocoding API is enabled for your key.', 'elementor-addon' ),
 			'msgOsm'       => __( 'The map could not be loaded. Please check your internet connection and try again.', 'elementor-addon' ),
 			'msgAuth'      => __( 'Google Maps could not load. Check that the API key is correct, the Maps JavaScript API is enabled, billing is active and this website is allowed to use the key.', 'elementor-addon' ),

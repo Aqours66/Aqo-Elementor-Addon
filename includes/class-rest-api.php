@@ -2,7 +2,7 @@
 /**
  * REST API
  *
- * Admin routes under /wp-json/imagint/v1/ for scripts, deployment tools and dashboards. Everything here
+ * Admin routes under /wp-json/eaddon/v1/ for scripts, deployment tools and dashboards. Everything here
  * needs the manage_options capability (log in with an Application Password, or a cookie plus the
  * X-WP-NONCE header).
  *
@@ -20,8 +20,8 @@
  *   GET    /usage                        widgets used by pages (?rescan=1 reads every page again)
  *
  * Filters:
- *   imagint_rest_enabled    ( bool )   return false to switch every admin route off.
- *   imagint_rest_capability ( string ) the capability the routes need (default manage_options).
+ *   eaddon_rest_enabled    ( bool )   return false to switch every admin route off.
+ *   eaddon_rest_capability ( string ) the capability the routes need (default manage_options).
  *
  * @package Elementor_Addon
  */
@@ -30,9 +30,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_REST_API {
+class Eaddon_REST_API {
 
-	const NAMESPACE_ID = 'imagint/v1';
+	const NAMESPACE_ID = 'eaddon/v1';
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
@@ -40,13 +40,13 @@ class Imagint_REST_API {
 
 	/** Permission check shared by every admin route. */
 	public static function can_manage() {
-		if ( ! apply_filters( 'imagint_rest_enabled', true ) ) {
-			return new WP_Error( 'imagint_rest_disabled', __( 'The Imagint REST API is switched off on this site.', 'elementor-addon' ), array( 'status' => 403 ) );
+		if ( ! apply_filters( 'eaddon_rest_enabled', true ) ) {
+			return new WP_Error( 'eaddon_rest_disabled', __( 'The Addon REST API is switched off on this site.', 'elementor-addon' ), array( 'status' => 403 ) );
 		}
 
-		$cap = (string) apply_filters( 'imagint_rest_capability', 'manage_options' );
+		$cap = (string) apply_filters( 'eaddon_rest_capability', 'manage_options' );
 		if ( ! current_user_can( $cap ) ) {
-			return new WP_Error( 'imagint_rest_forbidden', __( 'You are not allowed to do this.', 'elementor-addon' ), array( 'status' => is_user_logged_in() ? 403 : 401 ) );
+			return new WP_Error( 'eaddon_rest_forbidden', __( 'You are not allowed to do this.', 'elementor-addon' ), array( 'status' => is_user_logged_in() ? 403 : 401 ) );
 		}
 
 		return true;
@@ -144,55 +144,55 @@ class Imagint_REST_API {
 	 * ------------------------------------------------------------- */
 
 	public static function get_status() {
-		return self::respond( Imagint_Admin_Api::status() );
+		return self::respond( Eaddon_Admin_Api::status() );
 	}
 
 	public static function get_widgets() {
-		return self::respond( Imagint_Admin_Api::switches( 'widget' ) );
+		return self::respond( Eaddon_Admin_Api::switches( 'widget' ) );
 	}
 
 	public static function get_extensions() {
-		return self::respond( Imagint_Admin_Api::switches( 'extension' ) );
+		return self::respond( Eaddon_Admin_Api::switches( 'extension' ) );
 	}
 
 	public static function set_widget( $request ) {
-		return self::respond( Imagint_Admin_Api::set_switch( 'widget', (string) $request['slug'], (bool) $request['enabled'] ) );
+		return self::respond( Eaddon_Admin_Api::set_switch( 'widget', (string) $request['slug'], (bool) $request['enabled'] ) );
 	}
 
 	public static function set_extension( $request ) {
-		return self::respond( Imagint_Admin_Api::set_switch( 'extension', (string) $request['slug'], (bool) $request['enabled'] ) );
+		return self::respond( Eaddon_Admin_Api::set_switch( 'extension', (string) $request['slug'], (bool) $request['enabled'] ) );
 	}
 
 	public static function get_settings( $request ) {
-		return self::respond( Imagint_Admin_Api::settings( (bool) $request['include_secrets'] ) );
+		return self::respond( Eaddon_Admin_Api::settings( (bool) $request['include_secrets'] ) );
 	}
 
 	public static function update_settings( $request ) {
 		$values = $request['settings'];
 		if ( ! is_array( $values ) ) {
-			return new WP_Error( 'imagint_bad_settings', __( 'settings must be an object of key and value pairs.', 'elementor-addon' ), array( 'status' => 400 ) );
+			return new WP_Error( 'eaddon_bad_settings', __( 'settings must be an object of key and value pairs.', 'elementor-addon' ), array( 'status' => 400 ) );
 		}
-		return self::respond( Imagint_Admin_Api::update_settings( $values ) );
+		return self::respond( Eaddon_Admin_Api::update_settings( $values ) );
 	}
 
 	public static function get_export( $request ) {
-		return self::respond( Imagint_Admin_Api::export_settings( (bool) $request['include_secrets'] ) );
+		return self::respond( Eaddon_Admin_Api::export_settings( (bool) $request['include_secrets'] ) );
 	}
 
 	public static function post_import( $request ) {
 		$parts = is_array( $request['parts'] ) ? $request['parts'] : array();
-		return self::respond( Imagint_Admin_Api::import_settings( $request['document'], $parts ) );
+		return self::respond( Eaddon_Admin_Api::import_settings( $request['document'], $parts ) );
 	}
 
 	public static function clear_loop() {
-		return self::respond( Imagint_Admin_Api::clear_loop_cache() );
+		return self::respond( Eaddon_Admin_Api::clear_loop_cache() );
 	}
 
 	public static function clear_css() {
-		return self::respond( Imagint_Admin_Api::regenerate_css() );
+		return self::respond( Eaddon_Admin_Api::regenerate_css() );
 	}
 
 	public static function get_usage( $request ) {
-		return self::respond( Imagint_Admin_Api::usage( (bool) $request['rescan'] ) );
+		return self::respond( Eaddon_Admin_Api::usage( (bool) $request['rescan'] ) );
 	}
 }

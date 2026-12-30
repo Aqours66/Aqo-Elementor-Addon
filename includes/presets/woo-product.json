@@ -1,5 +1,5 @@
 {
- "plugin": "imagint-addons",
+ "plugin": "eaddon-addons",
  "kind": "templates",
  "format": 1,
  "site": "",
@@ -72,7 +72,7 @@
        {
         "id": "b200007",
         "elType": "widget",
-        "widgetType": "imagint_breadcrumbs",
+        "widgetType": "eaddon_breadcrumbs",
         "settings": {},
         "elements": []
        },
@@ -146,7 +146,7 @@
            {
             "id": "b200008",
             "elType": "widget",
-            "widgetType": "imagint_product_gallery",
+            "widgetType": "eaddon_product_gallery",
             "settings": {},
             "elements": []
            }
@@ -180,14 +180,14 @@
            {
             "id": "b20000a",
             "elType": "widget",
-            "widgetType": "imagint_product_sale_badge",
+            "widgetType": "eaddon_product_sale_badge",
             "settings": {},
             "elements": []
            },
            {
             "id": "b20000b",
             "elType": "widget",
-            "widgetType": "imagint_post_title",
+            "widgetType": "eaddon_post_title",
             "settings": {
              "html_tag": "h1",
              "title_color": "#0f172a",
@@ -209,21 +209,21 @@
            {
             "id": "b20000c",
             "elType": "widget",
-            "widgetType": "imagint_product_rating",
+            "widgetType": "eaddon_product_rating",
             "settings": {},
             "elements": []
            },
            {
             "id": "b20000d",
             "elType": "widget",
-            "widgetType": "imagint_product_price",
+            "widgetType": "eaddon_product_price",
             "settings": {},
             "elements": []
            },
            {
             "id": "b20000e",
             "elType": "widget",
-            "widgetType": "imagint_post_excerpt",
+            "widgetType": "eaddon_post_excerpt",
             "settings": {
              "word_limit": 40
             },
@@ -232,7 +232,7 @@
            {
             "id": "b20000f",
             "elType": "widget",
-            "widgetType": "imagint_product_stock",
+            "widgetType": "eaddon_product_stock",
             "settings": {
              "low_threshold": 5
             },
@@ -241,7 +241,7 @@
            {
             "id": "b200010",
             "elType": "widget",
-            "widgetType": "imagint_add_to_cart",
+            "widgetType": "eaddon_add_to_cart",
             "settings": {
              "sticky": "yes",
              "sticky_devices": "mobile"
@@ -251,7 +251,7 @@
            {
             "id": "b200011",
             "elType": "widget",
-            "widgetType": "imagint_product_meta",
+            "widgetType": "eaddon_product_meta",
             "settings": {},
             "elements": []
            }
@@ -264,7 +264,7 @@
        {
         "id": "b200014",
         "elType": "widget",
-        "widgetType": "imagint_product_tabs",
+        "widgetType": "eaddon_product_tabs",
         "settings": {},
         "elements": []
        },
@@ -280,7 +280,7 @@
           "isLinked": true,
           "unit": "px"
          },
-         "css_classes": "imagint-related"
+         "css_classes": "eaddon-related"
         },
         "elements": [
          {
@@ -309,7 +309,7 @@
          {
           "id": "b200016",
           "elType": "widget",
-          "widgetType": "imagint_loop_grid",
+          "widgetType": "eaddon_loop_grid",
           "settings": {
            "loop_source": "wc_related",
            "loop_per_page": 4,
@@ -339,7 +339,7 @@
           "elType": "widget",
           "widgetType": "html",
           "settings": {
-           "html": "<style>.imagint-related:has(.ilg--empty){display:none}</style>"
+           "html": "<style>.eaddon-related:has(.ilg--empty){display:none}</style>"
           },
           "elements": []
          }

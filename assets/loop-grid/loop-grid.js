@@ -5,11 +5,11 @@
  *   tall, so items of different heights pack together without gaps.
  * - Entrance animation: items fade / rise / zoom in when they scroll into view.
  * - Load More + Infinite Scroll: fetch the next page of items over AJAX
- *   (the server reads the widget's saved settings, see Imagint_Loop_Ajax).
+ *   (the server reads the widget's saved settings, see Eaddon_Loop_Ajax).
  *
  * - Loading skeleton: shimmering placeholder cards while a filter / Load More
  *   request runs (also used by the Loop Taxonomy / Dropdown Filter scripts,
- *   through window.ImagintLoop).
+ *   through window.EaddonLoop).
  * - New items animation: items added by Load More, or the whole list after a
  *   filter swap, play a short entrance.
  *
@@ -74,9 +74,9 @@
 		}
 	}
 
-	window.ImagintLoop = window.ImagintLoop || {};
-	window.ImagintLoop.skeletonOn  = skeletonOn;
-	window.ImagintLoop.skeletonOff = skeletonOff;
+	window.EaddonLoop = window.EaddonLoop || {};
+	window.EaddonLoop.skeletonOn  = skeletonOn;
+	window.EaddonLoop.skeletonOff = skeletonOff;
 
 	function LoopGrid( root ) {
 		var grid = root.querySelector( '.ilg-grid' );
@@ -285,7 +285,7 @@
 			}
 
 			var body = new FormData();
-			body.append( 'action', 'imagint_loop_page' );
+			body.append( 'action', 'eaddon_loop_page' );
 			body.append( 'post_id', root.getAttribute( 'data-doc-id' ) );
 			body.append( 'widget_id', root.getAttribute( 'data-widget-id' ) );
 			body.append( 'page', page + 1 );
@@ -424,7 +424,7 @@
 	}
 
 	function register() {
-		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_loop_grid.default', init );
+		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_loop_grid.default', init );
 	}
 
 	if ( window.elementorFrontend && window.elementorFrontend.hooks ) {

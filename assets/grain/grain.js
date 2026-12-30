@@ -1,5 +1,5 @@
 /**
- * Imagint Grain Overlay: gives every .imagint-grain-yes element its texture layer.
+ * Addon Grain Overlay: gives every .eaddon-grain-yes element its texture layer.
  * A real element is used because ::before and ::after are already taken by
  * Elementor's background overlay, Shine and the gradient border.
  */
@@ -8,12 +8,12 @@
 
 	function add(el) {
 		for (var i = 0; i < el.children.length; i++) {
-			if (el.children[i].classList.contains('imagint-grain')) {
+			if (el.children[i].classList.contains('eaddon-grain')) {
 				return;
 			}
 		}
 		var layer = document.createElement('span');
-		layer.className = 'imagint-grain';
+		layer.className = 'eaddon-grain';
 		layer.setAttribute('aria-hidden', 'true');
 		if (window.getComputedStyle(el).position === 'static') {
 			el.style.position = 'relative';
@@ -22,7 +22,7 @@
 	}
 
 	function scan() {
-		Array.prototype.forEach.call(document.querySelectorAll('.imagint-grain-yes'), add);
+		Array.prototype.forEach.call(document.querySelectorAll('.eaddon-grain-yes'), add);
 	}
 
 	function start() {

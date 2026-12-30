@@ -13,11 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Order_Tracking {
+class Eaddon_Order_Tracking {
 
-	const ACTION = 'imagint_track';
-	const NONCE  = 'imagint_track_nonce';
-	const PREFIX = 'imagint_track_rl_';
+	const ACTION = 'eaddon_track';
+	const NONCE  = 'eaddon_track_nonce';
+	const PREFIX = 'eaddon_track_rl_';
 	const LIMIT  = 8;
 
 	public static function init() {
@@ -48,8 +48,8 @@ class Imagint_Order_Tracking {
 		}
 
 		// Only failed lookups count, so nobody can guess order numbers at speed.
-		$ip  = Imagint_Client_IP::get();
-		$key = self::PREFIX . md5( (string) apply_filters( 'imagint_track_client_ip', $ip ) );
+		$ip  = Eaddon_Client_IP::get();
+		$key = self::PREFIX . md5( (string) apply_filters( 'eaddon_track_client_ip', $ip ) );
 		if ( (int) get_transient( $key ) >= self::LIMIT ) {
 			self::fail( __( 'Too many attempts. Please wait a few minutes and try again.', 'elementor-addon' ), 429 );
 		}
@@ -82,7 +82,7 @@ class Imagint_Order_Tracking {
 			'shipped'    => 2,
 			'completed'  => 3,
 		);
-		$steps = apply_filters( 'imagint_track_status_steps', $steps );
+		$steps = apply_filters( 'eaddon_track_status_steps', $steps );
 		return isset( $steps[ $status ] ) ? (int) $steps[ $status ] : -1;
 	}
 
@@ -100,7 +100,7 @@ class Imagint_Order_Tracking {
 				'url'     => isset( $item['custom_tracking_link'] ) ? (string) $item['custom_tracking_link'] : '',
 			);
 		}
-		return (array) apply_filters( 'imagint_track_shipments', $out, $order );
+		return (array) apply_filters( 'eaddon_track_shipments', $out, $order );
 	}
 
 	private static function render( $order, $items, $notes ) {
@@ -108,8 +108,8 @@ class Imagint_Order_Tracking {
 		$step   = self::step( $status );
 		$date   = $order->get_date_created();
 
-		$html  = '<h3 class="imagint-track__title">' . esc_html( sprintf( /* translators: %s: order number */ __( 'Order #%s', 'elementor-addon' ), $order->get_order_number() ) ) . '</h3>';
-		$html .= '<p class="imagint-track__meta">';
+		$html  = '<h3 class="eaddon-track__title">' . esc_html( sprintf( /* translators: %s: order number */ __( 'Order #%s', 'elementor-addon' ), $order->get_order_number() ) ) . '</h3>';
+		$html .= '<p class="eaddon-track__meta">';
 		if ( $date ) {
 			$html .= esc_html( sprintf( /* translators: %s: date */ __( 'Placed on %s.', 'elementor-addon' ), wc_format_datetime( $date ) ) ) . ' ';
 		}
@@ -117,7 +117,7 @@ class Imagint_Order_Tracking {
 
 		if ( $step >= 0 ) {
 			$labels = array( __( 'Order placed', 'elementor-addon' ), __( 'Processing', 'elementor-addon' ), __( 'Shipped', 'elementor-addon' ), __( 'Completed', 'elementor-addon' ) );
-			$html  .= '<ol class="imagint-track__steps">';
+			$html  .= '<ol class="eaddon-track__steps">';
 			foreach ( $labels as $i => $label ) {
 				$class = $i <= $step ? ' class="is-done"' : '';
 				$now   = $i === $step ? ' aria-current="step"' : '';
@@ -131,11 +131,11 @@ class Imagint_Order_Tracking {
 			if ( ! empty( $t['url'] ) ) {
 				$number = '<a href="' . esc_url( $t['url'] ) . '" target="_blank" rel="noopener">' . $number . '</a>';
 			}
-			$html .= '<p class="imagint-track__shipment">' . esc_html( $t['carrier'] ? $t['carrier'] : __( 'Tracking number', 'elementor-addon' ) ) . ': ' . $number . '</p>';
+			$html .= '<p class="eaddon-track__shipment">' . esc_html( $t['carrier'] ? $t['carrier'] : __( 'Tracking number', 'elementor-addon' ) ) . ': ' . $number . '</p>';
 		}
 
 		if ( $items ) {
-			$html .= '<table class="imagint-track__items"><tbody>';
+			$html .= '<table class="eaddon-track__items"><tbody>';
 			foreach ( $order->get_items() as $item ) {
 				$html .= '<tr><td>' . esc_html( $item->get_name() ) . ' &times; ' . (int) $item->get_quantity() . '</td><td>' . wp_kses_post( $order->get_formatted_line_subtotal( $item ) ) . '</td></tr>';
 			}
@@ -145,7 +145,7 @@ class Imagint_Order_Tracking {
 		if ( $notes ) {
 			// Only notes the shop marked "to customer"; private notes are never returned here.
 			foreach ( $order->get_customer_order_notes() as $note ) {
-				$html .= '<div class="imagint-track__note">' . wp_kses_post( wpautop( wptexturize( $note->comment_content ) ) ) . '</div>';
+				$html .= '<div class="eaddon-track__note">' . wp_kses_post( wpautop( wptexturize( $note->comment_content ) ) ) . '</div>';
 			}
 		}
 		return $html;

@@ -1,38 +1,38 @@
 /*
  * Page Preloader.
  *
- * The box is hidden unless <html> carries .imagint-pl (added by the tiny script printed in <head>,
- * before the first paint). The script in preloader.js adds .imagint-pl-out to start the exit and
+ * The box is hidden unless <html> carries .eaddon-pl (added by the tiny script printed in <head>,
+ * before the first paint). The script in preloader.js adds .eaddon-pl-out to start the exit and
  * removes both classes when it is over, so a failed script can never leave the page covered
- * (the head script also removes .imagint-pl after the longest wait).
+ * (the head script also removes .eaddon-pl after the longest wait).
  *
  * Colours and sizes come from CSS variables set inline on the box:
- *   --imagint-pl-bg, --imagint-pl-fg, --imagint-pl-size, --imagint-pl-p (0 to 1 progress).
+ *   --eaddon-pl-bg, --eaddon-pl-fg, --eaddon-pl-size, --eaddon-pl-p (0 to 1 progress).
  */
-#imagint-preloader {
+#eaddon-preloader {
 	display: none;
 }
 
-html.imagint-pl {
+html.eaddon-pl {
 	overflow: hidden;
 }
 
-html.imagint-pl #imagint-preloader {
+html.eaddon-pl #eaddon-preloader {
 	position: fixed;
 	inset: 0;
 	z-index: 2147483000;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: var(--imagint-pl-bg, #ffffff);
-	color: var(--imagint-pl-fg, #6a4df0);
+	background: var(--eaddon-pl-bg, #ffffff);
+	color: var(--eaddon-pl-fg, #6a4df0);
 	opacity: 1;
 	transform: none;
 	transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
 	will-change: opacity, transform;
 }
 
-#imagint-preloader .imagint-pl-inner {
+#eaddon-preloader .eaddon-pl-inner {
 	position: relative;
 	z-index: 1;
 	display: flex;
@@ -45,22 +45,22 @@ html.imagint-pl #imagint-preloader {
 	transition: opacity 0.3s ease;
 }
 
-#imagint-preloader .imagint-pl-logo {
+#eaddon-preloader .eaddon-pl-logo {
 	display: block;
 	width: auto;
 	height: auto;
-	max-width: min(60vw, calc(var(--imagint-pl-size, 64px) * 3));
-	max-height: calc(var(--imagint-pl-size, 64px) * 1.5);
+	max-width: min(60vw, calc(var(--eaddon-pl-size, 64px) * 3));
+	max-height: calc(var(--eaddon-pl-size, 64px) * 1.5);
 	object-fit: contain;
 }
 
-#imagint-preloader .imagint-pl-text {
+#eaddon-preloader .eaddon-pl-text {
 	font: 600 15px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
 
-#imagint-preloader .imagint-pl-sr {
+#eaddon-preloader .eaddon-pl-sr {
 	position: absolute;
 	width: 1px;
 	height: 1px;
@@ -73,129 +73,129 @@ html.imagint-pl #imagint-preloader {
 }
 
 /* Spinner */
-#imagint-preloader .imagint-pl-ring {
+#eaddon-preloader .eaddon-pl-ring {
 	display: block;
-	width: var(--imagint-pl-size, 64px);
-	height: var(--imagint-pl-size, 64px);
+	width: var(--eaddon-pl-size, 64px);
+	height: var(--eaddon-pl-size, 64px);
 	box-sizing: border-box;
-	border: calc(var(--imagint-pl-size, 64px) / 12) solid currentColor;
+	border: calc(var(--eaddon-pl-size, 64px) / 12) solid currentColor;
 	border-right-color: transparent;
 	border-radius: 50%;
-	animation: imagint-pl-spin 0.8s linear infinite;
+	animation: eaddon-pl-spin 0.8s linear infinite;
 }
 
 /* Dots */
-#imagint-preloader .imagint-pl-dots {
+#eaddon-preloader .eaddon-pl-dots {
 	display: flex;
-	gap: calc(var(--imagint-pl-size, 64px) / 6);
+	gap: calc(var(--eaddon-pl-size, 64px) / 6);
 }
 
-#imagint-preloader .imagint-pl-dots i {
+#eaddon-preloader .eaddon-pl-dots i {
 	display: block;
-	width: calc(var(--imagint-pl-size, 64px) / 4);
-	height: calc(var(--imagint-pl-size, 64px) / 4);
+	width: calc(var(--eaddon-pl-size, 64px) / 4);
+	height: calc(var(--eaddon-pl-size, 64px) / 4);
 	border-radius: 50%;
 	background: currentColor;
-	animation: imagint-pl-bounce 1s ease-in-out infinite;
+	animation: eaddon-pl-bounce 1s ease-in-out infinite;
 }
 
-#imagint-preloader .imagint-pl-dots i:nth-child(2) {
+#eaddon-preloader .eaddon-pl-dots i:nth-child(2) {
 	animation-delay: 0.15s;
 }
 
-#imagint-preloader .imagint-pl-dots i:nth-child(3) {
+#eaddon-preloader .eaddon-pl-dots i:nth-child(3) {
 	animation-delay: 0.3s;
 }
 
 /* Progress bar (a thin bar across the middle of the screen) */
-#imagint-preloader .imagint-pl-bar {
+#eaddon-preloader .eaddon-pl-bar {
 	display: block;
-	width: min(60vw, calc(var(--imagint-pl-size, 64px) * 4));
+	width: min(60vw, calc(var(--eaddon-pl-size, 64px) * 4));
 	height: 4px;
 	overflow: hidden;
 	border-radius: 4px;
 	background: color-mix(in srgb, currentColor 18%, transparent);
 }
 
-#imagint-preloader .imagint-pl-bar i {
+#eaddon-preloader .eaddon-pl-bar i {
 	display: block;
 	height: 100%;
 	background: currentColor;
-	transform: scaleX(var(--imagint-pl-p, 0));
+	transform: scaleX(var(--eaddon-pl-p, 0));
 	transform-origin: left center;
 	transition: transform 0.2s linear;
 }
 
 /* Pulse (a soft circle that breathes in and out) */
-#imagint-preloader .imagint-pl-pulse {
+#eaddon-preloader .eaddon-pl-pulse {
 	display: block;
-	width: var(--imagint-pl-size, 64px);
-	height: var(--imagint-pl-size, 64px);
+	width: var(--eaddon-pl-size, 64px);
+	height: var(--eaddon-pl-size, 64px);
 	border-radius: 50%;
 	background: currentColor;
-	animation: imagint-pl-pulse 1.2s ease-in-out infinite;
+	animation: eaddon-pl-pulse 1.2s ease-in-out infinite;
 }
 
 /* Counter (a big percentage) */
-#imagint-preloader .imagint-pl-count {
-	font: 700 calc(var(--imagint-pl-size, 64px) * 1.1) / 1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+#eaddon-preloader .eaddon-pl-count {
+	font: 700 calc(var(--eaddon-pl-size, 64px) * 1.1) / 1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	font-variant-numeric: tabular-nums;
 }
 
 /* Curtain exit: two panels carry the colour, so the box itself is see-through. */
-#imagint-preloader .imagint-pl-panel {
+#eaddon-preloader .eaddon-pl-panel {
 	position: absolute;
 	top: 0;
 	bottom: 0;
 	width: 50.5%;
-	background: var(--imagint-pl-bg, #ffffff);
+	background: var(--eaddon-pl-bg, #ffffff);
 	transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
 }
 
-#imagint-preloader .imagint-pl-panel--a {
+#eaddon-preloader .eaddon-pl-panel--a {
 	left: 0;
 }
 
-#imagint-preloader .imagint-pl-panel--b {
+#eaddon-preloader .eaddon-pl-panel--b {
 	right: 0;
 }
 
-html.imagint-pl #imagint-preloader.imagint-pl-exit--curtain {
+html.eaddon-pl #eaddon-preloader.eaddon-pl-exit--curtain {
 	background: transparent;
 }
 
 /* Exit */
-html.imagint-pl.imagint-pl-out #imagint-preloader {
+html.eaddon-pl.eaddon-pl-out #eaddon-preloader {
 	pointer-events: none;
 }
 
-html.imagint-pl.imagint-pl-out #imagint-preloader.imagint-pl-exit--fade {
+html.eaddon-pl.eaddon-pl-out #eaddon-preloader.eaddon-pl-exit--fade {
 	opacity: 0;
 }
 
-html.imagint-pl.imagint-pl-out #imagint-preloader.imagint-pl-exit--slide {
+html.eaddon-pl.eaddon-pl-out #eaddon-preloader.eaddon-pl-exit--slide {
 	transform: translateY(-100%);
 }
 
-html.imagint-pl.imagint-pl-out #imagint-preloader .imagint-pl-inner {
+html.eaddon-pl.eaddon-pl-out #eaddon-preloader .eaddon-pl-inner {
 	opacity: 0;
 }
 
-html.imagint-pl.imagint-pl-out #imagint-preloader .imagint-pl-panel--a {
+html.eaddon-pl.eaddon-pl-out #eaddon-preloader .eaddon-pl-panel--a {
 	transform: translateX(-101%);
 }
 
-html.imagint-pl.imagint-pl-out #imagint-preloader .imagint-pl-panel--b {
+html.eaddon-pl.eaddon-pl-out #eaddon-preloader .eaddon-pl-panel--b {
 	transform: translateX(101%);
 }
 
-@keyframes imagint-pl-spin {
+@keyframes eaddon-pl-spin {
 	to {
 		transform: rotate(360deg);
 	}
 }
 
-@keyframes imagint-pl-bounce {
+@keyframes eaddon-pl-bounce {
 	0%,
 	80%,
 	100% {
@@ -208,7 +208,7 @@ html.imagint-pl.imagint-pl-out #imagint-preloader .imagint-pl-panel--b {
 	}
 }
 
-@keyframes imagint-pl-pulse {
+@keyframes eaddon-pl-pulse {
 	0%,
 	100% {
 		transform: scale(0.6);
@@ -222,11 +222,11 @@ html.imagint-pl.imagint-pl-out #imagint-preloader .imagint-pl-panel--b {
 
 /* Visitors who ask for less motion never see it (the head script does not start it either). */
 @media (prefers-reduced-motion: reduce) {
-	html.imagint-pl {
+	html.eaddon-pl {
 		overflow: visible;
 	}
 
-	html.imagint-pl #imagint-preloader {
+	html.eaddon-pl #eaddon-preloader {
 		display: none;
 	}
 }

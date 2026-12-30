@@ -3,7 +3,7 @@
  * Form Widget
  *
  * Build a contact / enquiry form with a repeater of fields. Submitted by AJAX
- * to Imagint_Form_Handler, which emails it, can store it (Form Submissions in
+ * to Eaddon_Form_Handler, which emails it, can store it (Form Submissions in
  * the admin menu) and can send it to a webhook.
  *
  * @package Elementor_Addon
@@ -25,15 +25,15 @@ require_once ELEMENTOR_ADDON_PATH . 'widgets/form/trait-form-action-controls.php
 require_once ELEMENTOR_ADDON_PATH . 'widgets/form/trait-form-style-controls.php';
 require_once ELEMENTOR_ADDON_PATH . 'widgets/form/trait-form-render.php';
 
-class Elementor_Form_Widget extends Imagint_Base_Widget {
+class Elementor_Form_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Form_Field_Controls;
-	use Imagint_Form_Action_Controls;
-	use Imagint_Form_Style_Controls;
-	use Imagint_Form_Render;
+	use Eaddon_Form_Field_Controls;
+	use Eaddon_Form_Action_Controls;
+	use Eaddon_Form_Style_Controls;
+	use Eaddon_Form_Render;
 
 	public function get_name() {
-		return 'imagint_form';
+		return 'eaddon_form';
 	}
 
 	public function get_title() {

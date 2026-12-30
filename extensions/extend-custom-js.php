@@ -9,31 +9,31 @@ require_once ELEMENTOR_ADDON_PATH . 'extensions/custom-js/trait-custom-js-fronte
 require_once ELEMENTOR_ADDON_PATH . 'extensions/custom-js/trait-custom-js-php.php';
 
 /**
- * Imagint Custom JS Manager
+ * Addon Custom JS Manager
  *
  * Site-wide JavaScript scripts and PHP snippets (not per widget). Every script has its own
  * on/off switch and priority. JavaScript also has a load location (header/footer) and page
  * targeting; PHP snippets run on the server (everywhere, front end only or admin only).
  *
- * Admin: Imagint Addons -> Custom JS
- * Scripts are stored as a private custom post type (imagint_js).
+ * Admin: Elementor Addon -> Custom JS
+ * Scripts are stored as a private custom post type (eaddon_js).
  * Nothing is printed inside the Elementor editor preview unless a script
  * explicitly allows it, so a broken script can never lock you out of the editor.
  */
-class Imagint_Extend_Custom_JS
+class Eaddon_Extend_Custom_JS
 {
-    use Imagint_Custom_JS_Data,
-        Imagint_Custom_JS_Admin,
-        Imagint_Custom_JS_Actions,
-        Imagint_Custom_JS_Transfer,
-        Imagint_Custom_JS_Frontend,
-        Imagint_Custom_JS_PHP;
+    use Eaddon_Custom_JS_Data,
+        Eaddon_Custom_JS_Admin,
+        Eaddon_Custom_JS_Actions,
+        Eaddon_Custom_JS_Transfer,
+        Eaddon_Custom_JS_Frontend,
+        Eaddon_Custom_JS_PHP;
 
-    const CPT        = 'imagint_js';
+    const CPT        = 'eaddon_js';
     const PAGE_SLUG  = 'elementor-addon-custom-js';
     const LEGACY_OPT = 'elementor_addon_custom_js';
     const MIGRATED   = 'elementor_addon_custom_js_migrated';
-    const AJAX_NONCE = 'imagint_js_ajax';
+    const AJAX_NONCE = 'eaddon_js_ajax';
     const ACTIVE_OPT = 'elementor_addon_custom_js_active'; // saved copy of the active scripts
     const CACHE_VER  = 2;                                   // bump if the snippet array shape changes
 
@@ -56,10 +56,10 @@ class Imagint_Extend_Custom_JS
         // Admin
         add_action('admin_menu', [$this, 'register_menu'], 20);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin']);
-        add_action('admin_post_imagint_js_save', [$this, 'handle_save']);
-        add_action('admin_post_imagint_js_import', [$this, 'handle_import']);
-        add_action('wp_ajax_imagint_js_toggle', [$this, 'ajax_toggle']);
-        add_action('wp_ajax_imagint_js_priority', [$this, 'ajax_priority']);
+        add_action('admin_post_eaddon_js_save', [$this, 'handle_save']);
+        add_action('admin_post_eaddon_js_import', [$this, 'handle_import']);
+        add_action('wp_ajax_eaddon_js_toggle', [$this, 'ajax_toggle']);
+        add_action('wp_ajax_eaddon_js_priority', [$this, 'ajax_priority']);
 
         // PHP snippets run early on init (priority 1) so they can add their own init hooks, shortcodes and filters
         add_action('init', [$this, 'run_php_snippets'], 1);
@@ -70,4 +70,4 @@ class Imagint_Extend_Custom_JS
     }
 }
 
-new Imagint_Extend_Custom_JS();
+new Eaddon_Extend_Custom_JS();

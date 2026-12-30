@@ -44,7 +44,7 @@ function boot(src, hashFlag, urlHash) {
 	const actions = {};
 	win.elementorFrontend = { hooks: { addAction: (name, cb) => { actions[name] = cb; } } };
 	win.eval(read(src));
-	actions['frontend/element_ready/imagint_tabs_image.default'](win.jQuery(win.document.querySelector('.elementor-widget')));
+	actions['frontend/element_ready/eaddon_tabs_image.default'](win.jQuery(win.document.querySelector('.elementor-widget')));
 	const tabs = Array.from(win.document.querySelectorAll('.ti-tab'));
 	const active = () => tabs.findIndex((t) => t.classList.contains('is-active'));
 	return { win, tabs, active };

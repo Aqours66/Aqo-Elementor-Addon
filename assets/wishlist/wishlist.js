@@ -1,10 +1,10 @@
 /**
- * Imagint Wishlist.
+ * Addon Wishlist.
  *
  * One small store shared by the Wishlist Button, the Wishlist Counter and the
  * Loop Grid / Loop Carousel "Wishlist" source.
  *
- *  - The list lives in a first-party cookie (imagint_wishlist, post IDs, newest
+ *  - The list lives in a first-party cookie (eaddon_wishlist, post IDs, newest
  *    first). It is written here, in the browser, so it also works when the
  *    page comes from a page cache.
  *  - For a logged-in visitor the list is also saved in their user meta, so it
@@ -16,27 +16,27 @@
  *    Wishlist loop filling in, the Elementor editor).
  *
  *  - Share: the Wishlist Share widget turns the list into a link (page address
- *    + ?imagint_wl=12,34). Opened from such a link the list is shown read-only,
+ *    + ?eaddon_wl=12,34). Opened from such a link the list is shown read-only,
  *    and a banner can offer to copy it into the visitor's own wishlist.
  *  - Back In Stock: a Wishlist Button can carry the "Notify me" form of an out
  *    of stock product. It shows while the product is saved, and hides again when
  *    the product is taken out.
  *
- * Public API: window.ImagintWishlist { has, add, remove, toggle, ids, count, whenReady, shareUrl, sharedIds }
- * Event:      "imagint:wishlist" on document, detail { type, id, ids, count }
+ * Public API: window.EaddonWishlist { has, add, remove, toggle, ids, count, whenReady, shareUrl, sharedIds }
+ * Event:      "eaddon:wishlist" on document, detail { type, id, ids, count }
  */
 ( function () {
 	'use strict';
 
-	var COOKIE      = 'imagint_wishlist';
-	var USER_COOKIE = 'imagint_wishlist_u';
-	var BUTTON      = '.imagint-wl-btn';
-	var COUNTER     = '.imagint-wl-counter';
-	var SHARE       = '.imagint-wl-share';
-	var PARAM       = 'imagint_wl';
+	var COOKIE      = 'eaddon_wishlist';
+	var USER_COOKIE = 'eaddon_wishlist_u';
+	var BUTTON      = '.eaddon-wl-btn';
+	var COUNTER     = '.eaddon-wl-counter';
+	var SHARE       = '.eaddon-wl-share';
+	var PARAM       = 'eaddon_wl';
 	var SELECTOR    = BUTTON + ', ' + COUNTER + ', ' + SHARE;
 
-	var cfg = window.imagintWishlist || {};
+	var cfg = window.eaddonWishlist || {};
 
 	var state = {
 		ids: [],
@@ -157,7 +157,7 @@
 		}
 		if ( ! live ) {
 			live = document.createElement( 'div' );
-			live.className = 'imagint-wl-sr';
+			live.className = 'eaddon-wl-sr';
 			live.setAttribute( 'role', 'status' );
 			live.setAttribute( 'aria-live', 'polite' );
 			document.body.appendChild( live );
@@ -185,15 +185,15 @@
 		if ( label ) {
 			btn.setAttribute( 'aria-label', label );
 		}
-		var text = btn.querySelector( '.imagint-wl-btn__text' );
+		var text = btn.querySelector( '.eaddon-wl-btn__text' );
 		if ( text ) {
 			var t = active ? btn.getAttribute( 'data-text-added' ) : btn.getAttribute( 'data-text-add' );
 			setText( text, null === t ? null : t );
 		}
 
 		// Back In Stock: the "Notify me" form of an out of stock product shows while the product is saved.
-		var wrap = btn.closest( '.imagint-wl' );
-		var bis  = wrap ? wrap.querySelector( '.imagint-wl-bis' ) : null;
+		var wrap = btn.closest( '.eaddon-wl' );
+		var bis  = wrap ? wrap.querySelector( '.eaddon-wl-bis' ) : null;
 		if ( bis && bis.hidden === active ) {
 			bis.hidden = ! active;
 		}
@@ -249,13 +249,13 @@
 	}
 
 	function paintShare( box ) {
-		var banner = box.querySelector( '.imagint-wl-share__banner' );
+		var banner = box.querySelector( '.eaddon-wl-share__banner' );
 		if ( ! banner || inEditor() ) {
 			return;
 		}
 		var shared = sharedIds();
 		banner.hidden = ! shared.length;
-		var save = banner.querySelector( '.imagint-wl-share__saveall' );
+		var save = banner.querySelector( '.eaddon-wl-share__saveall' );
 		if ( save ) {
 			var missing = shared.filter( function ( id ) {
 				return state.ids.indexOf( id ) < 0;
@@ -265,7 +265,7 @@
 	}
 
 	function shareMsg( box, text, bad ) {
-		var msg = box.querySelector( '.imagint-wl-share__msg' );
+		var msg = box.querySelector( '.eaddon-wl-share__msg' );
 		if ( ! msg ) {
 			return;
 		}
@@ -332,14 +332,14 @@
 
 	function paintCounter( el, bump ) {
 		var n   = state.ids.length;
-		var num = el.querySelector( '.imagint-wl-counter__count' );
+		var num = el.querySelector( '.eaddon-wl-counter__count' );
 		setText( num, String( n ) );
 		if ( num ) {
 			num.setAttribute( 'data-count', n );
 		}
 		el.classList.toggle( 'is-empty', 0 === n );
 
-		if ( bump && el.classList.contains( 'imagint-wl-counter--bump' ) ) {
+		if ( bump && el.classList.contains( 'eaddon-wl-counter--bump' ) ) {
 			el.classList.remove( 'is-bump' );
 			// Restart the animation.
 			void el.offsetWidth;
@@ -359,7 +359,7 @@
 	function emit( type, id ) {
 		paintAll( document, 'add' === type || 'remove' === type );
 		try {
-			document.dispatchEvent( new CustomEvent( 'imagint:wishlist', {
+			document.dispatchEvent( new CustomEvent( 'eaddon:wishlist', {
 				detail: { type: type, id: id || 0, ids: state.ids.slice(), count: state.ids.length }
 			} ) );
 		} catch ( e ) { /* very old browser: the painting above is what matters */ }
@@ -368,7 +368,7 @@
 	/* ---------------- server (logged-in visitors) ---------------- */
 
 	function fetchSync() {
-		return post( { action: 'imagint_wishlist_sync' } ).then( function ( data ) {
+		return post( { action: 'eaddon_wishlist_sync' } ).then( function ( data ) {
 			state.nonce = String( data.nonce || '' );
 			return clean( data.ids );
 		} );
@@ -380,7 +380,7 @@
 			return Promise.resolve( null );
 		}
 		var send = function () {
-			var body = { action: 'imagint_wishlist_save', nonce: state.nonce, op: op, id: id || 0 };
+			var body = { action: 'eaddon_wishlist_save', nonce: state.nonce, op: op, id: id || 0 };
 			if ( ids ) {
 				body.ids = ids.join( ',' );
 			}
@@ -431,7 +431,7 @@
 
 		try {
 			if ( window.BroadcastChannel ) {
-				channel = new window.BroadcastChannel( 'imagint-wishlist' );
+				channel = new window.BroadcastChannel( 'eaddon-wishlist' );
 				channel.onmessage = function () {
 					state.ids = readIds();
 					emit( 'sync' );
@@ -578,7 +578,7 @@
 			} );
 			if ( grid && text ) {
 				var p = document.createElement( 'p' );
-				p.className = 'ilc-empty imagint-wl-empty';
+				p.className = 'ilc-empty eaddon-wl-empty';
 				p.textContent = text;
 				grid.parentNode.replaceChild( p, grid );
 			}
@@ -589,21 +589,21 @@
 			finish();
 			return;
 		}
-		item.classList.add( 'imagint-wl-removing' );
+		item.classList.add( 'eaddon-wl-removing' );
 		window.setTimeout( finish, 260 );
 	}
 
 	/* ---------------- events ---------------- */
 
 	document.addEventListener( 'click', function ( e ) {
-		var shareBtn = e.target && e.target.closest ? e.target.closest( '.imagint-wl-share__btn, .imagint-wl-share__saveall' ) : null;
+		var shareBtn = e.target && e.target.closest ? e.target.closest( '.eaddon-wl-share__btn, .eaddon-wl-share__saveall' ) : null;
 		if ( shareBtn ) {
 			e.preventDefault();
 			if ( inEditor() ) {
 				return;
 			}
 			whenReady( function () {
-				if ( shareBtn.classList.contains( 'imagint-wl-share__saveall' ) ) {
+				if ( shareBtn.classList.contains( 'eaddon-wl-share__saveall' ) ) {
 					saveAllShared( shareBtn );
 				} else {
 					doShare( shareBtn );
@@ -628,7 +628,7 @@
 			var on = ! btn.classList.contains( 'is-active' );
 			btn.classList.toggle( 'is-active', on );
 			btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
-			var preview = btn.querySelector( '.imagint-wl-btn__text' );
+			var preview = btn.querySelector( '.eaddon-wl-btn__text' );
 			var t       = on ? btn.getAttribute( 'data-text-added' ) : btn.getAttribute( 'data-text-add' );
 			if ( preview && null !== t ) {
 				preview.textContent = t;
@@ -650,15 +650,15 @@
 				dropFromList( btn );
 			} else {
 				announce( btn.getAttribute( 'data-msg-added' ) );
-				var bisWrap  = btn.closest( '.imagint-wl' );
-				var bisEmail = bisWrap ? bisWrap.querySelector( '.imagint-wl-bis .imagint-bis__input' ) : null;
+				var bisWrap  = btn.closest( '.eaddon-wl' );
+				var bisEmail = bisWrap ? bisWrap.querySelector( '.eaddon-wl-bis .eaddon-bis__input' ) : null;
 				if ( bisEmail ) {
 					// The "Notify me" form just appeared: put the cursor in it.
 					window.setTimeout( function () {
 						bisEmail.focus( { preventScroll: true } );
 					}, 60 );
 				}
-				if ( btn.classList.contains( 'imagint-wl-btn--pop' ) ) {
+				if ( btn.classList.contains( 'eaddon-wl-btn--pop' ) ) {
 					btn.classList.remove( 'is-pop' );
 					void btn.offsetWidth;
 					btn.classList.add( 'is-pop' );
@@ -711,7 +711,7 @@
 		watch();
 	}
 
-	window.ImagintWishlist = {
+	window.EaddonWishlist = {
 		has: function ( id ) {
 			return has( id );
 		},

@@ -7,11 +7,11 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
 
-class Elementor_Coverflow_Gallery_Widget extends \Imagint_Base_Widget
+class Elementor_Coverflow_Gallery_Widget extends \Eaddon_Base_Widget
 {
 
-	use \Imagint_Dynamic_Source;
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Dynamic_Source;
+	use \Eaddon_Lightbox_Support;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -341,7 +341,7 @@ class Elementor_Coverflow_Gallery_Widget extends \Imagint_Base_Widget
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.cf-slide img',
 			'trigger' => '.cf-slide.active img',

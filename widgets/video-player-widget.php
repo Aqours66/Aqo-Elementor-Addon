@@ -18,10 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Video_Player_Widget extends Imagint_Base_Widget {
+class Elementor_Video_Player_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_video_player';
+		return 'eaddon_video_player';
 	}
 
 	public function get_title() {
@@ -773,7 +773,7 @@ class Elementor_Video_Player_Widget extends Imagint_Base_Widget {
 	 * Vimeo thumbnail through Vimeo's public oEmbed address (cached for a week).
 	 */
 	private function vimeo_thumbnail( $id, $hash ) {
-		$key    = 'imagint_vthumb_' . md5( $id . $hash );
+		$key    = 'eaddon_vthumb_' . md5( $id . $hash );
 		$cached = get_transient( $key );
 		if ( is_string( $cached ) ) {
 			return $cached;

@@ -1,5 +1,5 @@
 /**
- * Imagint WooCommerce Product Gallery.
+ * Addon WooCommerce Product Gallery.
  *
  *  - Thumbnails, arrows, keyboard (arrow keys on the thumbnails) and swipe.
  *  - Fade or slide change of the large image.
@@ -9,7 +9,7 @@
  *    restores the normal one afterwards.
  *
  * The big image opens in the shared lightbox: that is done by assets/lightbox
- * (the widget wrapper carries data-imagint-lb), not here. The only thing this
+ * (the widget wrapper carries data-eaddon-lb), not here. The only thing this
  * script does for it is keeping the lightbox list in step when a variation image
  * replaces the first image.
  */
@@ -20,20 +20,20 @@
 	var CAN_HOVER = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
 
 	function init($scope) {
-		var $root = $scope.find('.imagint-pg').first();
-		if (!$root.length || $root.data('imagintPg')) {
+		var $root = $scope.find('.eaddon-pg').first();
+		if (!$root.length || $root.data('eaddonPg')) {
 			return;
 		}
-		$root.data('imagintPg', true);
+		$root.data('eaddonPg', true);
 
 		var root = $root[0];
-		var track = root.querySelector('.imagint-pg__track');
-		var stage = root.querySelector('.imagint-pg__stage');
-		var thumbsBox = root.querySelector('.imagint-pg__thumbs');
-		var slides = Array.prototype.slice.call(root.querySelectorAll('.imagint-pg__slide'));
-		var thumbs = Array.prototype.slice.call(root.querySelectorAll('.imagint-pg__thumb'));
-		var prevBtn = root.querySelector('.imagint-pg__arrow--prev');
-		var nextBtn = root.querySelector('.imagint-pg__arrow--next');
+		var track = root.querySelector('.eaddon-pg__track');
+		var stage = root.querySelector('.eaddon-pg__stage');
+		var thumbsBox = root.querySelector('.eaddon-pg__thumbs');
+		var slides = Array.prototype.slice.call(root.querySelectorAll('.eaddon-pg__slide'));
+		var thumbs = Array.prototype.slice.call(root.querySelectorAll('.eaddon-pg__thumb'));
+		var prevBtn = root.querySelector('.eaddon-pg__arrow--prev');
+		var nextBtn = root.querySelector('.eaddon-pg__arrow--next');
 
 		var total = slides.length;
 		var slideMode = root.getAttribute('data-transition') === 'slide';
@@ -42,7 +42,7 @@
 		var syncVariations = root.getAttribute('data-variations') === '1';
 		var productId = parseInt(root.getAttribute('data-product-id'), 10) || 0;
 		var isRtl = window.getComputedStyle(root).direction === 'rtl';
-		var ns = '.imagintPg' + Math.floor(Math.random() * 1e9);
+		var ns = '.eaddonPg' + Math.floor(Math.random() * 1e9);
 		var current = 0;
 
 		if (!total) {
@@ -398,6 +398,6 @@
 	}
 
 	$(window).on('elementor/frontend/init', function () {
-		window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_product_gallery.default', init);
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_product_gallery.default', init);
 	});
 })(jQuery);

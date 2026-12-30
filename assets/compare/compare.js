@@ -1,10 +1,10 @@
 /**
- * Imagint Compare.
+ * Addon Compare.
  *
  * One small store shared by the Compare Button, the Compare Bar and the
  * Compare Table.
  *
- *  - The list of products lives in a first-party cookie (imagint_compare,
+ *  - The list of products lives in a first-party cookie (eaddon_compare,
  *    product IDs, newest first). It is written here, in the browser, so it
  *    also works when the page comes from a page cache. It is not saved on the
  *    server: a comparison is a short-lived choice.
@@ -15,17 +15,17 @@
  *    the table asks for the whole table, once per change of the list. Both
  *    run through WooCommerce's wc-ajax route.
  *
- * Public API: window.ImagintCompare { has, add, remove, toggle, clear, ids, count, max, whenReady }
- * Event:      "imagint:compare" on document, detail { type, id, ids, count }
+ * Public API: window.EaddonCompare { has, add, remove, toggle, clear, ids, count, max, whenReady }
+ * Event:      "eaddon:compare" on document, detail { type, id, ids, count }
  *             type is add, remove, clear, sync, full or ready.
  */
 ( function () {
 	'use strict';
 
-	var COOKIE   = 'imagint_compare';
-	var BUTTON   = '.imagint-cmp-btn';
-	var BAR      = '.imagint-cmp-bar';
-	var TABLE    = '.imagint-cmp-table-wrap';
+	var COOKIE   = 'eaddon_compare';
+	var BUTTON   = '.eaddon-cmp-btn';
+	var BAR      = '.eaddon-cmp-bar';
+	var TABLE    = '.eaddon-cmp-table-wrap';
 	var SELECTOR = BUTTON + ', ' + BAR + ', ' + TABLE;
 
 	var state = {
@@ -44,7 +44,7 @@
 	/* ---------------- helpers ---------------- */
 
 	function cfg() {
-		return window.imagintCompare || {};
+		return window.eaddonCompare || {};
 	}
 
 	function toInt( v ) {
@@ -143,7 +143,7 @@
 		}
 		if ( ! live ) {
 			live = document.createElement( 'div' );
-			live.className = 'imagint-cmp-sr';
+			live.className = 'eaddon-cmp-sr';
 			live.setAttribute( 'role', 'status' );
 			live.setAttribute( 'aria-live', 'polite' );
 			document.body.appendChild( live );
@@ -171,7 +171,7 @@
 		if ( label ) {
 			btn.setAttribute( 'aria-label', label );
 		}
-		var text = btn.querySelector( '.imagint-cmp-btn__text' );
+		var text = btn.querySelector( '.eaddon-cmp-btn__text' );
 		if ( text ) {
 			setText( text, active ? btn.getAttribute( 'data-text-added' ) : btn.getAttribute( 'data-text-add' ) );
 		}
@@ -198,7 +198,7 @@
 	function makeItem( id ) {
 		var card = state.cards[ id ];
 		var li   = document.createElement( 'li' );
-		li.className = 'imagint-cmp-bar__item';
+		li.className = 'eaddon-cmp-bar__item';
 		li.setAttribute( 'data-id', id );
 
 		if ( ! card ) {
@@ -207,7 +207,7 @@
 		}
 
 		var thumb = document.createElement( card.url ? 'a' : 'span' );
-		thumb.className = 'imagint-cmp-bar__thumb';
+		thumb.className = 'eaddon-cmp-bar__thumb';
 		if ( card.url ) {
 			thumb.setAttribute( 'href', card.url );
 		}
@@ -239,7 +239,7 @@
 			var li = makeItem( id );
 			var rm = document.createElement( 'button' );
 			rm.type = 'button';
-			rm.className = 'imagint-cmp-bar__remove';
+			rm.className = 'eaddon-cmp-bar__remove';
 			rm.setAttribute( 'data-cmp-remove', id );
 			rm.setAttribute( 'aria-label', tpl.replace( '%s', state.cards[ id ] ? state.cards[ id ].title : '' ).trim() );
 			rm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -250,7 +250,7 @@
 		if ( slots ) {
 			for ( var i = state.ids.length; i < maxItems(); i++ ) {
 				var empty = document.createElement( 'li' );
-				empty.className = 'imagint-cmp-bar__slot';
+				empty.className = 'eaddon-cmp-bar__slot';
 				empty.setAttribute( 'aria-hidden', 'true' );
 				list.appendChild( empty );
 			}
@@ -268,14 +268,14 @@
 		bar.classList.toggle( 'is-visible', visible );
 		bar.setAttribute( 'aria-hidden', visible ? 'false' : 'true' );
 
-		setText( bar.querySelector( '.imagint-cmp-bar__count' ), fmt( bar.getAttribute( 'data-text-count' ) || '{n}/{max}' ) );
+		setText( bar.querySelector( '.eaddon-cmp-bar__count' ), fmt( bar.getAttribute( 'data-text-count' ) || '{n}/{max}' ) );
 
-		var list = bar.querySelector( '.imagint-cmp-bar__items' );
+		var list = bar.querySelector( '.eaddon-cmp-bar__items' );
 		if ( list ) {
 			fillItems( bar, list );
 		}
 
-		var go = bar.querySelector( '.imagint-cmp-bar__go' );
+		var go = bar.querySelector( '.eaddon-cmp-bar__go' );
 		if ( go ) {
 			var off = n < 2;
 			go.classList.toggle( 'is-disabled', off );
@@ -294,13 +294,13 @@
 		var any = false;
 		var h   = 0;
 		Array.prototype.forEach.call( document.querySelectorAll( BAR ), function ( bar ) {
-			if ( bar.classList.contains( 'is-visible' ) && '1' === bar.getAttribute( 'data-pad' ) && ! bar.classList.contains( 'imagint-cmp-bar--top' ) ) {
+			if ( bar.classList.contains( 'is-visible' ) && '1' === bar.getAttribute( 'data-pad' ) && ! bar.classList.contains( 'eaddon-cmp-bar--top' ) ) {
 				any = true;
 				h   = Math.max( h, bar.offsetHeight );
 			}
 		} );
-		document.documentElement.style.setProperty( '--imagint-cmp-bar-h', any ? ( h + 24 ) + 'px' : '0px' );
-		document.body.classList.toggle( 'imagint-cmp-has-bar', any );
+		document.documentElement.style.setProperty( '--eaddon-cmp-bar-h', any ? ( h + 24 ) + 'px' : '0px' );
+		document.body.classList.toggle( 'eaddon-cmp-has-bar', any );
 	}
 
 	/** Ask the server for the name and picture of the products the bar does not know yet. */
@@ -378,10 +378,10 @@
 		}
 
 		var n    = state.ids.length;
-		var none = wrap.querySelector( '.imagint-cmp-empty--none' );
-		var one  = wrap.querySelector( '.imagint-cmp-empty--one' );
-		var tool = wrap.querySelector( '.imagint-cmp-toolbar' );
-		var body = wrap.querySelector( '.imagint-cmp-table-body' );
+		var none = wrap.querySelector( '.eaddon-cmp-empty--none' );
+		var one  = wrap.querySelector( '.eaddon-cmp-empty--one' );
+		var tool = wrap.querySelector( '.eaddon-cmp-toolbar' );
+		var body = wrap.querySelector( '.eaddon-cmp-table-body' );
 		if ( ! body ) {
 			return;
 		}
@@ -459,7 +459,7 @@
 	/** "You can compare up to 4 products": shown for a moment in the bar. */
 	function showFull() {
 		Array.prototype.forEach.call( document.querySelectorAll( BAR ), function ( bar ) {
-			var note = bar.querySelector( '.imagint-cmp-bar__notice' );
+			var note = bar.querySelector( '.eaddon-cmp-bar__notice' );
 			if ( ! note || bar.classList.contains( 'is-preview' ) ) {
 				return;
 			}
@@ -468,7 +468,7 @@
 		} );
 		window.clearTimeout( fullTimer );
 		fullTimer = window.setTimeout( function () {
-			Array.prototype.forEach.call( document.querySelectorAll( '.imagint-cmp-bar__notice' ), function ( note ) {
+			Array.prototype.forEach.call( document.querySelectorAll( '.eaddon-cmp-bar__notice' ), function ( note ) {
 				note.hidden = true;
 			} );
 		}, 3500 );
@@ -480,7 +480,7 @@
 			showFull();
 		}
 		try {
-			document.dispatchEvent( new CustomEvent( 'imagint:compare', {
+			document.dispatchEvent( new CustomEvent( 'eaddon:compare', {
 				detail: { type: type, id: id || 0, ids: state.ids.slice(), count: state.ids.length }
 			} ) );
 		} catch ( e ) { /* very old browser: the painting above is what matters */ }
@@ -506,7 +506,7 @@
 
 		try {
 			if ( window.BroadcastChannel ) {
-				channel = new window.BroadcastChannel( 'imagint-compare' );
+				channel = new window.BroadcastChannel( 'eaddon-compare' );
 				channel.onmessage = function () {
 					state.ids = readIds();
 					emit( 'sync' );
@@ -632,7 +632,7 @@
 			return;
 		}
 
-		var go = target.closest( '.imagint-cmp-bar__go' );
+		var go = target.closest( '.eaddon-cmp-bar__go' );
 		if ( go ) {
 			if ( inEditor() || go.classList.contains( 'is-disabled' ) ) {
 				e.preventDefault();
@@ -650,7 +650,7 @@
 			var on = ! btn.classList.contains( 'is-active' );
 			btn.classList.toggle( 'is-active', on );
 			btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
-			var preview = btn.querySelector( '.imagint-cmp-btn__text' );
+			var preview = btn.querySelector( '.eaddon-cmp-btn__text' );
 			var t       = on ? btn.getAttribute( 'data-text-added' ) : btn.getAttribute( 'data-text-add' );
 			if ( preview && null !== t ) {
 				preview.textContent = t;
@@ -673,7 +673,7 @@
 				announce( btn.getAttribute( 'data-msg-removed' ) );
 			} else {
 				announce( btn.getAttribute( 'data-msg-added' ) );
-				if ( btn.classList.contains( 'imagint-cmp-btn--pop' ) ) {
+				if ( btn.classList.contains( 'eaddon-cmp-btn--pop' ) ) {
 					btn.classList.remove( 'is-pop' );
 					void btn.offsetWidth;
 					btn.classList.add( 'is-pop' );
@@ -735,7 +735,7 @@
 		watch();
 	}
 
-	window.ImagintCompare = {
+	window.EaddonCompare = {
 		has: function ( id ) {
 			return has( id );
 		},

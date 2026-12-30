@@ -2,22 +2,22 @@
 /**
  * Style Kit
  *
- * One place (Imagint Addons > Settings > Style kit) for the colours, the corner
- * radius and the shadow of the Imagint shop widgets. Whatever is filled in is
+ * One place (Elementor Addon > Settings > Style kit) for the colours, the corner
+ * radius and the shadow of the Addon shop widgets. Whatever is filled in is
  * printed once as CSS variables on :root:
  *
- *   --imagint-primary        buttons and the main accent
- *   --imagint-primary-hover  the same, a little darker (worked out here)
- *   --imagint-on-primary     text on a primary button (worked out here unless chosen)
- *   --imagint-text           text colour
- *   --imagint-surface        card and panel background
- *   --imagint-border         lines around cards
- *   --imagint-accent         badges, the saved heart, the cart count
- *   --imagint-radius         corner radius of cards and buttons
- *   --imagint-shadow         shadow of cards and panels
+ *   --eaddon-primary        buttons and the main accent
+ *   --eaddon-primary-hover  the same, a little darker (worked out here)
+ *   --eaddon-on-primary     text on a primary button (worked out here unless chosen)
+ *   --eaddon-text           text colour
+ *   --eaddon-surface        card and panel background
+ *   --eaddon-border         lines around cards
+ *   --eaddon-accent         badges, the saved heart, the cart count
+ *   --eaddon-radius         corner radius of cards and buttons
+ *   --eaddon-shadow         shadow of cards and panels
  *
  * A widget's own CSS reads each variable with its old value as the fallback, for
- * example var(--imagint-primary, #6a4df0). So an empty kit changes nothing, and a
+ * example var(--eaddon-primary, #6a4df0). So an empty kit changes nothing, and a
  * choice made in a widget's Style tab still wins over the kit.
  *
  * @package Elementor_Addon
@@ -27,17 +27,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Style_Kit {
+class Eaddon_Style_Kit {
 
 	/** Setting key => CSS variable, for the colours. */
 	public static function color_fields() {
 		return array(
-			'sk_primary'    => '--imagint-primary',
-			'sk_on_primary' => '--imagint-on-primary',
-			'sk_text'       => '--imagint-text',
-			'sk_surface'    => '--imagint-surface',
-			'sk_border'     => '--imagint-border',
-			'sk_accent'     => '--imagint-accent',
+			'sk_primary'    => '--eaddon-primary',
+			'sk_on_primary' => '--eaddon-on-primary',
+			'sk_text'       => '--eaddon-text',
+			'sk_surface'    => '--eaddon-surface',
+			'sk_border'     => '--eaddon-border',
+			'sk_accent'     => '--eaddon-accent',
 		);
 	}
 
@@ -109,20 +109,20 @@ class Imagint_Style_Kit {
 			}
 		}
 
-		if ( isset( $vars['--imagint-primary'] ) ) {
-			$vars['--imagint-primary-hover'] = self::darken( $vars['--imagint-primary'] );
-			if ( ! isset( $vars['--imagint-on-primary'] ) ) {
-				$vars['--imagint-on-primary'] = self::contrast( $vars['--imagint-primary'] );
+		if ( isset( $vars['--eaddon-primary'] ) ) {
+			$vars['--eaddon-primary-hover'] = self::darken( $vars['--eaddon-primary'] );
+			if ( ! isset( $vars['--eaddon-on-primary'] ) ) {
+				$vars['--eaddon-on-primary'] = self::contrast( $vars['--eaddon-primary'] );
 			}
 		}
 
 		if ( isset( $settings['sk_radius'] ) && '' !== (string) $settings['sk_radius'] && is_numeric( $settings['sk_radius'] ) ) {
-			$vars['--imagint-radius'] = max( 0, min( 40, (int) $settings['sk_radius'] ) ) . 'px';
+			$vars['--eaddon-radius'] = max( 0, min( 40, (int) $settings['sk_radius'] ) ) . 'px';
 		}
 
 		$shadows = self::shadows();
 		if ( isset( $settings['sk_shadow'] ) && isset( $shadows[ $settings['sk_shadow'] ] ) ) {
-			$vars['--imagint-shadow'] = $shadows[ $settings['sk_shadow'] ];
+			$vars['--eaddon-shadow'] = $shadows[ $settings['sk_shadow'] ];
 		}
 
 		return $vars;
@@ -144,7 +144,7 @@ class Imagint_Style_Kit {
 	public static function print_css() {
 		$css = self::css();
 		if ( '' !== $css ) {
-			echo '<style id="imagint-style-kit">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- colours are validated hex, the rest are fixed values.
+			echo '<style id="eaddon-style-kit">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- colours are validated hex, the rest are fixed values.
 		}
 	}
 }

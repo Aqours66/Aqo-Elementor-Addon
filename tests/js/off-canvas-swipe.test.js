@@ -24,10 +24,10 @@ test('Off-Canvas widget: swipe switch (on by default) and data-swipe flag', () =
 // A 400 x 600 panel. `content` goes inside the scrolling content area.
 function boot(src, { pos = 'left', anim = 'slide', swipe = 'yes', touch = true, content = '<p id="txt">Hello</p>' } = {}) {
 	const dom = new JSDOM(
-		`<body><div class="elementor-element" data-id="abc"><div class="imagint-oc imagint-oc--pos-${pos} imagint-oc--anim-${anim}" data-widget-id="abc" data-panel-id="p1" data-selector="" data-esc="yes" data-overlay-close="yes" data-link-close="yes" data-lock="yes" data-swipe="${swipe}" data-editor-open="no">
-			<div class="imagint-oc__trigger-wrap"><button type="button" class="imagint-oc__trigger">Open</button></div>
-			<div class="imagint-oc__overlay"></div>
-			<div class="imagint-oc__panel" tabindex="-1" role="dialog"><button type="button" class="imagint-oc__close">x</button><div class="imagint-oc__content" style="overflow-y:auto">${content}</div></div>
+		`<body><div class="elementor-element" data-id="abc"><div class="eaddon-oc eaddon-oc--pos-${pos} eaddon-oc--anim-${anim}" data-widget-id="abc" data-panel-id="p1" data-selector="" data-esc="yes" data-overlay-close="yes" data-link-close="yes" data-lock="yes" data-swipe="${swipe}" data-editor-open="no">
+			<div class="eaddon-oc__trigger-wrap"><button type="button" class="eaddon-oc__trigger">Open</button></div>
+			<div class="eaddon-oc__overlay"></div>
+			<div class="eaddon-oc__panel" tabindex="-1" role="dialog"><button type="button" class="eaddon-oc__close">x</button><div class="eaddon-oc__content" style="overflow-y:auto">${content}</div></div>
 		</div></div></body>`,
 		{ url: 'https://example.test/', runScripts: 'outside-only', pretendToBeVisual: true }
 	);
@@ -43,17 +43,17 @@ function boot(src, { pos = 'left', anim = 'slide', swipe = 'yes', touch = true, 
 	const clock = { t: 1000 };
 	win.Date.now = () => clock.t;
 	win.eval(read(src));
-	actions['frontend/element_ready/imagint_off_canvas.default'](win.jQuery(win.document.querySelector('.elementor-element')));
+	actions['frontend/element_ready/eaddon_off_canvas.default'](win.jQuery(win.document.querySelector('.elementor-element')));
 
 	const doc = win.document;
-	const panel = doc.querySelector('.imagint-oc__panel');
-	const overlay = doc.querySelector('.imagint-oc__overlay');
+	const panel = doc.querySelector('.eaddon-oc__panel');
+	const overlay = doc.querySelector('.eaddon-oc__overlay');
 	const box = doc.querySelector('.is-portal');
 	Object.defineProperty(panel, 'offsetWidth', { value: 400 });
 	Object.defineProperty(panel, 'offsetHeight', { value: 600 });
 
 	let closed = 0;
-	doc.addEventListener('imagint-oc:close', () => { closed++; });
+	doc.addEventListener('eaddon-oc:close', () => { closed++; });
 
 	const send = (type, el, pts) => {
 		const e = new win.Event(type, { bubbles: true, cancelable: true });
@@ -65,7 +65,7 @@ function boot(src, { pos = 'left', anim = 'slide', swipe = 'yes', touch = true, 
 		win, doc, panel, overlay, clock,
 		isOpen: () => box.classList.contains('is-open'),
 		closedCount: () => closed,
-		open: () => win.ImagintOffCanvas.open('p1'),
+		open: () => win.EaddonOffCanvas.open('p1'),
 		start: (x, y, el) => send('touchstart', el || panel, [[x, y]]),
 		move: (x, y, el) => send('touchmove', el || panel, [[x, y]]),
 		end: (el) => send('touchend', el || panel, []),
@@ -187,7 +187,7 @@ for (const src of SOURCES) {
 
 	test(`${src}: content that can still scroll that way keeps the gesture`, () => {
 		const t = boot(src, { pos: 'bottom', content: '<div id="inner">long</div>' });
-		const area = t.doc.querySelector('.imagint-oc__content');
+		const area = t.doc.querySelector('.eaddon-oc__content');
 		Object.defineProperty(area, 'clientHeight', { value: 200 });
 		Object.defineProperty(area, 'scrollHeight', { value: 800 });
 		let top = 120;
@@ -211,7 +211,7 @@ for (const src of SOURCES) {
 
 	test(`${src}: a top panel scrolled to its end closes, mid-list it scrolls`, () => {
 		const t = boot(src, { pos: 'top', content: '<div id="inner">long</div>' });
-		const area = t.doc.querySelector('.imagint-oc__content');
+		const area = t.doc.querySelector('.eaddon-oc__content');
 		Object.defineProperty(area, 'clientHeight', { value: 200 });
 		Object.defineProperty(area, 'scrollHeight', { value: 800 });
 		let top = 100;                    // more below: swiping up scrolls the list
@@ -230,8 +230,8 @@ for (const src of SOURCES) {
 		assert.equal(t.isOpen(), false);
 	});
 
-	test(`${src}: carousels, range sliders and data-imagint-no-swipe keep their own swipe`, () => {
-		const html = '<div class="swiper"><span id="slide">s</span></div><input id="r" type="range"><div data-imagint-no-swipe><span id="opt">o</span></div><span id="plain">p</span>';
+	test(`${src}: carousels, range sliders and data-eaddon-no-swipe keep their own swipe`, () => {
+		const html = '<div class="swiper"><span id="slide">s</span></div><input id="r" type="range"><div data-eaddon-no-swipe><span id="opt">o</span></div><span id="plain">p</span>';
 		for (const id of ['slide', 'r', 'opt']) {
 			const t = boot(src, { content: html });
 			t.open();
@@ -304,7 +304,7 @@ for (const src of SOURCES) {
 
 	test(`${src}: swiping closes it the same way as the close button (focus goes back to the button that opened it)`, async () => {
 		const t = boot(src);
-		const trigger = t.doc.querySelector('.imagint-oc__trigger');
+		const trigger = t.doc.querySelector('.eaddon-oc__trigger');
 		trigger.focus();
 		trigger.click();
 		await wait(80);
@@ -315,6 +315,6 @@ for (const src of SOURCES) {
 		assert.equal(t.isOpen(), false);
 		assert.equal(t.doc.activeElement, trigger);
 		assert.equal(trigger.getAttribute('aria-expanded'), 'false');
-		assert.equal(t.doc.documentElement.classList.contains('imagint-oc-lock'), false, 'page scroll unlocked');
+		assert.equal(t.doc.documentElement.classList.contains('eaddon-oc-lock'), false, 'page scroll unlocked');
 	});
 }

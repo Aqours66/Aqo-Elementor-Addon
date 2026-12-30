@@ -31,10 +31,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
+class Elementor_Add_To_Cart_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_add_to_cart';
+		return 'eaddon_add_to_cart';
 	}
 
 	public function get_title() {
@@ -50,11 +50,11 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 	}
 
 	public function get_script_depends() {
-		return array_merge( array( 'add-to-cart-script' ), Imagint_Swatches::scripts() );
+		return array_merge( array( 'add-to-cart-script' ), Eaddon_Swatches::scripts() );
 	}
 
 	public function get_style_depends() {
-		return array_merge( array( 'add-to-cart-style' ), Imagint_Swatches::styles() );
+		return array_merge( array( 'add-to-cart-style' ), Eaddon_Swatches::styles() );
 	}
 
 	/**
@@ -65,7 +65,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 	 * @return string
 	 */
 	private function btn( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-atc__btn' . $suffix . ', {{WRAPPER}} .imagint-atc .single_add_to_cart_button' . $suffix;
+		return '{{WRAPPER}} .eaddon-atc__btn' . $suffix . ', {{WRAPPER}} .eaddon-atc .single_add_to_cart_button' . $suffix;
 	}
 
 	protected function register_controls() {
@@ -412,7 +412,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 					'center' => 'center',
 					'right'  => 'flex-end',
 				),
-				'selectors'          => array( '{{WRAPPER}} .imagint-atc' => '--imagint-atc-align: {{VALUE}};' ),
+				'selectors'          => array( '{{WRAPPER}} .eaddon-atc' => '--eaddon-atc-align: {{VALUE}};' ),
 			)
 		);
 
@@ -423,7 +423,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
-				'prefix_class' => 'imagint-atc-stretch-',
+				'prefix_class' => 'eaddon-atc-stretch-',
 			)
 		);
 
@@ -489,7 +489,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-atc__btn.is-added' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc__btn.is-added' => 'color: {{VALUE}};' ),
 			)
 		);
 		$this->add_control(
@@ -497,7 +497,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-atc__btn.is-added' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc__btn.is-added' => 'background-color: {{VALUE}};' ),
 			)
 		);
 		$this->end_controls_tab();
@@ -550,8 +550,8 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'range'      => array( 'px' => array( 'min' => 8, 'max' => 60 ) ),
 				'separator'  => 'before',
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-atc__icon'     => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-atc__icon svg' => 'width: 1em; height: 1em;',
+					'{{WRAPPER}} .eaddon-atc__icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-atc__icon svg' => 'width: 1em; height: 1em;',
 				),
 				'condition'  => array( 'icon[value]!' => '' ),
 			)
@@ -563,7 +563,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Space Between Icon And Text', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-atc__btn' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc__btn' => 'gap: {{SIZE}}{{UNIT}};' ),
 				'condition' => array( 'icon[value]!' => '' ),
 			)
 		);
@@ -588,7 +588,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Space Between Quantity And Button', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-atc__row' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc__row' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -599,7 +599,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 30, 'max' => 140 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-atc__qty-input' => 'width: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-atc__qty-input' => 'width: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -610,7 +610,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 24, 'max' => 90 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-atc__qty' => 'min-height: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-atc__qty' => 'min-height: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -618,7 +618,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'qty_typography',
-				'selector' => '{{WRAPPER}} .imagint-atc__qty-input, {{WRAPPER}} .imagint-atc .quantity .qty',
+				'selector' => '{{WRAPPER}} .eaddon-atc__qty-input, {{WRAPPER}} .eaddon-atc .quantity .qty',
 			)
 		);
 
@@ -628,8 +628,8 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-atc__qty'  => 'color: {{VALUE}};',
-					'{{WRAPPER}} .imagint-atc__qty-input, {{WRAPPER}} .imagint-atc .quantity .qty' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-atc__qty'  => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-atc__qty-input, {{WRAPPER}} .eaddon-atc .quantity .qty' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -639,7 +639,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( '+ / − Button Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-atc .imagint-atc__qty-btn' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc .eaddon-atc__qty-btn' => 'color: {{VALUE}};' ),
 				'condition' => array( 'qty_buttons' => 'yes' ),
 			)
 		);
@@ -649,7 +649,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-atc__qty, {{WRAPPER}} .imagint-atc .quantity .qty' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc__qty, {{WRAPPER}} .eaddon-atc .quantity .qty' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -657,7 +657,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'qty_border',
-				'selector' => '{{WRAPPER}} .imagint-atc__qty, {{WRAPPER}} .imagint-atc .quantity .qty',
+				'selector' => '{{WRAPPER}} .eaddon-atc__qty, {{WRAPPER}} .eaddon-atc .quantity .qty',
 			)
 		);
 
@@ -667,7 +667,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-atc__qty, {{WRAPPER}} .imagint-atc .quantity .qty' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-atc__qty, {{WRAPPER}} .eaddon-atc .quantity .qty' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -692,7 +692,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'vc_typography',
-				'selector' => '{{WRAPPER}} .imagint-atc .added_to_cart',
+				'selector' => '{{WRAPPER}} .eaddon-atc .added_to_cart',
 			)
 		);
 
@@ -701,7 +701,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-atc .added_to_cart' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc .added_to_cart' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -710,7 +710,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Hover Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-atc .added_to_cart:hover' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc .added_to_cart:hover' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -720,7 +720,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Space Above The Link', 'elementor-addon' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors' => array( '{{WRAPPER}} .imagint-atc' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-atc' => 'gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -741,7 +741,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 		// Size, font and shape follow the Add to cart button. Only the colours differ.
 		// a. / button. in front keeps these above the stylesheet's own look for the button.
 		$buy = function ( $suffix = '' ) {
-			return '{{WRAPPER}} .imagint-atc a.imagint-atc__btn--buy' . $suffix . ', {{WRAPPER}} .imagint-atc button.imagint-atc__btn--buy' . $suffix;
+			return '{{WRAPPER}} .eaddon-atc a.eaddon-atc__btn--buy' . $suffix . ', {{WRAPPER}} .eaddon-atc button.eaddon-atc__btn--buy' . $suffix;
 		};
 
 		$this->start_controls_tabs( 'buy_now_tabs' );
@@ -809,7 +809,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 
 	/** Content + Style sections of the sticky bar. */
 	private function register_sticky_controls() {
-		$bar = '{{WRAPPER}} .imagint-atc-sticky';
+		$bar = '{{WRAPPER}} .eaddon-atc-sticky';
 
 		$this->start_controls_section(
 			'section_sticky',
@@ -936,7 +936,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'sticky_typography',
-				'selector' => $bar . ' .imagint-atc-sticky__title',
+				'selector' => $bar . ' .eaddon-atc-sticky__title',
 			)
 		);
 
@@ -945,7 +945,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Button Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $bar . ' .imagint-atc-sticky__btn' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( $bar . ' .eaddon-atc-sticky__btn' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -954,7 +954,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Button Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $bar . ' .imagint-atc-sticky__btn' => 'color: {{VALUE}};' ),
+				'selectors' => array( $bar . ' .eaddon-atc-sticky__btn' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -965,7 +965,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( $bar . ' .imagint-atc-sticky__btn' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $bar . ' .eaddon-atc-sticky__btn' => 'border-radius: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -975,7 +975,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Bar Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px' ),
-				'selectors'  => array( $bar . ' .imagint-atc-sticky__inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $bar . ' .eaddon-atc-sticky__inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -989,7 +989,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 300, 'max' => 1920 ),
 					'%'  => array( 'min' => 30, 'max' => 100 ),
 				),
-				'selectors'  => array( $bar . ' .imagint-atc-sticky__inner' => 'max-width: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $bar . ' .eaddon-atc-sticky__inner' => 'max-width: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -1029,7 +1029,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 	private function template_types() {
 		return array(
 			'elementor_library',
-			class_exists( 'Imagint_Theme_Builder' ) ? Imagint_Theme_Builder::CPT : 'imagint_template',
+			class_exists( 'Eaddon_Theme_Builder' ) ? Eaddon_Theme_Builder::CPT : 'eaddon_template',
 		);
 	}
 
@@ -1058,7 +1058,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 		}
 		ob_start();
 		Icons_Manager::render_icon( $icon, array( 'aria-hidden' => 'true' ) );
-		return '<span class="imagint-atc__icon">' . trim( ob_get_clean() ) . '</span>';
+		return '<span class="eaddon-atc__icon">' . trim( ob_get_clean() ) . '</span>';
 	}
 
 	/**
@@ -1070,7 +1070,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 	 */
 	private function button_inner( $settings, $text ) {
 		$icon  = $this->icon_html( isset( $settings['icon'] ) ? $settings['icon'] : array() );
-		$label = '<span class="imagint-atc__label">' . esc_html( $text ) . '</span>';
+		$label = '<span class="eaddon-atc__label">' . esc_html( $text ) . '</span>';
 
 		if ( '' === $icon ) {
 			return $label;
@@ -1166,15 +1166,15 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 	private function qty_html( $settings, $min, $max, $step, $value ) {
 		$buttons = 'yes' === $settings['qty_buttons'];
 
-		$html  = '<div class="imagint-atc__qty">';
-		$html .= $buttons ? '<button type="button" class="imagint-atc__qty-btn" data-dir="-1" aria-label="' . esc_attr__( 'Decrease quantity', 'elementor-addon' ) . '">&minus;</button>' : '';
-		$html .= '<input type="number" class="imagint-atc__qty-input" inputmode="numeric"'
+		$html  = '<div class="eaddon-atc__qty">';
+		$html .= $buttons ? '<button type="button" class="eaddon-atc__qty-btn" data-dir="-1" aria-label="' . esc_attr__( 'Decrease quantity', 'elementor-addon' ) . '">&minus;</button>' : '';
+		$html .= '<input type="number" class="eaddon-atc__qty-input" inputmode="numeric"'
 			. ' value="' . esc_attr( $value ) . '"'
 			. ' min="' . esc_attr( $min ) . '"'
 			. ( $max > 0 ? ' max="' . esc_attr( $max ) . '"' : '' )
 			. ' step="' . esc_attr( $step ) . '"'
 			. ' aria-label="' . esc_attr__( 'Product quantity', 'elementor-addon' ) . '">';
-		$html .= $buttons ? '<button type="button" class="imagint-atc__qty-btn" data-dir="1" aria-label="' . esc_attr__( 'Increase quantity', 'elementor-addon' ) . '">&plus;</button>' : '';
+		$html .= $buttons ? '<button type="button" class="eaddon-atc__qty-btn" data-dir="1" aria-label="' . esc_attr__( 'Increase quantity', 'elementor-addon' ) . '">&plus;</button>' : '';
 		$html .= '</div>';
 
 		return $html;
@@ -1220,9 +1220,9 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 
 		wp_enqueue_script( 'add-to-cart-sticky-script' );
 
-		$classes = array( 'imagint-atc-sticky', 'imagint-atc-sticky--' . ( 'top' === $settings['sticky_position'] ? 'top' : 'bottom' ) );
+		$classes = array( 'eaddon-atc-sticky', 'eaddon-atc-sticky--' . ( 'top' === $settings['sticky_position'] ? 'top' : 'bottom' ) );
 		if ( 'mobile' === $settings['sticky_devices'] ) {
-			$classes[] = 'imagint-atc-sticky--mobile';
+			$classes[] = 'eaddon-atc-sticky--mobile';
 		}
 		if ( $is_edit ) {
 			$classes[] = 'is-static';
@@ -1231,26 +1231,26 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 		$doc    = Plugin::$instance->documents->get_current();
 		$doc_id = $doc ? (int) $doc->get_main_id() : (int) get_the_ID();
 
-		echo '<div class="elementor elementor-' . $doc_id . ' imagint-atc-sticky-holder" data-sticky-for="' . esc_attr( $this->get_id() ) . '">';
+		echo '<div class="elementor elementor-' . $doc_id . ' eaddon-atc-sticky-holder" data-sticky-for="' . esc_attr( $this->get_id() ) . '">';
 		echo '<div class="elementor-element elementor-element-' . esc_attr( $this->get_id() ) . '">';
 		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '" role="region" aria-label="' . esc_attr__( 'Add to cart', 'elementor-addon' ) . '">';
-		echo '<div class="imagint-atc-sticky__inner">';
+		echo '<div class="eaddon-atc-sticky__inner">';
 
 		if ( 'yes' === $settings['sticky_image'] ) {
-			echo '<span class="imagint-atc-sticky__img">' . wp_kses_post( $product->get_image( 'woocommerce_gallery_thumbnail' ) ) . '</span>';
+			echo '<span class="eaddon-atc-sticky__img">' . wp_kses_post( $product->get_image( 'woocommerce_gallery_thumbnail' ) ) . '</span>';
 		}
 
-		echo '<span class="imagint-atc-sticky__info">';
+		echo '<span class="eaddon-atc-sticky__info">';
 		if ( 'yes' === $settings['sticky_title'] ) {
-			echo '<span class="imagint-atc-sticky__title">' . esc_html( $product->get_name() ) . '</span>';
+			echo '<span class="eaddon-atc-sticky__title">' . esc_html( $product->get_name() ) . '</span>';
 		}
 		if ( 'yes' === $settings['sticky_price'] ) {
-			echo '<span class="imagint-atc-sticky__price">' . wp_kses_post( $product->get_price_html() ) . '</span>';
+			echo '<span class="eaddon-atc-sticky__price">' . wp_kses_post( $product->get_price_html() ) . '</span>';
 		}
 		echo '</span>';
 
 		$mode = ( $simple || 'external' === $type ) ? 'press' : 'scroll';
-		echo '<button type="button" class="imagint-atc-sticky__btn" data-mode="' . esc_attr( $mode ) . '">' . esc_html( $text ) . '</button>';
+		echo '<button type="button" class="eaddon-atc-sticky__btn" data-mode="' . esc_attr( $mode ) . '">' . esc_html( $text ) . '</button>';
 
 		echo '</div></div></div></div>';
 	}
@@ -1261,7 +1261,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 
 		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'wc_get_product' ) ) {
 			if ( $is_edit ) {
-				echo '<div class="imagint-atc-notice">' . esc_html__( 'WooCommerce Add to Cart: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-atc-notice">' . esc_html__( 'WooCommerce Add to Cart: WooCommerce is not active. Install and activate the WooCommerce plugin to use this widget.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -1282,14 +1282,14 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 		if ( ! $in_stock && 'external' !== $type ) {
 			if ( 'yes' === $settings['hide_unavailable'] ) {
 				if ( $is_edit ) {
-					echo '<div class="imagint-atc-notice">' . esc_html__( 'This product is out of stock, so the button is hidden for visitors.', 'elementor-addon' ) . '</div>';
+					echo '<div class="eaddon-atc-notice">' . esc_html__( 'This product is out of stock, so the button is hidden for visitors.', 'elementor-addon' ) . '</div>';
 				}
 				return;
 			}
 			$text = '' !== trim( (string) $settings['out_of_stock_text'] ) ? $settings['out_of_stock_text'] : __( 'Out of stock', 'elementor-addon' );
-			echo '<div class="imagint-atc imagint-atc--unavailable">';
-			echo '<div class="imagint-atc__row"><div class="imagint-atc__action">';
-			echo '<button type="button" class="imagint-atc__btn is-disabled" disabled>' . $this->button_inner( $settings, $text ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+			echo '<div class="eaddon-atc eaddon-atc--unavailable">';
+			echo '<div class="eaddon-atc__row"><div class="eaddon-atc__action">';
+			echo '<button type="button" class="eaddon-atc__btn is-disabled" disabled>' . $this->button_inner( $settings, $text ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 			echo '</div></div></div>';
 			return;
 		}
@@ -1318,12 +1318,12 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			$rel  = ( $is_external && ! $is_edit ) ? 'nofollow noopener' : 'nofollow';
 			$link = $this->attrs(
 				array(
-					'class' => 'imagint-atc__btn product_type_' . $type,
+					'class' => 'eaddon-atc__btn product_type_' . $type,
 					'href'  => $is_edit ? '#' : $url,
 					'rel'   => $rel,
 				)
 			);
-			echo '<div class="imagint-atc imagint-atc--link"><div class="imagint-atc__row"><div class="imagint-atc__action">';
+			echo '<div class="eaddon-atc eaddon-atc--link"><div class="eaddon-atc__row"><div class="eaddon-atc__action">';
 			echo '<a' . $link . '>' . $this->button_inner( $settings, $text ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 			echo '</div></div></div>';
 			return;
@@ -1347,7 +1347,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			$url = add_query_arg( 'quantity', $qty, $url );
 		}
 
-		$btn_classes = array( 'imagint-atc__btn', 'add_to_cart_button', 'product_type_simple' );
+		$btn_classes = array( 'eaddon-atc__btn', 'add_to_cart_button', 'product_type_simple' );
 		if ( $ajax ) {
 			$btn_classes[] = 'ajax_add_to_cart';
 		}
@@ -1369,26 +1369,26 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			wp_enqueue_script( 'wc-add-to-cart' );
 		}
 
-		$classes = array( 'imagint-atc', 'imagint-atc--simple' );
+		$classes = array( 'eaddon-atc', 'eaddon-atc--simple' );
 		if ( $show_qty && 'column' === $settings['qty_layout'] ) {
-			$classes[] = 'imagint-atc--qty-col';
+			$classes[] = 'eaddon-atc--qty-col';
 		}
 		if ( 'yes' !== $settings['show_view_cart'] ) {
-			$classes[] = 'imagint-atc--no-viewcart';
+			$classes[] = 'eaddon-atc--no-viewcart';
 		}
 
 		// Buy now: same add-to-cart link plus a flag that sends the visitor on to the checkout (or cart).
 		$buy_html = '';
 		if ( 'yes' === $settings['buy_now'] ) {
-			$classes[] = 'imagint-atc--has-buy';
+			$classes[] = 'eaddon-atc--has-buy';
 			if ( 'below' === $settings['buy_now_layout'] ) {
-				$classes[] = 'imagint-atc--buy-below';
+				$classes[] = 'eaddon-atc--buy-below';
 			}
-			$buy_url  = add_query_arg( Imagint_Buy_Now::PARAM, $this->buy_now_value( $settings ), $url );
+			$buy_url  = add_query_arg( Eaddon_Buy_Now::PARAM, $this->buy_now_value( $settings ), $url );
 			$buy_text = '' !== trim( (string) $settings['buy_now_text'] ) ? $settings['buy_now_text'] : __( 'Buy now', 'elementor-addon' );
 			$buy_html = '<a' . $this->attrs(
 				array(
-					'class' => 'imagint-atc__btn imagint-atc__btn--buy',
+					'class' => 'eaddon-atc__btn eaddon-atc__btn--buy',
 					'href'  => $is_edit ? '#' : $buy_url,
 					'rel'   => 'nofollow',
 				)
@@ -1398,13 +1398,13 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"'
 			. ' data-added-text="' . esc_attr( 'yes' === $settings['ajax'] ? (string) $settings['added_text'] : '' ) . '"'
 			. ' data-added-reset="' . esc_attr( 'yes' === $settings['added_reset'] ? 'yes' : 'no' ) . '">';
-		echo '<div class="imagint-atc__row">';
+		echo '<div class="eaddon-atc__row">';
 
 		if ( $show_qty ) {
 			echo $this->qty_html( $settings, $min, $max, $step, $qty ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		}
 
-		echo '<div class="imagint-atc__action">';
+		echo '<div class="eaddon-atc__action">';
 		echo '<a' . $button_attrs . '>' . $this->button_inner( $settings, $text ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		echo $buy_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
 		echo '</div></div></div>';
@@ -1412,12 +1412,12 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 
 	/** The value the Buy now button adds to the request: 1 = checkout, 2 = cart. */
 	private function buy_now_value( array $settings ) {
-		return ( isset( $settings['buy_now_go'] ) && 'cart' === $settings['buy_now_go'] ) ? Imagint_Buy_Now::GO_CART : Imagint_Buy_Now::GO_CHECKOUT;
+		return ( isset( $settings['buy_now_go'] ) && 'cart' === $settings['buy_now_go'] ) ? Eaddon_Buy_Now::GO_CART : Eaddon_Buy_Now::GO_CHECKOUT;
 	}
 
 	/** Text only (the Buy now button has no icon). */
 	private function button_inner_plain( $text ) {
-		return '<span class="imagint-atc__label">' . esc_html( $text ) . '</span>';
+		return '<span class="eaddon-atc__label">' . esc_html( $text ) . '</span>';
 	}
 
 	/**
@@ -1432,7 +1432,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 
 		// Buy now inside the options form: a second submit button. It has the WooCommerce button class, so
 		// WooCommerce's own script keeps it switched off until a variation is chosen. It sends the same
-		// add-to-cart value, and the flag in the form address tells Imagint_Buy_Now where to go afterwards.
+		// add-to-cart value, and the flag in the form address tells Eaddon_Buy_Now where to go afterwards.
 		$buy_cb = null;
 		if ( isset( $settings['buy_now'] ) && 'yes' === $settings['buy_now'] && ! $this->is_editing() ) {
 			$buy_text = ! empty( $settings['buy_now_text'] ) ? $settings['buy_now_text'] : __( 'Buy now', 'elementor-addon' );
@@ -1440,10 +1440,10 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 			$buy_id   = (int) $product->get_id();
 			$buy_cb   = function () use ( $buy_text, $buy_val, $buy_id ) {
 				printf(
-					'<button type="submit" name="add-to-cart" value="%1$d" formaction="%2$s" class="single_add_to_cart_button button imagint-atc__btn imagint-atc__btn--buy">%3$s</button>',
+					'<button type="submit" name="add-to-cart" value="%1$d" formaction="%2$s" class="single_add_to_cart_button button eaddon-atc__btn eaddon-atc__btn--buy">%3$s</button>',
 					$buy_id,
-					esc_attr( '?' . Imagint_Buy_Now::PARAM . '=' . $buy_val ),
-					'<span class="imagint-atc__label">' . esc_html( $buy_text ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here.
+					esc_attr( '?' . Eaddon_Buy_Now::PARAM . '=' . $buy_val ),
+					'<span class="eaddon-atc__label">' . esc_html( $buy_text ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped here.
 				);
 			};
 			add_action( 'woocommerce_after_add_to_cart_button', $buy_cb, 20 );
@@ -1451,7 +1451,7 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 
 		$GLOBALS['product'] = $product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 
-		echo '<div class="imagint-atc imagint-atc--form">';
+		echo '<div class="eaddon-atc eaddon-atc--form">';
 		try {
 			do_action( $hook );
 		} finally {
@@ -1476,21 +1476,21 @@ class Elementor_Add_To_Cart_Widget extends Imagint_Base_Widget {
 	private function render_placeholder( array $settings ) {
 		$text = '' !== trim( (string) $settings['button_text'] ) ? $settings['button_text'] : __( 'Add to cart', 'elementor-addon' );
 
-		$classes = array( 'imagint-atc', 'imagint-atc--simple' );
+		$classes = array( 'eaddon-atc', 'eaddon-atc--simple' );
 		if ( 'yes' === $settings['show_quantity'] && 'column' === $settings['qty_layout'] ) {
-			$classes[] = 'imagint-atc--qty-col';
+			$classes[] = 'eaddon-atc--qty-col';
 		}
 
-		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"><div class="imagint-atc__row">';
+		echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '"><div class="eaddon-atc__row">';
 		if ( 'yes' === $settings['show_quantity'] ) {
 			echo $this->qty_html( $settings, 1, -1, 1, max( 1, absint( $settings['default_qty'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		}
-		echo '<div class="imagint-atc__action"><a href="#" class="imagint-atc__btn">' . $this->button_inner( $settings, $text ) . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		echo '<div class="eaddon-atc__action"><a href="#" class="eaddon-atc__btn">' . $this->button_inner( $settings, $text ) . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 		echo '</div></div>';
 
 		$msg = 'specific' === $settings['product_source']
 			? __( 'Sample button. Type a Product ID to sell a real product.', 'elementor-addon' )
 			: __( 'Sample button. No product was found to preview: add a product in WooCommerce, or place this widget on a product page or in a Loop Grid item that shows products.', 'elementor-addon' );
-		echo '<div class="imagint-atc-notice">' . esc_html( $msg ) . '</div>';
+		echo '<div class="eaddon-atc-notice">' . esc_html( $msg ) . '</div>';
 	}
 }

@@ -12,7 +12,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-trait Imagint_Custom_JS_PHP {
+trait Eaddon_Custom_JS_PHP {
 
     /** ID of the PHP snippet that is running right now (0 = none). Used by the crash guard. */
     private static $php_running = 0;
@@ -66,14 +66,14 @@ trait Imagint_Custom_JS_PHP {
     /** The site forbids editing code from wp-admin: PHP snippets cannot be added or changed. */
     public static function is_php_locked()
     {
-        return (defined('DISALLOW_FILE_EDIT') && DISALLOW_FILE_EDIT) || !wp_is_file_mod_allowed('imagint_custom_php');
+        return (defined('DISALLOW_FILE_EDIT') && DISALLOW_FILE_EDIT) || !wp_is_file_mod_allowed('eaddon_custom_php');
     }
 
     private static function is_php_killed()
     {
-        // Emergency kill switch: add define('IMAGINT_DISABLE_CUSTOM_PHP', true); to wp-config.php
+        // Emergency kill switch: add define('EADDON_DISABLE_CUSTOM_PHP', true); to wp-config.php
         // to stop every PHP snippet from running (e.g. when a snippet locks you out of wp-admin).
-        return defined('IMAGINT_DISABLE_CUSTOM_PHP') && IMAGINT_DISABLE_CUSTOM_PHP;
+        return defined('EADDON_DISABLE_CUSTOM_PHP') && EADDON_DISABLE_CUSTOM_PHP;
     }
 
     /* ==================================================================
@@ -123,9 +123,9 @@ trait Imagint_Custom_JS_PHP {
      * Runs the snippet in its own scope: no $this, and its variables never leak into the plugin.
      * Admin-authored code (needs manage_options + unfiltered_html to save).
      */
-    private static function execute_php($__imagint_code)
+    private static function execute_php($__eaddon_code)
     {
-        return eval($__imagint_code); // phpcs:ignore Squiz.PHP.Discouraged.Eval -- admin-authored PHP snippet, requires unfiltered_html
+        return eval($__eaddon_code); // phpcs:ignore Squiz.PHP.Discouraged.Eval -- admin-authored PHP snippet, requires unfiltered_html
     }
 
     /**
@@ -139,8 +139,8 @@ trait Imagint_Custom_JS_PHP {
         $message = trim(wp_strip_all_tags((string) $message));
         if (strlen($message) > 500) $message = substr($message, 0, 500) . '…';
 
-        update_post_meta($id, '_imagint_js_enabled', '');
-        update_post_meta($id, '_imagint_js_error', $message);
+        update_post_meta($id, '_eaddon_js_enabled', '');
+        update_post_meta($id, '_eaddon_js_error', $message);
         self::flush_active_cache();
     }
 

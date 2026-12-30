@@ -22,7 +22,7 @@ function boot(src, { reduce = false, lib = true, cfg = {}, html = '' } = {}) {
 	});
 	const win = dom.window;
 	win.matchMedia = (q) => ({ matches: reduce && /reduced-motion/.test(q), addEventListener() {} });
-	win.imagintSmoothScroll = { duration: 1500, wheel: 120, touch: false, anchors: true, offset: 80, ...cfg };
+	win.eaddonSmoothScroll = { duration: 1500, wheel: 120, touch: false, anchors: true, offset: 80, ...cfg };
 	win.log = { options: null, scrollTo: [], stop: 0, start: 0 };
 	if (lib) {
 		win.Lenis = function (options) {
@@ -46,7 +46,7 @@ for (const src of SOURCES) {
 		assert.equal(o.syncTouch, false);
 		assert.equal(o.autoRaf, true);
 		assert.equal(o.easing(1), 1);
-		assert.ok(win.imagintLenis);
+		assert.ok(win.eaddonLenis);
 	});
 
 	test(`${src}: an #anchor on this page glides there, above it by the offset`, () => {
@@ -83,7 +83,7 @@ for (const src of SOURCES) {
 	test(`${src}: reduced motion and a missing library do nothing`, () => {
 		assert.equal(boot(src, { reduce: true }).log.options, null);
 		const none = boot(src, { lib: false });
-		assert.equal(none.imagintLenis, undefined);
+		assert.equal(none.eaddonLenis, undefined);
 	});
 
 	test(`${src}: the page is paused while a popup locks it and started again after`, async () => {

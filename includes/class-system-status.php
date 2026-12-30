@@ -76,7 +76,7 @@ class System_Status {
 	private static function plugin_rows() {
 		$rows = array();
 
-		$rows[] = self::row( __( 'Imagint Addons version', 'elementor-addon' ), ELEMENTOR_ADDON_VERSION );
+		$rows[] = self::row( __( 'Elementor Addon version', 'elementor-addon' ), ELEMENTOR_ADDON_VERSION );
 
 		// Elementor.
 		$min = defined( 'ELEMENTOR_ADDON_MIN_ELEMENTOR' ) ? ELEMENTOR_ADDON_MIN_ELEMENTOR : '3.5.0';
@@ -213,19 +213,19 @@ class System_Status {
 	private static function feature_rows() {
 		$rows = array();
 
-		if ( class_exists( 'Imagint_Form_Handler' ) ) {
-			$counts = wp_count_posts( Imagint_Form_Handler::CPT );
+		if ( class_exists( 'Eaddon_Form_Handler' ) ) {
+			$counts = wp_count_posts( Eaddon_Form_Handler::CPT );
 			$total  = isset( $counts->publish ) ? (int) $counts->publish : 0;
 
 			$problems = new WP_Query(
 				array(
-					'post_type'              => Imagint_Form_Handler::CPT,
+					'post_type'              => Eaddon_Form_Handler::CPT,
 					'post_status'            => 'publish',
 					'posts_per_page'         => 1,
 					'fields'                 => 'ids',
 					'update_post_meta_cache' => false,
 					'update_post_term_cache' => false,
-					'meta_key'               => Imagint_Form_Handler::META_PROBLEM, // phpcs:ignore WordPress.DB.SlowDBQuery
+					'meta_key'               => Eaddon_Form_Handler::META_PROBLEM, // phpcs:ignore WordPress.DB.SlowDBQuery
 					'meta_value'             => '1', // phpcs:ignore WordPress.DB.SlowDBQuery
 				)
 			);
@@ -244,8 +244,8 @@ class System_Status {
 			}
 		}
 
-		if ( class_exists( 'Imagint_Theme_Builder' ) ) {
-			$counts = wp_count_posts( Imagint_Theme_Builder::CPT );
+		if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
+			$counts = wp_count_posts( Eaddon_Theme_Builder::CPT );
 			$rows[] = self::row(
 				__( 'Theme Builder templates', 'elementor-addon' ),
 				sprintf(
@@ -277,28 +277,28 @@ class System_Status {
 	 * @return array[] Rows.
 	 */
 	private static function animation_rows() {
-		if ( ! class_exists( 'Imagint_Animation_Audit' ) ) {
+		if ( ! class_exists( 'Eaddon_Animation_Audit' ) ) {
 			return array();
 		}
 
 		$title = __( 'Animated elements per page', 'elementor-addon' );
-		$saved = Imagint_Animation_Audit::get();
+		$saved = Eaddon_Animation_Audit::get();
 		if ( null === $saved ) {
 			return array( self::row( $title, __( 'Not scanned yet', 'elementor-addon' ), self::STATUS_INFO, __( 'Run a scan from the Widgets screen to count them.', 'elementor-addon' ) ) );
 		}
 
-		$limits  = Imagint_Animation_Audit::limits();
-		$flagged = Imagint_Animation_Audit::flagged( $saved, $limits );
-		$labels  = Imagint_Animation_Audit::labels();
+		$limits  = Eaddon_Animation_Audit::limits();
+		$flagged = Eaddon_Animation_Audit::flagged( $saved, $limits );
+		$labels  = Eaddon_Animation_Audit::labels();
 
 		if ( ! $flagged ) {
-			$busiest = $saved['pages'] ? Imagint_Animation_Audit::sorted( $saved['pages'] )[0] : null;
+			$busiest = $saved['pages'] ? Eaddon_Animation_Audit::sorted( $saved['pages'] )[0] : null;
 			$value   = $busiest
 				? sprintf(
 					/* translators: 1: page title, 2: the counts, e.g. "Magic Scroll 4, Stagger 2" */
 					__( 'No page has too many. Busiest: %1$s (%2$s)', 'elementor-addon' ),
 					$busiest['title'],
-					Imagint_Animation_Audit::describe( $busiest )
+					Eaddon_Animation_Audit::describe( $busiest )
 				)
 				: __( 'No page uses them yet', 'elementor-addon' );
 			return array( self::row( $title, $value, self::STATUS_OK ) );
@@ -330,7 +330,7 @@ class System_Status {
 			}
 			$rows[] = self::row(
 				sprintf( '%s (#%d)', $page['title'], $page['id'] ),
-				Imagint_Animation_Audit::describe( $page ),
+				Eaddon_Animation_Audit::describe( $page ),
 				self::STATUS_WARN,
 				/* translators: %s: effect names, e.g. "Magic Scroll, Gradient" */
 				sprintf( __( 'Too many: %s.', 'elementor-addon' ), implode( ', ', $over ) )
@@ -375,7 +375,7 @@ class System_Status {
 			self::STATUS_ERROR => 'ERROR',
 		);
 
-		$out = '### Imagint Addons system status ###' . "\n";
+		$out = '### Elementor Addon system status ###' . "\n";
 		$out .= 'Site: ' . home_url() . "\n";
 		$out .= 'Generated: ' . gmdate( 'Y-m-d H:i' ) . " UTC\n";
 

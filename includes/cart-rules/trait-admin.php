@@ -2,7 +2,7 @@
 /**
  * Cart Rules: Admin: saving the form, admin assets, choices for the pickers, ready-made templates and the "Test a cart" tool.
  *
- * Part of Imagint_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
+ * Part of Eaddon_Cart_Rules (includes/class-cart-rules.php), which uses this trait.
  * The methods are the same ones the class always had, only moved here to keep the
  * big class easy to read. Constants and the $sim property stay in the class.
  *
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Cart_Rules_Admin {
+trait Eaddon_Cart_Rules_Admin {
 
 	/**
 	 * The product picker in a rule is WooCommerce's own searchable box (selectWoo), so it is loaded
@@ -22,7 +22,7 @@ trait Imagint_Cart_Rules_Admin {
 	 * @param string $hook Admin page hook.
 	 */
 	public static function admin_assets( $hook ) {
-		$slug = class_exists( 'Imagint_Woo_Settings' ) ? Imagint_Woo_Settings::slug() : '';
+		$slug = class_exists( 'Eaddon_Woo_Settings' ) ? Eaddon_Woo_Settings::slug() : '';
 		if ( '' === $slug || false === strpos( (string) $hook, $slug ) ) {
 			return;
 		}
@@ -77,7 +77,7 @@ trait Imagint_Cart_Rules_Admin {
 		}
 		check_admin_referer( self::NONCE );
 
-		$target = Imagint_Woo_Settings::page_url( array( 'tab' => 'cart-rules' ) );
+		$target = Eaddon_Woo_Settings::page_url( array( 'tab' => 'cart-rules' ) );
 
 		$rules = array();
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is cleaned in clean_rule().

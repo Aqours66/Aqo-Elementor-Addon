@@ -22,9 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Animation_Audit {
+class Eaddon_Animation_Audit {
 
-	const OPTION = 'imagint_animation_audit';
+	const OPTION = 'eaddon_animation_audit';
 
 	/** Pages kept in the saved result (the busiest first). */
 	const MAX_PAGES = 30;
@@ -32,8 +32,8 @@ class Imagint_Animation_Audit {
 	/** Control that is "yes" when the effect is on => the effect it belongs to. */
 	const NEEDLES = array(
 		'magic'    => '"ims_enable":"yes"',
-		'stagger'  => '"imagint_isg_enable":"yes"',
-		'gradient' => '"imagint_iag_enable":"yes"',
+		'stagger'  => '"eaddon_isg_enable":"yes"',
+		'gradient' => '"eaddon_iag_enable":"yes"',
 	);
 
 	/**
@@ -49,7 +49,7 @@ class Imagint_Animation_Audit {
 			'gradient' => 6,
 		);
 		if ( function_exists( 'apply_filters' ) ) {
-			$filtered = apply_filters( 'imagint_animation_audit_limits', $limits );
+			$filtered = apply_filters( 'eaddon_animation_audit_limits', $limits );
 			if ( is_array( $filtered ) ) {
 				foreach ( $limits as $key => $default ) {
 					if ( isset( $filtered[ $key ] ) && is_numeric( $filtered[ $key ] ) && (int) $filtered[ $key ] > 0 ) {

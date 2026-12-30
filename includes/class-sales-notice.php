@@ -17,11 +17,11 @@
  * are at least the set minimum, so a quiet shop does not announce "1 sale this week".
  *
  * How it works: the list is built from the orders at most every five minutes (a transient) and served
- * by the public route GET /wp-json/imagint/v1/sales-notices, so cached pages still show fresh sales.
+ * by the public route GET /wp-json/eaddon/v1/sales-notices, so cached pages still show fresh sales.
  * assets/sales-notice/sales-notice.js fetches it and shows one notice at a time; a visitor can close
  * them for the rest of the visit. The text is placed with textContent, never as HTML.
  *
- * Settings: sn_* in Imagint_Shop_Tools.
+ * Settings: sn_* in Eaddon_Shop_Tools.
  *
  * @package Elementor_Addon
  */
@@ -30,13 +30,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Sales_Notice {
+class Eaddon_Sales_Notice {
 
-	const CACHE_KEY = 'imagint_sn_cache';
+	const CACHE_KEY = 'eaddon_sn_cache';
 	const CACHE_TTL = 300;
 
 	public static function init() {
-		if ( ! Imagint_Shop_Tools::is_on( 'social' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'social' ) ) {
 			return;
 		}
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
@@ -112,7 +112,7 @@ class Imagint_Sales_Notice {
 
 		$rows = array();
 		if ( function_exists( 'wc_get_orders' ) ) {
-			$days   = Imagint_Shop_Tools::number( 'sn_days', 1, 30 );
+			$days   = Eaddon_Shop_Tools::number( 'sn_days', 1, 30 );
 			$orders = wc_get_orders(
 				array(
 					'limit'        => 100,
@@ -145,7 +145,7 @@ class Imagint_Sales_Notice {
 			}
 		}
 
-		$notices = self::select( $rows, (string) Imagint_Shop_Tools::get( 'sn_who' ), Imagint_Shop_Tools::number( 'sn_max', 1, 20 ), Imagint_Shop_Tools::number( 'sn_min', 1, 10 ) );
+		$notices = self::select( $rows, (string) Eaddon_Shop_Tools::get( 'sn_who' ), Eaddon_Shop_Tools::number( 'sn_max', 1, 20 ), Eaddon_Shop_Tools::number( 'sn_min', 1, 10 ) );
 		set_transient( self::CACHE_KEY, $notices, self::CACHE_TTL );
 		return $notices;
 	}
@@ -160,7 +160,7 @@ class Imagint_Sales_Notice {
 
 	public static function register_routes() {
 		register_rest_route(
-			'imagint/v1',
+			'eaddon/v1',
 			'/sales-notices',
 			array(
 				'methods'             => 'GET',
@@ -190,24 +190,24 @@ class Imagint_Sales_Notice {
 		if ( is_admin() || self::in_editor() ) {
 			return;
 		}
-		if ( 'yes' === Imagint_Shop_Tools::get( 'sn_hide_checkout' ) && ( ( function_exists( 'is_checkout' ) && is_checkout() ) || ( function_exists( 'is_cart' ) && is_cart() ) ) ) {
+		if ( 'yes' === Eaddon_Shop_Tools::get( 'sn_hide_checkout' ) && ( ( function_exists( 'is_checkout' ) && is_checkout() ) || ( function_exists( 'is_cart' ) && is_cart() ) ) ) {
 			return;
 		}
 
-		wp_enqueue_style( 'imagint-sales-notice-style' );
-		wp_enqueue_script( 'imagint-sales-notice-script' );
+		wp_enqueue_style( 'eaddon-sales-notice-style' );
+		wp_enqueue_script( 'eaddon-sales-notice-script' );
 		wp_add_inline_script(
-			'imagint-sales-notice-script',
-			'window.imagintSales=' . wp_json_encode(
+			'eaddon-sales-notice-script',
+			'window.eaddonSales=' . wp_json_encode(
 				array(
-					'endpoint'   => rest_url( 'imagint/v1/sales-notices' ),
-					'text'       => (string) Imagint_Shop_Tools::get( 'sn_text' ),
-					'position'   => (string) Imagint_Shop_Tools::get( 'sn_position' ),
-					'delay'      => Imagint_Shop_Tools::number( 'sn_delay', 0, 60 ),
-					'duration'   => Imagint_Shop_Tools::number( 'sn_duration', 2, 30 ),
-					'gap'        => Imagint_Shop_Tools::number( 'sn_gap', 2, 120 ),
-					'link'       => 'yes' === Imagint_Shop_Tools::get( 'sn_link' ),
-					'hideMobile' => 'yes' === Imagint_Shop_Tools::get( 'sn_hide_mobile' ),
+					'endpoint'   => rest_url( 'eaddon/v1/sales-notices' ),
+					'text'       => (string) Eaddon_Shop_Tools::get( 'sn_text' ),
+					'position'   => (string) Eaddon_Shop_Tools::get( 'sn_position' ),
+					'delay'      => Eaddon_Shop_Tools::number( 'sn_delay', 0, 60 ),
+					'duration'   => Eaddon_Shop_Tools::number( 'sn_duration', 2, 30 ),
+					'gap'        => Eaddon_Shop_Tools::number( 'sn_gap', 2, 120 ),
+					'link'       => 'yes' === Eaddon_Shop_Tools::get( 'sn_link' ),
+					'hideMobile' => 'yes' === Eaddon_Shop_Tools::get( 'sn_hide_mobile' ),
 					'close'      => __( 'Close', 'elementor-addon' ),
 					'justNow'    => __( 'just now', 'elementor-addon' ),
 				)

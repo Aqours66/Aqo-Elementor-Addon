@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Popups {
+trait Eaddon_TB_Popups {
 
 	/* ---------------------------------------------------------------
 	 * Popups
@@ -133,7 +133,7 @@ trait Imagint_TB_Popups {
 			),
 			'agegate'   => array(
 				'label'    => __( 'Age verification gate', 'elementor-addon' ),
-				'desc'     => __( 'Opens at once over a nearly solid overlay with no close button. It cannot be closed with Esc or by clicking outside. It stays until the visitor clicks a button with the class imagint-popup-confirm, then does not return for 30 days.', 'elementor-addon' ),
+				'desc'     => __( 'Opens at once over a nearly solid overlay with no close button. It cannot be closed with Esc or by clicking outside. It stays until the visitor clicks a button with the class eaddon-popup-confirm, then does not return for 30 days.', 'elementor-addon' ),
 				'settings' => array( 'trigger' => 'load', 'delay' => 0, 'freq' => 'confirm', 'days' => 30, 'position' => 'center', 'width' => 480, 'anim' => 'fade', 'radius' => 12, 'padding' => 32, 'overlay' => 1, 'overlay_color' => '#000000', 'overlay_opacity' => 95, 'close_btn' => 'none', 'close_overlay' => 0, 'close_esc' => 0, 'lock_scroll' => 1 ),
 			),
 			'lightbox'  => array(
@@ -145,9 +145,9 @@ trait Imagint_TB_Popups {
 
 		/**
 		 * Filter the popup preset library. Each preset is array( 'label', 'desc', 'settings' => array( key => value ) );
-		 * only keys from Imagint_Theme_Builder::popup_preset_keys() are used.
+		 * only keys from Eaddon_Theme_Builder::popup_preset_keys() are used.
 		 */
-		return (array) apply_filters( 'imagint_popup_presets', $presets );
+		return (array) apply_filters( 'eaddon_popup_presets', $presets );
 	}
 
 	/**
@@ -414,10 +414,10 @@ trait Imagint_TB_Popups {
 		);
 
 		$classes = array(
-			'imagint-popup',
-			'imagint-popup--pos-' . $s['position'],
-			'imagint-popup--anim-' . $s['anim'],
-			'imagint-popup--close-' . $s['close_btn'],
+			'eaddon-popup',
+			'eaddon-popup--pos-' . $s['position'],
+			'eaddon-popup--anim-' . $s['anim'],
+			'eaddon-popup--close-' . $s['close_btn'],
 		);
 		if ( $s['overlay'] ) {
 			$classes[] = 'has-overlay';
@@ -426,17 +426,17 @@ trait Imagint_TB_Popups {
 			$classes[] = 'has-shadow';
 		}
 
-		$close = '<button type="button" class="imagint-popup__close" aria-label="' . esc_attr__( 'Close', 'elementor-addon' ) . '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke-width="2.6" stroke-linecap="round"/></svg></button>';
+		$close = '<button type="button" class="eaddon-popup__close" aria-label="' . esc_attr__( 'Close', 'elementor-addon' ) . '"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" stroke-width="2.6" stroke-linecap="round"/></svg></button>';
 
 		return sprintf(
-			'<div class="%1$s" id="imagint-popup-%2$d" role="dialog" aria-modal="%3$s" aria-label="%4$s" data-imagint-popup="%2$d" data-config="%5$s" style="%6$s">%7$s<div class="imagint-popup__box" tabindex="-1">%8$s<div class="imagint-popup__content">%9$s</div></div></div>',
+			'<div class="%1$s" id="eaddon-popup-%2$d" role="dialog" aria-modal="%3$s" aria-label="%4$s" data-eaddon-popup="%2$d" data-config="%5$s" style="%6$s">%7$s<div class="eaddon-popup__box" tabindex="-1">%8$s<div class="eaddon-popup__content">%9$s</div></div></div>',
 			esc_attr( implode( ' ', $classes ) ),
 			(int) $id,
 			$s['overlay'] ? 'true' : 'false',
 			esc_attr( $title ),
 			esc_attr( wp_json_encode( $config ) ),
 			esc_attr( self::popup_vars( $s ) ),
-			$s['overlay'] ? '<div class="imagint-popup__overlay"></div>' : '',
+			$s['overlay'] ? '<div class="eaddon-popup__overlay"></div>' : '',
 			'none' === $s['close_btn'] ? '' : $close, // Static markup built above.
 			$html // Elementor output, already escaped by the widgets.
 		);
@@ -462,21 +462,21 @@ trait Imagint_TB_Popups {
 	 * a salted hash and only for the length of the window.
 	 *
 	 * Filters:
-	 *  - imagint_popup_stat_ip( string $ip )      the address to throttle on. Behind a proxy / CDN, return the real
+	 *  - eaddon_popup_stat_ip( string $ip )      the address to throttle on. Behind a proxy / CDN, return the real
 	 *                                             client IP here (REMOTE_ADDR is used by default because
 	 *                                             X-Forwarded-For can be forged).
-	 *  - imagint_popup_stat_limits( array $l )    array( 'window' => 60, 'ip' => 30, 'popup' => 5 ). A limit of 0 turns
+	 *  - eaddon_popup_stat_limits( array $l )    array( 'window' => 60, 'ip' => 30, 'popup' => 5 ). A limit of 0 turns
 	 *                                             that counter off.
 	 */
 	private static function popup_stat_throttled( $id, $event ) {
-		$ip = Imagint_Client_IP::get();
-		$ip = (string) apply_filters( 'imagint_popup_stat_ip', $ip );
+		$ip = Eaddon_Client_IP::get();
+		$ip = (string) apply_filters( 'eaddon_popup_stat_ip', $ip );
 		if ( '' === $ip ) {
 			return false;
 		}
 
 		$limits = wp_parse_args(
-			(array) apply_filters( 'imagint_popup_stat_limits', array() ),
+			(array) apply_filters( 'eaddon_popup_stat_limits', array() ),
 			array(
 				'window' => MINUTE_IN_SECONDS,
 				'ip'     => 30,
@@ -488,8 +488,8 @@ trait Imagint_TB_Popups {
 		$now    = time();
 
 		$counters = array(
-			'imagint_ps_a_' . $hash                                => (int) $limits['ip'],
-			'imagint_ps_p_' . md5( $hash . '|' . $id . '|' . $event ) => (int) $limits['popup'],
+			'eaddon_ps_a_' . $hash                                => (int) $limits['ip'],
+			'eaddon_ps_p_' . md5( $hash . '|' . $id . '|' . $event ) => (int) $limits['popup'],
 		);
 
 		// Check both before counting either, so a dropped hit doesn't use up the other budget.
@@ -556,8 +556,8 @@ trait Imagint_TB_Popups {
 		}
 
 		// Don't count the people building the popup (previews, testing). The beacon sends the login cookie,
-		// so this works for the visitor's own browser. Filter imagint_popup_stat_skip_editors to false to count everyone.
-		if ( is_user_logged_in() && current_user_can( 'edit_post', $id ) && apply_filters( 'imagint_popup_stat_skip_editors', true, $id ) ) {
+		// so this works for the visitor's own browser. Filter eaddon_popup_stat_skip_editors to false to count everyone.
+		if ( is_user_logged_in() && current_user_can( 'edit_post', $id ) && apply_filters( 'eaddon_popup_stat_skip_editors', true, $id ) ) {
 			wp_send_json_success( array( 'skipped' => true ) );
 		}
 
@@ -621,7 +621,7 @@ trait Imagint_TB_Popups {
 
 		$this->enqueue_popup_style();
 		wp_enqueue_script(
-			'imagint-popup',
+			'eaddon-popup',
 			Assets_Loader::url( 'assets/popup/popup.js' ),
 			array(),
 			Assets_Loader::version( 'assets/popup/popup.js' ),
@@ -631,7 +631,7 @@ trait Imagint_TB_Popups {
 
 	private function enqueue_popup_style() {
 		wp_enqueue_style(
-			'imagint-popup',
+			'eaddon-popup',
 			Assets_Loader::url( 'assets/popup/popup.css' ),
 			array(),
 			Assets_Loader::version( 'assets/popup/popup.css' )
@@ -648,7 +648,7 @@ trait Imagint_TB_Popups {
 	public static function popup_preview_attrs( $id ) {
 		$s = self::popup_settings( $id );
 		return array(
-			'class' => 'imagint-popup-preview' . ( $s['shadow'] ? ' has-shadow' : '' ),
+			'class' => 'eaddon-popup-preview' . ( $s['shadow'] ? ' has-shadow' : '' ),
 			'style' => self::popup_vars( $s ),
 		);
 	}

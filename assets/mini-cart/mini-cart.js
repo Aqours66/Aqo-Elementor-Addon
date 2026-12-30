@@ -1,8 +1,8 @@
 /**
- * Imagint WooCommerce Mini Cart: opens and closes the cart panel.
+ * Addon WooCommerce Mini Cart: opens and closes the cart panel.
  * The cart contents, count and total are refreshed by WooCommerce itself.
  * The free-shipping progress bar is redrawn here from the numbers WooCommerce
- * sends in the .imagint-mc__fs-data fragment.
+ * sends in the .eaddon-mc__fs-data fragment.
  * The "You may also like" cards (product-cards.js) are requested the first time
  * the panel opens.
  */
@@ -10,19 +10,19 @@
 	'use strict';
 
 	function init($scope) {
-		var $root = $scope.find('.imagint-mc').first();
-		if (!$root.length || $root.data('imagintMc')) {
+		var $root = $scope.find('.eaddon-mc').first();
+		if (!$root.length || $root.data('eaddonMc')) {
 			return;
 		}
-		$root.data('imagintMc', true);
+		$root.data('eaddonMc', true);
 
-		var $trigger = $root.find('.imagint-mc__trigger').first();
-		var $panel = $root.find('.imagint-mc__panel').first();
-		var $overlay = $root.find('.imagint-mc__overlay').first();
-		var isSide = $root.hasClass('imagint-mc--side');
-		var isDrop = $root.hasClass('imagint-mc--dropdown');
+		var $trigger = $root.find('.eaddon-mc__trigger').first();
+		var $panel = $root.find('.eaddon-mc__panel').first();
+		var $overlay = $root.find('.eaddon-mc__overlay').first();
+		var isSide = $root.hasClass('eaddon-mc--side');
+		var isDrop = $root.hasClass('eaddon-mc--dropdown');
 		var lock = $root.attr('data-lock') === 'yes';
-		var ns = '.imagintMc' + Math.floor(Math.random() * 1e9);
+		var ns = '.eaddonMc' + Math.floor(Math.random() * 1e9);
 
 		if (!$panel.length) {
 			return; // "Go to the Cart page" mode: a plain link.
@@ -44,8 +44,8 @@
 		}
 
 		function renderFs() {
-			var $fs = $root.find('.imagint-mc__fs').first();
-			var $d = $fs.find('.imagint-mc__fs-data').first();
+			var $fs = $root.find('.eaddon-mc__fs').first();
+			var $d = $fs.find('.eaddon-mc__fs-data').first();
 			if (!$fs.length || !$d.length) {
 				return;
 			}
@@ -66,9 +66,9 @@
 				: ($fs.attr('data-msg-progress') || '').replace('{amount}', money($fs, threshold - value));
 
 			$fs.prop('hidden', hide).toggleClass('is-unlocked', unlocked);
-			$fs.find('.imagint-mc__fs-text').text(text);
-			$fs.find('.imagint-mc__fs-track').attr('aria-valuenow', Math.round(percent));
-			$fs.find('.imagint-mc__fs-fill').css('width', percent + '%');
+			$fs.find('.eaddon-mc__fs-text').text(text);
+			$fs.find('.eaddon-mc__fs-track').attr('aria-valuenow', Math.round(percent));
+			$fs.find('.eaddon-mc__fs-fill').css('width', percent + '%');
 		}
 
 		// WooCommerce swaps in fresh numbers after every cart change.
@@ -76,7 +76,7 @@
 		renderFs();
 
 		/* ---- "You may also like": the cards are asked for when the panel first opens ---- */
-		var xs = $root.find('.imagint-mc__xs').get(0);
+		var xs = $root.find('.eaddon-mc__xs').get(0);
 		var xsAsked = false;
 
 		function askSuggestions() {
@@ -84,12 +84,12 @@
 				return;
 			}
 			xsAsked = true;
-			xs.dispatchEvent(new window.CustomEvent('imagint_pc_request'));
+			xs.dispatchEvent(new window.CustomEvent('eaddon_pc_request'));
 		}
 
 		if (xs) {
 			// The cards may also arrive because the cart changed before the panel was ever opened.
-			$(document.body).on('imagint_product_cards_loaded' + ns, function (e, el) {
+			$(document.body).on('eaddon_product_cards_loaded' + ns, function (e, el) {
 				if (el === xs) {
 					xsAsked = true;
 				}
@@ -106,13 +106,13 @@
 			});
 			$trigger.attr('aria-expanded', 'true');
 			if (isSide && lock) {
-				$('body').addClass('imagint-mc-locked');
+				$('body').addClass('eaddon-mc-locked');
 			}
 			// The side panel covers the page like a popup: keyboard users start inside it.
 			if (isSide) {
 				$panel.attr('aria-modal', 'true');
 				window.requestAnimationFrame(function () {
-					var $first = $root.find('.imagint-mc__close').first();
+					var $first = $root.find('.eaddon-mc__close').first();
 					if ($first.length) {
 						$first[0].focus({ preventScroll: true });
 					}
@@ -125,7 +125,7 @@
 			var hadFocus = isSide && $panel.length && $panel[0].contains(document.activeElement);
 			$root.removeClass('is-open');
 			$trigger.attr('aria-expanded', 'false');
-			$('body').removeClass('imagint-mc-locked');
+			$('body').removeClass('eaddon-mc-locked');
 			window.setTimeout(function () {
 				if (!$root.hasClass('is-open')) {
 					$panel.prop('hidden', true);
@@ -145,7 +145,7 @@
 			e.preventDefault();
 			toggle();
 		});
-		$root.find('.imagint-mc__close').on('click', close);
+		$root.find('.eaddon-mc__close').on('click', close);
 		$overlay.on('click', close);
 
 		$(document).on('keydown' + ns, function (e) {
@@ -201,7 +201,7 @@
 		$root.on('remove', function () {
 			$(document).off(ns);
 			$(document.body).off(ns);
-			$('body').removeClass('imagint-mc-locked');
+			$('body').removeClass('eaddon-mc-locked');
 		});
 
 		if ($root.attr('data-editor-open') === 'yes') {
@@ -210,6 +210,6 @@
 	}
 
 	$(window).on('elementor/frontend/init', function () {
-		window.elementorFrontend.hooks.addAction('frontend/element_ready/imagint_mini_cart.default', init);
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_mini_cart.default', init);
 	});
 })(jQuery);

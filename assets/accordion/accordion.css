@@ -1,19 +1,19 @@
 /* Accordion widget */
 
-.imagint-acc {
-	--imagint-acc-dur: 300ms;
+.eaddon-acc {
+	--eaddon-acc-dur: 300ms;
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 }
 
-.imagint-acc__item {
+.eaddon-acc__item {
 	overflow: hidden;
 	border: 1px solid rgba(17, 24, 39, 0.12);
 	border-radius: 10px;
 }
 
-.imagint-acc__heading {
+.eaddon-acc__heading {
 	margin: 0;
 	padding: 0;
 	font: inherit;
@@ -22,8 +22,8 @@
 	text-transform: none;
 }
 
-button.imagint-acc__trigger,
-.imagint-acc__trigger[type]:where(:hover, :focus) {
+button.eaddon-acc__trigger,
+.eaddon-acc__trigger[type]:where(:hover, :focus) {
 	-webkit-appearance: none;
 	appearance: none;
 	display: flex;
@@ -49,14 +49,14 @@ button.imagint-acc__trigger,
 	transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.imagint-acc__title {
+.eaddon-acc__title {
 	flex: 1 1 auto;
 	min-width: 0;
 	font-weight: 600;
 }
 
-.imagint-acc__title-icon,
-.imagint-acc__icon {
+.eaddon-acc__title-icon,
+.eaddon-acc__icon {
 	display: inline-flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -64,87 +64,87 @@ button.imagint-acc__trigger,
 	line-height: 1;
 }
 
-.imagint-acc__icon {
+.eaddon-acc__icon {
 	font-size: 14px;
-	transition: transform var(--imagint-acc-dur) ease;
+	transition: transform var(--eaddon-acc-dur) ease;
 }
 
-.imagint-acc__title-icon svg,
-.imagint-acc__icon svg {
+.eaddon-acc__title-icon svg,
+.eaddon-acc__icon svg {
 	width: 1em;
 	height: 1em;
 	fill: currentColor;
 }
 
-.imagint-acc__title-icon i,
-.imagint-acc__icon i {
+.eaddon-acc__title-icon i,
+.eaddon-acc__icon i {
 	line-height: 1;
 }
 
 /* Two icons: swap them. One icon: turn it upside down when open. */
-.imagint-acc__icon-open {
+.eaddon-acc__icon-open {
 	display: none;
 }
 
-.imagint-acc--swap > .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__icon-closed {
+.eaddon-acc--swap > .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__icon-closed {
 	display: none;
 }
 
-.imagint-acc--swap > .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__icon-open {
+.eaddon-acc--swap > .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__icon-open {
 	display: inline-flex;
 }
 
-.imagint-acc:not(.imagint-acc--swap) > .imagint-acc__item.is-open > .imagint-acc__heading .imagint-acc__icon {
+.eaddon-acc:not(.eaddon-acc--swap) > .eaddon-acc__item.is-open > .eaddon-acc__heading .eaddon-acc__icon {
 	transform: rotate(180deg);
 }
 
 /* Panel: animates 0fr -> 1fr, so no JavaScript measuring is needed. */
-.imagint-acc__panel {
+.eaddon-acc__panel {
 	display: grid;
 	grid-template-rows: 0fr;
 	visibility: hidden;
-	transition: grid-template-rows var(--imagint-acc-dur) ease, visibility 0s linear var(--imagint-acc-dur);
+	transition: grid-template-rows var(--eaddon-acc-dur) ease, visibility 0s linear var(--eaddon-acc-dur);
 }
 
-.imagint-acc__item.is-open > .imagint-acc__panel {
+.eaddon-acc__item.is-open > .eaddon-acc__panel {
 	grid-template-rows: 1fr;
 	visibility: visible;
-	transition: grid-template-rows var(--imagint-acc-dur) ease, visibility 0s linear 0s;
+	transition: grid-template-rows var(--eaddon-acc-dur) ease, visibility 0s linear 0s;
 }
 
-.imagint-acc__panel-inner {
+.eaddon-acc__panel-inner {
 	min-height: 0;
 	overflow: hidden;
 }
 
-.imagint-acc__body {
+.eaddon-acc__body {
 	padding: 0 20px 20px;
 }
 
-.imagint-acc__body > :first-child {
+.eaddon-acc__body > :first-child {
 	margin-top: 0;
 }
 
-.imagint-acc__body > :last-child {
+.eaddon-acc__body > :last-child {
 	margin-bottom: 0;
 }
 
-button.imagint-acc__trigger:focus-visible {
+button.eaddon-acc__trigger:focus-visible {
 	outline: 2px solid currentColor;
 	outline-offset: -3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.imagint-acc__panel,
-	.imagint-acc__item.is-open > .imagint-acc__panel,
-	.imagint-acc__icon,
-	button.imagint-acc__trigger {
+	.eaddon-acc__panel,
+	.eaddon-acc__item.is-open > .eaddon-acc__panel,
+	.eaddon-acc__icon,
+	button.eaddon-acc__trigger {
 		transition: none;
 	}
 }
 
 @media print {
-	.imagint-acc__panel {
+	.eaddon-acc__panel {
 		grid-template-rows: 1fr;
 		visibility: visible;
 	}
@@ -154,9 +154,9 @@ button.imagint-acc__trigger:focus-visible {
    Themes such as Hello Elementor style button:hover / :focus / :active (red
    #c36 background + white text). These rules (button.class + state) outrank
    the theme but stay below Elementor's style controls, so user colours still win. */
-button.imagint-acc__trigger:hover,
-button.imagint-acc__trigger:focus,
-button.imagint-acc__trigger:active {
+button.eaddon-acc__trigger:hover,
+button.eaddon-acc__trigger:focus,
+button.eaddon-acc__trigger:active {
 	background-color: transparent;
 	color: inherit;
 	box-shadow: none;

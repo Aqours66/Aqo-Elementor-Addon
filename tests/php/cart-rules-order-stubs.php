@@ -92,7 +92,7 @@ class EAA_Cart {
 			'variation_id' => $variation_id,
 		);
 		// WooCommerce works the totals out again inside add_to_cart(), which runs the hook a second time.
-		Imagint_Cart_Rules::sync_gifts( $this );
+		Eaddon_Cart_Rules::sync_gifts( $this );
 		return 'gift' . $this->added;
 	}
 }

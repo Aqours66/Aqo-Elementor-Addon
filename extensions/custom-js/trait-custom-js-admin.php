@@ -9,7 +9,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-trait Imagint_Custom_JS_Admin {
+trait Eaddon_Custom_JS_Admin {
 
     private static function can_edit()
     {
@@ -45,7 +45,7 @@ trait Imagint_Custom_JS_Admin {
     {
         return wp_nonce_url(
             $this->url(['action' => $action, 'id' => (int) $id]),
-            'imagint_js_' . $action . '_' . (int) $id
+            'eaddon_js_' . $action . '_' . (int) $id
         );
     }
 
@@ -56,9 +56,9 @@ trait Imagint_Custom_JS_Admin {
         $css = 'assets/custom-js/custom-js-admin.css';
         $js  = 'assets/custom-js/custom-js-admin.js';
 
-        wp_enqueue_style('imagint-custom-js-admin', Assets_Loader::url($css), [], Assets_Loader::version($css));
-        wp_enqueue_script('imagint-custom-js-admin', Assets_Loader::url($js), ['jquery'], Assets_Loader::version($js), true);
-        wp_localize_script('imagint-custom-js-admin', 'ImagintCustomJS', [
+        wp_enqueue_style('eaddon-custom-js-admin', Assets_Loader::url($css), [], Assets_Loader::version($css));
+        wp_enqueue_script('eaddon-custom-js-admin', Assets_Loader::url($js), ['jquery'], Assets_Loader::version($js), true);
+        wp_localize_script('eaddon-custom-js-admin', 'EaddonCustomJS', [
             'ajaxurl' => admin_url('admin-ajax.php'),
             'nonce'   => wp_create_nonce(self::AJAX_NONCE),
             'error'   => __('Could not save. Please reload the page and try again.', 'elementor-addon'),
@@ -75,7 +75,7 @@ trait Imagint_Custom_JS_Admin {
             if (false !== $settings) {
                 wp_add_inline_script(
                     'code-editor',
-                    'jQuery(function(){ var el = document.getElementById("imagint-js-code"); if (el && window.wp && wp.codeEditor) { window.ImagintCodeEditor = wp.codeEditor.initialize(el, ' . wp_json_encode($settings) . '); jQuery(document).trigger("imagint-editor-ready"); } });'
+                    'jQuery(function(){ var el = document.getElementById("eaddon-js-code"); if (el && window.wp && wp.codeEditor) { window.EaddonCodeEditor = wp.codeEditor.initialize(el, ' . wp_json_encode($settings) . '); jQuery(document).trigger("eaddon-editor-ready"); } });'
                 );
             }
         }
@@ -131,10 +131,10 @@ trait Imagint_Custom_JS_Admin {
         require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
         require_once ELEMENTOR_ADDON_PATH . 'extensions/custom-js/class-custom-js-list-table.php';
 
-        $table = new Imagint_Custom_JS_List_Table($this);
+        $table = new Eaddon_Custom_JS_List_Table($this);
         $table->prepare_items();
         ?>
-        <div class="wrap eaa-wrap imagint-js-wrap">
+        <div class="wrap eaa-wrap eaddon-js-wrap">
 
             <div class="eaa-header eaa-header-compact eaa-corners">
                 <div>
@@ -145,15 +145,15 @@ trait Imagint_Custom_JS_Admin {
 
             <?php $this->render_notice(); ?>
 
-            <p class="imagint-js-toolbar">
+            <p class="eaddon-js-toolbar">
                 <a href="<?php echo esc_url($this->url(['action' => 'new'])); ?>" class="button button-primary"><?php esc_html_e('Add New Script', 'elementor-addon'); ?></a>
                 <?php if (!self::is_php_locked()) : ?><a href="<?php echo esc_url($this->url(['action' => 'new', 'type' => 'php'])); ?>" class="button"><?php esc_html_e('Add New PHP Snippet', 'elementor-addon'); ?></a><?php endif; ?>
-                <button type="button" class="button" id="imagint-js-import-toggle"><?php esc_html_e('Import', 'elementor-addon'); ?></button>
+                <button type="button" class="button" id="eaddon-js-import-toggle"><?php esc_html_e('Import', 'elementor-addon'); ?></button>
             </p>
 
-            <form method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="imagint-js-import-form" class="imagint-js-import" style="display:none;">
-                <input type="hidden" name="action" value="imagint_js_import" />
-                <?php wp_nonce_field('imagint_js_import'); ?>
+            <form method="post" enctype="multipart/form-data" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="eaddon-js-import-form" class="eaddon-js-import" style="display:none;">
+                <input type="hidden" name="action" value="eaddon_js_import" />
+                <?php wp_nonce_field('eaddon_js_import'); ?>
                 <input type="file" name="import_file" accept=".json,application/json" required />
                 <button type="submit" class="button"><?php esc_html_e('Upload & Import', 'elementor-addon'); ?></button>
             </form>
@@ -166,7 +166,7 @@ trait Imagint_Custom_JS_Admin {
                 if (!empty($_GET['script_status'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                     echo '<input type="hidden" name="script_status" value="' . esc_attr(sanitize_key(wp_unslash($_GET['script_status']))) . '" />'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                 }
-                $table->search_box(__('Search Scripts', 'elementor-addon'), 'imagint-js');
+                $table->search_box(__('Search Scripts', 'elementor-addon'), 'eaddon-js');
                 ?>
             </form>
 
@@ -203,7 +203,7 @@ trait Imagint_Custom_JS_Admin {
         $hide_js  = $is_php ? ' style="display:none"' : '';
         $hide_php = $is_php ? '' : ' style="display:none"';
         ?>
-        <div class="wrap eaa-wrap imagint-js-wrap">
+        <div class="wrap eaa-wrap eaddon-js-wrap">
 
             <div class="eaa-header eaa-header-compact eaa-corners">
                 <div>
@@ -225,52 +225,52 @@ trait Imagint_Custom_JS_Admin {
             <?php endif; ?>
 
             <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-                <input type="hidden" name="action" value="imagint_js_save" />
+                <input type="hidden" name="action" value="eaddon_js_save" />
                 <input type="hidden" name="id" value="<?php echo esc_attr($id); ?>" />
-                <?php wp_nonce_field('imagint_js_save'); ?>
+                <?php wp_nonce_field('eaddon_js_save'); ?>
 
                 <div class="eaa-panel eaa-corners">
                     <table class="form-table" role="presentation">
                         <tbody>
                             <tr>
-                                <th scope="row"><label for="imagint-js-type"><?php esc_html_e('Type', 'elementor-addon'); ?></label></th>
+                                <th scope="row"><label for="eaddon-js-type"><?php esc_html_e('Type', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <select id="imagint-js-type" name="type" <?php disabled(!$can); ?>>
+                                    <select id="eaddon-js-type" name="type" <?php disabled(!$can); ?>>
                                         <option value="js" <?php selected($s['type'], 'js'); ?>><?php esc_html_e('JavaScript (runs in the visitor\'s browser)', 'elementor-addon'); ?></option>
                                         <option value="php" <?php selected($s['type'], 'php'); ?> <?php disabled($locked); ?>><?php esc_html_e('PHP (runs on the server)', 'elementor-addon'); ?></option>
                                     </select>
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row"><label for="imagint-js-title"><?php esc_html_e('Name', 'elementor-addon'); ?></label></th>
-                                <td><input type="text" id="imagint-js-title" name="title" class="regular-text" value="<?php echo esc_attr($s['title']); ?>" placeholder="<?php esc_attr_e('e.g. Smooth scroll for landing page', 'elementor-addon'); ?>" <?php disabled(!$can); ?> /></td>
+                                <th scope="row"><label for="eaddon-js-title"><?php esc_html_e('Name', 'elementor-addon'); ?></label></th>
+                                <td><input type="text" id="eaddon-js-title" name="title" class="regular-text" value="<?php echo esc_attr($s['title']); ?>" placeholder="<?php esc_attr_e('e.g. Smooth scroll for landing page', 'elementor-addon'); ?>" <?php disabled(!$can); ?> /></td>
                             </tr>
                             <tr>
-                                <th scope="row"><label for="imagint-js-desc"><?php esc_html_e('Description', 'elementor-addon'); ?></label></th>
-                                <td><textarea id="imagint-js-desc" name="description" rows="2" class="large-text" <?php disabled(!$can); ?>><?php echo esc_textarea($s['description']); ?></textarea></td>
+                                <th scope="row"><label for="eaddon-js-desc"><?php esc_html_e('Description', 'elementor-addon'); ?></label></th>
+                                <td><textarea id="eaddon-js-desc" name="description" rows="2" class="large-text" <?php disabled(!$can); ?>><?php echo esc_textarea($s['description']); ?></textarea></td>
                             </tr>
                             <tr>
-                                <th scope="row"><label for="imagint-js-tags"><?php esc_html_e('Tags', 'elementor-addon'); ?></label></th>
+                                <th scope="row"><label for="eaddon-js-tags"><?php esc_html_e('Tags', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <input type="text" id="imagint-js-tags" name="tags" class="regular-text" value="<?php echo esc_attr($s['tags']); ?>" <?php disabled(!$can); ?> />
+                                    <input type="text" id="eaddon-js-tags" name="tags" class="regular-text" value="<?php echo esc_attr($s['tags']); ?>" <?php disabled(!$can); ?> />
                                     <p class="description"><?php esc_html_e('Optional, separated by commas.', 'elementor-addon'); ?></p>
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row"><label for="imagint-js-code"><?php esc_html_e('Code', 'elementor-addon'); ?></label></th>
+                                <th scope="row"><label for="eaddon-js-code"><?php esc_html_e('Code', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <textarea id="imagint-js-code" name="code" rows="16" class="large-text code" <?php disabled(!$can); ?>><?php echo esc_textarea($s['code']); ?></textarea>
-                                    <p class="description imagint-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e('Plain JavaScript, without <script> tags.', 'elementor-addon'); ?></p>
-                                    <p class="description imagint-php-only"<?php echo $hide_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e('Plain PHP, without <?php tags. It can add hooks, filters and shortcodes (for example add_shortcode, add_action, add_filter).', 'elementor-addon'); ?></p>
-                                    <div class="notice notice-warning inline imagint-php-only imagint-php-note"<?php echo $hide_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-                                        <p><?php esc_html_e('PHP runs on your server with full access to the site. Only add code you trust. If a snippet crashes, it is switched off automatically. To stop every PHP snippet at once, add define( \'IMAGINT_DISABLE_CUSTOM_PHP\', true ); to wp-config.php.', 'elementor-addon'); ?></p>
+                                    <textarea id="eaddon-js-code" name="code" rows="16" class="large-text code" <?php disabled(!$can); ?>><?php echo esc_textarea($s['code']); ?></textarea>
+                                    <p class="description eaddon-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e('Plain JavaScript, without <script> tags.', 'elementor-addon'); ?></p>
+                                    <p class="description eaddon-php-only"<?php echo $hide_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e('Plain PHP, without <?php tags. It can add hooks, filters and shortcodes (for example add_shortcode, add_action, add_filter).', 'elementor-addon'); ?></p>
+                                    <div class="notice notice-warning inline eaddon-php-only eaddon-php-note"<?php echo $hide_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                                        <p><?php esc_html_e('PHP runs on your server with full access to the site. Only add code you trust. If a snippet crashes, it is switched off automatically. To stop every PHP snippet at once, add define( \'EADDON_DISABLE_CUSTOM_PHP\', true ); to wp-config.php.', 'elementor-addon'); ?></p>
                                     </div>
                                 </td>
                             </tr>
-                            <tr class="imagint-php-only"<?php echo $hide_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-                                <th scope="row"><label for="imagint-js-php-scope"><?php esc_html_e('Run PHP', 'elementor-addon'); ?></label></th>
+                            <tr class="eaddon-php-only"<?php echo $hide_php; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                                <th scope="row"><label for="eaddon-js-php-scope"><?php esc_html_e('Run PHP', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <select id="imagint-js-php-scope" name="php_scope" <?php disabled(!$can); ?>>
+                                    <select id="eaddon-js-php-scope" name="php_scope" <?php disabled(!$can); ?>>
                                         <option value="everywhere" <?php selected($s['php_scope'], 'everywhere'); ?>><?php esc_html_e('Everywhere (front end and admin)', 'elementor-addon'); ?></option>
                                         <option value="frontend" <?php selected($s['php_scope'], 'frontend'); ?>><?php esc_html_e('Front end only', 'elementor-addon'); ?></option>
                                         <option value="admin" <?php selected($s['php_scope'], 'admin'); ?>><?php esc_html_e('Admin only', 'elementor-addon'); ?></option>
@@ -278,29 +278,29 @@ trait Imagint_Custom_JS_Admin {
                                     <p class="description"><?php esc_html_e('The snippet runs once each time a page loads, early on. Choose "Everywhere" if it adds a shortcode or must also work in the background requests WordPress makes (AJAX).', 'elementor-addon'); ?></p>
                                 </td>
                             </tr>
-                            <tr class="imagint-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-                                <th scope="row"><label for="imagint-js-location"><?php esc_html_e('Load in', 'elementor-addon'); ?></label></th>
+                            <tr class="eaddon-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                                <th scope="row"><label for="eaddon-js-location"><?php esc_html_e('Load in', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <select id="imagint-js-location" name="location" <?php disabled(!$can); ?>>
+                                    <select id="eaddon-js-location" name="location" <?php disabled(!$can); ?>>
                                         <option value="footer" <?php selected($s['location'], 'footer'); ?>><?php esc_html_e('Footer (recommended)', 'elementor-addon'); ?></option>
                                         <option value="header" <?php selected($s['location'], 'header'); ?>><?php esc_html_e('Header', 'elementor-addon'); ?></option>
                                     </select>
-                                    <p class="description imagint-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e('Where on the page the script is placed. Footer is best for most scripts, because the page is already visible when they run. Choose Header only if a tool (for example an analytics service) tells you to.', 'elementor-addon'); ?></p>
+                                    <p class="description eaddon-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e('Where on the page the script is placed. Footer is best for most scripts, because the page is already visible when they run. Choose Header only if a tool (for example an analytics service) tells you to.', 'elementor-addon'); ?></p>
                                 </td>
                             </tr>
-                            <tr class="imagint-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-                                <th scope="row"><label for="imagint-js-scope"><?php esc_html_e('Run on', 'elementor-addon'); ?></label></th>
+                            <tr class="eaddon-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                                <th scope="row"><label for="eaddon-js-scope"><?php esc_html_e('Run on', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <select id="imagint-js-scope" name="scope" <?php disabled(!$can); ?>>
+                                    <select id="eaddon-js-scope" name="scope" <?php disabled(!$can); ?>>
                                         <option value="all" <?php selected($s['scope'], 'all'); ?>><?php esc_html_e('Entire site', 'elementor-addon'); ?></option>
                                         <option value="pages" <?php selected($s['scope'], 'pages'); ?>><?php esc_html_e('Only specific pages', 'elementor-addon'); ?></option>
                                     </select>
                                 </td>
                             </tr>
-                            <tr class="imagint-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-                                <th scope="row"><label for="imagint-js-pages"><?php esc_html_e('Pages', 'elementor-addon'); ?></label></th>
+                            <tr class="eaddon-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                                <th scope="row"><label for="eaddon-js-pages"><?php esc_html_e('Pages', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <textarea id="imagint-js-pages" name="pages" rows="4" class="large-text code" placeholder="42&#10;about-us&#10;/products/*" <?php disabled(!$can); ?>><?php echo esc_textarea($s['pages']); ?></textarea>
+                                    <textarea id="eaddon-js-pages" name="pages" rows="4" class="large-text code" placeholder="42&#10;about-us&#10;/products/*" <?php disabled(!$can); ?>><?php echo esc_textarea($s['pages']); ?></textarea>
                                     <p class="description">
                                         <?php esc_html_e('Only used when "Run on" is "Only specific pages". One per line (or separated by commas):', 'elementor-addon'); ?><br />
                                         <?php esc_html_e('a page/post ID (42), a slug (about-us), "home" for the front page, or a path (/products/ or /products/* for everything under it).', 'elementor-addon'); ?>
@@ -308,13 +308,13 @@ trait Imagint_Custom_JS_Admin {
                                 </td>
                             </tr>
                             <tr>
-                                <th scope="row"><label for="imagint-js-priority"><?php esc_html_e('Priority', 'elementor-addon'); ?></label></th>
+                                <th scope="row"><label for="eaddon-js-priority"><?php esc_html_e('Priority', 'elementor-addon'); ?></label></th>
                                 <td>
-                                    <input type="number" id="imagint-js-priority" name="priority" class="small-text" value="<?php echo esc_attr((int) $s['priority']); ?>" <?php disabled(!$can); ?> />
+                                    <input type="number" id="eaddon-js-priority" name="priority" class="small-text" value="<?php echo esc_attr((int) $s['priority']); ?>" <?php disabled(!$can); ?> />
                                     <p class="description"><?php esc_html_e('Only matters when you have several scripts or snippets that depend on each other: the lower number goes first. If you are unsure, leave it at 10.', 'elementor-addon'); ?></p>
                                 </td>
                             </tr>
-                            <tr class="imagint-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+                            <tr class="eaddon-js-only"<?php echo $hide_js; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                                 <th scope="row"><?php esc_html_e('Elementor editor', 'elementor-addon'); ?></th>
                                 <td>
                                     <label>

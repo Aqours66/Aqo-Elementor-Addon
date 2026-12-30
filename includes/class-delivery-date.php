@@ -3,7 +3,7 @@
  * Delivery date and time slot (WooCommerce)
  *
  * A "Delivery date" list (and, when slots are set, a "Time slot" list) at checkout. The dates
- * offered follow the rules set in Imagint Addons > WooCommerce > Sales tools: how many days ahead,
+ * offered follow the rules set in Elementor Addon > WooCommerce > Sales tools: how many days ahead,
  * the earliest day (lead time and a daily cut-off hour), which weekdays, blackout dates, and an
  * optional limit of orders per day.
  *
@@ -15,15 +15,15 @@
  *    the order by WooCommerce. On a block checkout the fields show for every order; they are only
  *    enforced when the order has something to ship (and the "required" setting is on).
  *
- * Order meta (read with Imagint_Delivery_Date::order_date() / order_slot(), which know both sources):
- *   _imagint_delivery_date    YYYY-MM-DD  (classic checkout)
- *   _imagint_delivery_slot    text        (classic checkout)
- *   _wc_other/imagint/delivery-date and /delivery-slot  (block checkout, written by WooCommerce)
+ * Order meta (read with Eaddon_Delivery_Date::order_date() / order_slot(), which know both sources):
+ *   _eaddon_delivery_date    YYYY-MM-DD  (classic checkout)
+ *   _eaddon_delivery_slot    text        (classic checkout)
+ *   _wc_other/eaddon/delivery-date and /delivery-slot  (block checkout, written by WooCommerce)
  *
  * The date is shown on the order screen, in the order emails and on the customer's order page.
  *
  * Filters:
- *   imagint_delivery_dates ( string[] $dates, array $settings )  the dates offered, before they are shown.
+ *   eaddon_delivery_dates ( string[] $dates, array $settings )  the dates offered, before they are shown.
  *
  * @package Elementor_Addon
  */
@@ -32,19 +32,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Delivery_Date {
+class Eaddon_Delivery_Date {
 
-	const FIELD_DATE = 'imagint_delivery_date';
-	const FIELD_SLOT = 'imagint_delivery_slot';
+	const FIELD_DATE = 'eaddon_delivery_date';
+	const FIELD_SLOT = 'eaddon_delivery_slot';
 
-	const META_DATE = '_imagint_delivery_date';
-	const META_SLOT = '_imagint_delivery_slot';
+	const META_DATE = '_eaddon_delivery_date';
+	const META_SLOT = '_eaddon_delivery_slot';
 
 	/** Block checkout field ids and the meta keys WooCommerce saves them under. */
-	const BLOCK_DATE      = 'imagint/delivery-date';
-	const BLOCK_SLOT      = 'imagint/delivery-slot';
-	const BLOCK_META_DATE = '_wc_other/imagint/delivery-date';
-	const BLOCK_META_SLOT = '_wc_other/imagint/delivery-slot';
+	const BLOCK_DATE      = 'eaddon/delivery-date';
+	const BLOCK_SLOT      = 'eaddon/delivery-slot';
+	const BLOCK_META_DATE = '_wc_other/eaddon/delivery-date';
+	const BLOCK_META_SLOT = '_wc_other/eaddon/delivery-slot';
 
 	const MAX_SLOTS     = 12;
 	const MAX_BLACKOUT  = 1000;
@@ -55,7 +55,7 @@ class Imagint_Delivery_Date {
 		add_action( 'woocommerce_order_details_after_order_table', array( __CLASS__, 'print_order_details' ), 15 );
 		add_filter( 'woocommerce_email_order_meta_fields', array( __CLASS__, 'email_fields' ), 15, 3 );
 
-		if ( ! Imagint_Shop_Tools::is_on( 'delivery' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'delivery' ) ) {
 			return;
 		}
 
@@ -76,7 +76,7 @@ class Imagint_Delivery_Date {
 
 	/** A real YYYY-MM-DD date, or ''. */
 	public static function clean_date( $raw ) {
-		return Imagint_Preorder::clean_date( $raw );
+		return Eaddon_Preorder::clean_date( $raw );
 	}
 
 	/**
@@ -218,11 +218,11 @@ class Imagint_Delivery_Date {
 	 * ------------------------------------------------------------- */
 
 	public static function settings() {
-		return Imagint_Shop_Tools::all();
+		return Eaddon_Shop_Tools::all();
 	}
 
 	public static function slots() {
-		return self::parse_slots( Imagint_Shop_Tools::get( 'dd_slots' ) );
+		return self::parse_slots( Eaddon_Shop_Tools::get( 'dd_slots' ) );
 	}
 
 	private static function now() {
@@ -235,7 +235,7 @@ class Imagint_Delivery_Date {
 
 	/** Dates at the order limit. Only worked out when a limit is set. */
 	public static function full_dates( array $dates ) {
-		$cap = (int) Imagint_Shop_Tools::get( 'dd_capacity' );
+		$cap = (int) Eaddon_Shop_Tools::get( 'dd_capacity' );
 		if ( $cap <= 0 || ! $dates || ! function_exists( 'wc_get_orders' ) ) {
 			return array();
 		}
@@ -290,7 +290,7 @@ class Imagint_Delivery_Date {
 		$all                  = self::available_dates( $s, $today, $hour );
 		$dates                = array_values( array_diff( $all, self::full_dates( $all ) ) );
 
-		$dates = apply_filters( 'imagint_delivery_dates', $dates, $s );
+		$dates = apply_filters( 'eaddon_delivery_dates', $dates, $s );
 		$cache = is_array( $dates ) ? array_values( array_filter( array_map( array( __CLASS__, 'clean_date' ), $dates ) ) ) : array();
 		return $cache;
 	}
@@ -311,7 +311,7 @@ class Imagint_Delivery_Date {
 
 	/** Does the order (the cart) have something to ship? */
 	private static function needs_shipping() {
-		if ( 'yes' !== Imagint_Shop_Tools::get( 'dd_physical' ) ) {
+		if ( 'yes' !== Eaddon_Shop_Tools::get( 'dd_physical' ) ) {
 			return true;
 		}
 		if ( function_exists( 'WC' ) && WC()->cart ) {
@@ -329,16 +329,16 @@ class Imagint_Delivery_Date {
 			return $fields;
 		}
 
-		Imagint_Shop_Assets::enqueue();
+		Eaddon_Shop_Assets::enqueue();
 
-		$required = 'yes' === Imagint_Shop_Tools::get( 'dd_required' );
+		$required = 'yes' === Eaddon_Shop_Tools::get( 'dd_required' );
 		$dates    = self::date_options();
 
 		$fields['order'][ self::FIELD_DATE ] = array(
 			'type'     => 'select',
-			'label'    => (string) Imagint_Shop_Tools::get( 'dd_label' ),
+			'label'    => (string) Eaddon_Shop_Tools::get( 'dd_label' ),
 			'required' => $required,
-			'class'    => array( 'form-row-wide', 'imagint-delivery-field' ),
+			'class'    => array( 'form-row-wide', 'eaddon-delivery-field' ),
 			'priority' => 5,
 			'options'  => array( '' => __( 'Choose a date', 'elementor-addon' ) ) + $dates,
 		);
@@ -347,9 +347,9 @@ class Imagint_Delivery_Date {
 		if ( $slots ) {
 			$fields['order'][ self::FIELD_SLOT ] = array(
 				'type'     => 'select',
-				'label'    => (string) Imagint_Shop_Tools::get( 'dd_time_label' ),
+				'label'    => (string) Eaddon_Shop_Tools::get( 'dd_time_label' ),
 				'required' => $required,
-				'class'    => array( 'form-row-wide', 'imagint-delivery-field' ),
+				'class'    => array( 'form-row-wide', 'eaddon-delivery-field' ),
 				'priority' => 6,
 				'options'  => array( '' => __( 'Choose a time', 'elementor-addon' ) ) + array_combine( $slots, $slots ),
 			);
@@ -365,9 +365,9 @@ class Imagint_Delivery_Date {
 		$date = isset( $data[ self::FIELD_DATE ] ) ? self::clean_date( $data[ self::FIELD_DATE ] ) : '';
 		$slot = isset( $data[ self::FIELD_SLOT ] ) ? sanitize_text_field( $data[ self::FIELD_SLOT ] ) : '';
 
-		$key = self::check( $date, $slot, self::offered_dates(), self::slots(), 'yes' === Imagint_Shop_Tools::get( 'dd_required' ) );
+		$key = self::check( $date, $slot, self::offered_dates(), self::slots(), 'yes' === Eaddon_Shop_Tools::get( 'dd_required' ) );
 		if ( '' !== $key && ! ( 'date_missing' === $key || 'slot_missing' === $key ) ) {
-			$errors->add( 'imagint_delivery', self::message( $key ) );
+			$errors->add( 'eaddon_delivery', self::message( $key ) );
 		}
 		// A missing date or slot is reported by WooCommerce itself (the field is "required"), once.
 	}
@@ -407,7 +407,7 @@ class Imagint_Delivery_Date {
 		woocommerce_register_additional_checkout_field(
 			array(
 				'id'       => self::BLOCK_DATE,
-				'label'    => (string) Imagint_Shop_Tools::get( 'dd_label' ),
+				'label'    => (string) Eaddon_Shop_Tools::get( 'dd_label' ),
 				'location' => 'order',
 				'type'     => 'select',
 				'required' => false, // Enforced in block_validate(), so an order with nothing to ship is never blocked.
@@ -427,7 +427,7 @@ class Imagint_Delivery_Date {
 			woocommerce_register_additional_checkout_field(
 				array(
 					'id'       => self::BLOCK_SLOT,
-					'label'    => (string) Imagint_Shop_Tools::get( 'dd_time_label' ),
+					'label'    => (string) Eaddon_Shop_Tools::get( 'dd_time_label' ),
 					'location' => 'order',
 					'type'     => 'select',
 					'required' => false,
@@ -445,10 +445,10 @@ class Imagint_Delivery_Date {
 
 		if ( self::BLOCK_DATE === $field_key ) {
 			if ( '' !== $value && ! in_array( self::clean_date( $value ), self::offered_dates(), true ) ) {
-				$errors->add( 'imagint_delivery_date_invalid', self::message( 'date_invalid' ) );
+				$errors->add( 'eaddon_delivery_date_invalid', self::message( 'date_invalid' ) );
 			}
 		} elseif ( '' !== $value && ! in_array( $value, self::slots(), true ) ) {
-			$errors->add( 'imagint_delivery_slot_invalid', self::message( 'slot_invalid' ) );
+			$errors->add( 'eaddon_delivery_slot_invalid', self::message( 'slot_invalid' ) );
 		}
 	}
 
@@ -469,9 +469,9 @@ class Imagint_Delivery_Date {
 		$date  = isset( $extra[ self::BLOCK_DATE ] ) && is_scalar( $extra[ self::BLOCK_DATE ] ) ? self::clean_date( (string) $extra[ self::BLOCK_DATE ] ) : self::order_date( $order );
 		$slot  = isset( $extra[ self::BLOCK_SLOT ] ) && is_scalar( $extra[ self::BLOCK_SLOT ] ) ? sanitize_text_field( (string) $extra[ self::BLOCK_SLOT ] ) : self::order_slot( $order );
 
-		$key = self::check( $date, $slot, self::offered_dates(), self::slots(), 'yes' === Imagint_Shop_Tools::get( 'dd_required' ) );
+		$key = self::check( $date, $slot, self::offered_dates(), self::slots(), 'yes' === Eaddon_Shop_Tools::get( 'dd_required' ) );
 		if ( '' !== $key ) {
-			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'imagint_delivery_' . $key, esc_html( self::message( $key ) ), 400 );
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'eaddon_delivery_' . $key, esc_html( self::message( $key ) ), 400 );
 		}
 	}
 
@@ -504,7 +504,7 @@ class Imagint_Delivery_Date {
 		if ( '' === $text ) {
 			return;
 		}
-		echo '<p class="form-field form-field-wide"><strong>' . esc_html( Imagint_Shop_Tools::get( 'dd_label' ) ) . ':</strong><br />' . esc_html( $text ) . '</p>';
+		echo '<p class="form-field form-field-wide"><strong>' . esc_html( Eaddon_Shop_Tools::get( 'dd_label' ) ) . ':</strong><br />' . esc_html( $text ) . '</p>';
 	}
 
 	public static function print_order_details( $order ) {
@@ -512,14 +512,14 @@ class Imagint_Delivery_Date {
 		if ( '' === $text ) {
 			return;
 		}
-		echo '<p class="imagint-delivery-details"><strong>' . esc_html( Imagint_Shop_Tools::get( 'dd_label' ) ) . ':</strong> ' . esc_html( $text ) . '</p>';
+		echo '<p class="eaddon-delivery-details"><strong>' . esc_html( Eaddon_Shop_Tools::get( 'dd_label' ) ) . ':</strong> ' . esc_html( $text ) . '</p>';
 	}
 
 	public static function email_fields( $fields, $sent_to_admin, $order ) {
 		$text = self::order_text( $order );
 		if ( '' !== $text ) {
-			$fields['imagint_delivery'] = array(
-				'label' => (string) Imagint_Shop_Tools::get( 'dd_label' ),
+			$fields['eaddon_delivery'] = array(
+				'label' => (string) Eaddon_Shop_Tools::get( 'dd_label' ),
 				'value' => $text,
 			);
 		}

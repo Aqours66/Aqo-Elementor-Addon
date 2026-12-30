@@ -399,7 +399,7 @@
 	}
 
 	function register() {
-		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_loop_carousel.default', init );
+		window.elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_loop_carousel.default', init );
 	}
 
 	if ( window.elementorFrontend && window.elementorFrontend.hooks ) {

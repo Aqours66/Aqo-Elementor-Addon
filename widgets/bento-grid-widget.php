@@ -13,11 +13,11 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 
-class Elementor_Bento_Grid_Widget extends \Imagint_Base_Widget
+class Elementor_Bento_Grid_Widget extends \Eaddon_Base_Widget
 {
 
-	use \Imagint_Dynamic_Source;
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Dynamic_Source;
+	use \Eaddon_Lightbox_Support;
 
 	protected function get_dynamic_config() {
 		return array(
@@ -256,14 +256,14 @@ class Elementor_Bento_Grid_Widget extends \Imagint_Base_Widget
 	/**
 	 * The lightbox follows this widget's own existing setting.
 	 */
-	protected function imagint_lightbox_enabled( $settings ) {
+	protected function eaddon_lightbox_enabled( $settings ) {
 		return isset( $settings['enable_lightbox'] ) && 'yes' === $settings['enable_lightbox'];
 	}
 
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.bgrid-item',
 			'exclude' => '.bgrid-item[href]:not([data-lb-full])',
@@ -340,7 +340,7 @@ class Elementor_Bento_Grid_Widget extends \Imagint_Base_Widget
             } elseif ($lightbox) {
                 $tag      = 'a';
                 $full_url = $image_id ? wp_get_attachment_image_url($image_id, 'full') : '';
-                // Opened by the shared Imagint lightbox (assets/lightbox/). Without JS the
+                // Opened by the shared Addon lightbox (assets/lightbox/). Without JS the
                 // link still goes to the full-size image.
                 $lightbox_url = esc_url_raw($full_url ? $full_url : $image_url);
                 $this->add_render_attribute($key, [

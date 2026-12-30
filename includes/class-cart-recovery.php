@@ -10,25 +10,25 @@
  *  - logged-in shoppers: their account email, always.
  *  - guests: the email they type in the checkout (assets/cart-recovery/capture.js sends it once the
  *    field holds a valid address). Switch this off with "Remember guests too" to track accounts only,
- *    or return false from the imagint_ac_capture_allowed filter (for a consent banner).
+ *    or return false from the eaddon_ac_capture_allowed filter (for a consent banner).
  *
  * Reminders: sent by WP-Cron (every 15 minutes). The first goes out when the cart turns abandoned,
  * the second and third that many hours after the one before. Each email has a recovery link
- * (?imagint_recover=TOKEN) and an unsubscribe link (?imagint_unsub=TOKEN); someone who unsubscribes
+ * (?eaddon_recover=TOKEN) and an unsubscribe link (?eaddon_unsub=TOKEN); someone who unsubscribes
  * is never emailed again. A reminder is not sent when the shopper has ordered since. Optionally an
  * email carries a single-use coupon, limited to that email address.
  *
- * Data: one row per cart in {prefix}imagint_carts (token, email, name, items as product ids and
+ * Data: one row per cart in {prefix}eaddon_carts (token, email, name, items as product ids and
  * quantities, status, reminders sent). Old rows are deleted after the keep time. It is registered with
  * WordPress's personal data export and erase tools, and suggests text for the privacy policy.
  *
  * Status: active (in use) > abandoned (waiting for reminders) > recovered (an order followed)
  *         or optout (asked not to be emailed).
  *
- * Settings: ac_* in Imagint_Shop_Tools.
+ * Settings: ac_* in Eaddon_Shop_Tools.
  *
  * Filters:
- *   imagint_ac_capture_allowed ( bool )  return false to stop remembering guests (for example without consent).
+ *   eaddon_ac_capture_allowed ( bool )  return false to stop remembering guests (for example without consent).
  *
  * @package Elementor_Addon
  */
@@ -37,20 +37,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Cart_Recovery {
+class Eaddon_Cart_Recovery {
 
-	const DB_OPTION  = 'imagint_ac_db';
+	const DB_OPTION  = 'eaddon_ac_db';
 	const DB_VERSION = '1';
-	const CRON_HOOK  = 'imagint_ac_cron';
-	const SCHEDULE   = 'imagint_15min';
+	const CRON_HOOK  = 'eaddon_ac_cron';
+	const SCHEDULE   = 'eaddon_15min';
 
-	const SESSION_TOKEN = 'imagint_ac_token';
-	const SESSION_EMAIL = 'imagint_ac_email';
-	const SESSION_NAME  = 'imagint_ac_name';
-	const SESSION_HASH  = 'imagint_ac_hash';
+	const SESSION_TOKEN = 'eaddon_ac_token';
+	const SESSION_EMAIL = 'eaddon_ac_email';
+	const SESSION_NAME  = 'eaddon_ac_name';
+	const SESSION_HASH  = 'eaddon_ac_hash';
 
-	const NONCE        = 'imagint_ac';
-	const ADMIN_NONCE  = 'imagint_ac_admin';
+	const NONCE        = 'eaddon_ac';
+	const ADMIN_NONCE  = 'eaddon_ac_admin';
 	const MAX_ITEMS    = 50;
 	const BATCH        = 30;
 	const CAPTURE_RATE = 30; // Captures per address in ten minutes.
@@ -61,13 +61,13 @@ class Imagint_Cart_Recovery {
 		add_filter( 'wp_privacy_personal_data_erasers', array( __CLASS__, 'register_eraser' ) );
 		add_action( 'admin_init', array( __CLASS__, 'privacy_policy_text' ) );
 		if ( is_admin() ) {
-			add_action( 'admin_post_imagint_ac_delete', array( __CLASS__, 'handle_delete' ) );
-			add_action( 'admin_post_imagint_ac_clear', array( __CLASS__, 'handle_clear' ) );
+			add_action( 'admin_post_eaddon_ac_delete', array( __CLASS__, 'handle_delete' ) );
+			add_action( 'admin_post_eaddon_ac_clear', array( __CLASS__, 'handle_clear' ) );
 		}
 
 		add_filter( 'cron_schedules', array( __CLASS__, 'cron_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval
 
-		if ( ! Imagint_Shop_Tools::is_on( 'recovery' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'recovery' ) ) {
 			// Stop the cron job when the feature is off.
 			if ( wp_next_scheduled( self::CRON_HOOK ) ) {
 				wp_clear_scheduled_hook( self::CRON_HOOK );
@@ -87,8 +87,8 @@ class Imagint_Cart_Recovery {
 		add_action( 'woocommerce_store_api_checkout_order_processed', array( __CLASS__, 'order_placed_block' ), 10, 1 );
 
 		// The shopper's email while they type it in the checkout.
-		add_action( 'wp_ajax_nopriv_imagint_ac_capture', array( __CLASS__, 'ajax_capture' ) );
-		add_action( 'wp_ajax_imagint_ac_capture', array( __CLASS__, 'ajax_capture' ) );
+		add_action( 'wp_ajax_nopriv_eaddon_ac_capture', array( __CLASS__, 'ajax_capture' ) );
+		add_action( 'wp_ajax_eaddon_ac_capture', array( __CLASS__, 'ajax_capture' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_capture' ) );
 
 		// The links in the emails.
@@ -117,7 +117,7 @@ class Imagint_Cart_Recovery {
 	public static function clean_items( array $contents ) {
 		$out = array();
 		foreach ( $contents as $item ) {
-			if ( ! is_array( $item ) || empty( $item['product_id'] ) || isset( $item['imagint_gc'] ) ) {
+			if ( ! is_array( $item ) || empty( $item['product_id'] ) || isset( $item['eaddon_gc'] ) ) {
 				continue; // Gift cards with a typed amount cannot be put back by id.
 			}
 			$variation = array();
@@ -203,7 +203,7 @@ class Imagint_Cart_Recovery {
 
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'imagint_carts';
+		return $wpdb->prefix . 'eaddon_carts';
 	}
 
 	public static function ensure_table() {
@@ -278,7 +278,7 @@ class Imagint_Cart_Recovery {
 			$u = wp_get_current_user();
 			return is_email( $u->user_email ) ? $u->user_email : '';
 		}
-		if ( 'yes' !== Imagint_Shop_Tools::get( 'ac_guests' ) || ! apply_filters( 'imagint_ac_capture_allowed', true ) ) {
+		if ( 'yes' !== Eaddon_Shop_Tools::get( 'ac_guests' ) || ! apply_filters( 'eaddon_ac_capture_allowed', true ) ) {
 			return '';
 		}
 		$session = self::session();
@@ -408,13 +408,13 @@ class Imagint_Cart_Recovery {
 	 * ------------------------------------------------------------- */
 
 	public static function enqueue_capture() {
-		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_user_logged_in() || 'yes' !== Imagint_Shop_Tools::get( 'ac_guests' ) || ! apply_filters( 'imagint_ac_capture_allowed', true ) ) {
+		if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_user_logged_in() || 'yes' !== Eaddon_Shop_Tools::get( 'ac_guests' ) || ! apply_filters( 'eaddon_ac_capture_allowed', true ) ) {
 			return;
 		}
-		wp_enqueue_script( 'imagint-cart-capture', Assets_Loader::url( 'assets/cart-recovery/capture.js' ), array(), Assets_Loader::version( 'assets/cart-recovery/capture.js' ), true );
+		wp_enqueue_script( 'eaddon-cart-capture', Assets_Loader::url( 'assets/cart-recovery/capture.js' ), array(), Assets_Loader::version( 'assets/cart-recovery/capture.js' ), true );
 		wp_add_inline_script(
-			'imagint-cart-capture',
-			'window.imagintCartCapture=' . wp_json_encode(
+			'eaddon-cart-capture',
+			'window.eaddonCartCapture=' . wp_json_encode(
 				array(
 					'url'   => admin_url( 'admin-ajax.php' ),
 					'nonce' => wp_create_nonce( self::NONCE ),
@@ -428,7 +428,7 @@ class Imagint_Cart_Recovery {
 		check_ajax_referer( self::NONCE, 'nonce' );
 
 		$session = self::session();
-		if ( ! $session || ! apply_filters( 'imagint_ac_capture_allowed', true ) || 'yes' !== Imagint_Shop_Tools::get( 'ac_guests' ) ) {
+		if ( ! $session || ! apply_filters( 'eaddon_ac_capture_allowed', true ) || 'yes' !== Eaddon_Shop_Tools::get( 'ac_guests' ) ) {
 			wp_send_json_success();
 		}
 
@@ -438,8 +438,8 @@ class Imagint_Cart_Recovery {
 		}
 
 		// A limit per address, so the route cannot be used to flood the table.
-		$ip   = Imagint_Client_IP::get();
-		$key  = 'imagint_ac_rl_' . md5( $ip );
+		$ip   = Eaddon_Client_IP::get();
+		$key  = 'eaddon_ac_rl_' . md5( $ip );
 		$used = (int) get_transient( $key );
 		if ( $used >= self::CAPTURE_RATE ) {
 			wp_send_json_error( null, 429 );
@@ -473,21 +473,21 @@ class Imagint_Cart_Recovery {
 
 	public static function delays() {
 		return array(
-			2 => Imagint_Shop_Tools::number( 'ac_delay2', 1, 720 ),
-			3 => Imagint_Shop_Tools::number( 'ac_delay3', 1, 720 ),
+			2 => Eaddon_Shop_Tools::number( 'ac_delay2', 1, 720 ),
+			3 => Eaddon_Shop_Tools::number( 'ac_delay3', 1, 720 ),
 		);
 	}
 
 	/** One cron run: mark abandoned carts, send what is due, remove old rows. */
 	public static function run() {
-		if ( ! Imagint_Shop_Tools::is_on( 'recovery' ) ) {
+		if ( ! Eaddon_Shop_Tools::is_on( 'recovery' ) ) {
 			return;
 		}
 		self::ensure_table();
 
 		global $wpdb;
 		$table = self::table();
-		$wait  = Imagint_Shop_Tools::number( 'ac_wait', 15, 1440 );
+		$wait  = Eaddon_Shop_Tools::number( 'ac_wait', 15, 1440 );
 		$now   = time();
 
 		// 1. Active carts left alone for the wait time become abandoned.
@@ -495,7 +495,7 @@ class Imagint_Cart_Recovery {
 		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET status = 'abandoned' WHERE status = 'active' AND updated < %s AND items <> '[]'", $cut ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
 		// 2. Reminders.
-		$max  = Imagint_Shop_Tools::number( 'ac_emails', 1, 3 );
+		$max  = Eaddon_Shop_Tools::number( 'ac_emails', 1, 3 );
 		// Only carts that are due now: ones still waiting must not take up places in the batch.
 		$delays = self::delays();
 		$due2   = gmdate( 'Y-m-d H:i:s', $now - $delays[2] * HOUR_IN_SECONDS );
@@ -512,7 +512,7 @@ class Imagint_Cart_Recovery {
 		}
 
 		// 3. Old rows go.
-		$keep = Imagint_Shop_Tools::number( 'ac_keep_days', 7, 730 );
+		$keep = Eaddon_Shop_Tools::number( 'ac_keep_days', 7, 730 );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE updated < %s", gmdate( 'Y-m-d H:i:s', $now - $keep * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	}
 
@@ -550,11 +550,11 @@ class Imagint_Cart_Recovery {
 	}
 
 	public static function recover_url( $token ) {
-		return add_query_arg( 'imagint_recover', $token, home_url( '/' ) );
+		return add_query_arg( 'eaddon_recover', $token, home_url( '/' ) );
 	}
 
 	public static function unsubscribe_url( $token ) {
-		return add_query_arg( 'imagint_unsub', $token, home_url( '/' ) );
+		return add_query_arg( 'eaddon_unsub', $token, home_url( '/' ) );
 	}
 
 	private static function send_reminder( array $row, $step ) {
@@ -576,7 +576,7 @@ class Imagint_Cart_Recovery {
 		}
 
 		$coupon = (string) $row['coupon'];
-		if ( 'yes' === Imagint_Shop_Tools::get( 'ac_coupon' ) && '' === $coupon && $step >= Imagint_Shop_Tools::number( 'ac_coupon_from', 1, 3 ) ) {
+		if ( 'yes' === Eaddon_Shop_Tools::get( 'ac_coupon' ) && '' === $coupon && $step >= Eaddon_Shop_Tools::number( 'ac_coupon_from', 1, 3 ) ) {
 			$coupon = self::make_coupon( $row['email'] );
 		}
 
@@ -588,20 +588,20 @@ class Imagint_Cart_Recovery {
 			'recover_link'     => $link,
 			'unsubscribe_link' => self::unsubscribe_url( $row['token'] ),
 			'coupon'           => $coupon,
-			'coupon_percent'   => Imagint_Shop_Tools::number( 'ac_coupon_percent', 1, 90 ) . '%',
+			'coupon_percent'   => Eaddon_Shop_Tools::number( 'ac_coupon_percent', 1, 90 ) . '%',
 		);
 
-		$subject = self::render( Imagint_Shop_Tools::get( 'ac_subject' . $step ), $vars );
-		$body    = self::render( Imagint_Shop_Tools::get( 'ac_body' . $step ), $vars );
+		$subject = self::render( Eaddon_Shop_Tools::get( 'ac_subject' . $step ), $vars );
+		$body    = self::render( Eaddon_Shop_Tools::get( 'ac_body' . $step ), $vars );
 		if ( '' !== $coupon ) {
 			$body .= "\n\n" . sprintf( /* translators: 1: coupon percent, 2: coupon code */ __( 'Here is %1$s off: use the code %2$s at the checkout.', 'elementor-addon' ), $vars['coupon_percent'], $coupon );
 		}
 		$body .= "\n\n" . sprintf( /* translators: %s: unsubscribe link */ __( 'Do not want these emails? Unsubscribe: %s', 'elementor-addon' ), $vars['unsubscribe_link'] );
 
 		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
-		$from    = (string) Imagint_Shop_Tools::get( 'ac_from_email' );
+		$from    = (string) Eaddon_Shop_Tools::get( 'ac_from_email' );
 		if ( '' !== $from ) {
-			$name      = (string) Imagint_Shop_Tools::get( 'ac_from_name' );
+			$name      = (string) Eaddon_Shop_Tools::get( 'ac_from_name' );
 			$headers[] = 'From: ' . ( '' !== $name ? str_replace( array( "\r", "\n", '<', '>' ), '', $name ) . ' ' : '' ) . '<' . $from . '>';
 		}
 
@@ -622,11 +622,11 @@ class Imagint_Cart_Recovery {
 		$coupon = new WC_Coupon();
 		$coupon->set_code( $code );
 		$coupon->set_discount_type( 'percent' );
-		$coupon->set_amount( Imagint_Shop_Tools::number( 'ac_coupon_percent', 1, 90 ) );
+		$coupon->set_amount( Eaddon_Shop_Tools::number( 'ac_coupon_percent', 1, 90 ) );
 		$coupon->set_usage_limit( 1 );
 		$coupon->set_individual_use( true );
 		$coupon->set_email_restrictions( array( $email ) );
-		$coupon->set_date_expires( time() + Imagint_Shop_Tools::number( 'ac_coupon_days', 1, 90 ) * DAY_IN_SECONDS );
+		$coupon->set_date_expires( time() + Eaddon_Shop_Tools::number( 'ac_coupon_days', 1, 90 ) * DAY_IN_SECONDS );
 		$coupon->save();
 		return $coupon->get_id() ? $code : '';
 	}
@@ -637,8 +637,8 @@ class Imagint_Cart_Recovery {
 
 	public static function handle_links() {
 		// phpcs:disable WordPress.Security.NonceVerification -- a link from an email: the secret token in it is the proof.
-		if ( isset( $_GET['imagint_unsub'] ) ) {
-			$token = sanitize_text_field( wp_unslash( $_GET['imagint_unsub'] ) );
+		if ( isset( $_GET['eaddon_unsub'] ) ) {
+			$token = sanitize_text_field( wp_unslash( $_GET['eaddon_unsub'] ) );
 			$row   = self::find( $token );
 			if ( $row ) {
 				self::set_status( $token, 'optout' );
@@ -646,8 +646,8 @@ class Imagint_Cart_Recovery {
 			wp_die( esc_html__( 'You will not get any more reminders about your cart.', 'elementor-addon' ), esc_html__( 'Unsubscribed', 'elementor-addon' ), array( 'response' => 200 ) );
 		}
 
-		if ( isset( $_GET['imagint_recover'] ) && function_exists( 'WC' ) && WC()->cart ) {
-			$token = sanitize_text_field( wp_unslash( $_GET['imagint_recover'] ) );
+		if ( isset( $_GET['eaddon_recover'] ) && function_exists( 'WC' ) && WC()->cart ) {
+			$token = sanitize_text_field( wp_unslash( $_GET['eaddon_recover'] ) );
 			$row   = self::find( $token );
 			if ( $row && in_array( $row['status'], array( 'active', 'abandoned' ), true ) ) {
 				self::restore( $row );
@@ -766,7 +766,7 @@ class Imagint_Cart_Recovery {
 	}
 
 	private static function back( $notice ) {
-		wp_safe_redirect( Imagint_Woo_Settings::page_url( array( 'tab' => 'abandoned-carts', 'ac_notice' => $notice ) ) );
+		wp_safe_redirect( Eaddon_Woo_Settings::page_url( array( 'tab' => 'abandoned-carts', 'ac_notice' => $notice ) ) );
 		exit;
 	}
 
@@ -797,13 +797,13 @@ class Imagint_Cart_Recovery {
 			return;
 		}
 		wp_add_privacy_policy_content(
-			__( 'Imagint Elementor Addon: abandoned carts', 'elementor-addon' ),
+			__( 'Addon Elementor Addon: abandoned carts', 'elementor-addon' ),
 			wp_kses_post( '<p>' . __( 'When abandoned cart recovery is on, the shop saves the contents of a cart together with the email address (and first name) of the shopper, from the moment the address is known: an account email for logged-in shoppers, or the address typed in the checkout for guests. It is used only to send up to three reminder emails about that cart, each with a link to stop them. The data is deleted automatically after the time set by the shop, and on request through the personal data tools.', 'elementor-addon' ) . '</p>' )
 		);
 	}
 
 	public static function register_exporter( $exporters ) {
-		$exporters['imagint-carts'] = array(
+		$exporters['eaddon-carts'] = array(
 			'exporter_friendly_name' => __( 'Saved carts', 'elementor-addon' ),
 			'callback'               => array( __CLASS__, 'export_personal_data' ),
 		);
@@ -811,7 +811,7 @@ class Imagint_Cart_Recovery {
 	}
 
 	public static function register_eraser( $erasers ) {
-		$erasers['imagint-carts'] = array(
+		$erasers['eaddon-carts'] = array(
 			'eraser_friendly_name' => __( 'Saved carts', 'elementor-addon' ),
 			'callback'             => array( __CLASS__, 'erase_personal_data' ),
 		);
@@ -827,9 +827,9 @@ class Imagint_Cart_Recovery {
 		$data = array();
 		foreach ( (array) $rows as $row ) {
 			$data[] = array(
-				'group_id'    => 'imagint-carts',
+				'group_id'    => 'eaddon-carts',
 				'group_label' => __( 'Saved carts', 'elementor-addon' ),
-				'item_id'     => 'imagint-cart-' . $row['id'],
+				'item_id'     => 'eaddon-cart-' . $row['id'],
 				'data'        => array(
 					array( 'name' => __( 'Email', 'elementor-addon' ), 'value' => $row['email'] ),
 					array( 'name' => __( 'Status', 'elementor-addon' ), 'value' => $row['status'] ),

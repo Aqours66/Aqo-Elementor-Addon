@@ -5,10 +5,10 @@
    and dark themes both work), with one violet accent. */
 
 :root {
-	--imagint-ed-accent: #6a4df0;
-	--imagint-ed-accent-soft: rgba(106, 77, 240, 0.12);
-	--imagint-ed-line: var(--e-a-border-color, rgba(127, 127, 140, 0.28));
-	--imagint-ed-muted: var(--e-a-color-txt-muted, #8d89a8);
+	--eaddon-ed-accent: #6a4df0;
+	--eaddon-ed-accent-soft: rgba(106, 77, 240, 0.12);
+	--eaddon-ed-line: var(--e-a-border-color, rgba(127, 127, 140, 0.28));
+	--eaddon-ed-muted: var(--e-a-color-txt-muted, #8d89a8);
 }
 
 /* ---------- Field cards (the repeater lists) ---------- */
@@ -17,7 +17,7 @@
 .elementor-control-extra_emails .elementor-repeater-fields,
 .elementor-control-extra_webhooks .elementor-repeater-fields {
 	margin-bottom: 8px;
-	border: 1px solid var(--imagint-ed-line);
+	border: 1px solid var(--eaddon-ed-line);
 	border-radius: 10px;
 	overflow: hidden;
 	transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -26,7 +26,7 @@
 .elementor-control-fields .elementor-repeater-fields:hover,
 .elementor-control-extra_emails .elementor-repeater-fields:hover,
 .elementor-control-extra_webhooks .elementor-repeater-fields:hover {
-	border-color: var(--imagint-ed-accent);
+	border-color: var(--eaddon-ed-accent);
 }
 
 .elementor-control-fields .elementor-repeater-fields .elementor-repeater-row-tools,
@@ -45,7 +45,7 @@
 .elementor-control-extra_emails .elementor-repeater-row-controls,
 .elementor-control-extra_webhooks .elementor-repeater-row-controls {
 	padding: 6px 14px 14px;
-	border-top: 1px solid var(--imagint-ed-line);
+	border-top: 1px solid var(--eaddon-ed-line);
 }
 
 .elementor-control-fields .elementor-repeater-row-controls .elementor-control,
@@ -67,18 +67,18 @@
 	width: 100%;
 	margin-top: 4px;
 	padding: 9px 12px;
-	border: 1px dashed var(--imagint-ed-accent);
+	border: 1px dashed var(--eaddon-ed-accent);
 	border-radius: 10px;
 	background: transparent;
-	color: var(--imagint-ed-accent);
+	color: var(--eaddon-ed-accent);
 	font-weight: 600;
 }
 
 .elementor-control-fields .elementor-repeater-add:hover,
 .elementor-control-extra_emails .elementor-repeater-add:hover,
 .elementor-control-extra_webhooks .elementor-repeater-add:hover {
-	background: var(--imagint-ed-accent-soft);
-	color: var(--imagint-ed-accent);
+	background: var(--eaddon-ed-accent-soft);
+	color: var(--eaddon-ed-accent);
 }
 
 /* ---------- Group headings ---------- */
@@ -108,7 +108,7 @@
 .elementor-control-gsheets_heading .elementor-control-title,
 .elementor-control-wa_heading .elementor-control-title {
 	display: block;
-	color: var(--imagint-ed-accent);
+	color: var(--eaddon-ed-accent);
 	font-size: 11px;
 	font-weight: 700;
 	letter-spacing: 0.08em;
@@ -134,21 +134,21 @@
 .elementor-control-attach_files .elementor-control-field-description,
 .elementor-control-show_labels .elementor-control-field-description {
 	margin-top: 8px;
-	color: var(--imagint-ed-muted);
+	color: var(--eaddon-ed-muted);
 	font-size: 11.5px;
 	line-height: 1.5;
 }
 
 /* Field Key rules dropdown that form-editor.js builds. */
-.imagint-cond-select {
+.eaddon-cond-select {
 	width: 100%;
 	min-height: 32px;
-	border: 1px solid var(--imagint-ed-line);
+	border: 1px solid var(--eaddon-ed-line);
 	border-radius: 6px;
 }
 
-.imagint-cond-select:focus {
-	border-color: var(--imagint-ed-accent);
+.eaddon-cond-select:focus {
+	border-color: var(--eaddon-ed-accent);
 	outline: none;
-	box-shadow: 0 0 0 2px var(--imagint-ed-accent-soft);
+	box-shadow: 0 0 0 2px var(--eaddon-ed-accent-soft);
 }

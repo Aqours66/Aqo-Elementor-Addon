@@ -9,7 +9,7 @@
  *  - Works inside a Loop Item template (Loop Grid / Loop Carousel), on a
  *    product page and on a Single Product template: it uses the product of
  *    the loop.
- *  - The list is kept in a cookie (see Imagint_Compare). The page only holds
+ *  - The list is kept in a cookie (see Eaddon_Compare). The page only holds
  *    a neutral button; compare.js paints the "added" state after load, so it
  *    also works on cached pages.
  *
@@ -26,12 +26,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
+class Elementor_Compare_Button_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_compare_button';
+		return 'eaddon_compare_button';
 	}
 
 	public function get_title() {
@@ -56,7 +56,7 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 
 	/** Selector of the button. */
 	private function btn( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-cmp-btn' . $suffix;
+		return '{{WRAPPER}} .eaddon-cmp-btn' . $suffix;
 	}
 
 	protected function register_controls() {
@@ -201,7 +201,7 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 				'label'       => __( 'Message When The List Is Full', 'elementor-addon' ),
 				'type'        => Controls_Manager::TEXT,
 				'default'     => __( 'You can compare up to {max} products. Remove one first.', 'elementor-addon' ),
-				'description' => __( '{max} becomes the number of products that can be compared (4 unless you change it with the imagint_compare_max filter). Read out loud by screen readers; the Compare Bar also shows it.', 'elementor-addon' ),
+				'description' => __( '{max} becomes the number of products that can be compared (4 unless you change it with the eaddon_compare_max filter). Read out loud by screen readers; the Compare Bar also shows it.', 'elementor-addon' ),
 			)
 		);
 
@@ -231,7 +231,7 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 					'center' => 'center',
 					'right'  => 'flex-end',
 				),
-				'selectors'            => array( '{{WRAPPER}} .imagint-cmp' => '--imagint-cmp-align: {{VALUE}};' ),
+				'selectors'            => array( '{{WRAPPER}} .eaddon-cmp' => '--eaddon-cmp-align: {{VALUE}};' ),
 			)
 		);
 
@@ -245,7 +245,7 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 					'px' => array( 'min' => 10, 'max' => 60 ),
 					'em' => array( 'min' => 0.5, 'max' => 4, 'step' => 0.1 ),
 				),
-				'selectors'  => array( $this->btn() => '--imagint-cmp-icon: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->btn() => '--eaddon-cmp-icon: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -257,7 +257,7 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'condition'  => array( 'show_text' => 'yes' ),
-				'selectors'  => array( $this->btn() => '--imagint-cmp-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->btn() => '--eaddon-cmp-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -265,7 +265,7 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'      => 'text_typography',
-				'selector'  => '{{WRAPPER}} .imagint-cmp-btn__text',
+				'selector'  => '{{WRAPPER}} .eaddon-cmp-btn__text',
 				'condition' => array( 'show_text' => 'yes' ),
 			)
 		);
@@ -370,9 +370,9 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 
 		// Feather icon set (MIT licence): "columns", and "check-square" for the added state.
 		if ( $added ) {
-			return '<svg class="imagint-cmp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+			return '<svg class="eaddon-cmp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
 		}
-		return '<svg class="imagint-cmp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18"/></svg>';
+		return '<svg class="eaddon-cmp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18"/></svg>';
 	}
 
 	protected function render() {
@@ -386,18 +386,18 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 
 		$product_id = $product ? (int) $product->get_id() : 0;
 
-		Imagint_Compare::print_config();
+		Eaddon_Compare::print_config();
 
 		$show_text = 'yes' === $settings['show_text'];
 		$text_add  = (string) $settings['text_add'];
 		$text_on   = (string) $settings['text_added'];
 
-		$classes = array( 'imagint-cmp-btn' );
+		$classes = array( 'eaddon-cmp-btn' );
 		if ( 'yes' === $settings['pop'] ) {
-			$classes[] = 'imagint-cmp-btn--pop';
+			$classes[] = 'eaddon-cmp-btn--pop';
 		}
 		if ( $show_text && 'before' === $settings['icon_position'] ) {
-			$classes[] = 'imagint-cmp-btn--text-after';
+			$classes[] = 'eaddon-cmp-btn--text-after';
 		}
 
 		$attrs = array(
@@ -437,18 +437,18 @@ class Elementor_Compare_Button_Widget extends Imagint_Base_Widget {
 			$icon_on = $this->icon_html( null, true );
 		}
 
-		echo '<div class="imagint-cmp imagint-cmp--button">';
+		echo '<div class="eaddon-cmp eaddon-cmp--button">';
 		echo '<button' . $html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped above.
-		echo '<span class="imagint-cmp-btn__icon imagint-cmp-btn__icon--off">' . $icon_off . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
-		echo '<span class="imagint-cmp-btn__icon imagint-cmp-btn__icon--on">' . $icon_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<span class="eaddon-cmp-btn__icon eaddon-cmp-btn__icon--off">' . $icon_off . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon markup from Elementor or the built-in SVG.
+		echo '<span class="eaddon-cmp-btn__icon eaddon-cmp-btn__icon--on">' . $icon_on . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( $show_text ) {
-			echo '<span class="imagint-cmp-btn__text">' . esc_html( $text_add ) . '</span>';
+			echo '<span class="eaddon-cmp-btn__text">' . esc_html( $text_add ) . '</span>';
 		}
 		echo '</button>';
 		echo '</div>';
 
 		if ( $editing && ! $product_id ) {
-			echo '<div class="imagint-cmp-notice">' . esc_html__( 'Preview only. No product was found yet: the button works on a product page, in a Loop Item template or when you type a Product ID.', 'elementor-addon' ) . '</div>';
+			echo '<div class="eaddon-cmp-notice">' . esc_html__( 'Preview only. No product was found yet: the button works on a product page, in a Loop Item template or when you type a Product ID.', 'elementor-addon' ) . '</div>';
 		}
 	}
 }

@@ -1,7 +1,7 @@
 /* Popup builder front end: triggers, show-again rules, open / close, focus handling.
-   Also: ?imagint-popup=ID or #imagint-popup-ID in the address opens that popup.
-   Public API: ImagintPopup.open(id), ImagintPopup.close(id), ImagintPopup.closeAll().
-   Events on document: "imagint-popup:open" and "imagint-popup:close" (detail.id). */
+   Also: ?eaddon-popup=ID or #eaddon-popup-ID in the address opens that popup.
+   Public API: EaddonPopup.open(id), EaddonPopup.close(id), EaddonPopup.closeAll().
+   Events on document: "eaddon-popup:open" and "eaddon-popup:close" (detail.id). */
 (function () {
 	'use strict';
 
@@ -32,7 +32,7 @@
 	}
 
 	function storageKey(c) {
-		return 'imagintPopup:' + c.id + ':' + c.v;
+		return 'eaddonPopup:' + c.id + ':' + c.v;
 	}
 
 	/* ---------- rules ---------- */
@@ -87,7 +87,7 @@
 
 	function referrerOk(c) {
 		if (!c.referrer) return true;
-		var ref = read('session', 'imagintPopupRef') || '';
+		var ref = read('session', 'eaddonPopupRef') || '';
 		return ref.indexOf(c.referrer) !== -1;
 	}
 
@@ -104,16 +104,16 @@
 	var visitViews = 0;
 
 	function startVisit() {
-		visitViews = (parseInt(read('session', 'imagintPopupViews'), 10) || 0) + 1;
-		write('session', 'imagintPopupViews', String(visitViews));
+		visitViews = (parseInt(read('session', 'eaddonPopupViews'), 10) || 0) + 1;
+		write('session', 'eaddonPopupViews', String(visitViews));
 
-		if (read('session', 'imagintPopupRef') === null) {
+		if (read('session', 'eaddonPopupRef') === null) {
 			var host = '';
 			try {
 				var u = new URL(document.referrer);
 				if (u.hostname && u.hostname !== window.location.hostname) host = u.hostname.toLowerCase();
 			} catch (e) { /* no referrer */ }
-			write('session', 'imagintPopupRef', host);
+			write('session', 'eaddonPopupRef', host);
 		}
 	}
 
@@ -124,7 +124,7 @@
 		if (!c.stats || p.counted[ev]) return;
 		p.counted[ev] = true;
 
-		var body = 'action=imagint_popup_stat&id=' + encodeURIComponent(c.id) + '&e=' + ev;
+		var body = 'action=eaddon_popup_stat&id=' + encodeURIComponent(c.id) + '&e=' + ev;
 		try {
 			if (navigator.sendBeacon && navigator.sendBeacon(c.stats, new Blob([body], { type: 'application/x-www-form-urlencoded' }))) return;
 		} catch (e) { /* fall back to fetch */ }
@@ -145,14 +145,14 @@
 		locks++;
 		if (locks === 1) {
 			html.style.setProperty('--ip-sbw', Math.max(0, window.innerWidth - html.clientWidth) + 'px');
-			html.classList.add('imagint-popup-lock');
+			html.classList.add('eaddon-popup-lock');
 		}
 	}
 
 	function unlock() {
 		locks = Math.max(0, locks - 1);
 		if (locks === 0) {
-			html.classList.remove('imagint-popup-lock');
+			html.classList.remove('eaddon-popup-lock');
 			html.style.removeProperty('--ip-sbw');
 		}
 	}
@@ -161,7 +161,7 @@
 
 	function emit(name, id) {
 		try {
-			document.dispatchEvent(new CustomEvent('imagint-popup:' + name, { detail: { id: id } }));
+			document.dispatchEvent(new CustomEvent('eaddon-popup:' + name, { detail: { id: id } }));
 		} catch (e) { /* very old browser: no event */ }
 	}
 
@@ -213,7 +213,7 @@
 		}
 
 		// Opened from the address: take it out so a reload does not open it again.
-		var own = '#imagint-popup-' + p.cfg.id;
+		var own = '#eaddon-popup-' + p.cfg.id;
 		if (window.location.hash === own && window.history && history.replaceState) {
 			try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* ignore */ }
 		}
@@ -366,14 +366,14 @@
 
 	function idFromTarget(t) {
 		var m;
-		var a = t.closest('a[href^="#imagint-popup-"]');
+		var a = t.closest('a[href^="#eaddon-popup-"]');
 		if (a) {
-			m = /^#imagint-popup-(\d+)$/.exec(a.getAttribute('href'));
+			m = /^#eaddon-popup-(\d+)$/.exec(a.getAttribute('href'));
 			if (m) return { id: parseInt(m[1], 10), el: a };
 		}
-		var c = t.closest('[class*="imagint-popup-open-"]');
+		var c = t.closest('[class*="eaddon-popup-open-"]');
 		if (c) {
-			m = /(?:^|\s)imagint-popup-open-(\d+)(?:\s|$)/.exec(c.getAttribute('class') || '');
+			m = /(?:^|\s)eaddon-popup-open-(\d+)(?:\s|$)/.exec(c.getAttribute('class') || '');
 			if (m) return { id: parseInt(m[1], 10), el: c };
 		}
 		return null;
@@ -384,17 +384,17 @@
 		if (!t || !t.closest) return;
 
 		// A click on a link or button inside a popup counts as a click (close controls do not).
-		var inside = t.closest('.imagint-popup');
-		var isCloser = t.closest('.imagint-popup__close, .imagint-popup-close, a[href="#imagint-popup-close"]');
-		if (inside && !isCloser && t.closest('a[href], button, input[type="submit"]') && popups[inside.getAttribute('data-imagint-popup')]) {
-			track(popups[inside.getAttribute('data-imagint-popup')], 'click');
+		var inside = t.closest('.eaddon-popup');
+		var isCloser = t.closest('.eaddon-popup__close, .eaddon-popup-close, a[href="#eaddon-popup-close"]');
+		if (inside && !isCloser && t.closest('a[href], button, input[type="submit"]') && popups[inside.getAttribute('data-eaddon-popup')]) {
+			track(popups[inside.getAttribute('data-eaddon-popup')], 'click');
 		}
 
 		// Confirm links / buttons (age gate): remember the visitor, then close.
-		var confirmer = t.closest('.imagint-popup-confirm, a[href="#imagint-popup-confirm"]');
+		var confirmer = t.closest('.eaddon-popup-confirm, a[href="#eaddon-popup-confirm"]');
 		if (confirmer) {
-			var chost = confirmer.closest('.imagint-popup');
-			var cp = chost ? popups[chost.getAttribute('data-imagint-popup')] : null;
+			var chost = confirmer.closest('.eaddon-popup');
+			var cp = chost ? popups[chost.getAttribute('data-eaddon-popup')] : null;
 			if (cp) {
 				remember(cp.cfg);
 				var href = confirmer.getAttribute('href');
@@ -409,13 +409,13 @@
 		}
 
 		// Close links / buttons inside a popup.
-		var closer = t.closest('.imagint-popup-close, a[href="#imagint-popup-close"]');
+		var closer = t.closest('.eaddon-popup-close, a[href="#eaddon-popup-close"]');
 		if (closer) {
-			var host = closer.closest('.imagint-popup');
+			var host = closer.closest('.eaddon-popup');
 			if (host) {
 				e.preventDefault();
 				e.stopPropagation();
-				close(popups[host.getAttribute('data-imagint-popup')]);
+				close(popups[host.getAttribute('data-eaddon-popup')]);
 				return;
 			}
 		}
@@ -449,7 +449,7 @@
 	/* ---------- start ---------- */
 
 	function init() {
-		var nodes = document.querySelectorAll('.imagint-popup[data-imagint-popup]');
+		var nodes = document.querySelectorAll('.eaddon-popup[data-eaddon-popup]');
 
 		Array.prototype.forEach.call(nodes, function (el) {
 			var cfg;
@@ -466,17 +466,17 @@
 			var p = {
 				el: el,
 				cfg: cfg,
-				box: el.querySelector('.imagint-popup__box'),
+				box: el.querySelector('.eaddon-popup__box'),
 				fired: false,
 				locked: false,
 				counted: { open: false, click: false }
 			};
 			popups[cfg.id] = p;
 
-			var closeBtn = el.querySelector('.imagint-popup__close');
+			var closeBtn = el.querySelector('.eaddon-popup__close');
 			if (closeBtn) closeBtn.addEventListener('click', function () { close(p); });
 
-			var overlay = el.querySelector('.imagint-popup__overlay');
+			var overlay = el.querySelector('.eaddon-popup__overlay');
 			if (overlay && cfg.closeOverlay) overlay.addEventListener('click', function () { close(p); });
 		});
 
@@ -489,21 +489,21 @@
 		window.addEventListener('hashchange', openFromAddress);
 	}
 
-	/* ?imagint-popup=ID or #imagint-popup-ID opens that popup (it ignores the show-again rules). */
+	/* ?eaddon-popup=ID or #eaddon-popup-ID opens that popup (it ignores the show-again rules). */
 	function openFromAddress() {
 		var id = 0;
-		var m = /^#imagint-popup-(\d+)$/.exec(window.location.hash);
+		var m = /^#eaddon-popup-(\d+)$/.exec(window.location.hash);
 		if (m) {
 			id = parseInt(m[1], 10);
 		} else {
 			try {
-				id = parseInt(new URLSearchParams(window.location.search).get('imagint-popup'), 10) || 0;
+				id = parseInt(new URLSearchParams(window.location.search).get('eaddon-popup'), 10) || 0;
 			} catch (e) { /* ignore */ }
 		}
 		if (id && popups[id]) open(popups[id], false);
 	}
 
-	window.ImagintPopup = {
+	window.EaddonPopup = {
 		open: function (id) { open(popups[id], false); },
 		close: function (id) { close(popups[id]); },
 		closeAll: function () { stack.slice().forEach(close); }

@@ -2,14 +2,14 @@
 /**
  * WP-CLI commands
  *
- *   wp imagint status
- *   wp imagint widget list | enable <slug>... | disable <slug>...
- *   wp imagint extension list | enable <slug>... | disable <slug>...
- *   wp imagint settings list | get <key> | set <key> <value> | export [<file>] | import <file>
- *   wp imagint cache clear [--loop] [--css]
- *   wp imagint usage [--unused] [--rescan]
+ *   wp eaddon status
+ *   wp eaddon widget list | enable <slug>... | disable <slug>...
+ *   wp eaddon extension list | enable <slug>... | disable <slug>...
+ *   wp eaddon settings list | get <key> | set <key> <value> | export [<file>] | import <file>
+ *   wp eaddon cache clear [--loop] [--css]
+ *   wp eaddon usage [--unused] [--rescan]
  *
- * Only loaded when WP-CLI runs. Every command is a thin wrapper around Imagint_Admin_Api, the same
+ * Only loaded when WP-CLI runs. Every command is a thin wrapper around Eaddon_Admin_Api, the same
  * service the REST API uses.
  *
  * @package Elementor_Addon
@@ -26,7 +26,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 /**
  * Shared helpers for the commands below (not a command itself).
  */
-abstract class Imagint_CLI_Base extends WP_CLI_Command {
+abstract class Eaddon_CLI_Base extends WP_CLI_Command {
 
 	/** Prints rows in the format the user asked for (table by default). */
 	protected function show( array $rows, array $fields, array $assoc_args ) {
@@ -60,9 +60,9 @@ abstract class Imagint_CLI_Base extends WP_CLI_Command {
 }
 
 /**
- * Imagint Addons: status of the plugin.
+ * Elementor Addon: status of the plugin.
  */
-class Imagint_CLI_Root extends Imagint_CLI_Base {
+class Eaddon_CLI_Root extends Eaddon_CLI_Base {
 
 	/**
 	 * Shows the plugin version, how many widgets and extensions are on, and the versions around it.
@@ -77,14 +77,14 @@ class Imagint_CLI_Root extends Imagint_CLI_Base {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint status
-	 *     wp imagint status --format=json
+	 *     wp eaddon status
+	 *     wp eaddon status --format=json
 	 *
 	 * @param array $args       Positional arguments (none).
 	 * @param array $assoc_args Flags.
 	 */
 	public function status( $args, $assoc_args ) {
-		$s = Imagint_Admin_Api::status();
+		$s = Eaddon_Admin_Api::status();
 
 		if ( isset( $assoc_args['format'] ) && 'json' === $assoc_args['format'] ) {
 			WP_CLI::line( wp_json_encode( $s ) );
@@ -107,7 +107,7 @@ class Imagint_CLI_Root extends Imagint_CLI_Base {
 /**
  * Turns widgets or extensions on and off (the two commands share this code).
  */
-abstract class Imagint_CLI_Switch extends Imagint_CLI_Base {
+abstract class Eaddon_CLI_Switch extends Eaddon_CLI_Base {
 
 	/** widget | extension. */
 	abstract protected function kind();
@@ -117,7 +117,7 @@ abstract class Imagint_CLI_Switch extends Imagint_CLI_Base {
 		$only_off = ! empty( $assoc_args['disabled'] );
 
 		$rows = array();
-		foreach ( Imagint_Admin_Api::switches( $this->kind() ) as $item ) {
+		foreach ( Eaddon_Admin_Api::switches( $this->kind() ) as $item ) {
 			if ( ( $only_on && ! $item['enabled'] ) || ( $only_off && $item['enabled'] ) ) {
 				continue;
 			}
@@ -132,7 +132,7 @@ abstract class Imagint_CLI_Switch extends Imagint_CLI_Base {
 
 	protected function do_switch( array $args, array $assoc_args, $on ) {
 		if ( ! empty( $assoc_args['all'] ) ) {
-			$args = wp_list_pluck( Imagint_Admin_Api::switches( $this->kind() ), 'slug' );
+			$args = wp_list_pluck( Eaddon_Admin_Api::switches( $this->kind() ), 'slug' );
 		}
 		if ( ! $args ) {
 			WP_CLI::error( 'Give at least one slug, or use --all.' );
@@ -140,7 +140,7 @@ abstract class Imagint_CLI_Switch extends Imagint_CLI_Base {
 
 		$changed = 0;
 		foreach ( $args as $slug ) {
-			$result = $this->ok( Imagint_Admin_Api::set_switch( $this->kind(), $slug, $on ) );
+			$result = $this->ok( Eaddon_Admin_Api::set_switch( $this->kind(), $slug, $on ) );
 			if ( $result['changed'] ) {
 				++$changed;
 				WP_CLI::log( ( $on ? 'Enabled ' : 'Disabled ' ) . $result['slug'] );
@@ -153,9 +153,9 @@ abstract class Imagint_CLI_Switch extends Imagint_CLI_Base {
 }
 
 /**
- * Imagint Addons: widgets.
+ * Elementor Addon: widgets.
  */
-class Imagint_CLI_Widget extends Imagint_CLI_Switch {
+class Eaddon_CLI_Widget extends Eaddon_CLI_Switch {
 
 	protected function kind() {
 		return 'widget';
@@ -193,15 +193,15 @@ class Imagint_CLI_Widget extends Imagint_CLI_Switch {
 	 * ## OPTIONS
 	 *
 	 * [<slug>...]
-	 * : Widget slugs, as listed by `wp imagint widget list`.
+	 * : Widget slugs, as listed by `wp eaddon widget list`.
 	 *
 	 * [--all]
 	 * : Every widget.
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint widget enable bento-gallery-widget
-	 *     wp imagint widget enable --all
+	 *     wp eaddon widget enable bento-gallery-widget
+	 *     wp eaddon widget enable --all
 	 *
 	 * @param array $args       Slugs.
 	 * @param array $assoc_args Flags.
@@ -216,7 +216,7 @@ class Imagint_CLI_Widget extends Imagint_CLI_Switch {
 	 * ## OPTIONS
 	 *
 	 * [<slug>...]
-	 * : Widget slugs, as listed by `wp imagint widget list`.
+	 * : Widget slugs, as listed by `wp eaddon widget list`.
 	 *
 	 * [--all]
 	 * : Every widget.
@@ -230,9 +230,9 @@ class Imagint_CLI_Widget extends Imagint_CLI_Switch {
 }
 
 /**
- * Imagint Addons: extensions.
+ * Elementor Addon: extensions.
  */
-class Imagint_CLI_Extension extends Imagint_CLI_Switch {
+class Eaddon_CLI_Extension extends Eaddon_CLI_Switch {
 
 	protected function kind() {
 		return 'extension';
@@ -270,14 +270,14 @@ class Imagint_CLI_Extension extends Imagint_CLI_Switch {
 	 * ## OPTIONS
 	 *
 	 * [<slug>...]
-	 * : Extension slugs, as listed by `wp imagint extension list`.
+	 * : Extension slugs, as listed by `wp eaddon extension list`.
 	 *
 	 * [--all]
 	 * : Every extension.
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint extension enable extend-preloader extend-magnetic
+	 *     wp eaddon extension enable extend-preloader extend-magnetic
 	 *
 	 * @param array $args       Slugs.
 	 * @param array $assoc_args Flags.
@@ -292,7 +292,7 @@ class Imagint_CLI_Extension extends Imagint_CLI_Switch {
 	 * ## OPTIONS
 	 *
 	 * [<slug>...]
-	 * : Extension slugs, as listed by `wp imagint extension list`.
+	 * : Extension slugs, as listed by `wp eaddon extension list`.
 	 *
 	 * [--all]
 	 * : Every extension.
@@ -306,9 +306,9 @@ class Imagint_CLI_Extension extends Imagint_CLI_Switch {
 }
 
 /**
- * Imagint Addons: the Settings page values.
+ * Elementor Addon: the Settings page values.
  */
-class Imagint_CLI_Settings extends Imagint_CLI_Base {
+class Eaddon_CLI_Settings extends Eaddon_CLI_Base {
 
 	/**
 	 * Lists the settings.
@@ -331,7 +331,7 @@ class Imagint_CLI_Settings extends Imagint_CLI_Base {
 	 */
 	public function list_( $args, $assoc_args ) {
 		$rows = array();
-		foreach ( Imagint_Admin_Api::settings( ! empty( $assoc_args['include-secrets'] ) ) as $key => $value ) {
+		foreach ( Eaddon_Admin_Api::settings( ! empty( $assoc_args['include-secrets'] ) ) as $key => $value ) {
 			$rows[] = array(
 				'key'   => $key,
 				'value' => is_scalar( $value ) ? (string) $value : wp_json_encode( $value ),
@@ -355,7 +355,7 @@ class Imagint_CLI_Settings extends Imagint_CLI_Base {
 	 * @param array $assoc_args Flags.
 	 */
 	public function get( $args, $assoc_args ) {
-		$all = Imagint_Admin_Api::settings( ! empty( $assoc_args['include-secrets'] ) );
+		$all = Eaddon_Admin_Api::settings( ! empty( $assoc_args['include-secrets'] ) );
 		if ( ! array_key_exists( $args[0], $all ) ) {
 			WP_CLI::error( "There is no setting called {$args[0]} (or it is a secret: add --include-secrets)." );
 		}
@@ -376,13 +376,13 @@ class Imagint_CLI_Settings extends Imagint_CLI_Base {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint settings set pl_enabled yes
-	 *     wp imagint settings set pl_color "#e11d48"
+	 *     wp eaddon settings set pl_enabled yes
+	 *     wp eaddon settings set pl_color "#e11d48"
 	 *
 	 * @param array $args key and value.
 	 */
 	public function set( $args ) {
-		$result = Imagint_Admin_Api::update_settings( array( $args[0] => $args[1] ) );
+		$result = Eaddon_Admin_Api::update_settings( array( $args[0] => $args[1] ) );
 		if ( $result['rejected'] ) {
 			WP_CLI::error( "{$args[0]} was not changed: unknown setting, or a value that does not fit it." );
 		}
@@ -402,13 +402,13 @@ class Imagint_CLI_Settings extends Imagint_CLI_Base {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint settings export backup.json
+	 *     wp eaddon settings export backup.json
 	 *
 	 * @param array $args       Optional file.
 	 * @param array $assoc_args Flags.
 	 */
 	public function export( $args, $assoc_args ) {
-		$doc = Imagint_Admin_Api::export_settings( ! empty( $assoc_args['include-secrets'] ) );
+		$doc = Eaddon_Admin_Api::export_settings( ! empty( $assoc_args['include-secrets'] ) );
 		$this->write_out( wp_json_encode( $doc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ), isset( $args[0] ) ? $args[0] : '' );
 	}
 
@@ -437,16 +437,16 @@ class Imagint_CLI_Settings extends Imagint_CLI_Base {
 		$doc = is_string( $raw ) ? json_decode( $raw, true ) : null;
 
 		$parts  = isset( $assoc_args['parts'] ) ? array_filter( array_map( 'trim', explode( ',', $assoc_args['parts'] ) ) ) : array();
-		$result = $this->ok( Imagint_Admin_Api::import_settings( $doc, $parts ) );
+		$result = $this->ok( Eaddon_Admin_Api::import_settings( $doc, $parts ) );
 
 		WP_CLI::success( 'Imported: ' . implode( ', ', $result['done'] ) . ( $result['skipped'] ? sprintf( ' (%d entries in the file were not recognised and were skipped)', $result['skipped'] ) : '' ) . '.' );
 	}
 }
 
 /**
- * Imagint Addons: caches.
+ * Elementor Addon: caches.
  */
-class Imagint_CLI_Cache extends Imagint_CLI_Base {
+class Eaddon_CLI_Cache extends Eaddon_CLI_Base {
 
 	/**
 	 * Clears the plugin's caches.
@@ -463,8 +463,8 @@ class Imagint_CLI_Cache extends Imagint_CLI_Base {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint cache clear
-	 *     wp imagint cache clear --css
+	 *     wp eaddon cache clear
+	 *     wp eaddon cache clear --css
 	 *
 	 * @param array $args       Positional arguments (none).
 	 * @param array $assoc_args Flags.
@@ -478,11 +478,11 @@ class Imagint_CLI_Cache extends Imagint_CLI_Base {
 		}
 
 		if ( $loop ) {
-			Imagint_Admin_Api::clear_loop_cache();
+			Eaddon_Admin_Api::clear_loop_cache();
 			WP_CLI::log( 'Loop Grid cache cleared.' );
 		}
 		if ( $css ) {
-			$this->ok( Imagint_Admin_Api::regenerate_css() );
+			$this->ok( Eaddon_Admin_Api::regenerate_css() );
 			WP_CLI::log( 'Elementor CSS cleared.' );
 		}
 		WP_CLI::success( 'Done.' );
@@ -490,9 +490,9 @@ class Imagint_CLI_Cache extends Imagint_CLI_Base {
 }
 
 /**
- * Imagint Addons: which widgets the pages use.
+ * Elementor Addon: which widgets the pages use.
  */
-class Imagint_CLI_Usage extends Imagint_CLI_Base {
+class Eaddon_CLI_Usage extends Eaddon_CLI_Base {
 
 	/**
 	 * Shows how many pages use each widget.
@@ -513,13 +513,13 @@ class Imagint_CLI_Usage extends Imagint_CLI_Base {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp imagint usage --unused
+	 *     wp eaddon usage --unused
 	 *
 	 * @param array $args       Positional arguments (none).
 	 * @param array $assoc_args Flags.
 	 */
 	public function __invoke( $args, $assoc_args ) {
-		$usage = $this->ok( Imagint_Admin_Api::usage( ! empty( $assoc_args['rescan'] ) ) );
+		$usage = $this->ok( Eaddon_Admin_Api::usage( ! empty( $assoc_args['rescan'] ) ) );
 
 		$rows = array();
 		foreach ( $usage['widgets'] as $slug => $count ) {
@@ -538,11 +538,11 @@ class Imagint_CLI_Usage extends Imagint_CLI_Base {
 }
 
 /** Registers every command. The parent command goes first. */
-function imagint_register_cli_commands() {
-	WP_CLI::add_command( 'imagint', 'Imagint_CLI_Root', array( 'shortdesc' => 'Manage the Imagint Elementor Addon.' ) );
-	WP_CLI::add_command( 'imagint widget', 'Imagint_CLI_Widget' );
-	WP_CLI::add_command( 'imagint extension', 'Imagint_CLI_Extension' );
-	WP_CLI::add_command( 'imagint settings', 'Imagint_CLI_Settings' );
-	WP_CLI::add_command( 'imagint cache', 'Imagint_CLI_Cache' );
-	WP_CLI::add_command( 'imagint usage', 'Imagint_CLI_Usage' );
+function eaddon_register_cli_commands() {
+	WP_CLI::add_command( 'eaddon', 'Eaddon_CLI_Root', array( 'shortdesc' => 'Manage the Addon Elementor Addon.' ) );
+	WP_CLI::add_command( 'eaddon widget', 'Eaddon_CLI_Widget' );
+	WP_CLI::add_command( 'eaddon extension', 'Eaddon_CLI_Extension' );
+	WP_CLI::add_command( 'eaddon settings', 'Eaddon_CLI_Settings' );
+	WP_CLI::add_command( 'eaddon cache', 'Eaddon_CLI_Cache' );
+	WP_CLI::add_command( 'eaddon usage', 'Eaddon_CLI_Usage' );
 }

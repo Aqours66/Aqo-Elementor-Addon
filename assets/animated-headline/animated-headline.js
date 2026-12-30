@@ -310,7 +310,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_animated_headline.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_animated_headline.default', function ($scope) {
             initHeadline($scope[0].querySelector('.ah-headline'));
         });
     }

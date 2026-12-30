@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Read_More_Widget extends Imagint_Base_Widget {
+class Elementor_Read_More_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_read_more';
+		return 'eaddon_read_more';
 	}
 
 	public function get_title() {

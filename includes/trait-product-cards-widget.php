@@ -4,7 +4,7 @@
  *
  * The controls and the output shared by the Recently Viewed Products and the
  * Cart Cross-sells widgets. Both print the same markup (see
- * Imagint_Product_Cards); only where the products come from differs.
+ * Eaddon_Product_Cards); only where the products come from differs.
  *
  * @package Elementor_Addon
  */
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Product_Cards_Widget {
+trait Eaddon_Product_Cards_Widget {
 
 	public function get_script_depends() {
 		return array( 'product-cards-script' );
@@ -156,7 +156,7 @@ trait Imagint_Product_Cards_Widget {
 					'list' => __( 'Picture beside the text', 'elementor-addon' ),
 					'scroll' => __( 'Sideways scrolling row', 'elementor-addon' ),
 				),
-				'prefix_class' => 'imagint-pc-layout-',
+				'prefix_class' => 'eaddon-pc-layout-',
 			)
 		);
 
@@ -168,7 +168,7 @@ trait Imagint_Product_Cards_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}}.imagint-pc-layout-list .imagint-pc__media' => 'flex-basis: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}}.eaddon-pc-layout-list .eaddon-pc__media' => 'flex-basis: {{SIZE}}{{UNIT}};',
 				),
 				'condition' => array( 'card_layout' => 'list' ),
 			)
@@ -184,7 +184,7 @@ trait Imagint_Product_Cards_Widget {
 				'default'         => 4,
 				'tablet_default'  => 3,
 				'mobile_default'  => 2,
-				'selectors'       => array( '{{WRAPPER}} .imagint-pc__list' => '--imagint-pc-cols: {{VALUE}};' ),
+				'selectors'       => array( '{{WRAPPER}} .eaddon-pc__list' => '--eaddon-pc-cols: {{VALUE}};' ),
 			)
 		);
 
@@ -195,7 +195,7 @@ trait Imagint_Product_Cards_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'em' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pc__list' => 'gap: {{SIZE}}{{UNIT}}; --imagint-pc-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pc__list' => 'gap: {{SIZE}}{{UNIT}}; --eaddon-pc-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -206,7 +206,7 @@ trait Imagint_Product_Cards_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 				'separator' => 'before',
 			)
@@ -218,7 +218,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Widget Background', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -239,7 +239,7 @@ trait Imagint_Product_Cards_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'heading_typography',
-				'selector' => '{{WRAPPER}} .imagint-pc__heading',
+				'selector' => '{{WRAPPER}} .eaddon-pc__heading',
 			)
 		);
 
@@ -248,7 +248,7 @@ trait Imagint_Product_Cards_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pc__heading' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pc__heading' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -258,7 +258,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Alignment', 'elementor-addon' ),
 				'type'  => Controls_Manager::CHOOSE,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__heading' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__heading' => 'text-align: {{VALUE}};',
 				),
 				'options' => array(
 					'left' => array( 'title' => __( 'Left', 'elementor-addon' ), 'icon' => 'eicon-text-align-left' ),
@@ -275,7 +275,7 @@ trait Imagint_Product_Cards_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px', 'em' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pc__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pc__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -295,7 +295,7 @@ trait Imagint_Product_Cards_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pc__card' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pc__card' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -303,7 +303,7 @@ trait Imagint_Product_Cards_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'card_border',
-				'selector' => '{{WRAPPER}} .imagint-pc__card',
+				'selector' => '{{WRAPPER}} .eaddon-pc__card',
 			)
 		);
 
@@ -314,8 +314,8 @@ trait Imagint_Product_Cards_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-pc__card'  => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-pc__media' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 0;',
+					'{{WRAPPER}} .eaddon-pc__card'  => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc__media' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} 0 0;',
 				),
 			)
 		);
@@ -326,7 +326,7 @@ trait Imagint_Product_Cards_Widget {
 				'label'      => __( 'Text Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pc__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pc__body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -336,7 +336,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Text Alignment', 'elementor-addon' ),
 				'type'  => Controls_Manager::CHOOSE,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__body' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-pc__body' => '{{VALUE}}',
 				),
 				'options' => array(
 					'left' => array( 'title' => __( 'Left', 'elementor-addon' ), 'icon' => 'eicon-text-align-left' ),
@@ -355,7 +355,7 @@ trait Imagint_Product_Cards_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__body' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc__body' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -364,7 +364,7 @@ trait Imagint_Product_Cards_Widget {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'card_shadow',
-				'selector' => '{{WRAPPER}} .imagint-pc__card',
+				'selector' => '{{WRAPPER}} .eaddon-pc__card',
 			)
 		);
 
@@ -374,7 +374,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Background (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__card:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__card:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -385,7 +385,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Border Color (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__card:hover' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__card:hover' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -394,7 +394,7 @@ trait Imagint_Product_Cards_Widget {
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'card_shadow_hover',
-				'selector' => '{{WRAPPER}} .imagint-pc__card:hover',
+				'selector' => '{{WRAPPER}} .eaddon-pc__card:hover',
 				'label'    => __( 'Shadow (Hover)', 'elementor-addon' ),
 			)
 		);
@@ -407,7 +407,7 @@ trait Imagint_Product_Cards_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__card:hover' => 'transform: translateY(-{{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .eaddon-pc__card:hover' => 'transform: translateY(-{{SIZE}}{{UNIT}});',
 				),
 			)
 		);
@@ -417,7 +417,7 @@ trait Imagint_Product_Cards_Widget {
 			array(
 				'name'      => 'title_typography',
 				'label'     => __( 'Name Typography', 'elementor-addon' ),
-				'selector'  => '{{WRAPPER}} .imagint-pc__title, {{WRAPPER}} .imagint-pc__title a',
+				'selector'  => '{{WRAPPER}} .eaddon-pc__title, {{WRAPPER}} .eaddon-pc__title a',
 				'separator' => 'before',
 			)
 		);
@@ -427,7 +427,7 @@ trait Imagint_Product_Cards_Widget {
 			array(
 				'label'     => __( 'Name Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pc__title a, {{WRAPPER}} .imagint-pc__title a:hover, {{WRAPPER}} .imagint-pc__title a:focus' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pc__title a, {{WRAPPER}} .eaddon-pc__title a:hover, {{WRAPPER}} .eaddon-pc__title a:focus' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -436,7 +436,7 @@ trait Imagint_Product_Cards_Widget {
 			array(
 				'name'     => 'price_typography',
 				'label'    => __( 'Price Typography', 'elementor-addon' ),
-				'selector' => '{{WRAPPER}} .imagint-pc__price',
+				'selector' => '{{WRAPPER}} .eaddon-pc__price',
 			)
 		);
 
@@ -445,7 +445,7 @@ trait Imagint_Product_Cards_Widget {
 			array(
 				'label'     => __( 'Price Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-pc__price, {{WRAPPER}} .imagint-pc__price .amount' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-pc__price, {{WRAPPER}} .eaddon-pc__price .amount' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -455,7 +455,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Name Color (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__title a:hover, {{WRAPPER}} .imagint-pc__title a:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__title a:hover, {{WRAPPER}} .eaddon-pc__title a:focus' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -466,7 +466,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Old Price Color', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__price del, {{WRAPPER}} .imagint-pc__price del .amount' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__price del, {{WRAPPER}} .eaddon-pc__price del .amount' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -477,7 +477,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Star Color', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__rating .star-rating, {{WRAPPER}} .imagint-pc__rating .star-rating span::before' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__rating .star-rating, {{WRAPPER}} .eaddon-pc__rating .star-rating span::before' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -490,7 +490,7 @@ trait Imagint_Product_Cards_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__rating .star-rating' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc__rating .star-rating' => 'font-size: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -513,7 +513,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Shape', 'elementor-addon' ),
 				'type'  => Controls_Manager::SELECT,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__media img' => 'aspect-ratio: {{VALUE}}; object-fit: cover;',
+					'{{WRAPPER}} .eaddon-pc__media img' => 'aspect-ratio: {{VALUE}}; object-fit: cover;',
 				),
 				'default' => '',
 				'options' => array( '' => __( 'Original', 'elementor-addon' ), '1/1' => '1:1', '4/5' => '4:5', '3/4' => '3:4', '4/3' => '4:3', '16/9' => '16:9' ),
@@ -526,7 +526,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Background', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__media' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__media' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -538,7 +538,7 @@ trait Imagint_Product_Cards_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__media' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc__media' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -550,7 +550,7 @@ trait Imagint_Product_Cards_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__media, {{WRAPPER}} .imagint-pc__media img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc__media, {{WRAPPER}} .eaddon-pc__media img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -571,20 +571,20 @@ trait Imagint_Product_Cards_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'btn_typography',
-				'selector' => '{{WRAPPER}} .imagint-pc__action .button',
+				'selector' => '{{WRAPPER}} .eaddon-pc__action .button',
 			)
 		);
 
 		foreach ( array(
 			'normal' => array( __( 'Normal', 'elementor-addon' ), '' ),
-			'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover, {{WRAPPER}} .imagint-pc__action .button:focus-visible' ),
+			'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover, {{WRAPPER}} .eaddon-pc__action .button:focus-visible' ),
 		) as $key => $def ) {
 			$this->add_control(
 				'btn_color_' . $key,
 				array(
 					'label'     => sprintf( /* translators: %s: Normal or Hover */ __( 'Text Color (%s)', 'elementor-addon' ), $def[0] ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-pc__action .button' . $def[1] => 'color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-pc__action .button' . $def[1] => 'color: {{VALUE}};' ),
 				)
 			);
 			$this->add_control(
@@ -592,7 +592,7 @@ trait Imagint_Product_Cards_Widget {
 				array(
 					'label'     => sprintf( /* translators: %s: Normal or Hover */ __( 'Background (%s)', 'elementor-addon' ), $def[0] ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-pc__action .button' . $def[1] => 'background-color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-pc__action .button' . $def[1] => 'background-color: {{VALUE}};' ),
 				)
 			);
 		}
@@ -603,8 +603,8 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Full Width', 'elementor-addon' ),
 				'type'  => Controls_Manager::SWITCHER,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__action' => 'align-self: stretch;',
-					'{{WRAPPER}} .imagint-pc__action .button' => 'display: block; width: 100%;',
+					'{{WRAPPER}} .eaddon-pc__action' => 'align-self: stretch;',
+					'{{WRAPPER}} .eaddon-pc__action .button' => 'display: block; width: 100%;',
 				),
 				'return_value' => 'yes',
 			)
@@ -617,7 +617,7 @@ trait Imagint_Product_Cards_Widget {
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc .imagint-pc__action .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc .eaddon-pc__action .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -630,7 +630,7 @@ trait Imagint_Product_Cards_Widget {
 				'size_units' => array( 'px', 'em', '%' ),
 				'range' => array( 'px' => array( 'min' => 0, 'max' => 600 ) ),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__action' => 'padding-top: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-pc__action' => 'padding-top: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -639,7 +639,7 @@ trait Imagint_Product_Cards_Widget {
 			\Elementor\Group_Control_Border::get_type(),
 			array(
 				'name'     => 'btn_border',
-				'selector' => '{{WRAPPER}} .imagint-pc__action .button',
+				'selector' => '{{WRAPPER}} .eaddon-pc__action .button',
 			)
 		);
 
@@ -649,7 +649,7 @@ trait Imagint_Product_Cards_Widget {
 				'label' => __( 'Border Color (Hover)', 'elementor-addon' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-pc__action .button:hover, {{WRAPPER}} .imagint-pc__action .button:focus-visible' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-pc__action .button:hover, {{WRAPPER}} .eaddon-pc__action .button:focus-visible' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -660,7 +660,7 @@ trait Imagint_Product_Cards_Widget {
 				'label'      => __( 'Corner Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pc__action .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pc__action .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -670,7 +670,7 @@ trait Imagint_Product_Cards_Widget {
 	/**
 	 * Print the widget.
 	 *
-	 * @param string $source Imagint_Product_Cards source: recent, cross, upsell or crossup.
+	 * @param string $source Eaddon_Product_Cards source: recent, cross, upsell or crossup.
 	 * @param array  $extra  exclude (product ID to leave out), refresh (cart: ask again when the cart changes).
 	 */
 	protected function render_cards_widget( $source, array $extra = array() ) {
@@ -678,7 +678,7 @@ trait Imagint_Product_Cards_Widget {
 		$editing = $this->cards_editing();
 
 		$show = isset( $s['show'] ) && is_array( $s['show'] ) ? $s['show'] : array();
-		$args = Imagint_Product_Cards::clean_args(
+		$args = Eaddon_Product_Cards::clean_args(
 			array(
 				'source'  => $source,
 				'limit'   => isset( $s['limit'] ) ? (int) $s['limit'] : 4,
@@ -696,18 +696,18 @@ trait Imagint_Product_Cards_Widget {
 		// The cart's cross-sells are printed now (the cart page is never cached) and refreshed when the cart changes.
 		$ids = array();
 		if ( $editing ) {
-			$ids = Imagint_Product_Cards::sample_ids( $args['limit'] );
+			$ids = Eaddon_Product_Cards::sample_ids( $args['limit'] );
 		} elseif ( empty( $extra['lazy'] ) ) {
-			$ids = Imagint_Product_Cards::ids( $args );
+			$ids = Eaddon_Product_Cards::ids( $args );
 		}
-		$html = $ids ? Imagint_Product_Cards::cards_html( $ids, $args ) : '';
+		$html = $ids ? Eaddon_Product_Cards::cards_html( $ids, $args ) : '';
 
 		$this->add_render_attribute(
 			'wrap',
 			array(
-				'class'            => 'imagint-pc imagint-pc--' . $source,
-				'data-imagint-pc'  => '1',
-				'data-endpoint'    => Imagint_Product_Cards::endpoint(),
+				'class'            => 'eaddon-pc eaddon-pc--' . $source,
+				'data-eaddon-pc'  => '1',
+				'data-endpoint'    => Eaddon_Product_Cards::endpoint(),
 				'data-source'      => $args['source'],
 				'data-limit'       => (string) $args['limit'],
 				'data-show'        => implode( ',', $args['show'] ),
@@ -724,9 +724,9 @@ trait Imagint_Product_Cards_Widget {
 
 		echo '<section ' . $this->get_render_attribute_string( 'wrap' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes the attribute string.
 		if ( '' !== $heading ) {
-			echo '<' . esc_html( $tag ) . ' class="imagint-pc__heading">' . esc_html( $heading ) . '</' . esc_html( $tag ) . '>';
+			echo '<' . esc_html( $tag ) . ' class="eaddon-pc__heading">' . esc_html( $heading ) . '</' . esc_html( $tag ) . '>';
 		}
-		echo '<ul class="imagint-pc__list" role="list" aria-live="polite">' . $html . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when the cards are built.
+		echo '<ul class="eaddon-pc__list" role="list" aria-live="polite">' . $html . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when the cards are built.
 		echo '</section>';
 	}
 }

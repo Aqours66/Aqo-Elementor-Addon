@@ -29,12 +29,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
+class Elementor_Frequently_Bought_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
+	use Eaddon_Product_Context;
 
 	public function get_name() {
-		return 'imagint_frequently_bought';
+		return 'eaddon_frequently_bought';
 	}
 
 	public function get_title() {
@@ -59,7 +59,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 
 	/** Selector inside the widget. */
 	private function sel( $suffix = '' ) {
-		return '{{WRAPPER}} .imagint-fbt' . $suffix;
+		return '{{WRAPPER}} .eaddon-fbt' . $suffix;
 	}
 
 	private function switcher( $id, $label, $default = 'yes', array $extra = array() ) {
@@ -316,7 +316,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'title_typography',
 				'label'     => __( 'Title Typography', 'elementor-addon' ),
-				'selector'  => $this->sel( ' .imagint-fbt__title' ),
+				'selector'  => $this->sel( ' .eaddon-fbt__title' ),
 				'condition' => array( 'show_title' => 'yes' ),
 				'separator' => 'before',
 			)
@@ -328,7 +328,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Title Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'show_title' => 'yes' ),
-				'selectors' => array( $this->sel( ' .imagint-fbt__title' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__title' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -351,7 +351,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 50, 'max' => 260 ) ),
-				'selectors'  => array( $this->sel() => '--imagint-fbt-pic: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel() => '--eaddon-fbt-pic: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -362,7 +362,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
-				'selectors'  => array( $this->sel() => '--imagint-fbt-gap: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel() => '--eaddon-fbt-gap: {{SIZE}}{{UNIT}};' ),
 			)
 		);
 
@@ -372,7 +372,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Picture Border Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( $this->sel( ' .imagint-fbt__pic img' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel( ' .eaddon-fbt__pic img' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -382,7 +382,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Plus Sign Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => array( 'show_plus' => 'yes' ),
-				'selectors' => array( $this->sel( ' .imagint-fbt__plus' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__plus' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -392,7 +392,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'       => __( 'Picture When Not Ticked', 'elementor-addon' ),
 				'type'        => Controls_Manager::SLIDER,
 				'range'       => array( 'px' => array( 'min' => 0, 'max' => 1, 'step' => 0.05 ) ),
-				'selectors'   => array( $this->sel( ' .imagint-fbt__pic.is-off' ) => 'opacity: {{SIZE}};' ),
+				'selectors'   => array( $this->sel( ' .eaddon-fbt__pic.is-off' ) => 'opacity: {{SIZE}};' ),
 				'description' => __( 'How faded the picture of an unticked product is (1 = not faded).', 'elementor-addon' ),
 			)
 		);
@@ -413,7 +413,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'name_typography',
 				'label'    => __( 'Name Typography', 'elementor-addon' ),
-				'selector' => $this->sel( ' .imagint-fbt__name' ),
+				'selector' => $this->sel( ' .eaddon-fbt__name' ),
 			)
 		);
 
@@ -422,7 +422,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Name Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-fbt__name' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__name' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -431,7 +431,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'price_typography',
 				'label'     => __( 'Price Typography', 'elementor-addon' ),
-				'selector'  => $this->sel( ' .imagint-fbt__price' ),
+				'selector'  => $this->sel( ' .eaddon-fbt__price' ),
 				'separator' => 'before',
 			)
 		);
@@ -441,7 +441,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Price Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-fbt__price' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__price' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -450,7 +450,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Tick Box Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-fbt__check' ) => 'accent-color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__check' ) => 'accent-color: {{VALUE}};' ),
 			)
 		);
 
@@ -459,7 +459,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Line Between Products', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-fbt__row' ) => 'border-bottom-color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__row' ) => 'border-bottom-color: {{VALUE}};' ),
 			)
 		);
 
@@ -471,7 +471,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors'  => array(
-					$this->sel( ' .imagint-fbt__row' ) => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};',
+					$this->sel( ' .eaddon-fbt__row' ) => 'padding-top: {{SIZE}}{{UNIT}}; padding-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -492,7 +492,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'name'     => 'total_label_typography',
 				'label'    => __( 'Total Label Typography', 'elementor-addon' ),
-				'selector' => $this->sel( ' .imagint-fbt__total-label' ),
+				'selector' => $this->sel( ' .eaddon-fbt__total-label' ),
 			)
 		);
 
@@ -501,7 +501,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Total Label Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-fbt__total-label' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__total-label' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -510,7 +510,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'total_typography',
 				'label'     => __( 'Total Amount Typography', 'elementor-addon' ),
-				'selector'  => $this->sel( ' .imagint-fbt__sum' ),
+				'selector'  => $this->sel( ' .eaddon-fbt__sum' ),
 				'separator' => 'before',
 			)
 		);
@@ -520,7 +520,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Total Amount Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( $this->sel( ' .imagint-fbt__sum' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__sum' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -529,7 +529,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			array(
 				'name'      => 'button_typography',
 				'label'     => __( 'Button Typography', 'elementor-addon' ),
-				'selector'  => $this->sel( ' .imagint-fbt__btn' ),
+				'selector'  => $this->sel( ' .eaddon-fbt__btn' ),
 				'separator' => 'before',
 			)
 		);
@@ -542,7 +542,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'hover'  => array( __( 'Hover', 'elementor-addon' ), ':hover' ),
 			) as $key => $state
 		) {
-			$sel = $this->sel( ' .imagint-fbt__btn' . $state[1] );
+			$sel = $this->sel( ' .eaddon-fbt__btn' . $state[1] );
 
 			$this->start_controls_tab( 'button_tab_' . $key, array( 'label' => $state[0] ) );
 
@@ -576,7 +576,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'prefix_class' => 'imagint-fbt-btn-',
+				'prefix_class' => 'eaddon-fbt-btn-',
 				'separator'    => 'before',
 			)
 		);
@@ -587,7 +587,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Button Border Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( $this->sel( ' .imagint-fbt__btn' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel( ' .eaddon-fbt__btn' ) => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -597,7 +597,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Button Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( $this->sel( ' .imagint-fbt__btn' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( $this->sel( ' .eaddon-fbt__btn' ) => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -607,7 +607,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Message Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
-				'selectors' => array( $this->sel( ' .imagint-fbt__msg' ) => 'color: {{VALUE}};' ),
+				'selectors' => array( $this->sel( ' .eaddon-fbt__msg' ) => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -633,7 +633,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 		);
 		$out   = array();
 		foreach ( (array) $found as $product ) {
-			if ( Imagint_Bought_Together::offerable( $product ) ) {
+			if ( Eaddon_Bought_Together::offerable( $product ) ) {
 				$out[] = $product;
 			}
 			if ( count( $out ) >= $limit ) {
@@ -649,7 +649,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 
 		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'wc_get_product' ) ) {
 			if ( $editing ) {
-				echo '<div class="imagint-fbt-notice">' . esc_html__( 'Frequently Bought Together needs WooCommerce.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-fbt-notice">' . esc_html__( 'Frequently Bought Together needs WooCommerce.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
@@ -663,15 +663,15 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 		}
 
 		$variable = $main->is_type( 'variable' );
-		if ( ! $variable && ! Imagint_Bought_Together::offerable( $main ) ) {
+		if ( ! $variable && ! Eaddon_Bought_Together::offerable( $main ) ) {
 			if ( $editing ) {
-				echo '<div class="imagint-fbt-notice">' . esc_html__( 'This product cannot be bought together with others: it is not a simple or variable product that is in stock. The widget stays hidden for it on the live site.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-fbt-notice">' . esc_html__( 'This product cannot be bought together with others: it is not a simple or variable product that is in stock. The widget stays hidden for it on the live site.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
 
 		$limit      = max( 1, min( 5, (int) $settings['limit'] ) );
-		$companions = Imagint_Bought_Together::companions(
+		$companions = Eaddon_Bought_Together::companions(
 			$main,
 			array(
 				'source'     => $settings['source'],
@@ -688,18 +688,18 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 		}
 		if ( ! $companions ) {
 			if ( $editing ) {
-				echo '<div class="imagint-fbt-notice">' . esc_html__( 'No products to offer with this one yet. Add Upsells or Cross-sells to the product (Product data > Linked products), or choose a different source above. The widget stays hidden on the live site until there are some.', 'elementor-addon' ) . '</div>';
+				echo '<div class="eaddon-fbt-notice">' . esc_html__( 'No products to offer with this one yet. Add Upsells or Cross-sells to the product (Product data > Linked products), or choose a different source above. The widget stays hidden on the live site until there are some.', 'elementor-addon' ) . '</div>';
 			}
 			return;
 		}
 
-		Imagint_Bought_Together::print_config();
+		Eaddon_Bought_Together::print_config();
 
 		$show_images = 'yes' === $settings['show_images'];
 		$checked     = 'yes' === $settings['checked'];
-		$classes     = array( 'imagint-fbt', 'imagint-fbt--' . ( 'stacked' === $settings['layout'] ? 'stacked' : 'side' ) );
+		$classes     = array( 'eaddon-fbt', 'eaddon-fbt--' . ( 'stacked' === $settings['layout'] ? 'stacked' : 'side' ) );
 		if ( ! $show_images ) {
-			$classes[] = 'imagint-fbt--no-pics';
+			$classes[] = 'eaddon-fbt--no-pics';
 		}
 		if ( $editing ) {
 			$classes[] = 'is-preview';
@@ -736,20 +736,20 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 		echo '<div' . $html . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every value is escaped above.
 
 		if ( 'yes' === $settings['show_title'] && '' !== trim( (string) $settings['title'] ) ) {
-			echo '<h3 class="imagint-fbt__title">' . esc_html( $settings['title'] ) . '</h3>';
+			echo '<h3 class="eaddon-fbt__title">' . esc_html( $settings['title'] ) . '</h3>';
 		}
 
-		echo '<div class="imagint-fbt__body">';
+		echo '<div class="eaddon-fbt__body">';
 
 		/* ---- Pictures ---- */
 		if ( $show_images ) {
-			echo '<ul class="imagint-fbt__pics" aria-hidden="true">';
+			echo '<ul class="eaddon-fbt__pics" aria-hidden="true">';
 			foreach ( $items as $i => $item ) {
 				$product = $item['product'];
 				if ( $i > 0 && 'yes' === $settings['show_plus'] ) {
-					echo '<li class="imagint-fbt__plus" data-plus-for="' . esc_attr( $product->get_id() ) . '">+</li>';
+					echo '<li class="eaddon-fbt__plus" data-plus-for="' . esc_attr( $product->get_id() ) . '">+</li>';
 				}
-				echo '<li class="imagint-fbt__pic" data-pic-for="' . esc_attr( $product->get_id() ) . '">';
+				echo '<li class="eaddon-fbt__pic" data-pic-for="' . esc_attr( $product->get_id() ) . '">';
 				echo '<a href="' . esc_url( get_permalink( $product->get_id() ) ) . '" tabindex="-1">' . $product->get_image( $settings['image_size'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WooCommerce escapes the image markup.
 				echo '</li>';
 			}
@@ -757,36 +757,36 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 		}
 
 		/* ---- List, total, button ---- */
-		echo '<div class="imagint-fbt__side">';
-		echo '<ul class="imagint-fbt__list">';
+		echo '<div class="eaddon-fbt__side">';
+		echo '<ul class="eaddon-fbt__list">';
 		foreach ( $items as $item ) {
 			$product  = $item['product'];
 			$is_main  = $item['main'];
 			$id       = $product->get_id();
 			$variable_main = $is_main && $variable;
-			$price    = $variable_main ? '' : Imagint_Bought_Together::display_price( $product );
-			$input_id = 'imagint-fbt-' . $this->get_id() . '-' . $id;
+			$price    = $variable_main ? '' : Eaddon_Bought_Together::display_price( $product );
+			$input_id = 'eaddon-fbt-' . $this->get_id() . '-' . $id;
 
-			echo '<li class="imagint-fbt__row' . ( $is_main ? ' is-main' : '' ) . '">';
-			echo '<input type="checkbox" class="imagint-fbt__check" id="' . esc_attr( $input_id ) . '" data-id="' . esc_attr( $id ) . '"'
+			echo '<li class="eaddon-fbt__row' . ( $is_main ? ' is-main' : '' ) . '">';
+			echo '<input type="checkbox" class="eaddon-fbt__check" id="' . esc_attr( $input_id ) . '" data-id="' . esc_attr( $id ) . '"'
 				. ( '' !== $price ? ' data-price="' . esc_attr( (string) $price ) . '"' : '' )
 				. ( $variable_main ? ' data-variable="1"' : '' )
 				. ( $is_main ? ' data-main="1" checked disabled' : ( $checked ? ' checked' : '' ) ) . '>';
-			echo '<label class="imagint-fbt__label" for="' . esc_attr( $input_id ) . '">';
-			echo '<span class="imagint-fbt__name">';
+			echo '<label class="eaddon-fbt__label" for="' . esc_attr( $input_id ) . '">';
+			echo '<span class="eaddon-fbt__name">';
 			if ( $is_main && '' !== trim( (string) $settings['main_label'] ) ) {
 				echo '<strong>' . esc_html( $settings['main_label'] ) . ':</strong> ';
 			}
 			echo esc_html( wp_strip_all_tags( $product->get_name() ) ) . '</span>';
 			echo '</label>';
-			echo '<span class="imagint-fbt__price">' . wp_kses_post( $product->get_price_html() ) . '</span>'; // Price of a variable product is its range until options are chosen.
+			echo '<span class="eaddon-fbt__price">' . wp_kses_post( $product->get_price_html() ) . '</span>'; // Price of a variable product is its range until options are chosen.
 			echo '</li>';
 		}
 		echo '</ul>';
 
-		echo '<div class="imagint-fbt__total"><span class="imagint-fbt__total-label">' . esc_html( $settings['total_label'] ) . '</span> <span class="imagint-fbt__sum" aria-live="polite"></span></div>';
-		echo '<button type="button" class="imagint-fbt__btn">' . esc_html( str_replace( '{count}', '', (string) $settings['button_text'] ) ) . '</button>';
-		echo '<div class="imagint-fbt__msg" role="status"></div>';
+		echo '<div class="eaddon-fbt__total"><span class="eaddon-fbt__total-label">' . esc_html( $settings['total_label'] ) . '</span> <span class="eaddon-fbt__sum" aria-live="polite"></span></div>';
+		echo '<button type="button" class="eaddon-fbt__btn">' . esc_html( str_replace( '{count}', '', (string) $settings['button_text'] ) ) . '</button>';
+		echo '<div class="eaddon-fbt__msg" role="status"></div>';
 		echo '</div>'; // side.
 
 		echo '</div>'; // body.
@@ -796,7 +796,7 @@ class Elementor_Frequently_Bought_Widget extends Imagint_Base_Widget {
 			$note = $sample
 				? __( 'Preview with your newest products, because this product has nothing to offer yet. On the live site the products set as Upsells, Cross-sells or related are shown.', 'elementor-addon' )
 				: __( 'Preview. Ticking boxes and the total work like on the live site, but nothing is added to the cart here.', 'elementor-addon' );
-			echo '<div class="imagint-fbt-notice">' . esc_html( $note ) . '</div>';
+			echo '<div class="eaddon-fbt-notice">' . esc_html( $note ) . '</div>';
 		}
 	}
 }

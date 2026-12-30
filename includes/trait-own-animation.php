@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_Own_Animation {
+trait Eaddon_Own_Animation {
 
 	protected function add_render_attributes() {
 		parent::add_render_attributes();

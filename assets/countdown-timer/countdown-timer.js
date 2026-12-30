@@ -80,7 +80,7 @@
             // Never save anything from the editor preview.
             if (editor) return now + duration;
 
-            var key = 'imagint_cd_' + (d.key || 'default');
+            var key = 'eaddon_cd_' + (d.key || 'default');
             var restart = d.restart === 'yes';
             var saved = readStore(key);
 
@@ -166,7 +166,7 @@
             }
 
             wrapper.classList.add('cdt-finished');
-            wrapper.dispatchEvent(new CustomEvent('imagint:countdown:finished', { bubbles: true }));
+            wrapper.dispatchEvent(new CustomEvent('eaddon:countdown:finished', { bubbles: true }));
         }
 
         /* ---------- Ticking ---------- */
@@ -199,7 +199,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_countdown_timer.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_countdown_timer.default', function ($scope) {
             initCountdown($scope[0].querySelector('.cdt-wrapper'));
         });
     }

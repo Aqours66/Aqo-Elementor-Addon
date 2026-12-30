@@ -20,9 +20,9 @@ class StaggerRenderTest extends TestCase {
 
 	/** Render and return array( printed HTML, the element ). */
 	private function render( $name, array $settings, $id = 'a1b2c3d' ) {
-		$settings  += array( 'imagint_isg_enable' => 'yes' );
+		$settings  += array( 'eaddon_isg_enable' => 'yes' );
 		$element    = new Eaa_Fake_Element( $name, $id, $settings );
-		$extension  = new Imagint_Extend_Stagger();
+		$extension  = new Eaddon_Extend_Stagger();
 		ob_start();
 		$extension->before_render( $element );
 		return array( ob_get_clean(), $element );
@@ -38,21 +38,21 @@ class StaggerRenderTest extends TestCase {
 		list( $html, $el ) = $this->render(
 			'container',
 			array(
-				'imagint_isg_effect'   => 'zoom_in',
-				'imagint_isg_order'    => 'center',
-				'imagint_isg_easing'   => 'bounce',
-				'imagint_isg_step'     => array( 'size' => 150 ),
-				'imagint_isg_duration' => array( 'size' => 900 ),
-				'imagint_isg_delay'    => array( 'size' => 200 ),
-				'imagint_isg_distance' => array( 'size' => 60 ),
-				'imagint_isg_offset'   => array( 'size' => 20 ),
-				'imagint_isg_repeat'   => 'yes',
-				'imagint_isg_selector' => '.my-card',
+				'eaddon_isg_effect'   => 'zoom_in',
+				'eaddon_isg_order'    => 'center',
+				'eaddon_isg_easing'   => 'bounce',
+				'eaddon_isg_step'     => array( 'size' => 150 ),
+				'eaddon_isg_duration' => array( 'size' => 900 ),
+				'eaddon_isg_delay'    => array( 'size' => 200 ),
+				'eaddon_isg_distance' => array( 'size' => 60 ),
+				'eaddon_isg_offset'   => array( 'size' => 20 ),
+				'eaddon_isg_repeat'   => 'yes',
+				'eaddon_isg_selector' => '.my-card',
 			)
 		);
 		$this->assertSame(
 			array(
-				'data-imagint-stagger' => '1',
+				'data-eaddon-stagger' => '1',
 				'data-isg-effect'      => 'zoom_in',
 				'data-isg-order'       => 'center',
 				'data-isg-ease'        => 'bounce',
@@ -87,11 +87,11 @@ class StaggerRenderTest extends TestCase {
 		list( , $el ) = $this->render(
 			'container',
 			array(
-				'imagint_isg_step'     => array( 'size' => 99999 ),
-				'imagint_isg_duration' => array( 'size' => 1 ),
-				'imagint_isg_delay'    => array( 'size' => -50 ),
-				'imagint_isg_distance' => array( 'size' => 3 ),
-				'imagint_isg_offset'   => array( 'size' => 400 ),
+				'eaddon_isg_step'     => array( 'size' => 99999 ),
+				'eaddon_isg_duration' => array( 'size' => 1 ),
+				'eaddon_isg_delay'    => array( 'size' => -50 ),
+				'eaddon_isg_distance' => array( 'size' => 3 ),
+				'eaddon_isg_offset'   => array( 'size' => 400 ),
 			)
 		);
 		$a = $this->attrs( $el );
@@ -103,7 +103,7 @@ class StaggerRenderTest extends TestCase {
 	}
 
 	public function test_a_value_that_is_not_a_number_falls_back_to_the_default() {
-		list( , $el ) = $this->render( 'container', array( 'imagint_isg_step' => array( 'size' => 'abc' ) ) );
+		list( , $el ) = $this->render( 'container', array( 'eaddon_isg_step' => array( 'size' => 'abc' ) ) );
 		$this->assertSame( '100', $this->attrs( $el )['data-isg-step'] );
 	}
 
@@ -111,9 +111,9 @@ class StaggerRenderTest extends TestCase {
 		list( , $el ) = $this->render(
 			'container',
 			array(
-				'imagint_isg_effect' => 'explode',
-				'imagint_isg_order'  => 'sideways',
-				'imagint_isg_easing' => 'wobble',
+				'eaddon_isg_effect' => 'explode',
+				'eaddon_isg_order'  => 'sideways',
+				'eaddon_isg_easing' => 'wobble',
 			)
 		);
 		$a = $this->attrs( $el );
@@ -123,14 +123,14 @@ class StaggerRenderTest extends TestCase {
 	}
 
 	public function test_every_listed_effect_is_accepted() {
-		foreach ( array_keys( Imagint_Extend_Stagger::effects() ) as $effect ) {
-			list( , $el ) = $this->render( 'container', array( 'imagint_isg_effect' => $effect ) );
+		foreach ( array_keys( Eaddon_Extend_Stagger::effects() ) as $effect ) {
+			list( , $el ) = $this->render( 'container', array( 'eaddon_isg_effect' => $effect ) );
 			$this->assertSame( $effect, $this->attrs( $el )['data-isg-effect'] );
 		}
 	}
 
 	public function test_nothing_is_printed_when_it_is_off_or_for_another_element() {
-		list( $html, $el ) = $this->render( 'container', array( 'imagint_isg_enable' => '' ) );
+		list( $html, $el ) = $this->render( 'container', array( 'eaddon_isg_enable' => '' ) );
 		$this->assertSame( '', $html );
 		$this->assertSame( array(), $this->attrs( $el ) );
 
@@ -179,23 +179,23 @@ class StaggerRenderTest extends TestCase {
 
 	public function test_the_live_page_enqueues_the_script_and_style() {
 		$this->render( 'container', array() );
-		$this->assertContains( Imagint_Extend_Stagger::SCRIPT_HANDLE, $GLOBALS['eaa_anim']['enqueued'] );
-		$this->assertContains( Imagint_Extend_Stagger::STYLE_HANDLE, $GLOBALS['eaa_anim']['enqueued'] );
+		$this->assertContains( Eaddon_Extend_Stagger::SCRIPT_HANDLE, $GLOBALS['eaa_anim']['enqueued'] );
+		$this->assertContains( Eaddon_Extend_Stagger::STYLE_HANDLE, $GLOBALS['eaa_anim']['enqueued'] );
 	}
 
 	// ------------------------------------------------------------ the inline hide style
 
 	public function test_the_hide_style_covers_the_default_children_of_the_container() {
 		list( $html ) = $this->render( 'container', array(), 'a1b2c3d' );
-		$host = '.elementor-element-a1b2c3d:not(.imagint-isg-ready)';
+		$host = '.elementor-element-a1b2c3d:not(.eaddon-isg-ready)';
 		$this->assertSame(
 			'<style>@media (scripting:enabled){'
 			. $host . ' > .elementor-element,'
 			. $host . ' > .e-con-inner > .elementor-element,'
 			. $host . ' > .elementor-container > .elementor-column,'
 			. $host . ' > .elementor-widget-wrap > .elementor-element'
-			. '{opacity:0;animation:imagint-isg-failsafe 0s linear 4s forwards}}'
-			. '@keyframes imagint-isg-failsafe{to{opacity:1}}</style>',
+			. '{opacity:0;animation:eaddon-isg-failsafe 0s linear 4s forwards}}'
+			. '@keyframes eaddon-isg-failsafe{to{opacity:1}}</style>',
 			$html
 		);
 	}
@@ -203,27 +203,27 @@ class StaggerRenderTest extends TestCase {
 	public function test_the_hide_style_only_hides_where_scripting_works_and_has_a_safety_net() {
 		list( $html ) = $this->render( 'container', array() );
 		$this->assertStringContainsString( '@media (scripting:enabled)', $html );
-		$this->assertStringContainsString( 'animation:imagint-isg-failsafe 0s linear 4s forwards', $html );
-		$this->assertStringContainsString( '@keyframes imagint-isg-failsafe{to{opacity:1}}', $html );
+		$this->assertStringContainsString( 'animation:eaddon-isg-failsafe 0s linear 4s forwards', $html );
+		$this->assertStringContainsString( '@keyframes eaddon-isg-failsafe{to{opacity:1}}', $html );
 	}
 
 	public function test_a_custom_selector_replaces_the_default_children_one_rule_per_part() {
-		list( $html ) = $this->render( 'container', array( 'imagint_isg_selector' => '.card, .tile' ), 'xyz9' );
-		$host = '.elementor-element-xyz9:not(.imagint-isg-ready)';
+		list( $html ) = $this->render( 'container', array( 'eaddon_isg_selector' => '.card, .tile' ), 'xyz9' );
+		$host = '.elementor-element-xyz9:not(.eaddon-isg-ready)';
 		$this->assertStringContainsString( $host . ' .card,' . $host . ' .tile{opacity:0', $html );
 		$this->assertStringNotContainsString( '.e-con-inner', $html );
 	}
 
 	public function test_a_widget_animates_its_own_items_and_ignores_a_typed_selector() {
-		list( $html, $el ) = $this->render( 'icon_list', array( 'imagint_isg_selector' => '.evil' ), 'w1' );
+		list( $html, $el ) = $this->render( 'icon_list', array( 'eaddon_isg_selector' => '.evil' ), 'w1' );
 		$this->assertSame( '.iil-item', $this->attrs( $el )['data-isg-selector'] );
-		$this->assertStringContainsString( '.elementor-element-w1:not(.imagint-isg-ready) .iil-item{opacity:0', $html );
+		$this->assertStringContainsString( '.elementor-element-w1:not(.eaddon-isg-ready) .iil-item{opacity:0', $html );
 		$this->assertStringNotContainsString( 'evil', $html );
 	}
 
 	public function test_a_widget_with_several_item_selectors_gets_a_rule_for_each() {
 		list( $html ) = $this->render( 'team_member', array(), 'tm' );
-		$host = '.elementor-element-tm:not(.imagint-isg-ready)';
+		$host = '.elementor-element-tm:not(.eaddon-isg-ready)';
 		$this->assertStringContainsString( $host . ' .itm-media,' . $host . ' .itm-body > *{opacity:0', $html );
 	}
 
@@ -236,7 +236,7 @@ class StaggerRenderTest extends TestCase {
 	public function test_the_style_tag_cannot_be_closed_by_a_selector() {
 		list( $html ) = $this->render(
 			'container',
-			array( 'imagint_isg_selector' => '.a</style><script>alert(1)</script>' )
+			array( 'eaddon_isg_selector' => '.a</style><script>alert(1)</script>' )
 		);
 		$this->assertSame( 1, substr_count( $html, '</style>' ) );
 		$this->assertStringNotContainsString( '<script', $html );
@@ -247,44 +247,44 @@ class StaggerRenderTest extends TestCase {
 
 	public function test_clean_selector_keeps_what_a_selector_needs() {
 		foreach ( array( '.card', '#hero .item', '.a > .b', '.a + .b', '.a ~ .b', '.a, .b', 'li:nth-child(2)', '[data-x="1"]', "[data-x='1']", 'a[href^="http"]', 'a[href$=".pdf"]', '*', '.a:not(.b)', '[lang|="en"]' ) as $selector ) {
-			$this->assertSame( $selector, Imagint_Extend_Stagger::clean_selector( $selector ), $selector );
+			$this->assertSame( $selector, Eaddon_Extend_Stagger::clean_selector( $selector ), $selector );
 		}
 	}
 
 	public function test_clean_selector_drops_everything_else() {
 		// The braces go, so a rule cannot be opened or closed; what is left is only text.
-		$this->assertSame( '.acolor: red', Imagint_Extend_Stagger::clean_selector( '.a{color: red}' ) );
-		$this->assertStringNotContainsString( '<', Imagint_Extend_Stagger::clean_selector( '.a</style>' ) );
+		$this->assertSame( '.acolor: red', Eaddon_Extend_Stagger::clean_selector( '.a{color: red}' ) );
+		$this->assertStringNotContainsString( '<', Eaddon_Extend_Stagger::clean_selector( '.a</style>' ) );
 		foreach ( array( '{', '}', ';', '<', '\\', '/', '@', '`', '!', '%', '&', '?' ) as $char ) {
-			$this->assertStringNotContainsString( $char, Imagint_Extend_Stagger::clean_selector( '.a' . $char . '.b' ), $char );
+			$this->assertStringNotContainsString( $char, Eaddon_Extend_Stagger::clean_selector( '.a' . $char . '.b' ), $char );
 		}
 	}
 
 	public function test_clean_selector_tidies_spaces_and_limits_the_length() {
-		$this->assertSame( '.a .b', Imagint_Extend_Stagger::clean_selector( "  .a \n\t .b  " ) );
-		$this->assertSame( '', Imagint_Extend_Stagger::clean_selector( '   ' ) );
-		$this->assertSame( '', Imagint_Extend_Stagger::clean_selector( null ) );
-		$this->assertSame( 200, strlen( Imagint_Extend_Stagger::clean_selector( str_repeat( '.a', 300 ) ) ) );
+		$this->assertSame( '.a .b', Eaddon_Extend_Stagger::clean_selector( "  .a \n\t .b  " ) );
+		$this->assertSame( '', Eaddon_Extend_Stagger::clean_selector( '   ' ) );
+		$this->assertSame( '', Eaddon_Extend_Stagger::clean_selector( null ) );
+		$this->assertSame( 200, strlen( Eaddon_Extend_Stagger::clean_selector( str_repeat( '.a', 300 ) ) ) );
 	}
 
 	public function test_children_css_puts_the_container_class_in_front_of_every_part() {
 		$this->assertSame(
 			array( '.h .a', '.h .b > .c' ),
-			Imagint_Extend_Stagger::children_css( '.h', '.a, .b > .c' )
+			Eaddon_Extend_Stagger::children_css( '.h', '.a, .b > .c' )
 		);
 		$this->assertSame(
 			array( '.h .a' ),
-			Imagint_Extend_Stagger::children_css( '.h', ' ,.a, , ' )
+			Eaddon_Extend_Stagger::children_css( '.h', ' ,.a, , ' )
 		);
-		$defaults = Imagint_Extend_Stagger::children_css( '.h', '' );
+		$defaults = Eaddon_Extend_Stagger::children_css( '.h', '' );
 		$this->assertCount( 4, $defaults );
 		$this->assertSame( '.h > .elementor-element', $defaults[0] );
 	}
 
 	public function test_a_custom_selector_that_cleans_to_nothing_uses_the_default_children() {
-		list( $html, $el ) = $this->render( 'container', array( 'imagint_isg_selector' => '{};<' ), 'q' );
+		list( $html, $el ) = $this->render( 'container', array( 'eaddon_isg_selector' => '{};<' ), 'q' );
 		$this->assertSame( '', $this->attrs( $el )['data-isg-selector'] );
-		$this->assertStringContainsString( '.elementor-element-q:not(.imagint-isg-ready) > .e-con-inner > .elementor-element', $html );
+		$this->assertStringContainsString( '.elementor-element-q:not(.eaddon-isg-ready) > .e-con-inner > .elementor-element', $html );
 	}
 
 	// ------------------------------------------------------------ Turn Off On Tablet / Mobile
@@ -297,16 +297,16 @@ class StaggerRenderTest extends TestCase {
 	}
 
 	public function test_off_on_tablet_hides_the_children_on_desktop_and_mobile_only() {
-		list( $html, $el ) = $this->render( 'container', array( 'imagint_isg_off_tablet' => 'yes' ) );
+		list( $html, $el ) = $this->render( 'container', array( 'eaddon_isg_off_tablet' => 'yes' ) );
 		$this->assertSame( '(min-width:1025px), (max-width:767.98px)', $this->attrs( $el )['data-isg-media'] );
 		$this->assertStringContainsString( '@media (scripting:enabled) and (min-width:1025px){', $html );
 		$this->assertStringContainsString( '@media (scripting:enabled) and (max-width:767.98px){', $html );
 		$this->assertStringNotContainsString( '1024.98px', $html );
-		$this->assertSame( 1, substr_count( $html, '@keyframes imagint-isg-failsafe' ) );
+		$this->assertSame( 1, substr_count( $html, '@keyframes eaddon-isg-failsafe' ) );
 	}
 
 	public function test_off_on_mobile_hides_the_children_on_desktop_and_tablet_only() {
-		list( $html, $el ) = $this->render( 'container', array( 'imagint_isg_off_mobile' => 'yes' ) );
+		list( $html, $el ) = $this->render( 'container', array( 'eaddon_isg_off_mobile' => 'yes' ) );
 		$this->assertSame( '(min-width:1025px), (min-width:768px) and (max-width:1024.98px)', $this->attrs( $el )['data-isg-media'] );
 		$this->assertStringNotContainsString( '(max-width:767.98px)', $html );
 	}
@@ -315,8 +315,8 @@ class StaggerRenderTest extends TestCase {
 		list( $html, $el ) = $this->render(
 			'container',
 			array(
-				'imagint_isg_off_tablet' => 'yes',
-				'imagint_isg_off_mobile' => 'yes',
+				'eaddon_isg_off_tablet' => 'yes',
+				'eaddon_isg_off_mobile' => 'yes',
 			)
 		);
 		$this->assertSame( '(min-width:1025px)', $this->attrs( $el )['data-isg-media'] );
@@ -325,8 +325,8 @@ class StaggerRenderTest extends TestCase {
 	}
 
 	public function test_every_limited_block_has_the_same_rule_and_the_same_safe_selector() {
-		list( $html ) = $this->render( 'container', array( 'imagint_isg_off_tablet' => 'yes' ), 'abc' );
-		$this->assertSame( 2, substr_count( $html, 'opacity:0;animation:imagint-isg-failsafe 0s linear 4s forwards}' ) );
-		$this->assertSame( 8, substr_count( $html, '.elementor-element-abc:not(.imagint-isg-ready)' ) );
+		list( $html ) = $this->render( 'container', array( 'eaddon_isg_off_tablet' => 'yes' ), 'abc' );
+		$this->assertSame( 2, substr_count( $html, 'opacity:0;animation:eaddon-isg-failsafe 0s linear 4s forwards}' ) );
+		$this->assertSame( 8, substr_count( $html, '.elementor-element-abc:not(.eaddon-isg-ready)' ) );
 	}
 }

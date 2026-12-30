@@ -8,7 +8,7 @@
  *
  * Optional "Back In Stock" email signup: a small form for visitors to leave
  * their email on a product that is out of stock (or on an out of stock
- * variation). The emails are sent by Imagint_Back_In_Stock when the product is
+ * variation). The emails are sent by Eaddon_Back_In_Stock when the product is
  * available again.
  *
  * @package Elementor_Addon
@@ -22,13 +22,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
+class Elementor_Product_Stock_Widget extends Eaddon_Base_Widget {
 
-	use Imagint_Product_Context;
-	use Imagint_Product_Data_Widget;
+	use Eaddon_Product_Context;
+	use Eaddon_Product_Data_Widget;
 
 	public function get_name() {
-		return 'imagint_product_stock';
+		return 'eaddon_product_stock';
 	}
 
 	public function get_title() {
@@ -148,7 +148,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			'bis_enable',
 			array(
 				'label'        => __( 'Show Email Signup', 'elementor-addon' ),
-				'description'  => __( 'A form for visitors to be emailed once when the product is back in stock. It shows for products that are out of stock, and for variations that are out of stock. To see who is waiting, download the list, or change the email text, open Imagint Addons > Back In Stock.', 'elementor-addon' ),
+				'description'  => __( 'A form for visitors to be emailed once when the product is back in stock. It shows for products that are out of stock, and for variations that are out of stock. To see who is waiting, download the list, or change the email text, open Elementor Addon > Back In Stock.', 'elementor-addon' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 			)
@@ -266,7 +266,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'stock_typo',
-				'selector' => '{{WRAPPER}} .imagint-pd-stock',
+				'selector' => '{{WRAPPER}} .eaddon-pd-stock',
 			)
 		);
 
@@ -282,7 +282,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => $label,
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-pd-stock--' . $state => 'color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-pd-stock--' . $state => 'color: {{VALUE}};' ),
 				)
 			);
 		}
@@ -294,7 +294,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 4, 'max' => 24 ) ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-pd-stock__dot' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-pd-stock__dot' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
 				'condition'  => array( 'show_dot' => 'yes' ),
 			)
 		);
@@ -320,9 +320,9 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-bis__form'  => 'gap: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-bis__row'   => 'gap: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-bis__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bis__form'  => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bis__row'   => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-bis__heading' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -340,7 +340,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'bis_heading_typo',
-				'selector' => '{{WRAPPER}} .imagint-bis__heading',
+				'selector' => '{{WRAPPER}} .eaddon-bis__heading',
 			)
 		);
 
@@ -349,7 +349,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bis__heading' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bis__heading' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -366,7 +366,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'bis_input_typo',
-				'selector' => '{{WRAPPER}} .imagint-bis__input',
+				'selector' => '{{WRAPPER}} .eaddon-bis__input',
 			)
 		);
 
@@ -375,7 +375,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Text Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bis__input' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bis__input' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -384,7 +384,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bis__input' => 'background-color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bis__input' => 'background-color: {{VALUE}};' ),
 			)
 		);
 
@@ -392,7 +392,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'bis_input_border',
-				'selector' => '{{WRAPPER}} .imagint-bis__input',
+				'selector' => '{{WRAPPER}} .eaddon-bis__input',
 			)
 		);
 
@@ -402,7 +402,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Border Radius', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bis__input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bis__input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -412,7 +412,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bis__input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bis__input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -429,7 +429,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'bis_button_typo',
-				'selector' => '{{WRAPPER}} .imagint-bis__btn',
+				'selector' => '{{WRAPPER}} .eaddon-bis__btn',
 			)
 		);
 
@@ -446,7 +446,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Text Color', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-bis__btn' . $state[1] => 'color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-bis__btn' . $state[1] => 'color: {{VALUE}};' ),
 				)
 			);
 
@@ -455,7 +455,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				array(
 					'label'     => __( 'Background', 'elementor-addon' ),
 					'type'      => Controls_Manager::COLOR,
-					'selectors' => array( '{{WRAPPER}} .imagint-bis__btn' . $state[1] => 'background-color: {{VALUE}};' ),
+					'selectors' => array( '{{WRAPPER}} .eaddon-bis__btn' . $state[1] => 'background-color: {{VALUE}};' ),
 				)
 			);
 
@@ -471,7 +471,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
 				'separator'  => 'before',
-				'selectors'  => array( '{{WRAPPER}} .imagint-bis__btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bis__btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -481,7 +481,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 				'label'      => __( 'Padding', 'elementor-addon' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
-				'selectors'  => array( '{{WRAPPER}} .imagint-bis__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+				'selectors'  => array( '{{WRAPPER}} .eaddon-bis__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
 
@@ -498,7 +498,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'bis_msg_typo',
-				'selector' => '{{WRAPPER}} .imagint-bis__msg, {{WRAPPER}} .imagint-bis__consent',
+				'selector' => '{{WRAPPER}} .eaddon-bis__msg, {{WRAPPER}} .eaddon-bis__consent',
 			)
 		);
 
@@ -507,7 +507,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Success Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bis__msg--ok' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bis__msg--ok' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -516,7 +516,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			array(
 				'label'     => __( 'Error Color', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
-				'selectors' => array( '{{WRAPPER}} .imagint-bis__msg--err' => 'color: {{VALUE}};' ),
+				'selectors' => array( '{{WRAPPER}} .eaddon-bis__msg--err' => 'color: {{VALUE}};' ),
 			)
 		);
 
@@ -530,7 +530,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 			return;
 		}
 
-		$html = Imagint_Product_Data::stock_html(
+		$html = Eaddon_Product_Data::stock_html(
 			$product,
 			array(
 				'in_text'        => isset( $s['in_text'] ) ? $s['in_text'] : __( 'In stock', 'elementor-addon' ),
@@ -544,7 +544,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 		);
 
 		if ( 'yes' === ( isset( $s['bis_enable'] ) ? $s['bis_enable'] : '' ) ) {
-			$html .= Imagint_Back_In_Stock::form_html(
+			$html .= Eaddon_Back_In_Stock::form_html(
 				$product,
 				array(
 					'heading'      => isset( $s['bis_heading'] ) ? $s['bis_heading'] : '',
@@ -559,7 +559,7 @@ class Elementor_Product_Stock_Widget extends Imagint_Base_Widget {
 					'text_instock' => isset( $s['bis_text_instock'] ) ? $s['bis_text_instock'] : __( 'Good news, this product is already in stock.', 'elementor-addon' ),
 					'text_error'   => isset( $s['bis_text_error'] ) ? $s['bis_text_error'] : __( 'Something went wrong. Please try again in a moment.', 'elementor-addon' ),
 					// In the editor the form always shows (so it can be styled) and never sends anything.
-					'preview'      => Imagint_Product_Data::editing(),
+					'preview'      => Eaddon_Product_Data::editing(),
 				)
 			);
 		}

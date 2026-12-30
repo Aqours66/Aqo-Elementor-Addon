@@ -11,7 +11,7 @@ require_once __DIR__ . '/theme-builder-stubs.php';
 class ThemeBuilderStartersTest extends TestCase {
 
 	private function call_private( $method, array $args = array() ) {
-		$ref = new ReflectionMethod( 'Imagint_Theme_Builder', $method );
+		$ref = new ReflectionMethod( 'Eaddon_Theme_Builder', $method );
 		$ref->setAccessible( true );
 		return $ref->invokeArgs( null, $args );
 	}
@@ -30,7 +30,7 @@ class ThemeBuilderStartersTest extends TestCase {
 
 	public function test_there_is_a_starter_for_each_woocommerce_page() {
 		$types = array();
-		foreach ( Imagint_Theme_Builder::starters() as $starter ) {
+		foreach ( Eaddon_Theme_Builder::starters() as $starter ) {
 			$types[] = $starter['type'];
 		}
 		sort( $types );
@@ -38,12 +38,12 @@ class ThemeBuilderStartersTest extends TestCase {
 	}
 
 	public function test_every_starter_file_is_a_valid_template_of_its_type() {
-		foreach ( Imagint_Theme_Builder::starters() as $slug => $starter ) {
+		foreach ( Eaddon_Theme_Builder::starters() as $slug => $starter ) {
 			$entry = $this->call_private( 'starter_entry', array( $slug ) );
 			$this->assertIsArray( $entry, $slug );
 			$this->assertSame( $starter['type'], $entry['type'], $slug );
 			$this->assertSame( 'draft', $entry['status'], "$slug starts as a draft" );
-			$this->assertArrayHasKey( $entry['type'], Imagint_Theme_Builder::types(), $slug );
+			$this->assertArrayHasKey( $entry['type'], Eaddon_Theme_Builder::types(), $slug );
 			$this->assertNotEmpty( $entry['elementor']['data'], $slug );
 		}
 	}
@@ -58,7 +58,7 @@ class ThemeBuilderStartersTest extends TestCase {
 			$entry = $this->call_private( 'starter_entry', array( $slug ) );
 			$count = 0;
 			foreach ( $this->elements( $entry['elementor']['data'] ) as $el ) {
-				if ( isset( $el['widgetType'] ) && 'imagint_woo_page' === $el['widgetType'] ) {
+				if ( isset( $el['widgetType'] ) && 'eaddon_woo_page' === $el['widgetType'] ) {
 					++$count;
 				}
 			}
@@ -71,12 +71,12 @@ class ThemeBuilderStartersTest extends TestCase {
 		foreach ( $this->process_starters() as $slug ) {
 			$entry = $this->call_private( 'starter_entry', array( $slug ) );
 			$json  = json_encode( $entry['elementor']['data'] );
-			$this->assertSame( 1, preg_match( '/"widgetType"\s*:\s*"imagint_woo_page"/', $json ), $slug );
+			$this->assertSame( 1, preg_match( '/"widgetType"\s*:\s*"eaddon_woo_page"/', $json ), $slug );
 		}
 	}
 
 	public function test_element_ids_are_unique_in_each_starter() {
-		foreach ( array_keys( Imagint_Theme_Builder::starters() ) as $slug ) {
+		foreach ( array_keys( Eaddon_Theme_Builder::starters() ) as $slug ) {
 			$entry = $this->call_private( 'starter_entry', array( $slug ) );
 			$ids   = array();
 			foreach ( $this->elements( $entry['elementor']['data'] ) as $el ) {
@@ -88,12 +88,12 @@ class ThemeBuilderStartersTest extends TestCase {
 	}
 
 	public function test_the_shop_toolbar_is_empty_without_woocommerce() {
-		$this->assertSame( '', Imagint_Theme_Builder::shop_toolbar() );
+		$this->assertSame( '', Eaddon_Theme_Builder::shop_toolbar() );
 	}
 
 	public function test_an_unknown_starter_is_refused() {
 		$this->assertNull( $this->call_private( 'starter_entry', array( '../../etc/passwd' ) ) );
 		$this->assertNull( $this->call_private( 'starter_entry', array( 'nope' ) ) );
-		$this->assertSame( 0, Imagint_Theme_Builder::install_starter( 'nope' ) );
+		$this->assertSame( 0, Eaddon_Theme_Builder::install_starter( 'nope' ) );
 	}
 }

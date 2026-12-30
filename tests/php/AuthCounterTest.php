@@ -24,7 +24,7 @@ class AuthCounterTest extends TestCase {
 
 		$seen = array();
 		for ( $i = 0; $i < 9; $i++ ) {
-			$seen[] = Imagint_Auth::count_attempt( 'k', 600 );
+			$seen[] = Eaddon_Auth::count_attempt( 'k', 600 );
 		}
 		$this->assertSame( range( 1, 9 ), $seen );
 	}

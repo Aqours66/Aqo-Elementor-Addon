@@ -3,56 +3,56 @@
 	'use strict';
 
 	document.addEventListener('DOMContentLoaded', function () {
-		var box = document.querySelector('.imagint-tb');
+		var box = document.querySelector('.eaddon-tb');
 		if (!box) return;
 
-		var rows = box.querySelector('.imagint-tb-rows');
-		var tpl = box.querySelector('.imagint-tb-row-template');
-		var addBtn = box.querySelector('.imagint-tb-add');
-		var typeSel = box.querySelector('#imagint_tb_type');
-		var headerOnly = box.querySelectorAll('.imagint-tb-header-only');
-		var condOnly = box.querySelectorAll('.imagint-tb-cond-only');
-		var loopOnly = box.querySelectorAll('.imagint-tb-loop-only');
-		var singleOnly = box.querySelectorAll('.imagint-tb-single-only');
-		var productOnly = box.querySelectorAll('.imagint-tb-product-only');
-		var sectionOnly = box.querySelectorAll('.imagint-tb-section-only');
-		var previewOnly = box.querySelectorAll('.imagint-tb-preview-only');
-		var popupOnly = box.querySelectorAll('.imagint-tb-popup-only');
-		var searchOnly = box.querySelectorAll('.imagint-tb-search-only');
-		var notFoundOnly = box.querySelectorAll('.imagint-tb-notfound-only');
-		var prodCatOnly = box.querySelectorAll('.imagint-tb-prodcat-only');
-		var authorOnly = box.querySelectorAll('.imagint-tb-author-only');
-		var dateOnly = box.querySelectorAll('.imagint-tb-date-only');
+		var rows = box.querySelector('.eaddon-tb-rows');
+		var tpl = box.querySelector('.eaddon-tb-row-template');
+		var addBtn = box.querySelector('.eaddon-tb-add');
+		var typeSel = box.querySelector('#eaddon_tb_type');
+		var headerOnly = box.querySelectorAll('.eaddon-tb-header-only');
+		var condOnly = box.querySelectorAll('.eaddon-tb-cond-only');
+		var loopOnly = box.querySelectorAll('.eaddon-tb-loop-only');
+		var singleOnly = box.querySelectorAll('.eaddon-tb-single-only');
+		var productOnly = box.querySelectorAll('.eaddon-tb-product-only');
+		var sectionOnly = box.querySelectorAll('.eaddon-tb-section-only');
+		var previewOnly = box.querySelectorAll('.eaddon-tb-preview-only');
+		var popupOnly = box.querySelectorAll('.eaddon-tb-popup-only');
+		var searchOnly = box.querySelectorAll('.eaddon-tb-search-only');
+		var notFoundOnly = box.querySelectorAll('.eaddon-tb-notfound-only');
+		var prodCatOnly = box.querySelectorAll('.eaddon-tb-prodcat-only');
+		var authorOnly = box.querySelectorAll('.eaddon-tb-author-only');
+		var dateOnly = box.querySelectorAll('.eaddon-tb-date-only');
 		var popupFields = box.querySelectorAll('[data-show-for]');
-		var scrollToggle = box.querySelector('.imagint-tb-scroll-toggle');
-		var scrollOptions = box.querySelector('.imagint-tb-scroll-options');
-		var idHelp = box.querySelector('.imagint-tb-idhelp');
-		var typeHint = box.querySelector('.imagint-tb-type-hint');
+		var scrollToggle = box.querySelector('.eaddon-tb-scroll-toggle');
+		var scrollOptions = box.querySelector('.eaddon-tb-scroll-options');
+		var idHelp = box.querySelector('.eaddon-tb-idhelp');
+		var typeHint = box.querySelector('.eaddon-tb-type-hint');
 		var counter = Date.now();
 
 		function syncRow(row) {
-			var sel = row.querySelector('.imagint-tb-loc');
-			var picker = row.querySelector('.imagint-tb-picker');
+			var sel = row.querySelector('.eaddon-tb-loc');
+			var picker = row.querySelector('.eaddon-tb-picker');
 			var opt = sel.options[sel.selectedIndex];
 			if (picker) picker.style.display = opt && opt.getAttribute('data-ids') === '1' ? '' : 'none';
 		}
 
 		/* ---- Search picker (specific pages / terms) ---- */
-		var cfg = window.ImagintTB || {};
+		var cfg = window.EaddonTB || {};
 		var timer = null;
 		var reqId = 0;
 
 		function getIds(row) {
-			var v = row.querySelector('.imagint-tb-ids').value;
+			var v = row.querySelector('.eaddon-tb-ids').value;
 			return v.split(',').map(function (x) { return parseInt(x, 10); }).filter(function (x) { return x > 0; });
 		}
 
 		function setIds(row, list) {
-			row.querySelector('.imagint-tb-ids').value = list.join(', ');
+			row.querySelector('.eaddon-tb-ids').value = list.join(', ');
 		}
 
 		function closeResults(row) {
-			var ul = row.querySelector('.imagint-tb-results');
+			var ul = row.querySelector('.eaddon-tb-results');
 			if (ul) { ul.hidden = true; ul.innerHTML = ''; }
 		}
 
@@ -63,32 +63,32 @@
 			setIds(row, list);
 
 			var chip = document.createElement('span');
-			chip.className = 'imagint-tb-chip';
+			chip.className = 'eaddon-tb-chip';
 			chip.setAttribute('data-id', String(id));
 			var t = document.createElement('span');
-			t.className = 'imagint-tb-chip-t';
+			t.className = 'eaddon-tb-chip-t';
 			t.textContent = title;
 			var small = document.createElement('small');
 			small.textContent = '#' + id;
 			var x = document.createElement('button');
 			x.type = 'button';
-			x.className = 'imagint-tb-chip-x';
+			x.className = 'eaddon-tb-chip-x';
 			x.setAttribute('aria-label', 'Remove');
 			x.innerHTML = '&times;';
 			chip.appendChild(t);
 			chip.appendChild(document.createTextNode(' '));
 			chip.appendChild(small);
 			chip.appendChild(x);
-			row.querySelector('.imagint-tb-chips').appendChild(chip);
+			row.querySelector('.eaddon-tb-chips').appendChild(chip);
 		}
 
 		function runSearch(row) {
-			var input = row.querySelector('.imagint-tb-search');
-			var ul = row.querySelector('.imagint-tb-results');
-			var sel = row.querySelector('.imagint-tb-loc');
+			var input = row.querySelector('.eaddon-tb-search');
+			var ul = row.querySelector('.eaddon-tb-results');
+			var sel = row.querySelector('.eaddon-tb-loc');
 			if (!input || !ul || !cfg.ajax) return;
 			var my = ++reqId;
-			var url = cfg.ajax + '?action=imagint_tb_search&nonce=' + encodeURIComponent(cfg.nonce) +
+			var url = cfg.ajax + '?action=eaddon_tb_search&nonce=' + encodeURIComponent(cfg.nonce) +
 				'&loc=' + encodeURIComponent(sel.value) + '&q=' + encodeURIComponent(input.value);
 			fetch(url, { credentials: 'same-origin' })
 				.then(function (r) { return r.json(); })
@@ -101,7 +101,7 @@
 					ul.innerHTML = '';
 					if (!items.length) {
 						var none = document.createElement('li');
-						none.className = 'imagint-tb-none';
+						none.className = 'eaddon-tb-none';
 						none.textContent = cfg.noMatch || 'No results';
 						ul.appendChild(none);
 					} else {
@@ -124,22 +124,22 @@
 		}
 
 		rows.addEventListener('focusin', function (e) {
-			if (e.target.classList.contains('imagint-tb-search')) runSearch(e.target.closest('.imagint-tb-row'));
+			if (e.target.classList.contains('eaddon-tb-search')) runSearch(e.target.closest('.eaddon-tb-row'));
 		});
 
 		rows.addEventListener('input', function (e) {
-			if (!e.target.classList.contains('imagint-tb-search')) return;
-			var row = e.target.closest('.imagint-tb-row');
+			if (!e.target.classList.contains('eaddon-tb-search')) return;
+			var row = e.target.closest('.eaddon-tb-row');
 			clearTimeout(timer);
 			timer = setTimeout(function () { runSearch(row); }, 250);
 		});
 
 		rows.addEventListener('keydown', function (e) {
-			if (!e.target.classList.contains('imagint-tb-search')) return;
-			var row = e.target.closest('.imagint-tb-row');
+			if (!e.target.classList.contains('eaddon-tb-search')) return;
+			var row = e.target.closest('.eaddon-tb-row');
 			if (e.key === 'Enter') {
 				e.preventDefault(); // never submit the post form from the search box
-				var first = row.querySelector('.imagint-tb-results li[data-id]');
+				var first = row.querySelector('.eaddon-tb-results li[data-id]');
 				if (first) first.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
 			} else if (e.key === 'Escape') {
 				closeResults(row);
@@ -148,32 +148,32 @@
 
 		// mousedown (not click) so it fires before the input loses focus.
 		rows.addEventListener('mousedown', function (e) {
-			var li = e.target.closest ? e.target.closest('.imagint-tb-results li[data-id]') : null;
+			var li = e.target.closest ? e.target.closest('.eaddon-tb-results li[data-id]') : null;
 			if (!li) return;
 			e.preventDefault();
-			var row = li.closest('.imagint-tb-row');
+			var row = li.closest('.eaddon-tb-row');
 			addChip(row, parseInt(li.getAttribute('data-id'), 10), li.getAttribute('data-title') || '');
-			var input = row.querySelector('.imagint-tb-search');
+			var input = row.querySelector('.eaddon-tb-search');
 			input.value = '';
 			closeResults(row);
 			input.focus();
 		});
 
 		rows.addEventListener('focusout', function (e) {
-			if (!e.target.classList.contains('imagint-tb-search')) return;
-			var row = e.target.closest('.imagint-tb-row');
+			if (!e.target.classList.contains('eaddon-tb-search')) return;
+			var row = e.target.closest('.eaddon-tb-row');
 			setTimeout(function () { closeResults(row); }, 150);
 		});
 
 		document.addEventListener('keydown', function (e) {
-			if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('imagint-tb-search')) e.preventDefault();
+			if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('eaddon-tb-search')) e.preventDefault();
 		}, true);
 
 		function syncAll() {
 			var any = false;
-			Array.prototype.forEach.call(rows.querySelectorAll('.imagint-tb-row'), function (row) {
+			Array.prototype.forEach.call(rows.querySelectorAll('.eaddon-tb-row'), function (row) {
 				syncRow(row);
-				var sel = row.querySelector('.imagint-tb-loc');
+				var sel = row.querySelector('.eaddon-tb-loc');
 				var opt = sel.options[sel.selectedIndex];
 				if (opt && opt.getAttribute('data-ids') === '1') any = true;
 			});
@@ -233,7 +233,7 @@
 		function syncPopup() {
 			Array.prototype.forEach.call(popupFields, function (el) {
 				var rule = (el.getAttribute('data-show-for') || '').split(':');
-				var select = rule[0] === 'trigger' ? box.querySelector('#imagint_tb_popup_trigger') : box.querySelector('#imagint_tb_popup_freq');
+				var select = rule[0] === 'trigger' ? box.querySelector('#eaddon_tb_popup_trigger') : box.querySelector('#eaddon_tb_popup_freq');
 				// A rule may list several values ("freq:days,confirm").
 				el.style.display = !select || (rule[1] || '').split(',').indexOf(select.value) !== -1 ? '' : 'none';
 			});
@@ -258,30 +258,30 @@
 		}
 
 		rows.addEventListener('change', function (e) {
-			if (e.target.classList.contains('imagint-tb-loc')) {
+			if (e.target.classList.contains('eaddon-tb-loc')) {
 				// IDs of one kind (posts / a taxonomy) mean nothing for another, so start clean.
-				var row = e.target.closest('.imagint-tb-row');
+				var row = e.target.closest('.eaddon-tb-row');
 				setIds(row, []);
-				row.querySelector('.imagint-tb-chips').innerHTML = '';
-				row.querySelector('.imagint-tb-search').value = '';
+				row.querySelector('.eaddon-tb-chips').innerHTML = '';
+				row.querySelector('.eaddon-tb-search').value = '';
 				closeResults(row);
 				syncAll();
 			}
 		});
 
 		rows.addEventListener('click', function (e) {
-			if (e.target.classList.contains('imagint-tb-chip-x')) {
+			if (e.target.classList.contains('eaddon-tb-chip-x')) {
 				e.preventDefault();
-				var chip = e.target.closest('.imagint-tb-chip');
-				var crow = e.target.closest('.imagint-tb-row');
+				var chip = e.target.closest('.eaddon-tb-chip');
+				var crow = e.target.closest('.eaddon-tb-row');
 				var cid = parseInt(chip.getAttribute('data-id'), 10);
 				setIds(crow, getIds(crow).filter(function (x) { return x !== cid; }));
 				chip.remove();
 				return;
 			}
-			if (e.target.classList.contains('imagint-tb-remove')) {
+			if (e.target.classList.contains('eaddon-tb-remove')) {
 				e.preventDefault();
-				var row = e.target.closest('.imagint-tb-row');
+				var row = e.target.closest('.eaddon-tb-row');
 				if (row) row.remove();
 				syncAll();
 			}
@@ -290,17 +290,17 @@
 		if (addBtn) addBtn.addEventListener('click', addRow);
 		if (typeSel) typeSel.addEventListener('change', syncType);
 		if (scrollToggle) scrollToggle.addEventListener('change', syncScroll);
-		Array.prototype.forEach.call(box.querySelectorAll('#imagint_tb_popup_trigger, #imagint_tb_popup_freq'), function (el) {
+		Array.prototype.forEach.call(box.querySelectorAll('#eaddon_tb_popup_trigger, #eaddon_tb_popup_freq'), function (el) {
 			el.addEventListener('change', syncPopup);
 		});
 
 		/* ---- Popup preset library: fills the form fields, nothing is saved until Update ---- */
-		Array.prototype.forEach.call(box.querySelectorAll('.imagint-tb-preset'), function (card) {
+		Array.prototype.forEach.call(box.querySelectorAll('.eaddon-tb-preset'), function (card) {
 			card.addEventListener('click', function () {
 				var values = {};
 				try { values = JSON.parse(card.getAttribute('data-values') || '{}'); } catch (err) { return; }
 				Object.keys(values).forEach(function (key) {
-					var field = box.querySelector('[name="imagint_tb_popup[' + key + ']"]');
+					var field = box.querySelector('[name="eaddon_tb_popup[' + key + ']"]');
 					if (!field) return;
 					if (field.type === 'checkbox') {
 						field.checked = !!Number(values[key]);
@@ -309,24 +309,24 @@
 					}
 				});
 				syncPopup();
-				Array.prototype.forEach.call(box.querySelectorAll('.imagint-tb-preset'), function (c) {
+				Array.prototype.forEach.call(box.querySelectorAll('.eaddon-tb-preset'), function (c) {
 					c.classList.toggle('is-active', c === card);
 				});
-				var status = box.querySelector('.imagint-tb-preset-status');
+				var status = box.querySelector('.eaddon-tb-preset-status');
 				if (status) {
-					status.textContent = '\u201c' + card.querySelector('.imagint-tb-preset__name').textContent + '\u201d applied. Review the settings below, then click Update to save.';
+					status.textContent = '\u201c' + card.querySelector('.eaddon-tb-preset__name').textContent + '\u201d applied. Review the settings below, then click Update to save.';
 				}
 			});
 		});
 
 		/* ---- Loop item: single "preview post" picker ---- */
-		var prevBox = box.querySelector('.imagint-tb-prev-picker');
+		var prevBox = box.querySelector('.eaddon-tb-prev-picker');
 		if (prevBox) {
-			var pIn = prevBox.querySelector('.imagint-tb-search');
-			var pUl = prevBox.querySelector('.imagint-tb-results');
-			var pId = prevBox.querySelector('.imagint-tb-prev-id');
-			var pChips = prevBox.querySelector('.imagint-tb-chips');
-			var pType = box.querySelector('#imagint_tb_preview_pt');
+			var pIn = prevBox.querySelector('.eaddon-tb-search');
+			var pUl = prevBox.querySelector('.eaddon-tb-results');
+			var pId = prevBox.querySelector('.eaddon-tb-prev-id');
+			var pChips = prevBox.querySelector('.eaddon-tb-chips');
+			var pType = box.querySelector('#eaddon_tb_preview_pt');
 			var pTimer = null;
 			var pReq = 0;
 
@@ -337,16 +337,16 @@
 				pChips.innerHTML = '';
 				if (!id) return;
 				var chip = document.createElement('span');
-				chip.className = 'imagint-tb-chip';
+				chip.className = 'eaddon-tb-chip';
 				chip.setAttribute('data-id', String(id));
 				var t = document.createElement('span');
-				t.className = 'imagint-tb-chip-t';
+				t.className = 'eaddon-tb-chip-t';
 				t.textContent = title;
 				var small = document.createElement('small');
 				small.textContent = '#' + id;
 				var x = document.createElement('button');
 				x.type = 'button';
-				x.className = 'imagint-tb-chip-x';
+				x.className = 'eaddon-tb-chip-x';
 				x.setAttribute('aria-label', 'Remove');
 				x.innerHTML = '&times;';
 				chip.appendChild(t);
@@ -359,7 +359,7 @@
 			var pSearch = function () {
 				if (!cfg.ajax) return;
 				var my = ++pReq;
-				var url = cfg.ajax + '?action=imagint_tb_search&nonce=' + encodeURIComponent(cfg.nonce) +
+				var url = cfg.ajax + '?action=eaddon_tb_search&nonce=' + encodeURIComponent(cfg.nonce) +
 					'&loc=singular_id&pt=' + encodeURIComponent(pType ? pType.value : '') + '&q=' + encodeURIComponent(pIn.value);
 				fetch(url, { credentials: 'same-origin' })
 					.then(function (r) { return r.json(); })
@@ -369,7 +369,7 @@
 						pUl.innerHTML = '';
 						if (!items.length) {
 							var none = document.createElement('li');
-							none.className = 'imagint-tb-none';
+							none.className = 'eaddon-tb-none';
 							none.textContent = cfg.noMatch || 'No results';
 							pUl.appendChild(none);
 						} else {
@@ -415,7 +415,7 @@
 				pClose();
 			});
 			pChips.addEventListener('click', function (e) {
-				if (e.target.classList.contains('imagint-tb-chip-x')) {
+				if (e.target.classList.contains('eaddon-tb-chip-x')) {
 					e.preventDefault();
 					pSet(0);
 				}

@@ -8,11 +8,11 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 
-class Elementor_Side_Image_Slider_Widget extends \Imagint_Base_Widget
+class Elementor_Side_Image_Slider_Widget extends \Eaddon_Base_Widget
 {
 
-	use \Imagint_Dynamic_Source;
-	use \Imagint_Lightbox_Support;
+	use \Eaddon_Dynamic_Source;
+	use \Eaddon_Lightbox_Support;
 
     protected function get_dynamic_config()
     {
@@ -488,7 +488,7 @@ class Elementor_Side_Image_Slider_Widget extends \Imagint_Base_Widget
 	/**
 	 * Which elements the shared lightbox treats as gallery items.
 	 */
-	protected function imagint_lightbox_selectors() {
+	protected function eaddon_lightbox_selectors() {
 		return array(
 			'item' => '.slide-image',
 			'visibleOnly' => false,

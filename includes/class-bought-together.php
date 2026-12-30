@@ -19,7 +19,7 @@
  * One WooCommerce AJAX endpoint (it runs through ?wc-ajax=..., the same fast
  * route WooCommerce uses for its own cart requests):
  *
- *   imagint_fbt_add  POST  ids, main_id, main_variation_id, attr[...]
+ *   eaddon_fbt_add  POST  ids, main_id, main_variation_id, attr[...]
  *                          Adds each product to the cart through WooCommerce's
  *                          own add_to_cart(), so stock limits, "sold
  *                          individually", minimum quantities and every other
@@ -27,8 +27,8 @@
  *                          fragments (the Mini Cart refreshes itself).
  *
  * Filters:
- *   imagint_fbt_max_items ( int )   most products offered with the main one, 1 to 5 (default 3, the widget's own setting wins).
- *   imagint_fbt_item_ids  ( int[], WC_Product $main, array $settings )  the companion IDs before they are checked.
+ *   eaddon_fbt_max_items ( int )   most products offered with the main one, 1 to 5 (default 3, the widget's own setting wins).
+ *   eaddon_fbt_item_ids  ( int[], WC_Product $main, array $settings )  the companion IDs before they are checked.
  *
  * @package Elementor_Addon
  */
@@ -37,18 +37,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Imagint_Bought_Together {
+class Eaddon_Bought_Together {
 
 	/** Most products one request may add (the main one and its companions). */
 	const MAX_ADD = 8;
 
 	public static function init() {
-		// Switched off on the Imagint Addons > WooCommerce screen.
-		if ( ! Imagint_Woo_Settings::is_enabled( 'bought-together' ) ) {
+		// Switched off on the Elementor Addon > WooCommerce screen.
+		if ( ! Eaddon_Woo_Settings::is_enabled( 'bought-together' ) ) {
 			return;
 		}
 
-		add_action( 'wc_ajax_imagint_fbt_add', array( __CLASS__, 'ajax_add' ) );
+		add_action( 'wc_ajax_eaddon_fbt_add', array( __CLASS__, 'ajax_add' ) );
 
 		// Safety net: the widget prints the settings itself, this covers pages where it could not.
 		add_action( 'wp_footer', array( __CLASS__, 'print_config' ), 4 );
@@ -61,9 +61,9 @@ class Imagint_Bought_Together {
 	/** URL of the endpoint. */
 	public static function endpoint() {
 		if ( class_exists( 'WC_AJAX' ) ) {
-			return WC_AJAX::get_endpoint( 'imagint_fbt_add' );
+			return WC_AJAX::get_endpoint( 'eaddon_fbt_add' );
 		}
-		return add_query_arg( 'wc-ajax', 'imagint_fbt_add', home_url( '/' ) );
+		return add_query_arg( 'wc-ajax', 'eaddon_fbt_add', home_url( '/' ) );
 	}
 
 	/** How prices are written in this shop, so the script can total them the same way. */
@@ -96,7 +96,7 @@ class Imagint_Bought_Together {
 			return;
 		}
 		$done = true;
-		wp_add_inline_script( 'fbt-script', 'window.imagintFbt=' . wp_json_encode( self::config() ) . ';', 'before' );
+		wp_add_inline_script( 'fbt-script', 'window.eaddonFbt=' . wp_json_encode( self::config() ) . ';', 'before' );
 	}
 
 	/* ------------------------------------------------------------
@@ -152,7 +152,7 @@ class Imagint_Bought_Together {
 				$ids = array_map( 'absint', (array) $main->get_upsell_ids() );
 		}
 
-		$ids = (array) apply_filters( 'imagint_fbt_item_ids', $ids, $main, $settings );
+		$ids = (array) apply_filters( 'eaddon_fbt_item_ids', $ids, $main, $settings );
 
 		// Nothing set yet on a new shop: fall back to related products, so the widget is never empty.
 		$use_fallback = ! empty( $settings['fallback'] ) && in_array( $settings['source'], array( 'upsells', 'cross_sells' ), true );
@@ -266,7 +266,7 @@ class Imagint_Bought_Together {
 			$variation = wc_get_product( $variation_id );
 			$parent    = wc_get_product( $main_id );
 
-			if ( $variation && $parent && $variation->is_type( 'variation' ) && (int) $variation->get_parent_id() === $main_id && Imagint_Quick_View::usable( $parent ) ) {
+			if ( $variation && $parent && $variation->is_type( 'variation' ) && (int) $variation->get_parent_id() === $main_id && Eaddon_Quick_View::usable( $parent ) ) {
 				// "Any ..." options of the variation take what the visitor picked in the form.
 				$chosen = array();
 				foreach ( wc_get_product_variation_attributes( $variation_id ) as $name => $value ) {
@@ -284,7 +284,7 @@ class Imagint_Bought_Together {
 		}
 
 		foreach ( $ids as $id ) {
-			$product = Imagint_Quick_View::usable( wc_get_product( $id ) );
+			$product = Eaddon_Quick_View::usable( wc_get_product( $id ) );
 			if ( ! $product || ! $product->is_type( 'simple' ) ) {
 				continue;
 			}

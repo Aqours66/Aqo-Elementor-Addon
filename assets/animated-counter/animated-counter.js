@@ -140,7 +140,7 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_animated_counter.default', function ($scope) {
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_animated_counter.default', function ($scope) {
             initCounter($scope[0].querySelector('.ac-wrapper'));
         });
     }

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	Admin_Menu::render_masthead(
 		'settings',
 		__( 'Settings', 'elementor-addon' ),
-		__( 'General settings for the Imagint Addons plugin.', 'elementor-addon' )
+		__( 'General settings for the Elementor Addon plugin.', 'elementor-addon' )
 	);
 	?>
 
@@ -251,18 +251,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			<p class="description"><?php esc_html_e( 'Preview (updates as you change the values above):', 'elementor-addon' ); ?></p>
 			<div id="eaa-sk-preview">
-				<div style="width:200px;padding:14px;background:var(--imagint-surface,#fff);color:var(--imagint-text,#111827);border:1px solid var(--imagint-border,#e5e7eb);border-radius:var(--imagint-radius,12px);box-shadow:var(--imagint-shadow,none);">
-					<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:var(--imagint-accent,#e11d48);color:#fff;font-size:12px;">-20%</span>
+				<div style="width:200px;padding:14px;background:var(--eaddon-surface,#fff);color:var(--eaddon-text,#111827);border:1px solid var(--eaddon-border,#e5e7eb);border-radius:var(--eaddon-radius,12px);box-shadow:var(--eaddon-shadow,none);">
+					<span style="display:inline-block;padding:2px 10px;border-radius:999px;background:var(--eaddon-accent,#e11d48);color:#fff;font-size:12px;">-20%</span>
 					<p style="margin:10px 0;font-weight:600;"><?php esc_html_e( 'Sample product', 'elementor-addon' ); ?></p>
-					<span style="display:inline-block;padding:9px 16px;border-radius:var(--imagint-radius,6px);background:var(--imagint-primary,#6a4df0);color:var(--imagint-on-primary,#fff);font-size:14px;"><?php esc_html_e( 'Add to cart', 'elementor-addon' ); ?></span>
+					<span style="display:inline-block;padding:9px 16px;border-radius:var(--eaddon-radius,6px);background:var(--eaddon-primary,#6a4df0);color:var(--eaddon-on-primary,#fff);font-size:14px;"><?php esc_html_e( 'Add to cart', 'elementor-addon' ); ?></span>
 				</div>
 			</div>
 			<script>
 			( function () {
 				var box = document.getElementById( 'eaa-sk-preview' );
 				if ( ! box ) { return; }
-				var shadows = <?php echo wp_json_encode( Imagint_Style_Kit::shadows() ); ?>;
-				var map = { sk_primary: '--imagint-primary', sk_on_primary: '--imagint-on-primary', sk_text: '--imagint-text', sk_surface: '--imagint-surface', sk_border: '--imagint-border', sk_accent: '--imagint-accent' };
+				var shadows = <?php echo wp_json_encode( Eaddon_Style_Kit::shadows() ); ?>;
+				var map = { sk_primary: '--eaddon-primary', sk_on_primary: '--eaddon-on-primary', sk_text: '--eaddon-text', sk_surface: '--eaddon-surface', sk_border: '--eaddon-border', sk_accent: '--eaddon-accent' };
 				function darkText( hex ) {
 					var n = parseInt( hex.slice( 1 ), 16 ), r = n >> 16, g = ( n >> 8 ) & 255, b = n & 255;
 					return ( 0.2126 * r + 0.7152 * g + 0.0722 * b ) / 255 > 0.6 ? '#111827' : '#ffffff';
@@ -274,11 +274,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 						var inp = document.querySelector( '[data-sk="' + k + '"]' );
 						if ( use && inp && use.checked ) { on[ k ] = inp.value; box.style.setProperty( map[ k ], inp.value ); } else { box.style.removeProperty( map[ k ] ); }
 					} );
-					if ( on.sk_primary && ! on.sk_on_primary ) { box.style.setProperty( '--imagint-on-primary', darkText( on.sk_primary ) ); }
+					if ( on.sk_primary && ! on.sk_on_primary ) { box.style.setProperty( '--eaddon-on-primary', darkText( on.sk_primary ) ); }
 					var rad = document.querySelector( '[data-sk="sk_radius"]' ).value;
-					if ( rad !== '' ) { box.style.setProperty( '--imagint-radius', Math.max( 0, Math.min( 40, parseInt( rad, 10 ) || 0 ) ) + 'px' ); } else { box.style.removeProperty( '--imagint-radius' ); }
+					if ( rad !== '' ) { box.style.setProperty( '--eaddon-radius', Math.max( 0, Math.min( 40, parseInt( rad, 10 ) || 0 ) ) + 'px' ); } else { box.style.removeProperty( '--eaddon-radius' ); }
 					var sh = document.querySelector( '[data-sk="sk_shadow"]' ).value;
-					if ( sh && shadows[ sh ] ) { box.style.setProperty( '--imagint-shadow', shadows[ sh ] ); } else { box.style.removeProperty( '--imagint-shadow' ); }
+					if ( sh && shadows[ sh ] ) { box.style.setProperty( '--eaddon-shadow', shadows[ sh ] ); } else { box.style.removeProperty( '--eaddon-shadow' ); }
 				}
 				document.querySelectorAll( '[data-sk], [data-sk-use]' ).forEach( function ( el ) {
 					// Picking a colour ticks its box, so the pick is not silently ignored.
@@ -392,7 +392,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<label for="eaa-pt-morph-selector"><?php esc_html_e( 'Main image selector (optional)', 'elementor-addon' ); ?></label>
 				<input type="text" id="eaa-pt-morph-selector" name="pt_morph_selector" class="regular-text" autocomplete="off" placeholder=".my-hero img"
 					value="<?php echo esc_attr( $settings['pt_morph_selector'] ); ?>" />
-				<p class="description"><?php esc_html_e( 'Only needed if your product or post template is not detected. You can also add the class imagint-morph-target to the image widget.', 'elementor-addon' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Only needed if your product or post template is not detected. You can also add the class eaddon-morph-target to the image widget.', 'elementor-addon' ); ?></p>
 			</div>
 		</section>
 
@@ -568,7 +568,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<option value="left" <?php selected( 'left', $settings['cc_fab_pos'] ); ?>><?php esc_html_e( 'Bottom left', 'elementor-addon' ); ?></option>
 					<option value="right" <?php selected( 'right', $settings['cc_fab_pos'] ); ?>><?php esc_html_e( 'Bottom right', 'elementor-addon' ); ?></option>
 				</select>
-				<p class="description"><?php esc_html_e( 'Visitors must be able to withdraw consent as easily as they gave it. If you turn the button off, put a link in your footer instead: add the shortcode [imagint_cookie_settings], or give any button or link the CSS class imagint-cookie-settings.', 'elementor-addon' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Visitors must be able to withdraw consent as easily as they gave it. If you turn the button off, put a link in your footer instead: add the shortcode [eaddon_cookie_settings], or give any button or link the CSS class eaddon-cookie-settings.', 'elementor-addon' ); ?></p>
 			</div>
 			<div class="eaa-field">
 				<label>
@@ -609,7 +609,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php else : ?>
 				<p class="description"><?php esc_html_e( 'Only an administrator who is allowed to post unfiltered HTML can edit these scripts. What is saved keeps working.', 'elementor-addon' ); ?></p>
 			<?php endif; ?>
-			<p class="description"><?php esc_html_e( 'Other code on a page can be held back too: give a script tag type="text/plain" and data-imagint-consent="analytics" (or marketing, preferences), or write an iframe with data-src instead of src and the same data-imagint-consent attribute. A choice you withdraw reloads the page so its scripts stop; cookies they already set stay in the browser until they expire.', 'elementor-addon' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Other code on a page can be held back too: give a script tag type="text/plain" and data-eaddon-consent="analytics" (or marketing, preferences), or write an iframe with data-src instead of src and the same data-eaddon-consent attribute. A choice you withdraw reloads the page so its scripts stop; cookies they already set stay in the browser until they expire.', 'elementor-addon' ); ?></p>
 		</section>
 
 		<section data-group="<?php esc_attr_e( 'Tools', 'elementor-addon' ); ?>" class="eaa-card eaa-corners">
@@ -631,7 +631,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="eaa-field">
 				<label><?php esc_html_e( 'Show it on', 'elementor-addon' ); ?></label>
 				<div class="eaa-dup-types">
-				<?php foreach ( Imagint_Duplicate_Post::all_types() as $eaa_dup_type => $eaa_dup_label ) : ?>
+				<?php foreach ( Eaddon_Duplicate_Post::all_types() as $eaa_dup_type => $eaa_dup_label ) : ?>
 					<label>
 						<input type="checkbox" name="dup_types[]" value="<?php echo esc_attr( $eaa_dup_type ); ?>" <?php checked( ! in_array( $eaa_dup_type, $eaa_dup_off, true ) ); ?> />
 						<span><?php echo esc_html( $eaa_dup_label ); ?> <code><?php echo esc_html( $eaa_dup_type ); ?></code></span>
@@ -680,7 +680,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					'hcaptcha'  => __( 'hCaptcha', 'elementor-addon' ),
 				) as $ver => $title
 			) :
-				$names       = Imagint_Form_Captcha::names( $ver );
+				$names       = Eaddon_Form_Captcha::names( $ver );
 				$site_name   = $names[1] . '_site';
 				$secret_name = $names[1] . '_secret';
 				$const_site  = $names[0] . '_SITE_KEY';
@@ -740,8 +740,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				'google'   => array( __( 'Client ID', 'elementor-addon' ), __( 'Client secret', 'elementor-addon' ), __( 'Address to add as "Authorized redirect URI"', 'elementor-addon' ) ),
 				'facebook' => array( __( 'App ID', 'elementor-addon' ), __( 'App secret', 'elementor-addon' ), __( 'Address to add under "Valid OAuth Redirect URIs"', 'elementor-addon' ) ),
 			);
-			foreach ( Imagint_Social_Login::providers() as $eaa_provider => $eaa_name ) :
-				$eaa_keys   = Imagint_Social_Login::key_names( $eaa_provider );
+			foreach ( Eaddon_Social_Login::providers() as $eaa_provider => $eaa_name ) :
+				$eaa_keys   = Eaddon_Social_Login::key_names( $eaa_provider );
 				$eaa_secret = $eaa_keys['secret'];
 				?>
 				<div class="eaa-group">
@@ -760,7 +760,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 					<div class="eaa-field">
 						<label><?php echo esc_html( $eaa_social_labels[ $eaa_provider ][2] ); ?></label>
-						<p><code><?php echo esc_html( Imagint_Social_Login::callback_url( $eaa_provider ) ); ?></code></p>
+						<p><code><?php echo esc_html( Eaddon_Social_Login::callback_url( $eaa_provider ) ); ?></code></p>
 					</div>
 				</div>
 			<?php endforeach; ?>
@@ -825,7 +825,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p class="description eaa-card-intro"><?php esc_html_e( 'For deployment scripts and dashboards. Both do what this screen does, and both need an administrator: the REST API takes an Application Password (Users > Profile), WP-CLI runs as the shell user.', 'elementor-addon' ); ?></p>
 			<div class="eaa-field">
 				<label><?php esc_html_e( 'REST API', 'elementor-addon' ); ?></label>
-				<p class="eaa-code"><code><?php echo esc_html( rest_url( 'imagint/v1/' ) ); ?></code></p>
+				<p class="eaa-code"><code><?php echo esc_html( rest_url( 'eaddon/v1/' ) ); ?></code></p>
 				<ul class="eaa-chips">
 					<li><code>status</code></li>
 					<li><code>widgets</code></li>
@@ -837,20 +837,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<li><code>cache/css</code></li>
 					<li><code>usage</code></li>
 				</ul>
-				<p class="eaa-code"><code>curl -u admin:APP-PASSWORD <?php echo esc_html( rest_url( 'imagint/v1/status' ) ); ?></code></p>
+				<p class="eaa-code"><code>curl -u admin:APP-PASSWORD <?php echo esc_html( rest_url( 'eaddon/v1/status' ) ); ?></code></p>
 			</div>
 			<div class="eaa-field">
 				<label><?php esc_html_e( 'WP-CLI', 'elementor-addon' ); ?></label>
 				<ul class="eaa-commands">
-					<li><code>wp imagint status</code></li>
-					<li><code>wp imagint widget list</code></li>
-					<li><code>wp imagint extension enable extend-preloader</code></li>
-					<li><code>wp imagint settings set pl_enabled yes</code></li>
-					<li><code>wp imagint settings export backup.json</code></li>
-					<li><code>wp imagint cache clear</code></li>
-					<li><code>wp imagint usage --unused</code></li>
+					<li><code>wp eaddon status</code></li>
+					<li><code>wp eaddon widget list</code></li>
+					<li><code>wp eaddon extension enable extend-preloader</code></li>
+					<li><code>wp eaddon settings set pl_enabled yes</code></li>
+					<li><code>wp eaddon settings export backup.json</code></li>
+					<li><code>wp eaddon cache clear</code></li>
+					<li><code>wp eaddon usage --unused</code></li>
 				</ul>
-				<p class="description"><?php esc_html_e( 'Add --help to any command for its options. To switch the REST API off, return false from the imagint_rest_enabled filter.', 'elementor-addon' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Add --help to any command for its options. To switch the REST API off, return false from the eaddon_rest_enabled filter.', 'elementor-addon' ); ?></p>
 			</div>
 		</section>
 
@@ -939,17 +939,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</section>
 	</div>
 
-	<p class="eaa-footnote">
-		<?php
-		printf(
-			wp_kses(
-				/* translators: %s: support link */
-				__( 'Need help? Contact Imagint at <a href="%s" target="_blank" rel="noopener noreferrer">imagint.my</a>.', 'elementor-addon' ),
-				array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) )
-			),
-			'https://imagint.my'
-		);
-		?>
-	</p>
 
 </div>

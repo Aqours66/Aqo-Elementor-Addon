@@ -12,7 +12,7 @@
  * checkout, account area or order summary. The starter designs the page around
  * it, so WooCommerce keeps doing all the work. Shop and Single product are built from product widgets.
  *
- * Used by Imagint_Theme_Builder.
+ * Used by Eaddon_Theme_Builder.
  *
  * @package Elementor_Addon
  */
@@ -21,14 +21,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-trait Imagint_TB_Starters {
+trait Eaddon_TB_Starters {
 
-	/** Registers the admin hooks of this trait (called from Imagint_Theme_Builder::init()). */
+	/** Registers the admin hooks of this trait (called from Eaddon_Theme_Builder::init()). */
 	private function init_starters() {
-		add_action( 'admin_post_imagint_tb_starter', array( $this, 'handle_starter' ) );
+		add_action( 'admin_post_eaddon_tb_starter', array( $this, 'handle_starter' ) );
 		add_action( 'admin_notices', array( $this, 'starter_notices' ) );
 		add_action( 'parse_request', array( __CLASS__, 'drop_empty_prices' ), 1 );
-		add_shortcode( 'imagint_shop_toolbar', array( __CLASS__, 'shop_toolbar' ) );
+		add_shortcode( 'eaddon_shop_toolbar', array( __CLASS__, 'shop_toolbar' ) );
 	}
 
 	/**
@@ -43,7 +43,7 @@ trait Imagint_TB_Starters {
 		$get = function ( $key ) {
 			return isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only filter values.
 		};
-		echo '<form class="imagint-shop-filters" method="get" action="' . esc_url( $url ) . '" style="display:flex;flex-wrap:wrap;gap:8px;width:100%">';
+		echo '<form class="eaddon-shop-filters" method="get" action="' . esc_url( $url ) . '" style="display:flex;flex-wrap:wrap;gap:8px;width:100%">';
 		// A GET form drops the query part of its address (plain permalinks), and sorting and search must survive.
 		parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $keep );
 		foreach ( array( 'orderby', 's', 'post_type' ) as $k ) {
@@ -82,7 +82,7 @@ trait Imagint_TB_Starters {
 		}
 	}
 
-	/** [imagint_shop_toolbar]: filters, result count and sort menu, for the Shop template. */
+	/** [eaddon_shop_toolbar]: filters, result count and sort menu, for the Shop template. */
 	public static function shop_toolbar() {
 		if ( ! function_exists( 'woocommerce_catalog_ordering' ) || ! ( is_shop() || is_product_taxonomy() ) ) {
 			return '';
@@ -91,7 +91,7 @@ trait Imagint_TB_Starters {
 		self::shop_filters();
 		woocommerce_result_count();
 		woocommerce_catalog_ordering();
-		return '<div class="woocommerce imagint-shop-toolbar" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">' . ob_get_clean() . '</div>';
+		return '<div class="woocommerce eaddon-shop-toolbar" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">' . ob_get_clean() . '</div>';
 	}
 
 	/**
@@ -200,7 +200,7 @@ trait Imagint_TB_Starters {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'You do not have permission to do this.', 'elementor-addon' ) );
 		}
-		check_admin_referer( 'imagint_tb_starter' );
+		check_admin_referer( 'eaddon_tb_starter' );
 
 		$slug = isset( $_POST['starter'] ) ? sanitize_key( wp_unslash( $_POST['starter'] ) ) : '';
 		$id   = self::install_starter( $slug );
@@ -208,7 +208,7 @@ trait Imagint_TB_Starters {
 		if ( ! $id ) {
 			self::transfer_back( 'starterfail' );
 		}
-		self::transfer_back( 'starter', array( 'imagint_tb_id' => $id ) );
+		self::transfer_back( 'starter', array( 'eaddon_tb_id' => $id ) );
 	}
 
 	/** The message after a starter was added (or could not be). */
@@ -217,7 +217,7 @@ trait Imagint_TB_Starters {
 			return;
 		}
 
-		$code = isset( $_GET['imagint_tb_msg'] ) ? sanitize_key( wp_unslash( $_GET['imagint_tb_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a fixed message.
+		$code = isset( $_GET['eaddon_tb_msg'] ) ? sanitize_key( wp_unslash( $_GET['eaddon_tb_msg'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks a fixed message.
 		if ( 'starterfail' === $code ) {
 			printf( '<div class="notice notice-error is-dismissible"><p>%s</p></div>', esc_html__( 'The starter template could not be added.', 'elementor-addon' ) );
 			return;
@@ -226,7 +226,7 @@ trait Imagint_TB_Starters {
 			return;
 		}
 
-		$id = isset( $_GET['imagint_tb_id'] ) ? absint( wp_unslash( $_GET['imagint_tb_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$id = isset( $_GET['eaddon_tb_id'] ) ? absint( wp_unslash( $_GET['eaddon_tb_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! $id || self::CPT !== get_post_type( $id ) ) {
 			return;
 		}
@@ -255,9 +255,9 @@ trait Imagint_TB_Starters {
 					<?php foreach ( self::starters() as $slug => $starter ) : ?>
 						<li>
 							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-								<input type="hidden" name="action" value="imagint_tb_starter">
+								<input type="hidden" name="action" value="eaddon_tb_starter">
 								<input type="hidden" name="starter" value="<?php echo esc_attr( $slug ); ?>">
-								<?php wp_nonce_field( 'imagint_tb_starter' ); ?>
+								<?php wp_nonce_field( 'eaddon_tb_starter' ); ?>
 								<span class="eaa-tb-starter-text"><strong><?php echo esc_html( $starter['label'] ); ?></strong><br><span class="description"><?php echo esc_html( $starter['text'] ); ?></span></span>
 								<button type="submit" class="button button-primary"><?php esc_html_e( 'Add as draft', 'elementor-addon' ); ?></button>
 							</form>

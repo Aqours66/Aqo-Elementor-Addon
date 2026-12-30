@@ -3,7 +3,7 @@
  * Admin view: WooCommerce > Sales tools
  *
  * One form for the settings of six features (pre-order, delivery date, abandoned carts, quotes,
- * sales notifications, gift cards). Saved by Imagint_Shop_Tools::handle_save(), which cleans every value.
+ * sales notifications, gift cards). Saved by Eaddon_Shop_Tools::handle_save(), which cleans every value.
  *
  * @package Elementor_Addon
  */
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$st      = Imagint_Shop_Tools::all();
+$st      = Eaddon_Shop_Tools::all();
 $st_saved = isset( $_GET['st_saved'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 // Shown under a field that has no help text of its own.
@@ -134,8 +134,8 @@ $days_on = array_map( 'intval', array_filter( explode( ',', (string) $st['dd_wee
 	</p>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-		<input type="hidden" name="action" value="<?php echo esc_attr( Imagint_Shop_Tools::ACTION ); ?>" />
-		<?php wp_nonce_field( Imagint_Shop_Tools::NONCE ); ?>
+		<input type="hidden" name="action" value="<?php echo esc_attr( Eaddon_Shop_Tools::ACTION ); ?>" />
+		<?php wp_nonce_field( Eaddon_Shop_Tools::NONCE ); ?>
 
 		<?php
 		/* ---------------- Pre-order ---------------- */
@@ -178,7 +178,7 @@ $days_on = array_map( 'intval', array_filter( explode( ',', (string) $st['dd_wee
 		/* ---------------- Abandoned carts ---------------- */
 		$st_card( __( 'Abandoned cart recovery', 'elementor-addon' ), __( 'Saves the carts of shoppers whose email is known and sends up to three reminders with a link that puts the cart back. See the Abandoned carts tab for the numbers.', 'elementor-addon' ) );
 		$st_switch( 'ac_enabled', __( 'Switch on abandoned cart recovery', 'elementor-addon' ) );
-		$st_switch( 'ac_guests', __( 'Remember guests too (the email they type at checkout)', 'elementor-addon' ), __( 'Untick to track logged-in customers only. If your country requires consent first, untick this or use the imagint_ac_capture_allowed filter with your consent tool.', 'elementor-addon' ) );
+		$st_switch( 'ac_guests', __( 'Remember guests too (the email they type at checkout)', 'elementor-addon' ), __( 'Untick to track logged-in customers only. If your country requires consent first, untick this or use the eaddon_ac_capture_allowed filter with your consent tool.', 'elementor-addon' ) );
 		$st_text( 'ac_wait', __( 'A cart is abandoned after (minutes)', 'elementor-addon' ), '', 'number', 'min="15" max="1440"' );
 		$st_text( 'ac_emails', __( 'Number of reminders (1 to 3)', 'elementor-addon' ), '', 'number', 'min="1" max="3"' );
 		$st_text( 'ac_delay2', __( 'Second reminder: hours after the first', 'elementor-addon' ), '', 'number', 'min="1" max="720"' );
@@ -199,7 +199,7 @@ $days_on = array_map( 'intval', array_filter( explode( ',', (string) $st['dd_wee
 		echo '</section>';
 
 		/* ---------------- Quote ---------------- */
-		$st_card( __( 'Request a quote', 'elementor-addon' ), __( 'A "Request a quote" button that opens a form. Requests are saved under Imagint Addons > WooCommerce > Quotes and emailed to you. Tick "Quote only" on a product to remove its Add to cart button and price.', 'elementor-addon' ) );
+		$st_card( __( 'Request a quote', 'elementor-addon' ), __( 'A "Request a quote" button that opens a form. Requests are saved under Elementor Addon > WooCommerce > Quotes and emailed to you. Tick "Quote only" on a product to remove its Add to cart button and price.', 'elementor-addon' ) );
 		$st_switch( 'qt_enabled', __( 'Switch on request a quote', 'elementor-addon' ) );
 		$st_switch( 'qt_product_button', __( 'Show the button on product pages', 'elementor-addon' ) );
 		$st_switch( 'qt_cart_button', __( 'Show the button in the cart', 'elementor-addon' ), __( 'Classic cart only. For the block cart use the Request a Quote Button widget.', 'elementor-addon' ) );

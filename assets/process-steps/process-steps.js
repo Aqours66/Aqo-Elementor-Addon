@@ -1,5 +1,5 @@
 /**
- * Imagint Process Steps
+ * Addon Process Steps
  *
  * Everything is visible without this script. When "appear one by one" is on, the script adds
  * .ips--ready (the CSS then starts the steps hidden) and gives each step .is-in as it scrolls
@@ -57,7 +57,7 @@
 	}
 
 	function register() {
-		elementorFrontend.hooks.addAction( 'frontend/element_ready/imagint_process_steps.default', function ( $scope ) {
+		elementorFrontend.hooks.addAction( 'frontend/element_ready/eaddon_process_steps.default', function ( $scope ) {
 			ProcessSteps( $scope[ 0 ].querySelector( '.ips' ) );
 		} );
 	}

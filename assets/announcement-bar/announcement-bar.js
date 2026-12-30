@@ -58,8 +58,8 @@
         const edit = isEditMode();
         const placement = bar.dataset.placement;
         const push = placement === 'top' && bar.dataset.push === 'yes' && !edit;
-        const items = Array.prototype.slice.call(bar.querySelectorAll('.imagint-ab__item'));
-        const closeBtn = bar.querySelector('.imagint-ab__close');
+        const items = Array.prototype.slice.call(bar.querySelectorAll('.eaddon-ab__item'));
+        const closeBtn = bar.querySelector('.eaddon-ab__close');
         let timer = null;
         let current = 0;
         let paused = false;
@@ -67,12 +67,12 @@
 
         /* ---------- space for a bar fixed to the top ---------- */
         function setSpace() {
-            document.documentElement.style.setProperty('--imagint-ab-top', bar.offsetHeight + 'px');
+            document.documentElement.style.setProperty('--eaddon-ab-top', bar.offsetHeight + 'px');
         }
 
         function startPush() {
             if (!push) return;
-            document.body.classList.add('imagint-ab-has-top');
+            document.body.classList.add('eaddon-ab-has-top');
             setSpace();
             if (window.ResizeObserver) {
                 observer = new ResizeObserver(setSpace);
@@ -86,8 +86,8 @@
             if (!push) return;
             if (observer) observer.disconnect();
             window.removeEventListener('resize', setSpace);
-            document.body.classList.remove('imagint-ab-has-top');
-            document.documentElement.style.removeProperty('--imagint-ab-top');
+            document.body.classList.remove('eaddon-ab-has-top');
+            document.documentElement.style.removeProperty('--eaddon-ab-top');
         }
 
         /* ---------- rotating messages ---------- */
@@ -128,7 +128,7 @@
             bar.style.height = '';
             window.clearTimeout(timer);
             stopPush();
-            bar.dispatchEvent(new CustomEvent('imagint:announcement-closed', { bubbles: true }));
+            bar.dispatchEvent(new CustomEvent('eaddon:announcement-closed', { bubbles: true }));
         }
 
         function close() {
@@ -163,8 +163,8 @@
     }
 
     function boot() {
-        elementorFrontend.hooks.addAction('frontend/element_ready/imagint_announcement_bar.default', function ($scope) {
-            initBar($scope[0].querySelector('.imagint-ab'));
+        elementorFrontend.hooks.addAction('frontend/element_ready/eaddon_announcement_bar.default', function ($scope) {
+            initBar($scope[0].querySelector('.eaddon-ab'));
         });
     }
 

@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
+class Elementor_Search_Form_Widget extends Eaddon_Base_Widget {
 
 	public function get_name() {
-		return 'imagint_search_form';
+		return 'eaddon_search_form';
 	}
 
 	public function get_title() {
@@ -50,8 +50,8 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 		$out   = array();
 		$types = get_post_types( array( 'public' => true ), 'objects' );
 		unset( $types['attachment'] );
-		if ( class_exists( 'Imagint_Theme_Builder' ) ) {
-			unset( $types[ Imagint_Theme_Builder::CPT ] );
+		if ( class_exists( 'Eaddon_Theme_Builder' ) ) {
+			unset( $types[ Eaddon_Theme_Builder::CPT ] );
 		}
 		foreach ( $types as $slug => $obj ) {
 			$out[ $slug ] = $obj->labels->name;
@@ -151,7 +151,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 					),
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__btn' => 'flex-direction: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__btn' => 'flex-direction: {{VALUE}};',
 				),
 				'condition' => array( 'button_content' => 'both' ),
 			)
@@ -307,7 +307,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 					'vw' => array( 'min' => 10, 'max' => 100 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf' => 'max-width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf' => 'max-width: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -337,7 +337,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 					'right'  => 'margin-left: auto; margin-right: 0;',
 				),
 				'selectors'          => array(
-					'{{WRAPPER}} .imagint-sf' => '{{VALUE}}',
+					'{{WRAPPER}} .eaddon-sf' => '{{VALUE}}',
 				),
 				'description'        => __( 'Only has an effect when Max Width is smaller than the column.', 'elementor-addon' ),
 			)
@@ -351,7 +351,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf--classic .imagint-sf__form' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf--classic .eaddon-sf__form' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'layout' => 'classic' ),
 			)
@@ -368,7 +368,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf' => '--imagint-sf-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf' => '--eaddon-sf-radius: {{SIZE}}{{UNIT}};',
 				),
 				'description' => __( 'Applies to the field and the button. In the joined layout only the outer corners are rounded.', 'elementor-addon' ),
 			)
@@ -390,7 +390,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'input_typography',
-				'selector' => '{{WRAPPER}} .imagint-sf__input',
+				'selector' => '{{WRAPPER}} .eaddon-sf__input',
 			)
 		);
 
@@ -401,7 +401,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -419,7 +419,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__input' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__input' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -430,7 +430,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Placeholder Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__input::placeholder' => 'color: {{VALUE}}; opacity: 1;',
+					'{{WRAPPER}} .eaddon-sf__input::placeholder' => 'color: {{VALUE}}; opacity: 1;',
 				),
 			)
 		);
@@ -441,7 +441,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__input' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__input' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -450,7 +450,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'input_border',
-				'selector' => '{{WRAPPER}} .imagint-sf__input',
+				'selector' => '{{WRAPPER}} .eaddon-sf__input',
 			)
 		);
 
@@ -458,7 +458,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'input_shadow',
-				'selector' => '{{WRAPPER}} .imagint-sf__input',
+				'selector' => '{{WRAPPER}} .eaddon-sf__input',
 			)
 		);
 
@@ -475,7 +475,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__input:focus' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__input:focus' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -486,7 +486,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__input:focus' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__input:focus' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -497,7 +497,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__input:focus' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__input:focus' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -506,7 +506,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'input_shadow_focus',
-				'selector' => '{{WRAPPER}} .imagint-sf__input:focus',
+				'selector' => '{{WRAPPER}} .eaddon-sf__input:focus',
 			)
 		);
 
@@ -521,7 +521,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__clear' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__clear' => 'color: {{VALUE}};',
 				),
 				'condition' => array( 'show_clear' => 'yes' ),
 			)
@@ -543,7 +543,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'button_typography',
-				'selector' => '{{WRAPPER}} .imagint-sf__btn',
+				'selector' => '{{WRAPPER}} .eaddon-sf__btn',
 			)
 		);
 
@@ -558,8 +558,8 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 					'em' => array( 'min' => 0.5, 'max' => 4, 'step' => 0.1 ),
 				),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__btn .imagint-sf__icon' => 'font-size: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .imagint-sf__btn svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__btn .eaddon-sf__icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__btn svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'button_content' => array( 'icon', 'both' ) ),
 			)
@@ -573,7 +573,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__btn' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__btn' => 'gap: {{SIZE}}{{UNIT}};',
 				),
 				'condition'  => array( 'button_content' => 'both' ),
 			)
@@ -586,7 +586,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -604,7 +604,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text / Icon Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__btn' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__btn' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -615,7 +615,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__btn' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__btn' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -624,7 +624,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'     => 'button_border',
-				'selector' => '{{WRAPPER}} .imagint-sf__btn',
+				'selector' => '{{WRAPPER}} .eaddon-sf__btn',
 			)
 		);
 
@@ -641,7 +641,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text / Icon Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__btn:hover, {{WRAPPER}} .imagint-sf__btn:focus-visible' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__btn:hover, {{WRAPPER}} .eaddon-sf__btn:focus-visible' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -652,7 +652,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__btn:hover, {{WRAPPER}} .imagint-sf__btn:focus-visible' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__btn:hover, {{WRAPPER}} .eaddon-sf__btn:focus-visible' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -663,7 +663,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Border Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__btn:hover, {{WRAPPER}} .imagint-sf__btn:focus-visible' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__btn:hover, {{WRAPPER}} .eaddon-sf__btn:focus-visible' => 'border-color: {{VALUE}};',
 				),
 			)
 		);
@@ -689,7 +689,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'results_typography',
-				'selector' => '{{WRAPPER}} .imagint-sf__results',
+				'selector' => '{{WRAPPER}} .eaddon-sf__results',
 			)
 		);
 
@@ -699,7 +699,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__results' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__results' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -710,7 +710,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__item, {{WRAPPER}} .imagint-sf__all' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__item, {{WRAPPER}} .eaddon-sf__all' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -721,7 +721,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Post Type Label Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__type' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__type' => 'color: {{VALUE}};',
 				),
 				'condition' => array( 'live_show_type' => 'yes' ),
 			)
@@ -733,7 +733,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Hover Background', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__item:hover, {{WRAPPER}} .imagint-sf__item.is-active, {{WRAPPER}} .imagint-sf__all:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__item:hover, {{WRAPPER}} .eaddon-sf__item.is-active, {{WRAPPER}} .eaddon-sf__all:hover' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
@@ -744,7 +744,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'label'     => __( 'Hover Text Colour', 'elementor-addon' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .imagint-sf__item:hover, {{WRAPPER}} .imagint-sf__item.is-active, {{WRAPPER}} .imagint-sf__all:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eaddon-sf__item:hover, {{WRAPPER}} .eaddon-sf__item.is-active, {{WRAPPER}} .eaddon-sf__all:hover' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -753,7 +753,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Border::get_type(),
 			array(
 				'name'      => 'results_border',
-				'selector'  => '{{WRAPPER}} .imagint-sf__results',
+				'selector'  => '{{WRAPPER}} .eaddon-sf__results',
 				'separator' => 'before',
 			)
 		);
@@ -766,7 +766,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__results' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__results' => 'border-radius: {{SIZE}}{{UNIT}};',
 				),
 			)
 		);
@@ -775,7 +775,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 			Group_Control_Box_Shadow::get_type(),
 			array(
 				'name'     => 'results_shadow',
-				'selector' => '{{WRAPPER}} .imagint-sf__results',
+				'selector' => '{{WRAPPER}} .eaddon-sf__results',
 			)
 		);
 
@@ -786,7 +786,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__item, {{WRAPPER}} .imagint-sf__msg, {{WRAPPER}} .imagint-sf__all' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eaddon-sf__item, {{WRAPPER}} .eaddon-sf__msg, {{WRAPPER}} .eaddon-sf__all' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				),
 			)
 		);
@@ -799,7 +799,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'selectors'  => array(
-					'{{WRAPPER}} .imagint-sf__results' => 'top: calc(100% + {{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .eaddon-sf__results' => 'top: calc(100% + {{SIZE}}{{UNIT}});',
 				),
 			)
 		);
@@ -809,7 +809,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 
 	/** Small magnifier used when no icon is chosen. */
 	private function default_icon_svg() {
-		return '<svg class="imagint-sf__icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+		return '<svg class="eaddon-sf__icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
 	}
 
 	protected function render() {
@@ -830,12 +830,12 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 		$options = $this->post_type_options();
 		$types   = isset( $s['post_types'] ) && is_array( $s['post_types'] ) ? array_values( array_intersect( $s['post_types'], array_keys( $options ) ) ) : array();
 
-		$uid = 'imagint-sf-' . $this->get_id();
+		$uid = 'eaddon-sf-' . $this->get_id();
 
-		$this->add_render_attribute( 'wrap', 'class', array( 'imagint-sf', 'imagint-sf--' . $layout ) );
+		$this->add_render_attribute( 'wrap', 'class', array( 'eaddon-sf', 'eaddon-sf--' . $layout ) );
 		$this->add_render_attribute( 'wrap', 'id', $uid );
 		if ( $clear ) {
-			$this->add_render_attribute( 'wrap', 'class', 'imagint-sf--clearable' );
+			$this->add_render_attribute( 'wrap', 'class', 'eaddon-sf--clearable' );
 		}
 		if ( $live ) {
 			$labels = array();
@@ -860,11 +860,11 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 		}
 		?>
 		<div <?php $this->print_render_attribute_string( 'wrap' ); ?>>
-			<form class="imagint-sf__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<div class="imagint-sf__field">
+			<form class="eaddon-sf__form" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<div class="eaddon-sf__field">
 					<input
 						type="search"
-						class="imagint-sf__input"
+						class="eaddon-sf__input"
 						name="s"
 						value="<?php echo esc_attr( $value ); ?>"
 						placeholder="<?php echo esc_attr( $ph ); ?>"
@@ -878,7 +878,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 						<?php endif; ?>
 					>
 					<?php if ( $clear ) : ?>
-						<button type="button" class="imagint-sf__clear" aria-label="<?php esc_attr_e( 'Clear search', 'elementor-addon' ); ?>"<?php echo '' === $value ? ' hidden' : ''; ?>>&times;</button>
+						<button type="button" class="eaddon-sf__clear" aria-label="<?php esc_attr_e( 'Clear search', 'elementor-addon' ); ?>"<?php echo '' === $value ? ' hidden' : ''; ?>>&times;</button>
 					<?php endif; ?>
 				</div>
 
@@ -890,7 +890,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 					<?php endforeach; ?>
 				<?php endif; ?>
 
-				<button type="submit" class="imagint-sf__btn"<?php echo $has_text ? '' : ' aria-label="' . esc_attr__( 'Search', 'elementor-addon' ) . '"'; ?>>
+				<button type="submit" class="eaddon-sf__btn"<?php echo $has_text ? '' : ' aria-label="' . esc_attr__( 'Search', 'elementor-addon' ) . '"'; ?>>
 					<?php
 					if ( $has_icon ) {
 						if ( ! empty( $s['button_icon']['value'] ) ) {
@@ -898,7 +898,7 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 								$s['button_icon'],
 								array(
 									'aria-hidden' => 'true',
-									'class'       => 'imagint-sf__icon',
+									'class'       => 'eaddon-sf__icon',
 								)
 							);
 						} else {
@@ -906,13 +906,13 @@ class Elementor_Search_Form_Widget extends Imagint_Base_Widget {
 						}
 					}
 					if ( $has_text ) {
-						echo '<span class="imagint-sf__btn-text">' . esc_html( $btn_text ) . '</span>';
+						echo '<span class="eaddon-sf__btn-text">' . esc_html( $btn_text ) . '</span>';
 					}
 					?>
 				</button>
 			</form>
 			<?php if ( $live ) : ?>
-				<div class="imagint-sf__results" id="<?php echo esc_attr( $uid . '-results' ); ?>" role="listbox" hidden></div>
+				<div class="eaddon-sf__results" id="<?php echo esc_attr( $uid . '-results' ); ?>" role="listbox" hidden></div>
 			<?php endif; ?>
 		</div>
 		<?php

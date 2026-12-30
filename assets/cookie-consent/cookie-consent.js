@@ -1,5 +1,5 @@
 /**
- * Imagint Cookie Consent (front end).
+ * Addon Cookie Consent (front end).
  *
  * Reads the visitor's saved choice from one first-party cookie. With no valid choice it shows the
  * notice (banner, box or centred dialog); "Customize" opens the preferences dialog with one switch
@@ -7,21 +7,21 @@
  * "Accept all".
  *
  * Until a category is allowed:
- *   - <script type="text/plain" data-imagint-consent="analytics"> stays inert, then runs (in order)
- *   - <iframe data-imagint-consent="marketing" data-src="..."> shows a notice instead of loading
+ *   - <script type="text/plain" data-eaddon-consent="analytics"> stays inert, then runs (in order)
+ *   - <iframe data-eaddon-consent="marketing" data-src="..."> shows a notice instead of loading
  *
- * Public API: window.imagintConsent { get, has, open, acceptAll, rejectAll, set, onChange }
- * Events:     document "imagint:consent" (detail: { categories, source })
- * Triggers:   any element with the class imagint-cookie-settings, the attribute
- *             data-imagint-cookie-settings, or a link to #cookie-settings opens the preferences.
+ * Public API: window.eaddonConsent { get, has, open, acceptAll, rejectAll, set, onChange }
+ * Events:     document "eaddon:consent" (detail: { categories, source })
+ * Triggers:   any element with the class eaddon-cookie-settings, the attribute
+ *             data-eaddon-cookie-settings, or a link to #cookie-settings opens the preferences.
  *
- * Config comes from PHP as window.imagintCookieConsent (see extend-cookie-consent.php).
+ * Config comes from PHP as window.eaddonCookieConsent (see extend-cookie-consent.php).
  */
 (function () {
 	'use strict';
 
-	var cfg = window.imagintCookieConsent;
-	if (!cfg || window.imagintConsent) {
+	var cfg = window.eaddonCookieConsent;
+	if (!cfg || window.eaddonConsent) {
 		return;
 	}
 
@@ -38,7 +38,7 @@
 	var fab = null;
 	var lastFocus = null;
 	var listeners = [];
-	var uid = 'imagint-cc-' + Math.floor(Math.random() * 1e6);
+	var uid = 'eaddon-cc-' + Math.floor(Math.random() * 1e6);
 
 	/* ------------------------------------------------------------------ cookie */
 
@@ -92,7 +92,7 @@
 	}
 
 	function button(text, cls, onClick) {
-		var b = el('button', { type: 'button', 'class': 'imagint-cc__btn ' + cls, text: text });
+		var b = el('button', { type: 'button', 'class': 'eaddon-cc__btn ' + cls, text: text });
 		b.addEventListener('click', onClick);
 		return b;
 	}
@@ -119,11 +119,11 @@
 				return;
 			}
 			var old = list[i++];
-			old.setAttribute('data-imagint-consent-done', '1');
+			old.setAttribute('data-eaddon-consent-done', '1');
 			var s = doc.createElement('script');
 			for (var a = 0; a < old.attributes.length; a++) {
 				var at = old.attributes[a];
-				if (at.name !== 'type' && at.name !== 'data-imagint-consent' && at.name !== 'data-imagint-consent-done') {
+				if (at.name !== 'type' && at.name !== 'data-eaddon-consent' && at.name !== 'data-eaddon-consent-done') {
 					s.setAttribute(at.name, at.value);
 				}
 			}
@@ -144,8 +144,8 @@
 
 	function applyScripts() {
 		var list = [];
-		doc.querySelectorAll('script[type="text/plain"][data-imagint-consent]:not([data-imagint-consent-done])').forEach(function (s) {
-			if (has(s.getAttribute('data-imagint-consent'))) {
+		doc.querySelectorAll('script[type="text/plain"][data-eaddon-consent]:not([data-eaddon-consent-done])').forEach(function (s) {
+			if (has(s.getAttribute('data-eaddon-consent'))) {
 				list.push(s);
 			}
 		});
@@ -155,36 +155,36 @@
 	}
 
 	function applyEmbeds() {
-		doc.querySelectorAll('[data-imagint-consent][data-src]').forEach(function (n) {
+		doc.querySelectorAll('[data-eaddon-consent][data-src]').forEach(function (n) {
 			if (n.tagName === 'SCRIPT') {
 				return;
 			}
-			var cat = n.getAttribute('data-imagint-consent');
+			var cat = n.getAttribute('data-eaddon-consent');
 			if (has(cat)) {
-				if (n.__imagintHolder && n.__imagintHolder.parentNode) {
-					n.__imagintHolder.parentNode.removeChild(n.__imagintHolder);
+				if (n.__eaddonHolder && n.__eaddonHolder.parentNode) {
+					n.__eaddonHolder.parentNode.removeChild(n.__eaddonHolder);
 				}
-				n.style.display = n.__imagintDisplay || '';
+				n.style.display = n.__eaddonDisplay || '';
 				n.setAttribute('src', n.getAttribute('data-src'));
 				n.removeAttribute('data-src');
-				n.setAttribute('data-imagint-consent-done', '1');
+				n.setAttribute('data-eaddon-consent-done', '1');
 				return;
 			}
-			if (n.__imagintHolder) {
+			if (n.__eaddonHolder) {
 				return;
 			}
-			n.__imagintDisplay = n.style.display;
+			n.__eaddonDisplay = n.style.display;
 			n.style.display = 'none';
 			var label = String(labels[cat] || cat).toLowerCase();
-			var holder = el('div', { 'class': 'imagint-cc-embed' }, [
+			var holder = el('div', { 'class': 'eaddon-cc-embed' }, [
 				el('p', { text: String(t.blocked || 'This content needs %s cookies.').replace('%s', label) }),
-				button(String(t.allow || 'Allow %s').replace('%s', label), 'imagint-cc__btn--solid', function () {
+				button(String(t.allow || 'Allow %s').replace('%s', label), 'eaddon-cc__btn--solid', function () {
 					var next = copy(state ? state.c : null);
 					next[cat] = true;
 					commit(next, 'embed');
 				}),
 			]);
-			n.__imagintHolder = holder;
+			n.__eaddonHolder = holder;
 			n.parentNode.insertBefore(holder, n);
 		});
 	}
@@ -209,9 +209,9 @@
 	function announce(source) {
 		var c = copy(state.c);
 		window.dataLayer = window.dataLayer || [];
-		window.dataLayer.push({ event: 'imagint_consent', imagint_consent: c, imagint_consent_source: source });
+		window.dataLayer.push({ event: 'eaddon_consent', eaddon_consent: c, eaddon_consent_source: source });
 		try {
-			doc.dispatchEvent(new CustomEvent('imagint:consent', { detail: { categories: c, source: source } }));
+			doc.dispatchEvent(new CustomEvent('eaddon:consent', { detail: { categories: c, source: source } }));
 		} catch (e) { /* very old browsers: the API and dataLayer still work */ }
 		listeners.slice().forEach(function (fn) {
 			try { fn(c, source); } catch (e) { /* a faulty listener must not stop the others */ }
@@ -228,7 +228,7 @@
 		var needsReload = false;
 		if (before) {
 			ids.forEach(function (id) {
-				if (before[id] && !next[id] && doc.querySelector('[data-imagint-consent="' + id + '"][data-imagint-consent-done]')) {
+				if (before[id] && !next[id] && doc.querySelector('[data-eaddon-consent="' + id + '"][data-eaddon-consent-done]')) {
 					needsReload = true;
 				}
 			});
@@ -288,9 +288,9 @@
 		if (root) {
 			return;
 		}
-		panel = el('div', { 'class': 'imagint-cc__panel', role: 'dialog', tabindex: '-1', 'data-lenis-prevent': true });
-		root = el('div', { 'class': 'imagint-cc imagint-cc--' + cfg.layout, hidden: true }, [
-			el('div', { 'class': 'imagint-cc__backdrop' }),
+		panel = el('div', { 'class': 'eaddon-cc__panel', role: 'dialog', tabindex: '-1', 'data-lenis-prevent': true });
+		root = el('div', { 'class': 'eaddon-cc eaddon-cc--' + cfg.layout, hidden: true }, [
+			el('div', { 'class': 'eaddon-cc__backdrop' }),
 			panel,
 		]);
 		// First in the page, so keyboard and screen reader users meet it straight away.
@@ -300,14 +300,14 @@
 
 	function setModal(on) {
 		panel.setAttribute('aria-modal', on ? 'true' : 'false');
-		doc.documentElement.classList.toggle('imagint-cc-lock', !!on);
+		doc.documentElement.classList.toggle('eaddon-cc-lock', !!on);
 	}
 
 	function policyLink() {
 		if (!t.policyUrl) {
 			return null;
 		}
-		return el('a', { 'class': 'imagint-cc__link', href: t.policyUrl, text: t.policy || 'Cookie policy' });
+		return el('a', { 'class': 'eaddon-cc__link', href: t.policyUrl, text: t.policy || 'Cookie policy' });
 	}
 
 	function showNotice() {
@@ -319,21 +319,21 @@
 		panel.setAttribute('aria-describedby', uid + '-text');
 
 		var link = policyLink();
-		var text = el('div', { 'class': 'imagint-cc__body' }, [
-			el('h2', { id: uid + '-title', 'class': 'imagint-cc__title', text: t.title }),
-			el('p', { id: uid + '-text', 'class': 'imagint-cc__text' }, [
+		var text = el('div', { 'class': 'eaddon-cc__body' }, [
+			el('h2', { id: uid + '-title', 'class': 'eaddon-cc__title', text: t.title }),
+			el('p', { id: uid + '-text', 'class': 'eaddon-cc__text' }, [
 				doc.createTextNode(t.message + (link ? ' ' : '')),
 				link,
 			]),
 		]);
-		var actions = el('div', { 'class': 'imagint-cc__actions' });
+		var actions = el('div', { 'class': 'eaddon-cc__actions' });
 		if (cfg.reject) {
-			actions.appendChild(button(t.reject, 'imagint-cc__btn--solid', function () { commit({}, 'banner'); }));
+			actions.appendChild(button(t.reject, 'eaddon-cc__btn--solid', function () { commit({}, 'banner'); }));
 		}
 		if (ids.length) {
-			actions.appendChild(button(t.customize, 'imagint-cc__btn--ghost', function () { showPrefs(); }));
+			actions.appendChild(button(t.customize, 'eaddon-cc__btn--ghost', function () { showPrefs(); }));
 		}
-		actions.appendChild(button(t.accept, 'imagint-cc__btn--solid', acceptAll));
+		actions.appendChild(button(t.accept, 'eaddon-cc__btn--solid', acceptAll));
 		panel.appendChild(text);
 		panel.appendChild(actions);
 
@@ -358,7 +358,7 @@
 
 		var current = state ? state.c : {};
 		var boxes = {};
-		var list = el('div', { 'class': 'imagint-cc__cats' });
+		var list = el('div', { 'class': 'eaddon-cc__cats' });
 
 		function row(id, label, desc, locked) {
 			var cid = uid + '-c-' + id;
@@ -366,17 +366,17 @@
 			var input = null;
 			if (!locked) {
 				input = el('input', {
-					type: 'checkbox', role: 'switch', id: cid, 'class': 'imagint-cc__switch',
+					type: 'checkbox', role: 'switch', id: cid, 'class': 'eaddon-cc__switch',
 					'aria-describedby': did, checked: !!current[id],
 				});
 				boxes[id] = input;
 			}
-			return el('div', { 'class': 'imagint-cc__cat' }, [
-				el('div', { 'class': 'imagint-cc__cat-head' }, [
-					locked ? el('span', { 'class': 'imagint-cc__cat-title', text: label }) : el('label', { 'class': 'imagint-cc__cat-title', 'for': cid, text: label }),
-					locked ? el('span', { 'class': 'imagint-cc__always', text: t.always }) : input,
+			return el('div', { 'class': 'eaddon-cc__cat' }, [
+				el('div', { 'class': 'eaddon-cc__cat-head' }, [
+					locked ? el('span', { 'class': 'eaddon-cc__cat-title', text: label }) : el('label', { 'class': 'eaddon-cc__cat-title', 'for': cid, text: label }),
+					locked ? el('span', { 'class': 'eaddon-cc__always', text: t.always }) : input,
 				]),
-				el('p', { id: did, 'class': 'imagint-cc__cat-desc', text: desc }),
+				el('p', { id: did, 'class': 'eaddon-cc__cat-desc', text: desc }),
 			]);
 		}
 
@@ -385,25 +385,25 @@
 		}
 		cats.forEach(function (c) { list.appendChild(row(c.id, c.label, c.desc, false)); });
 
-		var head = el('div', { 'class': 'imagint-cc__prefs-head' }, [
-			el('h2', { id: uid + '-ptitle', 'class': 'imagint-cc__title', text: t.prefsTitle }),
-			el('button', { type: 'button', 'class': 'imagint-cc__close', 'aria-label': t.close, text: '\u00d7' }),
+		var head = el('div', { 'class': 'eaddon-cc__prefs-head' }, [
+			el('h2', { id: uid + '-ptitle', 'class': 'eaddon-cc__title', text: t.prefsTitle }),
+			el('button', { type: 'button', 'class': 'eaddon-cc__close', 'aria-label': t.close, text: '\u00d7' }),
 		]);
 		head.lastChild.addEventListener('click', back);
 
 		var link = policyLink();
-		var intro = el('p', { 'class': 'imagint-cc__text' }, [doc.createTextNode(t.prefsIntro + (link ? ' ' : '')), link]);
+		var intro = el('p', { 'class': 'eaddon-cc__text' }, [doc.createTextNode(t.prefsIntro + (link ? ' ' : '')), link]);
 
-		var actions = el('div', { 'class': 'imagint-cc__actions' });
+		var actions = el('div', { 'class': 'eaddon-cc__actions' });
 		if (cfg.reject) {
-			actions.appendChild(button(t.reject, 'imagint-cc__btn--ghost', function () { commit({}, 'preferences'); }));
+			actions.appendChild(button(t.reject, 'eaddon-cc__btn--ghost', function () { commit({}, 'preferences'); }));
 		}
-		actions.appendChild(button(t.save, 'imagint-cc__btn--ghost', function () {
+		actions.appendChild(button(t.save, 'eaddon-cc__btn--ghost', function () {
 			var chosen = {};
 			ids.forEach(function (id) { chosen[id] = !!(boxes[id] && boxes[id].checked); });
 			commit(chosen, 'preferences');
 		}));
-		actions.appendChild(button(t.accept, 'imagint-cc__btn--solid', acceptAll));
+		actions.appendChild(button(t.accept, 'eaddon-cc__btn--solid', acceptAll));
 
 		panel.appendChild(head);
 		panel.appendChild(intro);
@@ -443,7 +443,7 @@
 			return;
 		}
 		if (!fab) {
-			fab = el('button', { type: 'button', 'class': 'imagint-cc-fab imagint-cc-fab--' + cfg.fabPos, 'aria-label': t.fab, title: t.fab });
+			fab = el('button', { type: 'button', 'class': 'eaddon-cc-fab eaddon-cc-fab--' + cfg.fabPos, 'aria-label': t.fab, title: t.fab });
 			fab.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-4-4 4 4 0 0 1-4-4 2 2 0 0 1-2-2Zm-3 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-1 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm6 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/></svg>';
 			fab.addEventListener('click', function () { openPrefs(); });
 			doc.body.appendChild(fab);
@@ -471,14 +471,14 @@
 	/* ------------------------------------------------------------------ triggers and API */
 
 	doc.addEventListener('click', function (e) {
-		var n = e.target && e.target.closest ? e.target.closest('.imagint-cookie-settings, [data-imagint-cookie-settings], a[href="#cookie-settings"]') : null;
+		var n = e.target && e.target.closest ? e.target.closest('.eaddon-cookie-settings, [data-eaddon-cookie-settings], a[href="#cookie-settings"]') : null;
 		if (n) {
 			e.preventDefault();
 			openPrefs();
 		}
 	});
 
-	window.imagintConsent = {
+	window.eaddonConsent = {
 		/** The saved choice as { necessary, <category>: bool }, or null before the visitor decides. */
 		get: function () { return state ? copy(state.c) : null; },
 		has: has,
