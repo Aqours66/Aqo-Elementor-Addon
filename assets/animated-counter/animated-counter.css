@@ -1,0 +1,179 @@
+/* Animated Counter */
+.ac-wrapper {
+	--ac-icon-gap: 14px;
+	--ac-p: 0;
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	text-align: center;
+}
+
+.ac-wrapper *,
+.ac-wrapper *::before,
+.ac-wrapper *::after {
+	box-sizing: border-box;
+}
+
+/* ---------- Layout: icon top / left / right ---------- */
+.ac-layout-left,
+.ac-layout-right {
+	display: flex;
+	align-items: center;
+	gap: var(--ac-icon-gap);
+}
+
+.ac-layout-left .ac-icon,
+.ac-layout-right .ac-icon {
+	flex: none;
+}
+
+.ac-layout-left .ac-body,
+.ac-layout-right .ac-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.ac-layout-top .ac-icon {
+	margin-bottom: var(--ac-icon-gap);
+}
+
+/* ---------- Icon ---------- */
+.ac-icon {
+	display: block;
+	line-height: 1;
+}
+
+.ac-icon-inner {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 40px;
+	line-height: 1;
+}
+
+.ac-icon-inner i {
+	line-height: 1;
+}
+
+.ac-icon-inner svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+/* ---------- Number ---------- */
+.ac-number {
+	display: block;
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.ac-value {
+	/* Equal-width digits so the number does not jitter while counting */
+	font-variant-numeric: tabular-nums;
+}
+
+.ac-prefix,
+.ac-suffix {
+	display: inline-block;
+}
+
+.ac-title {
+	margin: 8px 0 0;
+}
+
+.ac-desc {
+	margin: 6px 0 0;
+}
+
+/* Visually hidden, still read by screen readers */
+.ac-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Progress ring ---------- */
+.ac-ring {
+	position: relative;
+	display: inline-block;
+	width: 180px;
+	height: 180px;
+	max-width: 100%;
+}
+
+.ac-ring-svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+	overflow: visible;
+}
+
+.ac-ring-track,
+.ac-ring-fill {
+	fill: none;
+	stroke-width: 8;
+}
+
+.ac-ring-track {
+	stroke: #e5e7eb;
+}
+
+.ac-ring-fill {
+	stroke: #6366f1;
+	stroke-linecap: round;
+	stroke-dasharray: 1;
+	/* pathLength="1" on the circle, so 0 = full circle, 1 = empty */
+	stroke-dashoffset: calc(1 - var(--ac-p));
+}
+
+.ac-wrapper.ac-p-zero .ac-ring-fill {
+	visibility: hidden; /* avoids the round-cap dot at 0% */
+}
+
+.ac-ring-center {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12%;
+	text-align: center;
+}
+
+.ac-progress-ring .ac-ring {
+	margin-bottom: 0;
+}
+
+/* ---------- Progress bar ---------- */
+.ac-bar {
+	width: 100%;
+	height: 8px;
+	margin-top: 14px;
+	overflow: hidden;
+	background-color: #e5e7eb;
+	border-radius: 20px;
+}
+
+.ac-bar-fill {
+	width: calc(var(--ac-p) * 100%);
+	height: 100%;
+	background-color: #6366f1;
+	border-radius: 20px;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.ac-ring-fill,
+	.ac-bar-fill {
+		transition: none;
+	}
+}

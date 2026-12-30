@@ -1,0 +1,340 @@
+{
+ "plugin": "imagint-addons",
+ "kind": "templates",
+ "format": 1,
+ "site": "",
+ "templates": [
+  {
+   "title": "Thank You (starter)",
+   "type": "order-received",
+   "status": "draft",
+   "priority": 10,
+   "conditions": [],
+   "header": {
+    "sticky": false,
+    "scroll": false,
+    "scroll_at": 50,
+    "scroll_bg": "",
+    "scroll_shadow": false
+   },
+   "preview": {
+    "width": 400,
+    "post_type": ""
+   },
+   "popup": null,
+   "elementor": {
+    "version": "",
+    "page_settings": {},
+    "data": [
+     {
+      "id": "36f3af6",
+      "elType": "container",
+      "settings": {
+       "content_width": "boxed",
+       "boxed_width": {
+        "unit": "px",
+        "size": 1140,
+        "sizes": []
+       },
+       "flex_direction": "column",
+       "flex_gap": {
+        "column": "20",
+        "row": "20",
+        "isLinked": true,
+        "unit": "px"
+       },
+       "padding": {
+        "unit": "px",
+        "top": "56",
+        "right": "20",
+        "bottom": "72",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "16",
+        "bottom": "28",
+        "left": "16",
+        "isLinked": false
+       },
+       "background_background": "classic",
+       "background_color": "#f5f6fb"
+      },
+      "elements": [
+       {
+        "id": "dfde625",
+        "elType": "widget",
+        "widgetType": "icon",
+        "settings": {
+         "selected_icon": {
+          "value": "fas fa-check-circle",
+          "library": "fa-solid"
+         },
+         "primary_color": "#16a34a",
+         "size": {
+          "unit": "px",
+          "size": 64,
+          "sizes": []
+         },
+         "align": "center"
+        },
+        "elements": []
+       },
+       {
+        "id": "3ae304c",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "Thank you for your order!",
+         "header_size": "h1",
+         "align": "center",
+         "title_color": "#0f172a",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 40,
+          "sizes": []
+         },
+         "typography_font_weight": "800",
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 26,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "423561e",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Your order has been received. A confirmation email is on its way.</p>",
+         "align": "center",
+         "text_color": "#475569",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 16,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "962d5e9",
+        "elType": "container",
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "row",
+         "flex_direction_mobile": "column",
+         "flex_gap": {
+          "column": "24",
+          "row": "24",
+          "isLinked": true,
+          "unit": "px"
+         },
+         "flex_align_items": "flex-start"
+        },
+        "elements": [
+         {
+          "id": "6c5d091",
+          "elType": "container",
+          "settings": {
+           "content_width": "full",
+           "flex_direction": "column",
+           "width": {
+            "unit": "%",
+            "size": 64,
+            "sizes": []
+           },
+           "width_mobile": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           }
+          },
+          "elements": [
+           {
+            "id": "e527729",
+            "elType": "widget",
+            "widgetType": "imagint_woo_page",
+            "settings": {
+             "preview_as": "auto",
+             "shop_style": "modern",
+             "account_accent": "#4338ca"
+            },
+            "elements": []
+           }
+          ],
+          "isInner": true
+         },
+         {
+          "id": "15d80d6",
+          "elType": "container",
+          "settings": {
+           "content_width": "full",
+           "flex_direction": "column",
+           "flex_gap": {
+            "column": "14",
+            "row": "14",
+            "isLinked": true,
+            "unit": "px"
+           },
+           "background_background": "classic",
+           "background_color": "#ffffff",
+           "border_border": "solid",
+           "border_width": {
+            "unit": "px",
+            "top": "1",
+            "right": "1",
+            "bottom": "1",
+            "left": "1",
+            "isLinked": true
+           },
+           "border_color": "#e6e8f0",
+           "border_radius": {
+            "unit": "px",
+            "top": "20",
+            "right": "20",
+            "bottom": "20",
+            "left": "20",
+            "isLinked": true
+           },
+           "padding": {
+            "unit": "px",
+            "top": "24",
+            "right": "24",
+            "bottom": "24",
+            "left": "24",
+            "isLinked": true
+           },
+           "width": {
+            "unit": "%",
+            "size": 36,
+            "sizes": []
+           },
+           "width_mobile": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           }
+          },
+          "elements": [
+           {
+            "id": "729833e",
+            "elType": "widget",
+            "widgetType": "heading",
+            "settings": {
+             "title": "What happens next",
+             "header_size": "h3",
+             "align": "left",
+             "title_color": "#0f172a",
+             "typography_typography": "custom",
+             "typography_font_size": {
+              "unit": "px",
+              "size": 20,
+              "sizes": []
+             },
+             "typography_font_weight": "700",
+             "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 20,
+              "sizes": []
+             }
+            },
+            "elements": []
+           },
+           {
+            "id": "95e0703",
+            "elType": "widget",
+            "widgetType": "icon-list",
+            "settings": {
+             "icon_list": [
+              {
+               "text": "We prepare your order",
+               "selected_icon": {
+                "value": "fas fa-box-open",
+                "library": "fa-solid"
+               },
+               "_id": "8c033b7"
+              },
+              {
+               "text": "You get a shipping update by email",
+               "selected_icon": {
+                "value": "fas fa-envelope",
+                "library": "fa-solid"
+               },
+               "_id": "b00d3ce"
+              },
+              {
+               "text": "Your parcel is on its way",
+               "selected_icon": {
+                "value": "fas fa-truck",
+                "library": "fa-solid"
+               },
+               "_id": "51b71b8"
+              }
+             ],
+             "icon_color": "#4338ca",
+             "text_color": "#0f172a",
+             "space_between": {
+              "unit": "px",
+              "size": 10,
+              "sizes": []
+             },
+             "icon_align": "left",
+             "align": "left"
+            },
+            "elements": []
+           }
+          ],
+          "isInner": true
+         }
+        ],
+        "isInner": true
+       },
+       {
+        "id": "2662729",
+        "elType": "widget",
+        "widgetType": "button",
+        "settings": {
+         "text": "Continue shopping",
+         "align": "center",
+         "background_color": "#4338ca",
+         "button_text_color": "#ffffff",
+         "link": {
+          "url": "{{shop_url}}",
+          "is_external": "",
+          "nofollow": "",
+          "custom_attributes": ""
+         },
+         "border_radius": {
+          "unit": "px",
+          "top": "999",
+          "right": "999",
+          "bottom": "999",
+          "left": "999",
+          "isLinked": true
+         },
+         "text_padding": {
+          "unit": "px",
+          "top": "14",
+          "right": "28",
+          "bottom": "14",
+          "left": "28",
+          "isLinked": false
+         }
+        },
+        "elements": []
+       }
+      ],
+      "isInner": false
+     }
+    ]
+   }
+  }
+ ]
+}

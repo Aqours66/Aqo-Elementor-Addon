@@ -1,0 +1,262 @@
+/* Off-Canvas widget */
+
+.imagint-oc {
+	--imagint-oc-w: 400px;
+	--imagint-oc-h: auto;
+	--imagint-oc-speed: 350ms;
+	--imagint-oc-icon: 24px;
+}
+
+.imagint-oc *,
+.imagint-oc *::before,
+.imagint-oc *::after {
+	box-sizing: border-box;
+}
+
+.imagint-oc-notice {
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px dashed #c3c4c7;
+	color: #50575e;
+	font-size: 13px;
+}
+
+/* ---------- Open button ---------- */
+
+.imagint-oc__trigger-wrap {
+	display: flex;
+	justify-content: flex-start;
+}
+
+button.imagint-oc__trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 18px;
+	border: 0 solid currentColor;
+	border-radius: 0;
+	background-color: transparent;
+	color: inherit;
+	font: inherit;
+	line-height: 1.2;
+	cursor: pointer;
+	box-shadow: none;
+	text-decoration: none;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button.imagint-oc__trigger--hamburger {
+	padding: 8px;
+}
+
+.imagint-oc__trigger:hover,
+.imagint-oc__trigger:focus,
+.imagint-oc__trigger:active {
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.imagint-oc__trigger:focus-visible,
+.imagint-oc__close:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.imagint-oc__icon {
+	display: inline-flex;
+	align-items: center;
+	font-size: var(--imagint-oc-icon);
+	line-height: 1;
+}
+
+.imagint-oc__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.imagint-oc__bars {
+	position: relative;
+	display: inline-block;
+	width: var(--imagint-oc-icon);
+	height: calc(var(--imagint-oc-icon) * 0.7);
+}
+
+.imagint-oc__bars span {
+	position: absolute;
+	left: 0;
+	width: 100%;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+}
+
+.imagint-oc__bars span:nth-child(1) { top: 0; }
+.imagint-oc__bars span:nth-child(2) { top: 50%; margin-top: -1px; }
+.imagint-oc__bars span:nth-child(3) { top: 100%; margin-top: -2px; }
+
+/* ---------- Overlay ---------- */
+
+.imagint-oc__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background-color: rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity var(--imagint-oc-speed) ease, visibility 0s linear var(--imagint-oc-speed);
+}
+
+.imagint-oc.is-open .imagint-oc__overlay {
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+
+/* ---------- Panel ---------- */
+
+.imagint-oc__panel {
+	position: fixed;
+	z-index: 100001;
+	display: flex;
+	flex-direction: column;
+	background-color: #fff;
+	color: inherit;
+	outline: none;
+	overflow: hidden;
+	visibility: hidden;
+	transition: transform var(--imagint-oc-speed) cubic-bezier(0.22, 0.61, 0.36, 1), opacity var(--imagint-oc-speed) ease, visibility 0s linear var(--imagint-oc-speed);
+}
+
+.imagint-oc__content {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.imagint-oc--pos-left .imagint-oc__panel,
+.imagint-oc--pos-right .imagint-oc__panel {
+	top: 0;
+	bottom: 0;
+	width: var(--imagint-oc-w);
+	max-width: 100%;
+}
+
+.imagint-oc--pos-left .imagint-oc__panel { left: 0; }
+.imagint-oc--pos-right .imagint-oc__panel { right: 0; }
+
+.imagint-oc--pos-top .imagint-oc__panel,
+.imagint-oc--pos-bottom .imagint-oc__panel {
+	left: 0;
+	right: 0;
+	height: var(--imagint-oc-h);
+	max-height: 100%;
+}
+
+.imagint-oc--pos-top .imagint-oc__panel { top: 0; }
+.imagint-oc--pos-bottom .imagint-oc__panel { bottom: 0; }
+
+/* Slide */
+.imagint-oc--anim-slide.imagint-oc--pos-left .imagint-oc__panel { transform: translateX(-100%); }
+.imagint-oc--anim-slide.imagint-oc--pos-right .imagint-oc__panel { transform: translateX(100%); }
+.imagint-oc--anim-slide.imagint-oc--pos-top .imagint-oc__panel { transform: translateY(-100%); }
+.imagint-oc--anim-slide.imagint-oc--pos-bottom .imagint-oc__panel { transform: translateY(100%); }
+
+/* Fade */
+.imagint-oc--anim-fade .imagint-oc__panel {
+	opacity: 0;
+}
+
+.imagint-oc.is-open .imagint-oc__panel {
+	visibility: visible;
+	transform: none !important;
+	opacity: 1;
+	transition-delay: 0s;
+}
+
+/* ---------- Close button ---------- */
+
+button.imagint-oc__close {
+	position: absolute;
+	top: 12px;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.4em;
+	height: 2.4em;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: transparent;
+	color: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: none;
+	transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.imagint-oc--close-right .imagint-oc__close { right: 12px; }
+.imagint-oc--close-left .imagint-oc__close { left: 12px; }
+
+.imagint-oc__close:hover,
+.imagint-oc__close:focus,
+.imagint-oc__close:active {
+	box-shadow: none;
+}
+
+.imagint-oc__close svg {
+	width: 1em;
+	height: 1em;
+}
+
+/* ---------- Portal + scroll lock ---------- */
+
+/* While the panel lives on <body> its wrapper takes no space. */
+.imagint-oc.is-portal {
+	width: 0;
+	height: 0;
+	overflow: visible;
+}
+
+html.imagint-oc-lock {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-oc__panel,
+	.imagint-oc__overlay {
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* ---- Theme button reset ----
+   Themes such as Hello Elementor style button:hover / :focus / :active (red
+   #c36 background + white text). These rules (button.class + state) outrank
+   the theme but stay below Elementor's style controls, so user colours still win. */
+button.imagint-oc__trigger,
+button.imagint-oc__trigger:hover,
+button.imagint-oc__trigger:focus,
+button.imagint-oc__trigger:active,
+button.imagint-oc__close,
+button.imagint-oc__close:hover,
+button.imagint-oc__close:focus,
+button.imagint-oc__close:active {
+	background-color: transparent;
+	color: inherit;
+	box-shadow: none;
+	text-decoration: none;
+}
+
+/* Close button with text beside the icon. */
+button.imagint-oc__close.imagint-oc__close--text {
+	width: auto;
+	height: auto;
+	min-height: 2.4em;
+	gap: 0.6em;
+	padding: 0 4px;
+	border-radius: 0;
+}

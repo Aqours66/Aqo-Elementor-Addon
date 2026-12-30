@@ -1,0 +1,25 @@
+{
+  "name": "imagint/elementor-addon",
+  "description": "Collection of 107 custom Elementor widgets and 32 extensions (Theme Builder, Loop Grid, dark mode, conditional visibility and more) for enhanced design capabilities",
+  "version": "1.200.0",
+  "type": "wordpress-plugin",
+  "license": "Proprietary",
+  "authors": [
+    {
+      "name": "Imagint",
+      "homepage": "https://imagint.my"
+    }
+  ],
+  "keywords": [
+    "elementor",
+    "widgets",
+    "wordpress",
+    "plugin",
+    "imagint"
+  ],
+  "require": {
+    "php": "^7.4",
+    "composer/installers": "~1.0",
+    "elementor/elementor": ">=3.0"
+  }
+}

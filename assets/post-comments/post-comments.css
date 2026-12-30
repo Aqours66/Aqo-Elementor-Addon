@@ -1,0 +1,268 @@
+/* Post Comments widget */
+
+.imagint-comments {
+	box-sizing: border-box;
+}
+.imagint-comments *,
+.imagint-comments *::before,
+.imagint-comments *::after {
+	box-sizing: inherit;
+}
+
+/* Heading */
+.imagint-comments__heading {
+	margin: 0 0 1em;
+}
+
+/* List */
+.imagint-comments__list,
+.imagint-comments__list .children {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.imagint-comments__list .children {
+	margin-left: 2.5em;
+	margin-top: 1.25em;
+}
+.imagint-comments__list > .imagint-comment + .imagint-comment,
+.imagint-comments__list .imagint-comment + .imagint-comment {
+	margin-top: 1.25em;
+}
+.imagint-comments__list li {
+	margin: 0;
+}
+
+/* One comment */
+.imagint-comment__body {
+	display: flex;
+	align-items: flex-start;
+	gap: 1em;
+	padding: 0;
+}
+.imagint-comment__avatar {
+	flex: 0 0 auto;
+	line-height: 0;
+}
+.imagint-comment__avatar img {
+	display: block;
+	width: 48px;
+	height: 48px;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+.imagint-comment__avatar-placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: #e4e7ea;
+	color: #5b6670;
+	font-size: 1.1rem;
+	font-weight: 600;
+	line-height: 1;
+}
+.imagint-comment__main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.imagint-comment__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.25em 0.75em;
+	margin-bottom: 0.4em;
+}
+.imagint-comment__author {
+	font-weight: 600;
+}
+.imagint-comment__author a,
+.imagint-comment__date,
+.imagint-comment__date a {
+	color: inherit;
+	text-decoration: none;
+}
+.imagint-comment__author a:hover {
+	text-decoration: underline;
+}
+.imagint-comment__date {
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+.imagint-comment__badge {
+	display: inline-block;
+	margin-left: 0.4em;
+	padding: 0.1em 0.55em;
+	border-radius: 999px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 0.7em;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+.imagint-comment__content {
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+}
+.imagint-comment__content > :first-child {
+	margin-top: 0;
+}
+.imagint-comment__content > :last-child {
+	margin-bottom: 0;
+}
+.imagint-comment__content img,
+.imagint-comment__content video,
+.imagint-comment__content iframe {
+	max-width: 100%;
+	height: auto;
+}
+.imagint-comment__moderation {
+	margin: 0 0 0.6em;
+	font-size: 0.9em;
+	font-style: italic;
+	opacity: 0.8;
+}
+.imagint-comment__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 1em;
+	margin-top: 0.6em;
+	font-size: 0.875em;
+}
+.imagint-comment__actions a {
+	color: inherit;
+	text-decoration: none;
+	font-weight: 600;
+}
+.imagint-comment__actions a:hover,
+.imagint-comment__actions a:focus-visible {
+	text-decoration: underline;
+}
+
+/* Form */
+.imagint-comments .comment-respond {
+	margin-top: 2em;
+}
+.imagint-comments__list + .comment-respond,
+.imagint-comments__pagination + .comment-respond {
+	margin-top: 2.5em;
+}
+.imagint-comments .comment-reply-title {
+	margin: 0 0 0.5em;
+}
+.imagint-comments .comment-reply-title small {
+	margin-left: 0.75em;
+	font-size: 0.6em;
+	font-weight: 400;
+}
+.imagint-comments .comment-form > p {
+	margin: 0 0 1em;
+}
+.imagint-comments .comment-form label {
+	display: block;
+	margin-bottom: 0.35em;
+}
+.imagint-comments .comment-form .comment-form-cookies-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+}
+.imagint-comments .comment-form .comment-form-cookies-consent label {
+	display: inline;
+	margin: 0;
+}
+.imagint-comments .comment-form input[type="text"],
+.imagint-comments .comment-form input[type="email"],
+.imagint-comments .comment-form input[type="url"],
+.imagint-comments .comment-form textarea {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	padding: 0.7em 0.9em;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+.imagint-comments .comment-form textarea {
+	min-height: 9em;
+	resize: vertical;
+}
+.imagint-comments .comment-form input:focus-visible,
+.imagint-comments .comment-form textarea:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+.imagint-comments__submit {
+	display: inline-block;
+	padding: 0.75em 1.6em;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.imagint-comments__submit:hover,
+.imagint-comments__submit:focus-visible {
+	background: #2271b1;
+	color: #fff;
+}
+
+/* Messages and page numbers */
+.imagint-comments__notice {
+	margin: 1.25em 0 0;
+}
+.imagint-comments__pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em;
+	margin-top: 1.5em;
+}
+.imagint-comments__pagination .page-numbers {
+	display: inline-block;
+	min-width: 2.2em;
+	padding: 0.35em 0.7em;
+	border-radius: 4px;
+	color: inherit;
+	text-align: center;
+	text-decoration: none;
+}
+.imagint-comments__pagination a.page-numbers:hover,
+.imagint-comments__pagination a.page-numbers:focus-visible {
+	text-decoration: underline;
+}
+.imagint-comments__pagination .page-numbers.current {
+	background: #1d2327;
+	color: #fff;
+}
+
+/* Inside the Elementor editor the form is for looking at, not for sending. */
+.imagint-comments.is-preview .comment-respond {
+	pointer-events: none;
+}
+
+@media (max-width: 600px) {
+	.imagint-comments__list .children {
+		margin-left: 1.25em;
+	}
+	.imagint-comment__body {
+		gap: 0.75em;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-comments__submit {
+		transition: none;
+	}
+}

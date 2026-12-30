@@ -1,0 +1,171 @@
+.coverflow-gallery-widget {
+	--cf-slide-width: 200px;
+	--cf-gap: 16px;
+	--cf-perspective: 1200px;
+	--cf-aspect-ratio: 3/4;
+	width: 100%;
+}
+
+.coverflow-gallery-widget * {
+	box-sizing: border-box;
+}
+
+.coverflow-gallery-widget.cf-empty {
+	padding: 40px;
+	text-align: center;
+	background: #f5f5f5;
+	color: #888;
+	border-radius: 8px;
+}
+
+/* Viewport & track */
+.coverflow-gallery-widget .cf-viewport {
+	width: 100%;
+	overflow: hidden;
+	perspective: var(--cf-perspective);
+	padding: 40px 0 24px;
+}
+
+.coverflow-gallery-widget .cf-track {
+	display: flex;
+	gap: var(--cf-gap);
+	width: max-content;
+	will-change: transform;
+	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coverflow-gallery-widget .cf-slide {
+	flex: 0 0 var(--cf-slide-width);
+	width: var(--cf-slide-width);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.coverflow-gallery-widget .cf-slide-inner {
+	width: 100%;
+	transform-style: preserve-3d;
+	will-change: transform;
+	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+	cursor: pointer;
+}
+
+.coverflow-gallery-widget .cf-slide-inner img {
+	width: 100%;
+	aspect-ratio: var(--cf-aspect-ratio);
+	object-fit: cover;
+	display: block;
+	border-radius: 10px;
+}
+
+.coverflow-gallery-widget .cf-title {
+	font-size: 0.85rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+	text-align: center;
+	transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+/* Controls bar */
+.coverflow-gallery-widget .cf-controls {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	width: fit-content;
+	margin: 8px auto 0;
+	padding: 8px 16px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.05);
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	backdrop-filter: blur(4px);
+}
+
+.coverflow-gallery-widget.cf-controls-fixed .cf-controls {
+	position: fixed;
+	left: 50%;
+	bottom: 20px;
+	transform: translateX(-50%);
+	margin: 0;
+	z-index: 9999;
+}
+
+.coverflow-gallery-widget .cf-nav {
+	background: none;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	color: inherit;
+	line-height: 0;
+}
+
+.coverflow-gallery-widget .cf-nav[disabled] {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.coverflow-gallery-widget .cf-dots {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.coverflow-gallery-widget .cf-dot {
+	height: 8px;
+	width: 8px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.25);
+	cursor: pointer;
+	transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.coverflow-gallery-widget .cf-dot.active {
+	width: 28px;
+	background: rgba(0, 0, 0, 0.85);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+	.coverflow-gallery-widget .cf-viewport {
+		padding: 24px 0 16px;
+	}
+
+	.coverflow-gallery-widget .cf-title {
+		font-size: 0.75rem;
+	}
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+	.coverflow-gallery-widget,
+	.coverflow-gallery-widget * {
+		transition: none !important;
+	}
+}
+
+.coverflow-gallery-widget .cf-dot:focus-visible,
+.coverflow-gallery-widget .cf-nav:focus-visible {
+	outline: 3px solid #2684ff;
+	outline-offset: 2px;
+}
+
+/* ---- Theme button reset ----
+   Themes such as Hello Elementor style button:hover / :focus / :active (red
+   #c36 background + white text). These rules (button.class + state) outrank
+   the theme but stay below Elementor's style controls, so user colours still win. */
+button.cf-nav,
+button.cf-nav:hover,
+button.cf-nav:focus,
+button.cf-nav:active,
+.cf-nav[type]:where(:hover, :focus) {
+	background: none;
+	color: inherit;
+	box-shadow: none;
+	text-decoration: none;
+}

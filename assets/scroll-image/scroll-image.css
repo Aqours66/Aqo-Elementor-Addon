@@ -1,0 +1,178 @@
+.scroll-image-widget {
+	display: flex;
+	width: 100%;
+	align-items: flex-start;
+}
+
+.sig-image-right .scroll-image-widget {
+	flex-direction: row-reverse;
+}
+
+.sig-images-column {
+	position: sticky;
+	top: 0;
+	height: var(--sig-img-h, 100vh);
+	/* the sticky image should never be taller than the visible screen (phone browser bars) */
+	max-height: 100vh;
+	width: var(--sig-img-w, 50%);
+	flex: 0 0 auto;
+	max-width: 100%;
+}
+
+.sig-content-column {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+/* Every image sits on top of the others; only the active one is visible */
+.sig-image {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transition-property: opacity, transform;
+	transition-duration: 0.3s;
+	transition-timing-function: ease;
+}
+
+.sig-image img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.sig-image.is-active {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* Transition effects (inactive state) */
+.sig-effect-slide-up .sig-image:not(.is-active) {
+	transform: translateY(30px);
+}
+
+.sig-effect-zoom .sig-image:not(.is-active) {
+	transform: scale(0.92);
+}
+
+.sig-effect-none .sig-image {
+	transition: none;
+}
+
+.sig-content-block {
+	min-height: var(--sig-block-h, 100vh);
+	padding: 0 50px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	box-sizing: border-box;
+	transition-property: opacity, background-color, color;
+	transition-duration: 0.3s;
+}
+
+.sig-button {
+	display: inline-block;
+	text-decoration: none;
+}
+
+/* Stacked layout: image sticks on top, content scrolls beneath it.
+   Tablet (<=1024px) and mobile (<=767px) breakpoints match Elementor's defaults.
+   Sizes come from CSS variables set by the widget controls, so the per-device
+   values chosen in Elementor are not overridden by these rules. */
+@media (max-width: 1024px) {
+	.sig-stack-tablet .scroll-image-widget,
+	.sig-stack-tablet.sig-image-right .scroll-image-widget {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.sig-stack-tablet .sig-images-column {
+		width: 100%;
+		height: var(--sig-stack-img-h, 40vh);
+		background-color: var(--sig-stack-img-bg, transparent);
+		z-index: 2;
+	}
+
+	.sig-stack-tablet .sig-content-column {
+		flex: 0 0 auto;
+		width: 100%;
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Keep tall images inside the sticky frame instead of overflowing onto the text */
+	.sig-stack-tablet .sig-image img {
+		max-height: 100%;
+		object-fit: contain;
+	}
+
+	/* Block height is measured from the space left below the sticky image */
+	.sig-stack-tablet .sig-content-block {
+		min-height: max(calc(var(--sig-block-h, 100vh) - var(--sig-stack-img-h, 40vh)), 30vh);
+	}
+}
+
+@media (max-width: 767px) {
+	.sig-stack-mobile .scroll-image-widget,
+	.sig-stack-mobile.sig-image-right .scroll-image-widget {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.sig-stack-mobile .sig-images-column {
+		width: 100%;
+		height: var(--sig-stack-img-h, 40vh);
+		background-color: var(--sig-stack-img-bg, transparent);
+		z-index: 2;
+	}
+
+	.sig-stack-mobile .sig-content-column {
+		flex: 0 0 auto;
+		width: 100%;
+		position: relative;
+		z-index: 1;
+	}
+
+	/* Keep tall images inside the sticky frame instead of overflowing onto the text */
+	.sig-stack-mobile .sig-image img {
+		max-height: 100%;
+		object-fit: contain;
+	}
+
+	/* Block height is measured from the space left below the sticky image */
+	.sig-stack-mobile .sig-content-block {
+		min-height: max(calc(var(--sig-block-h, 100vh) - var(--sig-stack-img-h, 40vh)), 30vh);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sig-image,
+	.sig-content-block {
+		transition: none !important;
+	}
+}
+
+/* Keyboard focus */
+.sig-button:focus-visible {
+	outline: 3px solid #2684ff;
+	outline-offset: 2px;
+}
+
+/* RTL: keep "Image Position: Left/Right" meaning the physical side, text still reads right-to-left */
+[dir="rtl"] .scroll-image-widget {
+	direction: ltr;
+}
+
+[dir="rtl"] .sig-images-column,
+[dir="rtl"] .sig-content-column {
+	direction: rtl;
+}
+
+@supports (height: 100dvh) {
+	.sig-images-column {
+		max-height: 100dvh;
+	}
+}

@@ -1,0 +1,144 @@
+/* ===== Diamond Gallery ===== */
+
+.dg-wrap {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	max-width: 100%;
+	/* lets "Fill container width" size the cells from the container (cqw units) */
+	container-type: inline-size;
+}
+
+.dg-gallery {
+	--dg-size: 100px;
+	--dg-gap: 5px;
+	--dg-speed: 0.25s;
+	--dg-dim: 0.5;
+
+	/*
+	 * --dg-size      = the "Cell Size" control.
+	 * --dg-fill-size = set by "Width: Fill container" (per device); "initial" = not filling.
+	 * --dg-u         = the cell size actually used everywhere below.
+	 */
+	--dg-fill-size: initial;
+	--dg-u: var(--dg-fill-size, var(--dg-size));
+
+	/*
+	 * Diamonds per row (set by the "Diamonds per row" control, per device).
+	 * --dg-cols = grid columns (2 per diamond). --dg-s2..s5 hold the column where the first
+	 * item of the shifted row starts for 2..5 per row; "initial" = not the active layout.
+	 */
+	--dg-cols: 6;
+	--dg-s2: initial;
+	--dg-s3: 2;
+	--dg-s4: initial;
+	--dg-s5: initial;
+
+	/*
+	 * Both shapes have 12 points so the browser can morph one into the other.
+	 * Diamond -> square: the 4 tips stay put, the 4 edge midpoints move out to the corners.
+	 */
+	--dg-diamond: polygon(45% 5%, 55% 5%, 75% 25%, 95% 45%, 95% 55%, 75% 75%, 55% 95%, 45% 95%, 25% 75%, 5% 55%, 5% 45%, 25% 25%);
+	--dg-square: polygon(45% 0%, 55% 0%, 100% 0%, 100% 45%, 100% 55%, 100% 100%, 55% 100%, 45% 100%, 0% 100%, 0% 55%, 0% 45%, 0% 0%);
+
+	display: grid;
+	grid-template-columns: repeat(var(--dg-cols), var(--dg-u));
+	grid-auto-rows: var(--dg-u);
+	place-items: start center;
+	gap: var(--dg-gap);
+	margin: 0;
+	/* each item is twice as tall as its grid row, so leave room for the last row */
+	padding: 0 0 var(--dg-u);
+}
+
+.dg-gallery *,
+.dg-gallery *::before,
+.dg-gallery *::after {
+	box-sizing: border-box;
+}
+
+.dg-gallery .dg-item {
+	display: block;
+	width: calc(var(--dg-u) * 2);
+	height: calc(var(--dg-u) * 2);
+	grid-column: var(--dg-c2, var(--dg-c3, var(--dg-c4, var(--dg-c5, auto)))) / span 2;
+	clip-path: var(--dg-diamond);
+	-webkit-clip-path: var(--dg-diamond);
+	transition: clip-path var(--dg-speed), -webkit-clip-path var(--dg-speed), filter calc(var(--dg-speed) * 3);
+	text-decoration: none;
+	outline: none;
+}
+
+/* Every 5th group: the 2nd row of the honeycomb, shifted by one cell */
+.dg-gallery .dg-item:nth-child(3n)     { --dg-c2: var(--dg-s2); } /* 2 per row: rows of 2, 1 */
+.dg-gallery .dg-item:nth-child(5n - 1) { --dg-c3: var(--dg-s3); } /* 3 per row: rows of 3, 2 */
+.dg-gallery .dg-item:nth-child(7n - 2) { --dg-c4: var(--dg-s4); } /* 4 per row: rows of 4, 3 */
+.dg-gallery .dg-item:nth-child(9n - 3) { --dg-c5: var(--dg-s5); } /* 5 per row: rows of 5, 4 */
+
+.dg-gallery .dg-item img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	object-fit: cover;
+	pointer-events: none;
+	transition: transform var(--dg-speed), filter var(--dg-speed);
+}
+
+/* Hover / keyboard focus: diamond -> square */
+.dg-gallery .dg-item:hover,
+.dg-gallery .dg-item:focus-visible {
+	clip-path: var(--dg-square);
+	-webkit-clip-path: var(--dg-square);
+	z-index: 1;
+	transition: clip-path var(--dg-speed), -webkit-clip-path var(--dg-speed), filter var(--dg-speed);
+}
+
+.dg-gallery .dg-item:focus-visible {
+	outline: 1px dashed #000;
+	outline-offset: -5px;
+}
+
+/* Dim the others */
+.dg-gallery.dg-dim:has(.dg-item:hover) .dg-item:not(:hover) {
+	filter: brightness(var(--dg-dim)) contrast(var(--dg-dim));
+}
+
+.dg-gallery.dg-dim:has(.dg-item:focus-visible) .dg-item:not(:focus-visible) {
+	filter: brightness(var(--dg-dim)) contrast(var(--dg-dim));
+}
+
+/* Touch screens: no hover, so use press feedback and the "in the middle of the screen" state (JS adds .is-inview) */
+@media (hover: none) {
+	.dg-gallery .dg-item:active,
+	.dg-gallery .dg-item.is-inview {
+		clip-path: var(--dg-square);
+		-webkit-clip-path: var(--dg-square);
+		z-index: 1;
+		transition: clip-path var(--dg-speed), -webkit-clip-path var(--dg-speed), filter var(--dg-speed);
+	}
+
+	.dg-gallery.dg-dim:has(.dg-item.is-inview) .dg-item:not(.is-inview) {
+		filter: brightness(var(--dg-dim)) contrast(var(--dg-dim));
+	}
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+	.dg-gallery .dg-item,
+	.dg-gallery .dg-item:hover,
+	.dg-gallery .dg-item:focus-visible {
+		transition: none !important;
+	}
+}
+
+/* Browsers without container query units: ignore "Fill container width" and use the Cell Size. */
+@supports not (width: 1cqw) {
+	.dg-gallery {
+		--dg-fill-size: initial !important;
+	}
+}

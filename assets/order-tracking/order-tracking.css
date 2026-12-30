@@ -1,0 +1,28 @@
+.imagint-track {
+	--it-accent: #1f2937;
+	--it-button-text: #fff;
+	--it-text: inherit;
+	--it-border: #cbd5e1;
+	--it-radius: 6px;
+	color: var(--it-text);
+}
+.imagint-track__form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin: 0; }
+.imagint-track__field { flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.imagint-track .imagint-track__field input { width: 100%; box-sizing: border-box; height: 44px; padding: 0 12px; border: 1px solid var(--it-border); border-radius: var(--it-radius); }
+.imagint-track .imagint-track__submit { height: 44px; padding: 0 22px; background: var(--it-accent); color: var(--it-button-text); border: 0; border-radius: var(--it-radius); cursor: pointer; }
+.imagint-track .imagint-track__submit:disabled { opacity: .6; cursor: wait; }
+.imagint-track button:focus-visible,
+.imagint-track input:focus-visible { outline: 2px solid var(--it-accent); outline-offset: 2px; }
+.imagint-track__message { margin: 12px 0 0; color: #b91c1c; }
+.imagint-track__message:empty,
+.imagint-track__result:empty { display: none; }
+.imagint-track__result { margin-top: 28px; }
+.imagint-track__steps { display: flex; list-style: none; margin: 24px 0; padding: 0; }
+.imagint-track__steps li { flex: 1; position: relative; padding-top: 28px; text-align: center; font-size: .9em; }
+.imagint-track__steps li::before { content: ""; position: absolute; top: 0; left: 50%; width: 16px; height: 16px; margin-left: -8px; border: 2px solid var(--it-border); border-radius: 50%; box-sizing: border-box; background: #fff; z-index: 1; }
+.imagint-track__steps li + li::after { content: ""; position: absolute; top: 7px; right: 50%; width: 100%; height: 2px; background: var(--it-border); }
+.imagint-track__steps li.is-done::before { background: var(--it-accent); border-color: var(--it-accent); }
+.imagint-track__steps li.is-done::after { background: var(--it-accent); }
+.imagint-track__items { width: 100%; }
+.imagint-track__items td:last-child { text-align: right; }
+.imagint-track__note { margin-top: 12px; padding: 12px; border: 1px solid var(--it-border); border-radius: var(--it-radius); }

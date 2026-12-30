@@ -1,0 +1,30 @@
+/* Imagint Custom JS manager (JavaScript + PHP snippets) */
+.imagint-js-wrap .imagint-js-toolbar { margin: 16px 0 8px; display: flex; gap: 8px; align-items: center; }
+.imagint-js-wrap .imagint-js-import { margin: 0 0 12px; padding: 12px; background: #fff; border: 1px solid #c3c4c7; }
+.imagint-js-wrap .wp-list-table { margin-top: 8px; }
+.imagint-js-wrap .wp-list-table th.column-active,
+.imagint-js-wrap .wp-list-table td.column-active { width: 60px; }
+.imagint-js-wrap .wp-list-table th.column-priority,
+.imagint-js-wrap .wp-list-table td.column-priority { width: 90px; }
+.imagint-js-wrap .wp-list-table td.column-priority input { width: 64px; }
+.imagint-js-wrap .wp-list-table tr.imagint-row-inactive td.column-name .row-title { opacity: .7; }
+
+/* Toggle switch */
+.imagint-switch { position: relative; display: inline-block; width: 38px; height: 22px; vertical-align: middle; }
+.imagint-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.imagint-switch-slider { position: absolute; inset: 0; cursor: pointer; background: #fff; border: 2px solid #2271b1; border-radius: 22px; transition: background .2s; }
+.imagint-switch-slider:before { content: ""; position: absolute; width: 12px; height: 12px; left: 3px; top: 3px; background: #2271b1; border-radius: 50%; transition: transform .2s, background .2s; }
+.imagint-switch input:checked + .imagint-switch-slider { background: #2271b1; }
+.imagint-switch input:checked + .imagint-switch-slider:before { transform: translateX(16px); background: #fff; }
+.imagint-switch input:disabled + .imagint-switch-slider { opacity: .5; cursor: not-allowed; }
+.imagint-switch input:focus-visible + .imagint-switch-slider { outline: 2px solid #72aee6; outline-offset: 2px; }
+
+/* Type badge */
+.imagint-badge { display: inline-block; padding: 4px 10px; border-radius: 3px; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.imagint-badge-footer { background: #b8860b; }
+.imagint-badge-header { background: #8a4b08; }
+.imagint-badge-php { background: #5b4b9a; }
+
+/* PHP snippets */
+.imagint-js-wrap .imagint-php-note { margin: 8px 0 0; }
+.imagint-js-wrap .imagint-js-error { margin-top: 4px; color: #b32d2e; font-size: 12px; word-break: break-word; }

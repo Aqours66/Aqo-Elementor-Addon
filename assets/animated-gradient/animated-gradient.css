@@ -1,0 +1,23 @@
+/* Imagint Animated Gradient Background (containers).
+   Colours come from --iag-c1..c4, the angle from --iag-angle-start, the speed from --iag-speed.
+   Colour 3 and 4 are optional: an empty one falls back to the colour before it. */
+
+@property --iag-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* The rules that paint and move the gradient (flow, spin, and "keep still on phones") are printed by
+   extensions/extend-animated-gradient.php, once per screen size, so "Turn Off On Tablet / Mobile"
+   can leave them out. */
+
+@keyframes imagint-iag-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes imagint-iag-spin {
+  to { --iag-turn: 360deg; }
+}

@@ -1,0 +1,191 @@
+/* Custom Cursor extension */
+
+/* Nothing shows until the script has seen a mouse. */
+.imagint-cursor {
+	display: none;
+}
+
+.imagint-cursor.is-active {
+	display: block;
+}
+
+/* The dot and the follower are fixed elements of their own (no wrapper with a
+   z-index), so mix-blend-mode blends them with the page underneath. */
+.imagint-cursor__dot,
+.imagint-cursor__follower {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 2147483000;
+	width: 0;
+	height: 0;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	pointer-events: none;
+	mix-blend-mode: var(--cc-blend, normal);
+	transition: opacity 0.2s ease;
+	will-change: transform;
+}
+
+.imagint-cursor.is-visible:not(.is-off) .imagint-cursor__dot,
+.imagint-cursor.is-visible:not(.is-off) .imagint-cursor__follower {
+	opacity: 1;
+}
+
+/* ---------- Dot ---------- */
+.imagint-cursor__dot > span {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--cc-dot, 8px);
+	height: var(--cc-dot, 8px);
+	border-radius: 50%;
+	background: var(--cc-dot-over, var(--cc-dot-color, #fff));
+	transform: translate(-50%, -50%) scale(var(--cc-dot-scale, 1));
+	transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+
+/* ---------- Follower ---------- */
+.imagint-cursor__ring {
+	position: absolute;
+	top: 0;
+	left: 0;
+	box-sizing: border-box;
+	width: var(--cc-ring, 40px);
+	height: var(--cc-ring, 40px);
+	border: var(--cc-ring-border, 2px) solid var(--cc-ring-over, var(--cc-ring-color, #fff));
+	border-radius: 50%;
+	transform: translate(-50%, -50%) scale(calc(var(--cc-ring-scale, 1) * var(--cc-down, 1)));
+	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.imagint-cursor--filled .imagint-cursor__ring {
+	border-color: transparent;
+	background: var(--cc-ring-over, var(--cc-ring-color, #fff));
+	opacity: 0.35;
+}
+
+.imagint-cursor--none .imagint-cursor__follower {
+	display: none;
+}
+
+/* ---------- Text label state ---------- */
+.imagint-cursor__label {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform: translate(-50%, -50%);
+	color: var(--cc-label-color-over, var(--cc-label-color, #000));
+	font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+/* A label needs a solid circle and no blending, or the text would be inverted too. */
+.imagint-cursor[data-state="text"] .imagint-cursor__follower {
+	mix-blend-mode: normal;
+}
+
+.imagint-cursor[data-state="text"] .imagint-cursor__ring {
+	border-color: transparent;
+	background: var(--cc-ring-over, var(--cc-ring-color, #fff));
+	opacity: 1;
+}
+
+.imagint-cursor[data-state="text"] .imagint-cursor__label {
+	opacity: 1;
+}
+
+/* The follower is hidden entirely when the ring style is "dot only", also for labels. */
+.imagint-cursor--none[data-state="text"] .imagint-cursor__follower {
+	display: block;
+}
+
+/* ---------- Image / icon state ---------- */
+.imagint-cursor__media {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--cc-media-size, 32px);
+	height: var(--cc-media-size, 32px);
+	color: var(--cc-media-color, #fff);
+	font-size: var(--cc-media-size, 32px);
+	line-height: 1;
+	opacity: 0;
+	transform: translate(-50%, -50%) scale(0.6);
+	transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.imagint-cursor__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	-webkit-user-drag: none;
+}
+
+.imagint-cursor__media i {
+	display: block;
+	font-size: 1em;
+	line-height: 1;
+}
+
+/* No blending, or the image or icon would be inverted too. */
+.imagint-cursor[data-state="media"] .imagint-cursor__follower {
+	mix-blend-mode: normal;
+}
+
+.imagint-cursor[data-state="media"] .imagint-cursor__media {
+	opacity: 1;
+	transform: translate(-50%, -50%) scale(var(--cc-down, 1));
+}
+
+/* The circle only stays when asked for; otherwise just the image or icon. */
+.imagint-cursor[data-state="media"][data-media-ring="no"] .imagint-cursor__ring {
+	opacity: 0;
+}
+
+/* Shown even when the ring style is "dot only"; the circle itself stays hidden then. */
+.imagint-cursor--none[data-state="media"] .imagint-cursor__follower {
+	display: block;
+}
+
+.imagint-cursor--none[data-state="media"] .imagint-cursor__ring {
+	display: none;
+}
+
+/* ---------- Hide the system cursor (only once the script is running) ---------- */
+html.imagint-cursor-on,
+html.imagint-cursor-on * {
+	cursor: none !important;
+}
+
+/* Over text fields, video players and "Normal browser cursor" elements. */
+html.imagint-cursor-on.imagint-cursor-native,
+html.imagint-cursor-on.imagint-cursor-native * {
+	cursor: auto !important;
+}
+
+/* ---------- Motion / print ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.imagint-cursor__dot,
+	.imagint-cursor__follower,
+	.imagint-cursor__dot > span,
+	.imagint-cursor__ring,
+	.imagint-cursor__label,
+	.imagint-cursor__media {
+		transition: none;
+	}
+}
+
+@media print {
+	.imagint-cursor {
+		display: none !important;
+	}
+}

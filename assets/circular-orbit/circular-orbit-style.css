@@ -1,0 +1,60 @@
+.orbit-spotlight-container {
+	--orbit-radius: 120px;
+	position: relative;
+	margin: auto;
+	aspect-ratio: 1 / 1;
+	max-width: 100%;
+}
+
+.orbit-spotlight-ring {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+/* Each image is centred, then pushed out along its angle (--cx / --cy are cos / sin) */
+.orbit-spotlight-image {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 60px;
+	height: 60px;
+	box-sizing: border-box;
+	border-radius: 50%;
+	overflow: hidden;
+	transform-origin: center center;
+	transform: translate(-50%, -50%) translate(calc(var(--orbit-radius) * var(--cx, 0)), calc(var(--orbit-radius) * var(--cy, 0)));
+	transition-property: transform, opacity, box-shadow;
+	transition-duration: 1s;
+	transition-timing-function: ease-in-out;
+	z-index: 1;
+}
+
+.orbit-spotlight-image a {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.orbit-spotlight-image img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	border-radius: inherit;
+	transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.orbit-spotlight-image {
+		transition: none !important;
+	}
+}
+
+/* Keyboard focus */
+.orbit-spotlight-image a:focus-visible {
+	outline: 3px solid #2563eb;
+	outline-offset: 2px;
+	border-radius: 50%;
+}

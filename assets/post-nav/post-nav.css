@@ -1,0 +1,181 @@
+/* Breadcrumbs + Post Navigation (Single Post templates) */
+
+/* ---------- Breadcrumbs ---------- */
+.imagint-bc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25em 0.5em;
+}
+.imagint-bc__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25em 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.imagint-bc__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+.imagint-bc__item::before,
+.imagint-bc__item::marker {
+	content: none;
+}
+.imagint-bc__link,
+.imagint-bc__link:visited {
+	color: inherit;
+	text-decoration: none;
+	background: none;
+	box-shadow: none;
+}
+.imagint-bc__link:hover,
+.imagint-bc__link:focus,
+.imagint-bc__link:active {
+	background: none;
+	box-shadow: none;
+}
+.imagint-bc__link,
+.imagint-bc__home-icon,
+.imagint-bc__sep {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+}
+.imagint-bc__link {
+	gap: 0.4em;
+	transition: color 0.2s ease;
+}
+.imagint-bc__static,
+.imagint-bc__current {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+}
+.imagint-bc__current {
+	font-weight: 600;
+}
+.imagint-bc__sep {
+	opacity: 0.6;
+}
+.imagint-bc__sep svg,
+.imagint-bc__home-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+/* ---------- Post Navigation ---------- */
+.imagint-post-nav {
+	display: flex;
+	flex-direction: row;
+	gap: 16px;
+}
+.imagint-post-nav__item {
+	display: flex;
+	flex: 1 1 0;
+	min-width: 0;
+}
+.imagint-post-nav__item--prev {
+	justify-content: flex-start;
+}
+.imagint-post-nav__item--next {
+	justify-content: flex-end;
+}
+.imagint-post-nav__link,
+.imagint-post-nav__link:visited {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	color: inherit;
+	text-decoration: none;
+	background-color: transparent;
+	box-shadow: none;
+}
+/* Neutralise theme link colours / red hover and focus backgrounds */
+.imagint-post-nav__link:hover,
+.imagint-post-nav__link:focus,
+.imagint-post-nav__link:active {
+	color: inherit;
+	text-decoration: none;
+	box-shadow: none;
+}
+.imagint-post-nav__link.is-disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+.imagint-post-nav__item--next .imagint-post-nav__link {
+	flex-direction: row-reverse;
+	text-align: right;
+}
+.imagint-post-nav__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	line-height: 1;
+	font-size: 20px;
+}
+.imagint-post-nav__arrow svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+/* Default SVG arrows are stroked line icons */
+.imagint-post-nav__arrow svg[stroke] {
+	fill: none;
+}
+.imagint-post-nav__thumb {
+	display: block;
+	flex: 0 0 auto;
+	width: 64px;
+	height: 64px;
+	overflow: hidden;
+}
+.imagint-post-nav__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.imagint-post-nav__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.imagint-post-nav__label {
+	font-size: 0.8em;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	opacity: 0.75;
+}
+.imagint-post-nav__title {
+	overflow-wrap: anywhere;
+	font-weight: 600;
+}
+
+/* Phones: stack the two links */
+@media (max-width: 600px) {
+	.imagint-post-nav {
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-bc__link,
+	.imagint-post-nav__link,
+	.imagint-post-nav__label,
+	.imagint-post-nav__title,
+	.imagint-post-nav__arrow {
+		transition: none !important;
+	}
+}

@@ -1,0 +1,356 @@
+{
+ "plugin": "imagint-addons",
+ "kind": "templates",
+ "format": 1,
+ "site": "",
+ "templates": [
+  {
+   "title": "Single product (starter)",
+   "type": "single-product",
+   "status": "draft",
+   "priority": 10,
+   "conditions": [
+    {
+     "mode": "include",
+     "loc": "singular_pt:product",
+     "ids": []
+    }
+   ],
+   "header": {
+    "sticky": false,
+    "scroll": false,
+    "scroll_at": 50,
+    "scroll_bg": "",
+    "scroll_shadow": false
+   },
+   "preview": {
+    "width": 400,
+    "post_type": ""
+   },
+   "popup": null,
+   "elementor": {
+    "version": "",
+    "page_settings": {},
+    "data": [
+     {
+      "id": "b200019",
+      "elType": "container",
+      "settings": {
+       "content_width": "boxed",
+       "flex_direction": "column",
+       "flex_gap": {
+        "column": "36",
+        "row": "36",
+        "isLinked": true,
+        "unit": "px"
+       },
+       "boxed_width": {
+        "unit": "px",
+        "size": 1140,
+        "sizes": []
+       },
+       "padding": {
+        "unit": "px",
+        "top": "48",
+        "right": "20",
+        "bottom": "80",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_mobile": {
+        "unit": "px",
+        "top": "24",
+        "right": "16",
+        "bottom": "40",
+        "left": "16",
+        "isLinked": false
+       },
+       "background_background": "classic",
+       "background_color": "#f5f6fb"
+      },
+      "elements": [
+       {
+        "id": "b200007",
+        "elType": "widget",
+        "widgetType": "imagint_breadcrumbs",
+        "settings": {},
+        "elements": []
+       },
+       {
+        "id": "b200013",
+        "elType": "container",
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "row",
+         "flex_gap": {
+          "column": "32",
+          "row": "32",
+          "isLinked": true,
+          "unit": "px"
+         },
+         "flex_direction_mobile": "column",
+         "flex_wrap": "nowrap",
+         "flex_align_items": "flex-start",
+         "padding": {
+          "unit": "px",
+          "top": "28",
+          "right": "28",
+          "bottom": "28",
+          "left": "28",
+          "isLinked": false
+         },
+         "padding_mobile": {
+          "unit": "px",
+          "top": "16",
+          "right": "16",
+          "bottom": "16",
+          "left": "16",
+          "isLinked": false
+         },
+         "background_background": "classic",
+         "background_color": "#ffffff",
+         "border_radius": {
+          "unit": "px",
+          "top": "16",
+          "right": "16",
+          "bottom": "16",
+          "left": "16",
+          "isLinked": true
+         }
+        },
+        "elements": [
+         {
+          "id": "b200009",
+          "elType": "container",
+          "settings": {
+           "content_width": "full",
+           "flex_direction": "column",
+           "flex_gap": {
+            "column": "16",
+            "row": "16",
+            "isLinked": true,
+            "unit": "px"
+           },
+           "width": {
+            "unit": "%",
+            "size": 50,
+            "sizes": []
+           },
+           "width_mobile": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           }
+          },
+          "elements": [
+           {
+            "id": "b200008",
+            "elType": "widget",
+            "widgetType": "imagint_product_gallery",
+            "settings": {},
+            "elements": []
+           }
+          ],
+          "isInner": true
+         },
+         {
+          "id": "b200012",
+          "elType": "container",
+          "settings": {
+           "content_width": "full",
+           "flex_direction": "column",
+           "flex_gap": {
+            "column": "16",
+            "row": "16",
+            "isLinked": true,
+            "unit": "px"
+           },
+           "width": {
+            "unit": "%",
+            "size": 50,
+            "sizes": []
+           },
+           "width_mobile": {
+            "unit": "%",
+            "size": 100,
+            "sizes": []
+           }
+          },
+          "elements": [
+           {
+            "id": "b20000a",
+            "elType": "widget",
+            "widgetType": "imagint_product_sale_badge",
+            "settings": {},
+            "elements": []
+           },
+           {
+            "id": "b20000b",
+            "elType": "widget",
+            "widgetType": "imagint_post_title",
+            "settings": {
+             "html_tag": "h1",
+             "title_color": "#0f172a",
+             "typography_typography": "custom",
+             "typography_font_size": {
+              "unit": "px",
+              "size": 34,
+              "sizes": []
+             },
+             "typography_font_size_mobile": {
+              "unit": "px",
+              "size": 24,
+              "sizes": []
+             },
+             "typography_font_weight": "800"
+            },
+            "elements": []
+           },
+           {
+            "id": "b20000c",
+            "elType": "widget",
+            "widgetType": "imagint_product_rating",
+            "settings": {},
+            "elements": []
+           },
+           {
+            "id": "b20000d",
+            "elType": "widget",
+            "widgetType": "imagint_product_price",
+            "settings": {},
+            "elements": []
+           },
+           {
+            "id": "b20000e",
+            "elType": "widget",
+            "widgetType": "imagint_post_excerpt",
+            "settings": {
+             "word_limit": 40
+            },
+            "elements": []
+           },
+           {
+            "id": "b20000f",
+            "elType": "widget",
+            "widgetType": "imagint_product_stock",
+            "settings": {
+             "low_threshold": 5
+            },
+            "elements": []
+           },
+           {
+            "id": "b200010",
+            "elType": "widget",
+            "widgetType": "imagint_add_to_cart",
+            "settings": {
+             "sticky": "yes",
+             "sticky_devices": "mobile"
+            },
+            "elements": []
+           },
+           {
+            "id": "b200011",
+            "elType": "widget",
+            "widgetType": "imagint_product_meta",
+            "settings": {},
+            "elements": []
+           }
+          ],
+          "isInner": true
+         }
+        ],
+        "isInner": true
+       },
+       {
+        "id": "b200014",
+        "elType": "widget",
+        "widgetType": "imagint_product_tabs",
+        "settings": {},
+        "elements": []
+       },
+       {
+        "id": "b200018",
+        "elType": "container",
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "column",
+         "flex_gap": {
+          "column": "16",
+          "row": "16",
+          "isLinked": true,
+          "unit": "px"
+         },
+         "css_classes": "imagint-related"
+        },
+        "elements": [
+         {
+          "id": "b200015",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+           "title": "You may also like",
+           "title_color": "#0f172a",
+           "typography_typography": "custom",
+           "typography_font_size": {
+            "unit": "px",
+            "size": 26,
+            "sizes": []
+           },
+           "typography_font_size_mobile": {
+            "unit": "px",
+            "size": 21,
+            "sizes": []
+           },
+           "typography_font_weight": "800",
+           "header_size": "h2"
+          },
+          "elements": []
+         },
+         {
+          "id": "b200016",
+          "elType": "widget",
+          "widgetType": "imagint_loop_grid",
+          "settings": {
+           "loop_source": "wc_related",
+           "loop_per_page": 4,
+           "columns": 4,
+           "columns_tablet": 2,
+           "columns_mobile": 1,
+           "loop_template": "0",
+           "card_show_image": "yes",
+           "card_show_terms": "yes",
+           "card_term_tax": "product_cat",
+           "card_show_title": "yes",
+           "card_title_tag": "h3",
+           "card_show_meta": "",
+           "card_show_excerpt": "",
+           "card_show_price": "yes",
+           "card_show_rating": "yes",
+           "card_show_sale_badge": "yes",
+           "card_show_button": "yes",
+           "card_button_text": "View product",
+           "card_link_all": "yes",
+           "card_image_size": "woocommerce_thumbnail"
+          },
+          "elements": []
+         },
+         {
+          "id": "b200017",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+           "html": "<style>.imagint-related:has(.ilg--empty){display:none}</style>"
+          },
+          "elements": []
+         }
+        ],
+        "isInner": true
+       }
+      ],
+      "isInner": false
+     }
+    ]
+   }
+  }
+ ]
+}

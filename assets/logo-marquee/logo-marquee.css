@@ -1,0 +1,99 @@
+/* Logo Marquee */
+.lmq-marquee {
+	--lmq-gap: 64px;
+	--lmq-logo-height: 48px;
+	--lmq-fade: 10%;
+	--lmq-duration: 30s;
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+}
+
+.lmq-marquee.lmq-fade {
+	-webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--lmq-fade), #000 calc(100% - var(--lmq-fade)), transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0, #000 var(--lmq-fade), #000 calc(100% - var(--lmq-fade)), transparent 100%);
+}
+
+.lmq-marquee .lmq-track {
+	display: flex;
+	width: max-content;
+	animation: lmq-scroll var(--lmq-duration) linear infinite;
+	will-change: transform;
+}
+
+.lmq-marquee.lmq-reverse .lmq-track {
+	animation-direction: reverse;
+}
+
+/* Pause on hover (if enabled) and always while a link has keyboard focus. */
+.lmq-marquee.lmq-pause:hover .lmq-track,
+.lmq-marquee:focus-within .lmq-track {
+	animation-play-state: paused;
+}
+
+/* Each group ends with one gap of padding so -50% lands exactly on the loop point. */
+.lmq-marquee .lmq-group {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: var(--lmq-gap);
+	padding-right: var(--lmq-gap);
+}
+
+.lmq-marquee .lmq-item {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	line-height: 0;
+}
+
+/* Two classes so theme/Elementor "img { max-width:100%; height:auto }" resets lose. */
+.lmq-marquee .lmq-img {
+	display: block;
+	height: var(--lmq-logo-height);
+	width: auto;
+	max-width: none;
+	object-fit: contain;
+	user-select: none;
+	-webkit-user-drag: none;
+	transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.lmq-marquee.lmq-grayscale .lmq-img {
+	filter: grayscale(1);
+}
+
+.lmq-marquee.lmq-grayscale .lmq-item:hover .lmq-img,
+.lmq-marquee.lmq-grayscale .lmq-item:focus-visible .lmq-img {
+	filter: none;
+}
+
+.lmq-marquee .lmq-item:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+@keyframes lmq-scroll {
+	from { transform: translate3d(0, 0, 0); }
+	to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Reduced motion: no animation, the strip becomes a normal swipeable row. */
+@media (prefers-reduced-motion: reduce) {
+	.lmq-marquee {
+		overflow-x: auto;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+	.lmq-marquee .lmq-track {
+		animation: none;
+	}
+	.lmq-marquee .lmq-group[aria-hidden="true"],
+	.lmq-marquee .lmq-clone {
+		display: none;
+	}
+	.lmq-marquee:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}

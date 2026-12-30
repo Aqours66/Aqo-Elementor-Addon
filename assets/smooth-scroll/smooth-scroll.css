@@ -1,0 +1,25 @@
+/* Imagint Smooth Scroll: the rules the Lenis library needs (from lenis.css 1.3.11), plus one for themes. */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+/* A theme's own "scroll-behavior: smooth" would fight the library. */
+html.lenis {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+	overscroll-behavior: contain;
+}
+
+/* Embedded iframes (maps, videos) would swallow the wheel while the page glides. */
+.lenis.lenis-smooth iframe {
+	pointer-events: none;
+}

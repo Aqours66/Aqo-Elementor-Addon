@@ -1,0 +1,509 @@
+/* Floating Social Buttons */
+/* The widget itself takes no space, so Elementor's entrance animation (which hides it
+   until it scrolls into view) would keep it hidden forever and its transform would break
+   position: fixed. Ignore both on the widget wrapper. */
+.elementor-widget-imagint_social_float.elementor-invisible {
+    visibility: visible !important;
+}
+
+.elementor-widget-imagint_social_float {
+    animation: none !important;
+    transform: none !important;
+}
+
+.sf-wrap {
+    --sf-x: 24px;
+    --sf-y: 24px;
+    --sf-toggle-size: 60px;
+    --sf-toggle-icon: 26px;
+    --sf-item-size: 48px;
+    --sf-item-icon: 22px;
+    --sf-gap: 12px;
+    --sf-speed: 300ms;
+    --sf-pulse: rgba(17, 24, 39, 0.45);
+    --sf-panel-width: 72px;
+    --sf-divider: rgba(255, 255, 255, 0.3);
+    --sf-divider-w: 1px;
+
+    position: fixed;
+    bottom: calc(var(--sf-y) + env(safe-area-inset-bottom, 0px));
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sf-gap);
+    /* Only the button and the links catch clicks, never the empty area around them */
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0s;
+}
+
+.sf-wrap > * {
+    pointer-events: auto;
+}
+
+.sf-pos-right {
+    right: calc(var(--sf-x) + env(safe-area-inset-right, 0px));
+    align-items: flex-end;
+}
+
+.sf-pos-left {
+    left: calc(var(--sf-x) + env(safe-area-inset-left, 0px));
+    align-items: flex-start;
+}
+
+/* Hidden until the visitor has scrolled far enough (Show After Scrolling) */
+.sf-wrap.sf-away {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.sf-wrap.sf-away > * {
+    pointer-events: none;
+}
+
+/* ---------- Links list ---------- */
+.sf-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sf-gap);
+    align-items: inherit;
+}
+
+/* Centre every link's icon on the toggle button, whatever their sizes are.
+   The label then sticks out on the free side. */
+.sf-pos-right .sf-list {
+    margin-right: calc((var(--sf-toggle-size) - var(--sf-item-size)) / 2);
+}
+
+.sf-pos-left .sf-list {
+    margin-left: calc((var(--sf-toggle-size) - var(--sf-item-size)) / 2);
+}
+
+.sf-wrap .sf-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* Closed state. The link nearest the button closes last, the farthest first. */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity var(--sf-speed) ease calc((var(--sf-n, 1) - 1 - var(--sf-i, 0)) * 25ms),
+        transform var(--sf-speed) ease calc((var(--sf-n, 1) - 1 - var(--sf-i, 0)) * 25ms),
+        visibility 0s linear calc(var(--sf-speed) + (var(--sf-n, 1) - 1 - var(--sf-i, 0)) * 25ms);
+}
+
+.sf-pos-left .sf-item {
+    flex-direction: row-reverse;
+}
+
+/* Where each link comes from before it opens */
+.sf-anim-pop .sf-item {
+    transform: translateY(14px) scale(0.4);
+}
+
+.sf-anim-pop.sf-pos-right .sf-item { transform-origin: bottom right; }
+.sf-anim-pop.sf-pos-left .sf-item  { transform-origin: bottom left; }
+
+.sf-anim-slide.sf-pos-right .sf-item { transform: translateX(36px); }
+.sf-anim-slide.sf-pos-left .sf-item  { transform: translateX(-36px); }
+
+.sf-anim-fade .sf-item {
+    transform: none;
+}
+
+/* Open state. The link nearest the button appears first. */
+.sf-wrap.sf-open .sf-item {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition:
+        opacity var(--sf-speed) ease calc(var(--sf-i, 0) * 45ms),
+        transform var(--sf-speed) cubic-bezier(0.34, 1.4, 0.64, 1) calc(var(--sf-i, 0) * 45ms),
+        visibility 0s linear 0s;
+}
+
+.sf-wrap .sf-item .sf-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sf-item-size);
+    height: var(--sf-item-size);
+    border-radius: 50%;
+    background-color: var(--sf-brand, #111827);
+    color: #fff;
+    font-size: var(--sf-item-icon);
+    line-height: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.sf-wrap .sf-item .sf-icon i {
+    font-size: inherit;
+    line-height: 1;
+    color: inherit;
+}
+
+.sf-wrap .sf-item .sf-icon svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+.sf-wrap .sf-item:hover .sf-icon,
+.sf-wrap .sf-item:focus-visible .sf-icon {
+    transform: scale(1.1);
+    filter: brightness(1.08);
+}
+
+.sf-wrap .sf-item:focus-visible {
+    outline: none;
+}
+
+.sf-wrap .sf-item:focus-visible .sf-icon {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #111827, 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Labels ---------- */
+.sf-wrap .sf-label {
+    background-color: #fff;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 7px 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+}
+
+.sf-labels-hover .sf-label {
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sf-labels-hover.sf-pos-left .sf-label {
+    transform: translateX(-8px);
+}
+
+.sf-labels-hover .sf-item:hover .sf-label,
+.sf-labels-hover .sf-item:focus-visible .sf-label {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Toggle button ---------- */
+.sf-wrap .sf-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sf-toggle-size);
+    height: var(--sf-toggle-size);
+    margin: 0;
+    padding: 0;
+    border: 0 solid transparent;
+    border-radius: 50%;
+    background-color: #111827;
+    color: #fff;
+    font-size: var(--sf-toggle-icon);
+    line-height: 1;
+    text-transform: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keep the button's own colours when a theme styles button:hover / :focus (e.g. a red hover) */
+.sf-wrap .sf-toggle:hover,
+.sf-wrap .sf-toggle:focus,
+.sf-wrap .sf-toggle:active {
+    background-color: #111827;
+    color: #fff;
+    text-decoration: none;
+}
+
+.sf-wrap .sf-toggle:hover {
+    transform: scale(1.06);
+}
+
+.sf-wrap .sf-toggle:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.sf-wrap .sf-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #111827, 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.sf-toggle .sf-ico {
+    position: absolute;
+    inset: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--sf-speed) ease, opacity var(--sf-speed) ease;
+}
+
+.sf-toggle .sf-ico i {
+    font-size: inherit;
+    line-height: 1;
+    color: inherit;
+}
+
+.sf-toggle .sf-ico svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+}
+
+/* The close icon is a stroked "X", so it must not be filled */
+.sf-toggle .sf-ico-close svg {
+    fill: none;
+}
+
+.sf-toggle .sf-ico-close {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+.sf-wrap.sf-open .sf-toggle .sf-ico-open {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+.sf-wrap.sf-open .sf-toggle .sf-ico-close {
+    opacity: 1;
+    transform: none;
+}
+
+/* Attention pulse while closed */
+.sf-pulse .sf-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: 0 0 0 0 var(--sf-pulse);
+    animation: sf-pulse 2s ease-out infinite;
+}
+
+.sf-pulse.sf-open .sf-toggle::after {
+    animation: none;
+}
+
+@keyframes sf-pulse {
+    0%        { box-shadow: 0 0 0 0 var(--sf-pulse); }
+    70%, 100% { box-shadow: 0 0 0 18px rgba(0, 0, 0, 0); }
+}
+
+/* =====================================================================
+   Design: Panel
+   The toggle button is replaced by one card holding every link, with the
+   label under each icon and a thin divider between links.
+   ===================================================================== */
+.sf-wrap.sf-design-panel .sf-list {
+    position: absolute;
+    bottom: 0;
+    box-sizing: border-box;
+    min-width: var(--sf-panel-width);
+    margin: 0;
+    padding: 6px 8px;
+    gap: 0;
+    align-items: stretch;
+    background-color: #111827;
+    color: #fff;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity var(--sf-speed) ease,
+        transform var(--sf-speed) ease,
+        visibility 0s linear var(--sf-speed);
+}
+
+.sf-wrap.sf-design-panel.sf-pos-right .sf-list { right: 0; transform-origin: bottom right; }
+.sf-wrap.sf-design-panel.sf-pos-left .sf-list  { left: 0;  transform-origin: bottom left; }
+
+.sf-wrap.sf-design-panel.sf-anim-pop .sf-list { transform: scale(0.5); }
+.sf-wrap.sf-design-panel.sf-anim-slide.sf-pos-right .sf-list { transform: translateX(36px); }
+.sf-wrap.sf-design-panel.sf-anim-slide.sf-pos-left .sf-list  { transform: translateX(-36px); }
+.sf-wrap.sf-design-panel.sf-anim-fade .sf-list { transform: none; }
+
+.sf-wrap.sf-design-panel.sf-open .sf-list {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition:
+        opacity var(--sf-speed) ease,
+        transform var(--sf-speed) cubic-bezier(0.34, 1.4, 0.64, 1),
+        visibility 0s linear 0s;
+}
+
+/* The toggle button disappears while the panel is open (it keeps its space so the panel stays put) */
+.sf-wrap.sf-design-panel .sf-toggle {
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        visibility 0s linear 0s;
+}
+
+.sf-wrap.sf-design-panel.sf-open .sf-toggle {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(0.6);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0s linear 0.2s;
+}
+
+/* Links are plain rows inside the card: icon on top, label underneath */
+.sf-wrap.sf-design-panel .sf-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 4px;
+    color: inherit;
+    opacity: 1;
+    visibility: inherit;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+}
+
+.sf-wrap.sf-design-panel .sf-item .sf-icon {
+    order: 1;
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    color: #fff;
+}
+
+.sf-wrap.sf-design-panel .sf-item .sf-label {
+    order: 2;
+    background-color: transparent;
+    color: inherit;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 12px;
+    text-align: center;
+    transform: none;
+}
+
+.sf-wrap.sf-design-panel .sf-item:focus-visible .sf-icon {
+    outline: 2px solid currentColor;
+    box-shadow: none;
+}
+
+.sf-wrap.sf-design-panel.sf-icons-brand .sf-list .sf-item .sf-icon {
+    color: var(--sf-brand, #fff);
+}
+
+/* Thin divider between links (and under the close button) */
+.sf-wrap.sf-design-panel .sf-list > * + * {
+    border-top: var(--sf-divider-w) solid var(--sf-divider);
+}
+
+.sf-panel-close,
+.sf-panel-close[type]:where(:hover, :focus) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 8px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.8;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.sf-panel-close:hover,
+.sf-panel-close:focus {
+    background: none;
+    color: inherit;
+    opacity: 1;
+}
+
+.sf-panel-close svg {
+    width: 1em;
+    height: 1em;
+}
+
+/* ---------- Elementor editor helper (never printed on the live site) ---------- */
+.sf-editor-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border: 1px dashed #9ca3af;
+    border-radius: 8px;
+    background: rgba(148, 163, 184, 0.12);
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sf-wrap,
+    .sf-wrap .sf-item,
+    .sf-wrap.sf-open .sf-item,
+    .sf-wrap.sf-design-panel .sf-list,
+    .sf-wrap.sf-design-panel .sf-toggle,
+    .sf-toggle .sf-ico,
+    .sf-wrap .sf-toggle {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+
+    .sf-pulse .sf-toggle::after {
+        animation: none;
+    }
+}
+
+/* ---- Theme button reset ----
+   Themes such as Hello Elementor style button:hover / :focus / :active (red
+   #c36 background + white text). These rules (button.class + state) outrank
+   the theme but stay below Elementor's style controls, so user colours still win. */
+button.sf-panel-close:hover,
+button.sf-panel-close:focus,
+button.sf-panel-close:active {
+	background: none;
+	color: inherit;
+	box-shadow: none;
+}

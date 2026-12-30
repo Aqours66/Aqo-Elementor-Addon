@@ -1,0 +1,220 @@
+{
+ "plugin": "imagint-addons",
+ "kind": "templates",
+ "format": 1,
+ "site": "",
+ "templates": [
+  {
+   "title": "My Account (starter)",
+   "type": "my-account",
+   "status": "draft",
+   "priority": 10,
+   "conditions": [],
+   "header": {
+    "sticky": false,
+    "scroll": false,
+    "scroll_at": 50,
+    "scroll_bg": "",
+    "scroll_shadow": false
+   },
+   "preview": {
+    "width": 400,
+    "post_type": ""
+   },
+   "popup": null,
+   "elementor": {
+    "version": "",
+    "page_settings": {},
+    "data": [
+     {
+      "id": "a3f81c2",
+      "elType": "container",
+      "settings": {
+       "content_width": "boxed",
+       "boxed_width": {
+        "unit": "px",
+        "size": 1140,
+        "sizes": []
+       },
+       "flex_direction": "column",
+       "flex_gap": {
+        "column": "10",
+        "row": "10",
+        "isLinked": true,
+        "unit": "px"
+       },
+       "padding": {
+        "unit": "px",
+        "top": "72",
+        "right": "20",
+        "bottom": "8",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_tablet": {
+        "unit": "px",
+        "top": "56",
+        "right": "20",
+        "bottom": "8",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_mobile": {
+        "unit": "px",
+        "top": "40",
+        "right": "16",
+        "bottom": "8",
+        "left": "16",
+        "isLinked": false
+       },
+       "background_background": "classic",
+       "background_color": "#f5f6fb"
+      },
+      "elements": [
+       {
+        "id": "b71d0e4",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Your account</p>",
+         "align": "left",
+         "text_color": "#4338ca",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 13,
+          "sizes": []
+         },
+         "typography_font_weight": "700",
+         "typography_text_transform": "uppercase",
+         "typography_letter_spacing": {
+          "unit": "px",
+          "size": 2,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "c52e9a8",
+        "elType": "widget",
+        "widgetType": "heading",
+        "settings": {
+         "title": "My account",
+         "header_size": "h1",
+         "align": "left",
+         "title_color": "#0f172a",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 44,
+          "sizes": []
+         },
+         "typography_font_size_tablet": {
+          "unit": "px",
+          "size": 38,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 30,
+          "sizes": []
+         },
+         "typography_font_weight": "800",
+         "typography_line_height": {
+          "unit": "em",
+          "size": 1.1,
+          "sizes": []
+         }
+        },
+        "elements": []
+       },
+       {
+        "id": "d94b6f3",
+        "elType": "widget",
+        "widgetType": "text-editor",
+        "settings": {
+         "editor": "<p>Track your orders, manage your addresses and keep your details up to date.</p>",
+         "align": "left",
+         "text_color": "#475569",
+         "typography_typography": "custom",
+         "typography_font_size": {
+          "unit": "px",
+          "size": 17,
+          "sizes": []
+         },
+         "typography_font_size_mobile": {
+          "unit": "px",
+          "size": 15,
+          "sizes": []
+         }
+        },
+        "elements": []
+       }
+      ],
+      "isInner": false
+     },
+     {
+      "id": "e08a7d5",
+      "elType": "container",
+      "settings": {
+       "content_width": "boxed",
+       "boxed_width": {
+        "unit": "px",
+        "size": 1140,
+        "sizes": []
+       },
+       "flex_direction": "column",
+       "flex_gap": {
+        "column": "20",
+        "row": "20",
+        "isLinked": true,
+        "unit": "px"
+       },
+       "padding": {
+        "unit": "px",
+        "top": "48",
+        "right": "20",
+        "bottom": "88",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_tablet": {
+        "unit": "px",
+        "top": "40",
+        "right": "20",
+        "bottom": "64",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_mobile": {
+        "unit": "px",
+        "top": "24",
+        "right": "16",
+        "bottom": "48",
+        "left": "16",
+        "isLinked": false
+       },
+       "background_background": "classic",
+       "background_color": "#f5f6fb"
+      },
+      "elements": [
+       {
+        "id": "f16c3b9",
+        "elType": "widget",
+        "widgetType": "imagint_woo_page",
+        "settings": {
+         "preview_as": "auto",
+         "account_style": "modern",
+         "account_accent": "#4338ca"
+        },
+        "elements": []
+       }
+      ],
+      "isInner": false
+     }
+    ]
+   }
+  }
+ ]
+}

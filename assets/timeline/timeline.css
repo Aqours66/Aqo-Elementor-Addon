@@ -1,0 +1,269 @@
+/* Imagint Timeline
+ * Grid per item: [side A] [marker] [side B]. Content and date are placed by
+ * explicit grid-column so the DOM order stays date > marker > content.
+ * All colours/sizes are CSS variables so the Elementor controls can override them.
+ */
+.imt {
+	--imt-line-w: 2px;
+	--imt-line: #d9d9d9;
+	--imt-fill: #1a1a1a;
+	--imt-marker: 28px;
+	--imt-marker-bw: 2px;
+	--imt-marker-top: 0px;
+	--imt-icon: 14px;
+	--imt-gap: 28px;
+	--imt-date-w: 140px;
+	--imt-side: 0px; /* width of the column left of the line in one-sided layouts */
+	--imt-marker-bg: #fff;
+	--imt-marker-bc: #d9d9d9;
+	--imt-marker-fg: #9a9a9a;
+	--imt-marker-bg-on: #1a1a1a;
+	--imt-marker-bc-on: #1a1a1a;
+	--imt-marker-fg-on: #fff;
+
+	position: relative;
+	width: 100%;
+}
+
+.imt--layout-left.imt--date-opposite,
+.imt--layout-right.imt--date-opposite {
+	--imt-side: var(--imt-date-w);
+}
+
+/* ---------- Line ---------- */
+.imt-line {
+	position: absolute;
+	top: var(--imt-line-top, 0);
+	bottom: var(--imt-line-bottom, 0);
+	width: var(--imt-line-w);
+	background: var(--imt-line);
+	pointer-events: none;
+	z-index: 0;
+}
+
+.imt--layout-alternate .imt-line {
+	left: calc(50% - var(--imt-line-w) / 2);
+}
+
+.imt--layout-left .imt-line {
+	left: calc(var(--imt-side) + var(--imt-gap) + (var(--imt-marker) - var(--imt-line-w)) / 2);
+}
+
+.imt--layout-right .imt-line {
+	right: calc(var(--imt-side) + var(--imt-gap) + (var(--imt-marker) - var(--imt-line-w)) / 2);
+}
+
+.imt-line-fill {
+	position: absolute;
+	inset: 0;
+	background: var(--imt-fill);
+	transform: scaleY(var(--imt-progress, 1));
+	transform-origin: top center;
+}
+
+.imt--static .imt-line-fill {
+	display: none;
+}
+
+/* ---------- Items ---------- */
+.imt-items {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.imt-item {
+	display: grid;
+	align-items: start;
+	margin: 0;
+	padding: 0;
+}
+
+.imt--layout-alternate .imt-item {
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.imt--layout-left .imt-item {
+	grid-template-columns: var(--imt-side) auto minmax(0, 1fr);
+}
+
+.imt--layout-right .imt-item {
+	grid-template-columns: minmax(0, 1fr) auto var(--imt-side);
+}
+
+.imt-marker {
+	grid-column: 2;
+	grid-row: 1;
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--imt-marker);
+	height: var(--imt-marker);
+	margin: var(--imt-marker-top) var(--imt-gap) 0;
+	border: var(--imt-marker-bw) solid var(--imt-marker-bc);
+	border-radius: 50%;
+	background: var(--imt-marker-bg);
+	color: var(--imt-marker-fg);
+	font-size: var(--imt-icon);
+	line-height: 1;
+}
+
+.imt-marker--dot::after {
+	content: "";
+	width: 40%;
+	height: 40%;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.imt-marker i,
+.imt-marker svg {
+	width: 1em;
+	height: 1em;
+	font-size: inherit;
+	color: inherit;
+	fill: currentColor;
+}
+
+/* Reached state. Without JS (no .imt-ready) everything shows as reached. */
+.imt:not(.imt-ready) .imt-marker,
+.imt-item.is-active .imt-marker {
+	background: var(--imt-marker-bg-on);
+	border-color: var(--imt-marker-bc-on);
+	color: var(--imt-marker-fg-on);
+}
+
+.imt--static .imt-marker {
+	background: var(--imt-marker-bg-on);
+	border-color: var(--imt-marker-bc-on);
+	color: var(--imt-marker-fg-on);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.imt-marker {
+		transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+	}
+}
+
+/* ---------- Content and date placement ---------- */
+.imt-content {
+	grid-row: 1;
+	box-sizing: border-box;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--imt-text-gap, 8px);
+}
+
+.imt-date--opposite {
+	grid-row: 1;
+	min-width: 0;
+	margin-top: var(--imt-marker-top);
+	line-height: var(--imt-marker);
+	font-size: 0.9em;
+	opacity: 0.75;
+}
+
+.imt-date--inline {
+	font-size: 0.9em;
+	opacity: 0.75;
+}
+
+.imt-title {
+	margin: 0;
+}
+
+.imt-desc > :first-child { margin-top: 0; }
+.imt-desc > :last-child { margin-bottom: 0; }
+
+.imt-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.imt-link {
+	align-self: flex-start;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Content on the right of the marker, date on the left */
+.imt--layout-alternate .imt-item--right .imt-content,
+.imt--layout-left .imt-item--right .imt-content {
+	grid-column: 3;
+}
+.imt--layout-alternate .imt-item--right .imt-date--opposite,
+.imt--layout-left .imt-item--right .imt-date--opposite {
+	grid-column: 1;
+	text-align: right;
+}
+
+/* Content on the left of the marker, date on the right */
+.imt--layout-alternate .imt-item--left .imt-content,
+.imt--layout-right .imt-item--left .imt-content {
+	grid-column: 1;
+}
+.imt--layout-alternate .imt-item--left .imt-date--opposite,
+.imt--layout-right .imt-item--left .imt-date--opposite {
+	grid-column: 3;
+	text-align: left;
+}
+
+/* Keyboard focus for links */
+.imt-link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* ---------- Small screens: single column, line on the left ---------- */
+@media (max-width: 767px) {
+	.imt.imt--layout-alternate,
+	.imt.imt--layout-left,
+	.imt.imt--layout-right {
+		--imt-side: 0px;
+	}
+
+	.imt .imt-line {
+		left: calc((var(--imt-marker) - var(--imt-line-w)) / 2);
+		right: auto;
+	}
+
+	.imt .imt-item {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.imt .imt-marker {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		margin-left: 0;
+		margin-right: var(--imt-gap);
+	}
+
+	.imt .imt-item .imt-date--opposite {
+		grid-column: 2;
+		grid-row: 1;
+		margin-top: 0;
+		text-align: left;
+		line-height: inherit;
+		margin-bottom: 4px;
+	}
+
+	.imt .imt-item .imt-content {
+		grid-column: 2;
+		grid-row: 2;
+	}
+
+	/* No opposite date: content takes the first row */
+	.imt.imt--date-above .imt-item .imt-content {
+		grid-row: 1;
+	}
+}

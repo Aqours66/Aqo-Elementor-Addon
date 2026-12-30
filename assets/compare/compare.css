@@ -1,0 +1,693 @@
+/**
+ * Imagint Compare: the Compare Button, the Compare Bar and the Compare Table.
+ *
+ * Colours, sizes and spacing come from each widget's Style tab. The rules
+ * below are the defaults, and they reset the theme's own button colours (many
+ * themes paint every button red or pink on hover). The selectors start with
+ * .imagint-cmp so they beat the theme but still lose to the Style tab.
+ */
+
+.imagint-cmp-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ================= Button ================= */
+
+.imagint-cmp {
+	display: flex;
+	justify-content: var(--imagint-cmp-align, flex-start);
+}
+
+.imagint-cmp .imagint-cmp-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--imagint-cmp-gap, 8px);
+	margin: 0;
+	padding: 8px 14px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background-color: transparent;
+	box-shadow: none;
+	color: #1f2937;
+	font: inherit;
+	font-size: 14px;
+	line-height: 1.2;
+	text-transform: none;
+	text-decoration: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.imagint-cmp .imagint-cmp-btn:hover,
+.imagint-cmp .imagint-cmp-btn:focus,
+.imagint-cmp .imagint-cmp-btn:active {
+	background-color: transparent;
+	border-color: #1f2937;
+	color: #1f2937;
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.imagint-cmp .imagint-cmp-btn.is-active,
+.imagint-cmp .imagint-cmp-btn.is-active:hover,
+.imagint-cmp .imagint-cmp-btn.is-active:focus,
+.imagint-cmp .imagint-cmp-btn.is-active:active {
+	background-color: transparent;
+	border-color: #1d4ed8;
+	color: #1d4ed8;
+}
+
+.imagint-cmp .imagint-cmp-btn:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.imagint-cmp-btn--text-after {
+	flex-direction: row-reverse;
+}
+
+.imagint-cmp-btn__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--imagint-cmp-icon, 18px);
+	line-height: 1;
+}
+
+.imagint-cmp-btn__icon svg,
+.imagint-cmp-btn__icon img {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.imagint-cmp-btn__icon i {
+	font-size: 1em;
+	line-height: 1;
+}
+
+/* The built-in icons are drawn with a line, not filled. */
+.imagint-cmp-btn__icon svg.imagint-cmp-icon {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* One icon at a time: the normal one, or the one for "added". */
+.imagint-cmp-btn__icon--on {
+	display: none;
+}
+
+.imagint-cmp-btn.is-active .imagint-cmp-btn__icon--off {
+	display: none;
+}
+
+.imagint-cmp-btn.is-active .imagint-cmp-btn__icon--on {
+	display: inline-flex;
+}
+
+.imagint-cmp-btn--pop.is-pop {
+	animation: imagint-cmp-pop 0.35s ease;
+}
+
+@keyframes imagint-cmp-pop {
+	0%   { transform: scale(1); }
+	40%  { transform: scale(1.12); }
+	100% { transform: scale(1); }
+}
+
+.imagint-cmp-notice {
+	margin-top: 8px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #fef3c7;
+	color: #78350f;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+/* ================= Bar ================= */
+
+.imagint-cmp-bar {
+	position: fixed;
+	left: 50%;
+	bottom: var(--imagint-cmp-offset, 16px);
+	z-index: 9990;
+	box-sizing: border-box;
+	width: min(calc(100% - 24px), var(--imagint-cmp-bar-max, 980px));
+	padding: 12px 16px;
+	border-radius: var(--imagint-radius, 14px);
+	background-color: var(--imagint-surface, #ffffff);
+	box-shadow: var(--imagint-shadow, 0 10px 40px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06));
+	color: var(--imagint-text, #111827);
+	transform: translate(-50%, 24px);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: transform 0.3s ease, opacity 0.25s ease, visibility 0s linear 0.3s;
+}
+
+.imagint-cmp-bar--top {
+	top: var(--imagint-cmp-offset, 16px);
+	bottom: auto;
+	transform: translate(-50%, -24px);
+}
+
+.imagint-cmp-bar.is-visible {
+	transform: translate(-50%, 0);
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: transform 0.3s ease, opacity 0.25s ease, visibility 0s;
+}
+
+/* In the Elementor editor the bar is a normal block so it can be styled. */
+.imagint-cmp-bar.is-preview {
+	position: relative;
+	left: auto;
+	bottom: auto;
+	top: auto;
+	margin: 0 auto;
+	transform: none;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+}
+
+.imagint-cmp-bar__main {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.imagint-cmp-bar__info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.imagint-cmp-bar__title {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.imagint-cmp-bar__count {
+	font-size: 13px;
+	line-height: 1.25;
+	opacity: 0.7;
+}
+
+.imagint-cmp-bar__items {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 4px 4px 4px 0;
+	list-style: none;
+	overflow-x: auto;
+}
+
+.imagint-cmp-bar__item,
+.imagint-cmp-bar__slot {
+	position: relative;
+	flex: 0 0 auto;
+	width: var(--imagint-cmp-thumb, 52px);
+	height: var(--imagint-cmp-thumb, 52px);
+	margin: 0;
+	padding: 0;
+	border-radius: 8px;
+}
+
+.imagint-cmp-bar__item {
+	background: #f3f4f6;
+	box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+.imagint-cmp-bar__item.is-loading {
+	animation: imagint-cmp-pulse 1.1s ease-in-out infinite;
+}
+
+.imagint-cmp-bar__slot {
+	border: 1.5px dashed currentColor;
+	opacity: 0.25;
+}
+
+.imagint-cmp-bar__thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	border-radius: inherit;
+}
+
+.imagint-cmp-bar__thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+	border-radius: inherit;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__remove,
+.imagint-cmp-table .imagint-cmp-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background-color: #111827;
+	box-shadow: none;
+	color: #ffffff;
+	line-height: 1;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__remove:hover,
+.imagint-cmp-bar .imagint-cmp-bar__remove:focus,
+.imagint-cmp-table .imagint-cmp-remove:hover,
+.imagint-cmp-table .imagint-cmp-remove:focus {
+	background-color: #dc2626;
+	color: #ffffff;
+	box-shadow: none;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__remove:focus-visible,
+.imagint-cmp-table .imagint-cmp-remove:focus-visible {
+	outline: 2px solid #2563eb;
+	outline-offset: 2px;
+}
+
+.imagint-cmp-bar__remove {
+	position: absolute;
+	top: -6px;
+	right: -6px;
+	width: 20px;
+	height: 20px;
+}
+
+/* Themes paint every button on hover and focus. */
+.imagint-cmp-bar__remove[type]:where(:hover, :focus) {
+	background-color: transparent;
+	color: inherit;
+}
+
+.imagint-cmp-bar__remove svg,
+.imagint-cmp-remove svg {
+	width: 11px;
+	height: 11px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+
+.imagint-cmp-bar__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 14px;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__clear {
+	margin: 0;
+	padding: 4px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-size: 13px;
+	text-decoration: underline;
+	text-transform: none;
+	cursor: pointer;
+	opacity: 0.75;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__clear:hover,
+.imagint-cmp-bar .imagint-cmp-bar__clear:focus {
+	background: transparent;
+	color: inherit;
+	opacity: 1;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__go {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 11px 20px;
+	border: 0;
+	border-radius: var(--imagint-radius, 8px);
+	background-color: var(--imagint-primary, #1d4ed8);
+	color: var(--imagint-on-primary, #ffffff);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__go:hover,
+.imagint-cmp-bar .imagint-cmp-bar__go:focus {
+	background-color: var(--imagint-primary-hover, #1e40af);
+	color: var(--imagint-on-primary, #ffffff);
+	text-decoration: none;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__go.is-disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.imagint-cmp-bar .imagint-cmp-bar__go:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.imagint-cmp-bar__notice {
+	margin-top: 10px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	background: #fef3c7;
+	color: #78350f;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.imagint-cmp-bar__notice[hidden] {
+	display: none;
+}
+
+/* Keep the end of the page reachable while the bar sits at the bottom. */
+body.imagint-cmp-has-bar {
+	padding-bottom: var(--imagint-cmp-bar-h, 0);
+}
+
+@media (max-width: 680px) {
+	.imagint-cmp-bar {
+		padding: 10px 12px;
+		border-radius: 12px;
+	}
+
+	.imagint-cmp-bar__main {
+		flex-wrap: wrap;
+		gap: 8px 12px;
+	}
+
+	.imagint-cmp-bar__info {
+		flex: 1 1 auto;
+		flex-direction: row;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	.imagint-cmp-bar__actions {
+		margin-left: auto;
+	}
+
+	.imagint-cmp-bar__items {
+		flex: 1 1 100%;
+		order: 3;
+	}
+}
+
+/* ================= Table ================= */
+
+.imagint-cmp-table-wrap {
+	position: relative;
+	width: 100%;
+}
+
+.imagint-cmp-toolbar {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 12px;
+}
+
+.imagint-cmp-toolbar[hidden],
+.imagint-cmp-empty[hidden] {
+	display: none;
+}
+
+.imagint-cmp-diff {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.imagint-cmp-diff input {
+	margin: 0;
+}
+
+.imagint-cmp-empty {
+	padding: 32px 16px;
+	text-align: center;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.imagint-cmp-empty p {
+	margin: 0 0 14px;
+}
+
+.imagint-cmp-empty .imagint-cmp-empty__btn {
+	display: inline-block;
+	padding: 11px 22px;
+	border-radius: var(--imagint-radius, 8px);
+	background-color: var(--imagint-primary, #1d4ed8);
+	color: var(--imagint-on-primary, #ffffff);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.imagint-cmp-empty .imagint-cmp-empty__btn:hover,
+.imagint-cmp-empty .imagint-cmp-empty__btn:focus {
+	background-color: #1e40af;
+	color: #ffffff;
+}
+
+.imagint-cmp-table-wrap.is-loading .imagint-cmp-table-body {
+	opacity: 0.45;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.imagint-cmp-scroll {
+	width: 100%;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.imagint-cmp-table {
+	width: 100%;
+	min-width: calc(var(--imagint-cmp-label-w, 150px) + var(--imagint-cmp-n, 2) * var(--imagint-cmp-col-min, 190px));
+	margin: 0;
+	border-collapse: separate;
+	border-spacing: 0;
+	table-layout: fixed;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.imagint-cmp-table th,
+.imagint-cmp-table td {
+	padding: 14px;
+	border: 0;
+	border-bottom: 1px solid #e5e7eb;
+	background-color: transparent;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.imagint-cmp-table .imagint-cmp-corner,
+.imagint-cmp-table .imagint-cmp-label {
+	width: var(--imagint-cmp-label-w, 150px);
+	text-align: left;
+	font-weight: 600;
+}
+
+.imagint-cmp-table thead th {
+	vertical-align: top;
+}
+
+.imagint-cmp-table .imagint-cmp-corner {
+	border-bottom-color: transparent;
+}
+
+/* The row names stay in view when a wide table is scrolled sideways. */
+.imagint-cmp-table-wrap.has-sticky-col .imagint-cmp-corner,
+.imagint-cmp-table-wrap.has-sticky-col .imagint-cmp-label {
+	position: sticky;
+	left: 0;
+	z-index: 2;
+	background-color: var(--imagint-cmp-label-bg, #ffffff);
+}
+
+.imagint-cmp-prod {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.imagint-cmp-prod__img {
+	display: block;
+	width: var(--imagint-cmp-img, 150px);
+	max-width: 100%;
+}
+
+.imagint-cmp-prod__img img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0 auto;
+	border-radius: 8px;
+}
+
+.imagint-cmp-prod__name {
+	color: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-decoration: none;
+}
+
+.imagint-cmp-prod__name:hover,
+.imagint-cmp-prod__name:focus {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.imagint-cmp-table .imagint-cmp-remove {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 1;
+	width: 24px;
+	height: 24px;
+}
+
+.imagint-cmp-table .imagint-cmp-none {
+	opacity: 0.5;
+}
+
+.imagint-cmp-table .imagint-cmp-stock--in {
+	color: #15803d;
+}
+
+.imagint-cmp-table .imagint-cmp-stock--out {
+	color: #b91c1c;
+}
+
+.imagint-cmp-table .imagint-cmp-rating-count {
+	margin-left: 4px;
+	font-size: 13px;
+	opacity: 0.7;
+}
+
+.imagint-cmp-table .star-rating {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.imagint-cmp-table .price del {
+	opacity: 0.55;
+}
+
+.imagint-cmp-table .price ins {
+	text-decoration: none;
+}
+
+.imagint-cmp-table .button {
+	display: inline-block;
+	padding: 10px 18px;
+	border: 0;
+	border-radius: 8px;
+	background-color: #111827;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.imagint-cmp-table .button:hover,
+.imagint-cmp-table .button:focus {
+	background-color: #1d4ed8;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.imagint-cmp-table .added_to_cart {
+	display: block;
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+/* Rows where the products differ get a soft colour when "Highlight differences" is on. */
+.imagint-cmp-table-wrap.is-highlight .imagint-cmp-row.has-diff .imagint-cmp-cell {
+	background-color: var(--imagint-cmp-diff-bg, #fff7ed);
+}
+
+/* "Only show differences": rows where every product is the same are hidden. */
+.imagint-cmp-table-wrap.is-diff-only .imagint-cmp-row.is-same {
+	display: none;
+}
+
+.imagint-cmp-table-wrap.is-zebra .imagint-cmp-row:nth-child(even) .imagint-cmp-cell,
+.imagint-cmp-table-wrap.is-zebra .imagint-cmp-row:nth-child(even) .imagint-cmp-label {
+	background-color: var(--imagint-cmp-zebra, #f9fafb);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-cmp .imagint-cmp-btn,
+	.imagint-cmp-bar,
+	.imagint-cmp-bar.is-visible,
+	.imagint-cmp-table-wrap.is-loading .imagint-cmp-table-body {
+		transition: none;
+	}
+
+	.imagint-cmp-btn--pop.is-pop,
+	.imagint-cmp-bar__item.is-loading {
+		animation: none;
+	}
+}
+
+@keyframes imagint-cmp-pulse {
+	0%, 100% { opacity: 1; }
+	50%      { opacity: 0.45; }
+}
+
+.imagint-cmp-scroll:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}

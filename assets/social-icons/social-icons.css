@@ -1,0 +1,193 @@
+/*
+ * Social Icons widget.
+ * A static row of icons. Each link carries its brand colour in --sic-brand (set inline), and
+ * the colour mode on the wrapper decides how it is used:
+ *   .sic--mode-brand_fill  brand-coloured shape, white icon
+ *   .sic--mode-brand_icon  brand-coloured icon, shape fills with the brand colour on hover
+ *   .sic--mode-custom      colours come from the Style controls
+ * No script: nothing here changes without a page reload.
+ */
+.sic {
+	width: 100%;
+}
+
+.sic-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sic-li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sic-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	text-decoration: none;
+	box-shadow: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.sic-item:hover,
+.sic-item:focus {
+	text-decoration: none;
+}
+
+.sic-item:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+.sic-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	box-sizing: border-box;
+	width: 44px;
+	height: 44px;
+	font-size: 18px;
+	line-height: 1;
+	color: #fff;
+	background-color: transparent;
+	transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sic-icon i {
+	font-size: 1em;
+	line-height: 1;
+}
+
+.sic-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+/* Shapes */
+.sic--shape-circle .sic-icon {
+	border-radius: 50%;
+}
+
+.sic--shape-rounded .sic-icon {
+	border-radius: 12px;
+}
+
+.sic--shape-square .sic-icon {
+	border-radius: 0;
+}
+
+.sic--shape-none .sic-icon {
+	width: auto;
+	height: auto;
+	background: transparent;
+}
+
+/* Colours */
+.sic--mode-brand_fill .sic-icon {
+	color: #fff;
+	background-color: var(--sic-brand, #111827);
+}
+
+.sic--mode-brand_fill .sic-net-snapchat .sic-icon {
+	color: #111827;
+}
+
+.sic--mode-brand_fill.sic--shape-none .sic-icon {
+	color: var(--sic-brand, #111827);
+	background: transparent;
+}
+
+.sic--mode-brand_icon .sic-icon {
+	color: var(--sic-brand, #111827);
+	background-color: transparent;
+}
+
+.sic--mode-brand_icon:not(.sic--shape-none) .sic-icon {
+	box-shadow: inset 0 0 0 2px var(--sic-brand, #111827);
+}
+
+.sic--mode-brand_icon:not(.sic--shape-none) .sic-item:hover .sic-icon,
+.sic--mode-brand_icon:not(.sic--shape-none) .sic-item:focus-visible .sic-icon {
+	color: #fff;
+	background-color: var(--sic-brand, #111827);
+}
+
+.sic--mode-brand_icon:not(.sic--shape-none) .sic-net-snapchat:hover .sic-icon,
+.sic--mode-brand_icon:not(.sic--shape-none) .sic-net-snapchat:focus-visible .sic-icon {
+	color: #111827;
+}
+
+.sic--mode-brand_fill .sic-item:hover .sic-icon,
+.sic--mode-brand_fill .sic-item:focus-visible .sic-icon {
+	filter: brightness(1.12);
+}
+
+.sic--mode-brand_fill.sic--shape-none .sic-item:hover .sic-icon,
+.sic--mode-brand_fill.sic--shape-none .sic-item:focus-visible .sic-icon {
+	filter: none;
+	opacity: 0.8;
+}
+
+/* Names */
+.sic-label {
+	font-size: 14px;
+	line-height: 1.3;
+	color: inherit;
+	transition: color 0.2s ease;
+}
+
+.sic--names-bottom .sic-item {
+	flex-direction: column;
+	text-align: center;
+}
+
+/* Hover effects */
+.sic--hover-lift .sic-item:hover .sic-icon,
+.sic--hover-lift .sic-item:focus-visible .sic-icon {
+	transform: translateY(-3px);
+}
+
+.sic--hover-grow .sic-item:hover .sic-icon,
+.sic--hover-grow .sic-item:focus-visible .sic-icon {
+	transform: scale(1.12);
+}
+
+.sic--hover-spin .sic-item:hover .sic-icon,
+.sic--hover-spin .sic-item:focus-visible .sic-icon {
+	transform: rotate(-12deg) scale(1.05);
+}
+
+/* Note for editors when nothing has a link */
+.sic-note {
+	padding: 12px 14px;
+	border: 1px dashed #9ca3af;
+	border-radius: 8px;
+	font-size: 13px;
+	color: #6b7280;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sic-icon,
+	.sic-label {
+		transition: none;
+	}
+
+	.sic--hover-lift .sic-item:hover .sic-icon,
+	.sic--hover-lift .sic-item:focus-visible .sic-icon,
+	.sic--hover-grow .sic-item:hover .sic-icon,
+	.sic--hover-grow .sic-item:focus-visible .sic-icon,
+	.sic--hover-spin .sic-item:hover .sic-icon,
+	.sic--hover-spin .sic-item:focus-visible .sic-icon {
+		transform: none;
+	}
+}

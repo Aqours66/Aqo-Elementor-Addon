@@ -1,0 +1,256 @@
+/*
+ * Process Steps widget.
+ * Horizontal: steps side by side in equal columns, joined by a line between the markers.
+ * Vertical: steps one under another, joined by a line down the markers.
+ * A horizontal layout can turn vertical on tablet / phone (.ips--stack-tablet / -mobile).
+ * Without JavaScript everything shows at once. The script adds .ips--ready for the animated state.
+ */
+.ips {
+	--ips-marker: 56px;
+	--ips-gap: 32px;
+	--ips-text-gap: 18px;
+	--ips-line-color: #cbd5e1;
+	--ips-line-w: 2px;
+	--ips-line-style: solid;
+	--ips-line-inset: 8px;
+	width: 100%;
+}
+
+.ips-steps {
+	display: grid;
+	grid-template-columns: repeat(var(--ips-count, 3), minmax(0, 1fr));
+	column-gap: var(--ips-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ips-step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--ips-text-gap);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+}
+
+.ips--align-left .ips-step {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.ips-marker {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--ips-marker);
+	height: var(--ips-marker);
+	border-radius: 50%;
+	background-color: #2563eb;
+	color: #fff;
+	font-size: calc(var(--ips-marker) * 0.36);
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ips-marker i {
+	font-size: calc(var(--ips-marker) * 0.42);
+	line-height: 1;
+}
+
+.ips-marker svg {
+	width: calc(var(--ips-marker) * 0.42);
+	height: calc(var(--ips-marker) * 0.42);
+	fill: currentColor;
+}
+
+.ips-body {
+	min-width: 0;
+}
+
+.ips-title {
+	margin: 0 0 8px;
+	line-height: 1.3;
+}
+
+.ips-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ips-desc > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---- Connecting line, horizontal: from this marker to the next one ---- */
+.ips-step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: calc(var(--ips-marker) / 2 - var(--ips-line-w) / 2);
+	left: calc(50% + var(--ips-marker) / 2 + var(--ips-line-inset));
+	width: calc(100% + var(--ips-gap) - var(--ips-marker) - 2 * var(--ips-line-inset));
+	height: 0;
+	border-top: var(--ips-line-w) var(--ips-line-style) var(--ips-line-color);
+	pointer-events: none;
+}
+
+.ips--align-left .ips-step:not(:last-child)::after {
+	left: calc(var(--ips-marker) + var(--ips-line-inset));
+}
+
+.ips--no-line .ips-step::after {
+	display: none !important;
+}
+
+/* ---- Vertical layout ---- */
+.ips--vertical .ips-steps {
+	display: flex;
+	flex-direction: column;
+	row-gap: var(--ips-gap);
+}
+
+.ips--vertical .ips-step {
+	flex-direction: row;
+	align-items: flex-start;
+	min-height: var(--ips-marker);
+	text-align: left;
+}
+
+.ips--vertical .ips-step:not(:last-child)::after {
+	top: calc(var(--ips-marker) + var(--ips-line-inset));
+	left: calc(var(--ips-marker) / 2 - var(--ips-line-w) / 2);
+	width: 0;
+	height: calc(100% + var(--ips-gap) - var(--ips-marker) - 2 * var(--ips-line-inset));
+	border-top: 0;
+	border-left: var(--ips-line-w) var(--ips-line-style) var(--ips-line-color);
+}
+
+.ips--vertical .ips-body {
+	flex: 1 1 auto;
+	padding-top: calc(var(--ips-marker) / 2 - 0.65em);
+}
+
+/* The same vertical layout, applied below a screen size. Keep in step with the block above. */
+@media (max-width: 1024px) {
+	.ips--stack-tablet .ips-steps {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--ips-gap);
+	}
+
+	.ips--stack-tablet .ips-step {
+		flex-direction: row;
+		align-items: flex-start;
+		min-height: var(--ips-marker);
+		text-align: left;
+	}
+
+	.ips--stack-tablet .ips-step:not(:last-child)::after {
+		top: calc(var(--ips-marker) + var(--ips-line-inset));
+		left: calc(var(--ips-marker) / 2 - var(--ips-line-w) / 2);
+		width: 0;
+		height: calc(100% + var(--ips-gap) - var(--ips-marker) - 2 * var(--ips-line-inset));
+		border-top: 0;
+		border-left: var(--ips-line-w) var(--ips-line-style) var(--ips-line-color);
+	}
+
+	.ips--stack-tablet .ips-body {
+		flex: 1 1 auto;
+		padding-top: calc(var(--ips-marker) / 2 - 0.65em);
+	}
+}
+
+@media (max-width: 767px) {
+	.ips--stack-mobile .ips-steps {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--ips-gap);
+	}
+
+	.ips--stack-mobile .ips-step {
+		flex-direction: row;
+		align-items: flex-start;
+		min-height: var(--ips-marker);
+		text-align: left;
+	}
+
+	.ips--stack-mobile .ips-step:not(:last-child)::after {
+		top: calc(var(--ips-marker) + var(--ips-line-inset));
+		left: calc(var(--ips-marker) / 2 - var(--ips-line-w) / 2);
+		width: 0;
+		height: calc(100% + var(--ips-gap) - var(--ips-marker) - 2 * var(--ips-line-inset));
+		border-top: 0;
+		border-left: var(--ips-line-w) var(--ips-line-style) var(--ips-line-color);
+	}
+
+	.ips--stack-mobile .ips-body {
+		flex: 1 1 auto;
+		padding-top: calc(var(--ips-marker) / 2 - 0.65em);
+	}
+}
+
+/* ---- Animated state (added by the script) ---- */
+.ips--ready .ips-step {
+	opacity: 0;
+	transform: translateY(14px);
+	transition: opacity 0.5s ease var(--ips-d, 0ms), transform 0.5s ease var(--ips-d, 0ms);
+}
+
+.ips--ready .ips-step.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+/* The line draws itself after its step has appeared. */
+.ips--ready .ips-step:not(:last-child)::after {
+	clip-path: inset(0 100% 0 0);
+	transition: clip-path 0.5s ease calc(var(--ips-d, 0ms) + 250ms);
+}
+
+.ips--ready .ips-step.is-in:not(:last-child)::after {
+	clip-path: inset(0 0 0 0);
+}
+
+.ips--ready.ips--vertical .ips-step:not(:last-child)::after {
+	clip-path: inset(0 0 100% 0);
+}
+
+.ips--ready.ips--vertical .ips-step.is-in:not(:last-child)::after {
+	clip-path: inset(0 0 0 0);
+}
+
+@media (max-width: 1024px) {
+	.ips--ready.ips--stack-tablet .ips-step:not(:last-child)::after {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	.ips--ready.ips--stack-tablet .ips-step.is-in:not(:last-child)::after {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@media (max-width: 767px) {
+	.ips--ready.ips--stack-mobile .ips-step:not(:last-child)::after {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	.ips--ready.ips--stack-mobile .ips-step.is-in:not(:last-child)::after {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ips--ready .ips-step,
+	.ips--ready .ips-step::after,
+	.ips-marker {
+		transition: none;
+	}
+}

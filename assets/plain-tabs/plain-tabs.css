@@ -1,0 +1,265 @@
+/* Plain Tabs: a row of text tabs with a panel underneath */
+.imagint-ptabs {
+	--imagint-ptabs-accent: var(--e-global-color-accent, #2563eb);
+	--imagint-ptabs-color: var(--e-global-color-text, #374151);
+	--imagint-ptabs-color-h: var(--imagint-ptabs-color);
+	--imagint-ptabs-color-a: var(--imagint-ptabs-color);
+	--imagint-ptabs-bg: transparent;
+	--imagint-ptabs-bg-h: var(--imagint-ptabs-bg);
+	--imagint-ptabs-bg-a: var(--imagint-ptabs-bg);
+	--imagint-ptabs-border: transparent;
+	--imagint-ptabs-border-h: var(--imagint-ptabs-border);
+	--imagint-ptabs-border-a: var(--imagint-ptabs-border);
+	--imagint-ptabs-line: var(--imagint-ptabs-accent);
+	--imagint-ptabs-line-h: 2px;
+	--imagint-ptabs-rule: #e5e7eb;
+	--imagint-ptabs-rule-h: 1px;
+	width: 100%;
+}
+
+/* ---- Tab row ---- */
+.imagint-ptabs__nav {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 4px;
+	margin: 0 0 20px;
+	padding: 0;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: thin;
+}
+
+/*
+ * Every colour of a tab is a variable. The Style tab only sets variables on the widget, so a
+ * colour you choose always wins over the look's default, and the theme's own button hover
+ * (often red or pink) can never show through.
+ */
+.imagint-ptabs .imagint-ptabs__tab {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	flex: 0 1 auto;
+	margin: 0;
+	padding: 12px 20px;
+	border: 1px solid var(--imagint-ptabs-border);
+	border-radius: 0;
+	background: var(--imagint-ptabs-bg);
+	color: var(--imagint-ptabs-color);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	text-transform: none;
+	letter-spacing: normal;
+	white-space: nowrap;
+	cursor: pointer;
+	box-shadow: none;
+	outline: none;
+	-webkit-appearance: none;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.imagint-ptabs .imagint-ptabs__tab:hover,
+.imagint-ptabs .imagint-ptabs__tab:focus,
+.imagint-ptabs .imagint-ptabs__tab:active {
+	border-color: var(--imagint-ptabs-border-h);
+	background: var(--imagint-ptabs-bg-h);
+	color: var(--imagint-ptabs-color-h);
+	text-decoration: none;
+	box-shadow: none;
+	outline: none;
+}
+
+/* Declared after the hover rule, so the open tab keeps its own colours under the pointer. */
+.imagint-ptabs .imagint-ptabs__tab[aria-selected="true"] {
+	border-color: var(--imagint-ptabs-border-a);
+	background: var(--imagint-ptabs-bg-a);
+	color: var(--imagint-ptabs-color-a);
+}
+
+.imagint-ptabs .imagint-ptabs__tab:focus-visible {
+	outline: 2px solid var(--imagint-ptabs-accent);
+	outline-offset: -2px;
+}
+
+.imagint-ptabs__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	font-size: 1em;
+	line-height: 1;
+}
+
+.imagint-ptabs__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.imagint-ptabs__icon i {
+	line-height: 1;
+}
+
+.imagint-ptabs--icon-after .imagint-ptabs__tab {
+	flex-direction: row-reverse;
+}
+
+.imagint-ptabs--icon-above .imagint-ptabs__tab {
+	flex-direction: column;
+	gap: 6px;
+}
+
+.imagint-ptabs__title {
+	min-width: 0;
+}
+
+/* ---- Look: underline ---- */
+.imagint-ptabs--underline {
+	--imagint-ptabs-color-h: var(--imagint-ptabs-accent);
+	--imagint-ptabs-color-a: var(--imagint-ptabs-accent);
+}
+
+.imagint-ptabs--underline .imagint-ptabs__nav {
+	gap: 0;
+	box-shadow: inset 0 calc(var(--imagint-ptabs-rule-h) * -1) 0 var(--imagint-ptabs-rule);
+}
+
+.imagint-ptabs--underline .imagint-ptabs__tab {
+	border-width: 0;
+}
+
+.imagint-ptabs--underline .imagint-ptabs__tab::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: var(--imagint-ptabs-line-h);
+	background: var(--imagint-ptabs-line);
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform 0.25s ease;
+	pointer-events: none;
+}
+
+.imagint-ptabs--underline .imagint-ptabs__tab[aria-selected="true"]::after {
+	transform: scaleX(1);
+}
+
+/* ---- Look: pill ---- */
+.imagint-ptabs--pill {
+	--imagint-ptabs-color-h: var(--imagint-ptabs-accent);
+	--imagint-ptabs-bg-h: rgba(0, 0, 0, 0.06);
+	--imagint-ptabs-bg-a: var(--imagint-ptabs-accent);
+	--imagint-ptabs-color-a: #fff;
+}
+
+.imagint-ptabs--pill .imagint-ptabs__tab {
+	border-width: 0;
+	border-radius: 999px;
+}
+
+/* ---- Look: outline ---- */
+.imagint-ptabs--outline {
+	--imagint-ptabs-border: #d1d5db;
+	--imagint-ptabs-border-h: var(--imagint-ptabs-accent);
+	--imagint-ptabs-color-h: var(--imagint-ptabs-accent);
+	--imagint-ptabs-border-a: var(--imagint-ptabs-accent);
+	--imagint-ptabs-bg-a: var(--imagint-ptabs-accent);
+	--imagint-ptabs-color-a: #fff;
+}
+
+.imagint-ptabs--outline .imagint-ptabs__tab {
+	border-radius: 6px;
+}
+
+/* ---- Look: text only ---- */
+.imagint-ptabs--text {
+	--imagint-ptabs-color-h: var(--imagint-ptabs-accent);
+	--imagint-ptabs-color-a: var(--imagint-ptabs-accent);
+}
+
+.imagint-ptabs--text .imagint-ptabs__tab {
+	padding-left: 0;
+	padding-right: 0;
+	margin-right: 24px;
+	border-width: 0;
+	font-weight: 500;
+	opacity: 0.65;
+}
+
+.imagint-ptabs--text .imagint-ptabs__tab:hover,
+.imagint-ptabs--text .imagint-ptabs__tab[aria-selected="true"] {
+	opacity: 1;
+}
+
+.imagint-ptabs--text .imagint-ptabs__tab[aria-selected="true"] {
+	font-weight: 700;
+}
+
+/* ---- Panels ---- */
+.imagint-ptabs__panel[hidden] {
+	display: none;
+}
+
+.imagint-ptabs__panel:focus {
+	outline: none;
+}
+
+.imagint-ptabs__panel:focus-visible {
+	outline: 2px solid var(--imagint-ptabs-accent);
+	outline-offset: 2px;
+}
+
+.imagint-ptabs__body > :first-child {
+	margin-top: 0;
+}
+
+.imagint-ptabs__body > :last-child {
+	margin-bottom: 0;
+}
+
+/* Animation runs only after the script has started, so the first tab never flashes in. */
+.imagint-ptabs.is-ready.imagint-ptabs--anim-fade .imagint-ptabs__panel.is-active {
+	animation: imagint-ptabs-fade 0.35s ease both;
+}
+
+.imagint-ptabs.is-ready.imagint-ptabs--anim-slide .imagint-ptabs__panel.is-active {
+	animation: imagint-ptabs-slide 0.4s ease both;
+}
+
+@keyframes imagint-ptabs-fade {
+	from { opacity: 0; }
+	to   { opacity: 1; }
+}
+
+@keyframes imagint-ptabs-slide {
+	from { opacity: 0; transform: translateY(12px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Small screens: the row scrolls sideways unless the widget says otherwise ---- */
+@media (max-width: 1024px) {
+	.imagint-ptabs__nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-ptabs .imagint-ptabs__tab,
+	.imagint-ptabs--underline .imagint-ptabs__tab::after {
+		transition: none;
+	}
+
+	.imagint-ptabs.is-ready .imagint-ptabs__panel.is-active {
+		animation: none;
+	}
+}

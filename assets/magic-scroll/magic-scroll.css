@@ -1,0 +1,20 @@
+/* Imagint Magic Scroll 2.4 */
+
+/* Layer promotion only while the element is on / near the screen */
+.ims-enabled-yes.ims-near,
+.ims-child.ims-near {
+    will-change: translate, rotate, scale, transform, opacity, filter;
+}
+
+/* Optional (extension setting): no sideways scrollbar from shifted / rotated elements */
+body.ims-clip-x {
+    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ims-enabled-yes.ims-near,
+    .ims-child.ims-near {
+        will-change: auto;
+    }
+}

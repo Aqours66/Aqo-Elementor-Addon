@@ -1,0 +1,302 @@
+/**
+ * Imagint Frequently Bought Together.
+ *
+ * Colours, sizes and spacing come from the widget's Style tab. The rules below
+ * are the defaults, and they reset the theme's own button and list styles.
+ */
+
+.imagint-fbt {
+	--imagint-fbt-pic: 110px;
+	--imagint-fbt-gap: 12px;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 20px;
+	border: 1px solid var(--imagint-border, #e5e7eb);
+	border-radius: var(--imagint-radius, 12px);
+	background-color: var(--imagint-surface, #ffffff);
+	box-shadow: var(--imagint-shadow, none);
+	color: var(--imagint-text, #111827);
+}
+
+.imagint-fbt__title {
+	margin: 0 0 16px;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.imagint-fbt__body {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+}
+
+.imagint-fbt--stacked .imagint-fbt__body {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 18px;
+}
+
+.imagint-fbt--no-pics .imagint-fbt__body {
+	display: block;
+}
+
+/* ---- Pictures ---- */
+
+.imagint-fbt__pics {
+	display: flex;
+	flex: 0 1 auto;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--imagint-fbt-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.imagint-fbt--stacked .imagint-fbt__pics {
+	justify-content: flex-start;
+}
+
+.imagint-fbt__pic,
+.imagint-fbt__plus {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	transition: opacity 0.2s ease;
+}
+
+.imagint-fbt__pic {
+	width: var(--imagint-fbt-pic);
+}
+
+.imagint-fbt__pic a {
+	display: block;
+}
+
+.imagint-fbt__pic img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	border-radius: 8px;
+}
+
+.imagint-fbt__pic.is-off {
+	opacity: 0.35;
+}
+
+.imagint-fbt__plus {
+	flex: 0 0 auto;
+	font-size: 26px;
+	font-weight: 300;
+	line-height: 1;
+	color: #9ca3af;
+}
+
+.imagint-fbt__plus.is-off {
+	opacity: 0.35;
+}
+
+/* ---- List, total and button ---- */
+
+.imagint-fbt__side {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.imagint-fbt__list {
+	margin: 0 0 14px;
+	padding: 0;
+	list-style: none;
+}
+
+.imagint-fbt__row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 9px 0;
+	border-bottom: 1px solid #f0f0f0;
+	list-style: none;
+}
+
+.imagint-fbt__row:last-child {
+	border-bottom: 0;
+}
+
+.imagint-fbt__check {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--imagint-primary, #1d4ed8);
+	cursor: pointer;
+}
+
+.imagint-fbt__check[disabled] {
+	cursor: default;
+	opacity: 0.8;
+}
+
+.imagint-fbt__label {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin: 0;
+	cursor: pointer;
+}
+
+.imagint-fbt__name {
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.imagint-fbt__price {
+	flex: 0 0 auto;
+	font-size: 15px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.imagint-fbt__price del {
+	margin-right: 4px;
+	font-weight: 400;
+	opacity: 0.55;
+}
+
+.imagint-fbt__price ins {
+	text-decoration: none;
+}
+
+.imagint-fbt__total {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0 0 14px;
+	padding-top: 12px;
+	border-top: 1px solid #e5e7eb;
+}
+
+.imagint-fbt__total-label {
+	font-size: 15px;
+}
+
+.imagint-fbt__sum {
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.imagint-fbt .imagint-fbt__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 13px 24px;
+	border: 0;
+	border-radius: var(--imagint-radius, 8px);
+	background-color: var(--imagint-primary, #1d4ed8);
+	box-shadow: none;
+	color: var(--imagint-on-primary, #ffffff);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-transform: none;
+	text-decoration: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.imagint-fbt-btn-yes .imagint-fbt__btn {
+	width: 100%;
+}
+
+.imagint-fbt .imagint-fbt__btn:hover,
+.imagint-fbt .imagint-fbt__btn:focus {
+	background-color: var(--imagint-primary-hover, #1e40af);
+	color: var(--imagint-on-primary, #ffffff);
+	box-shadow: none;
+}
+
+.imagint-fbt .imagint-fbt__btn:focus-visible {
+	outline: 2px solid #1d4ed8;
+	outline-offset: 2px;
+}
+
+.imagint-fbt .imagint-fbt__btn[disabled] {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.imagint-fbt.is-busy .imagint-fbt__btn {
+	opacity: 0.7;
+	cursor: progress;
+}
+
+.imagint-fbt__msg {
+	margin-top: 10px;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.imagint-fbt__msg:empty {
+	display: none;
+}
+
+.imagint-fbt__msg.is-ok {
+	color: #15803d;
+}
+
+.imagint-fbt__msg.is-warn {
+	color: #b45309;
+}
+
+.imagint-fbt__msg.is-error {
+	color: #b91c1c;
+}
+
+.imagint-fbt__msg .imagint-fbt__cart {
+	font-weight: 600;
+	text-decoration: underline;
+	color: inherit;
+}
+
+.imagint-fbt-notice {
+	margin-top: 8px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background: #fef3c7;
+	color: #78350f;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+	.imagint-fbt {
+		padding: 16px;
+	}
+
+	.imagint-fbt__body {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 16px;
+	}
+
+	.imagint-fbt__side {
+		flex-basis: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-fbt__pic,
+	.imagint-fbt__plus,
+	.imagint-fbt .imagint-fbt__btn {
+		transition: none;
+	}
+}

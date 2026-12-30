@@ -1,0 +1,32 @@
+{
+  "name": "elementor-addon",
+  "version": "1.200.0",
+  "description": "Collection of 107 custom Elementor widgets and 32 extensions (Theme Builder, Loop Grid, conditional visibility and more) for enhanced design capabilities",
+  "author": "Imagint",
+  "license": "Proprietary",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-assets.js build",
+    "watch": "node scripts/build-assets.js watch",
+    "clean": "node scripts/build-assets.js clean",
+    "check": "node scripts/build-assets.js check",
+    "test": "npm run test:js && npm run test:php",
+    "test:js": "node --test \"tests/js/*.test.js\"",
+    "test:php": "phpunit -c phpunit.xml.dist",
+    "i18n": "wp i18n make-pot . languages/elementor-addon.pot --slug=elementor-addon --domain=elementor-addon --exclude=node_modules,scripts,tests,vendor --skip-js --headers={\"Report-Msgid-Bugs-To\":\"https://imagint.my\"}",
+    "test:browser": "node tests/browser/widgets.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jquery": "^3.8.0",
+    "jsdom": "^31.3.0",
+    "puppeteer-core": "^26.3.0"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "leaflet": "^1.9.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

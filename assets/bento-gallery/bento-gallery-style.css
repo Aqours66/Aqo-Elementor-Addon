@@ -1,0 +1,167 @@
+.bento-gallery-widget {
+	--bento-gap: 12px;
+	--bento-row-gap: 48px;
+	--bento-left-width: 45%;
+	width: 100%;
+}
+
+.bento-gallery-widget * {
+	box-sizing: border-box;
+}
+
+.bento-gallery-widget.bento-empty {
+	padding: 40px;
+	text-align: center;
+	background: #f5f5f5;
+	color: #888;
+	border-radius: 8px;
+}
+
+.bento-gallery-widget .bento-container {
+	display: flex;
+	gap: var(--bento-gap);
+	height: 600px;
+	width: 100%;
+}
+
+.bento-gallery-widget .bento-item {
+	position: relative;
+	overflow: hidden;
+	display: block;
+	cursor: pointer;
+	background: #eee;
+}
+
+.bento-gallery-widget .bento-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.bento-gallery-widget .bento-large {
+	flex: 0 0 var(--bento-left-width);
+	max-width: var(--bento-left-width);
+}
+
+.bento-gallery-widget .bento-right {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--bento-row-gap);
+	min-width: 0;
+}
+
+.bento-gallery-widget .bento-row {
+	display: flex;
+	gap: var(--bento-gap);
+	flex: 1;
+	min-height: 0;
+}
+
+.bento-gallery-widget .bento-small {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Hover overlay */
+.bento-gallery-widget .bento-overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	background: rgba(0, 0, 0, 0.35);
+	transition: opacity 0.3s ease;
+}
+
+.bento-gallery-widget .bento-item:hover .bento-overlay,
+.bento-gallery-widget .bento-item:focus-visible .bento-overlay {
+	opacity: 1;
+}
+
+.bento-gallery-widget .bento-overlay svg {
+	stroke: #fff;
+}
+
+.bento-gallery-widget.bento-zoom .bento-item img {
+	transition: transform 0.5s ease;
+}
+
+.bento-gallery-widget.bento-zoom .bento-item:hover img,
+.bento-gallery-widget.bento-zoom .bento-item:focus-visible img {
+	transform: scale(1.08);
+}
+
+/* "+N Photos" overlay on the bottom-right tile */
+.bento-gallery-widget .bento-more-overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 12px;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1.3;
+}
+
+.bento-gallery-widget .bento-has-more:hover .bento-more-overlay,
+.bento-gallery-widget .bento-has-more:focus-visible .bento-more-overlay {
+	background: rgba(0, 0, 0, 0.7);
+}
+
+.bento-gallery-widget.bento-zoom .bento-has-more:hover img {
+	transform: scale(1.08);
+}
+
+/* Responsive — tablet & mobile share the same stacked layout */
+@media (max-width: 1024px) {
+	.bento-gallery-widget .bento-container {
+		flex-direction: column;
+		height: auto;
+	}
+
+	.bento-gallery-widget .bento-large {
+		flex: none;
+		width: 100%;
+		max-width: 100%;
+		aspect-ratio: 1 / 1;
+	}
+
+	.bento-gallery-widget .bento-right {
+		gap: calc(var(--bento-row-gap) / 2);
+	}
+
+	.bento-gallery-widget .bento-row {
+		flex: none;
+		height: auto;
+	}
+
+	.bento-gallery-widget .bento-small {
+		aspect-ratio: 1 / 1;
+	}
+
+	.bento-gallery-widget .bento-more-overlay {
+		font-size: 0.95rem;
+	}
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+	.bento-gallery-widget .bento-overlay,
+	.bento-gallery-widget .bento-item img {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+.bento-gallery-widget .bento-item:focus-visible {
+	outline: 3px solid #2684ff;
+	outline-offset: -3px;
+}

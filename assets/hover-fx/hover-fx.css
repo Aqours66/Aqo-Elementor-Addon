@@ -1,0 +1,74 @@
+/* Imagint Hover Effects: Lift, Glow and Shine for any widget or container.
+   Each effect is switched on by a class from the Advanced > Hover Effects section and tuned
+   with CSS variables (--ihfx-*). Mouse only: touch screens never get a "stuck" hover look. */
+
+/* The moves are smooth, whichever effects are on. */
+[class*="imagint-hfx-"][class*="-yes"] {
+  transition-property: translate, box-shadow, background-color, border-color, opacity, transform;
+  transition-duration: var(--ihfx-dur, 300ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The hover rules themselves (Lift, Glow, Shine's sweep and its overflow) are printed by
+   extensions/extend-hover-fx.php, once per screen size, so "Turn Off On Tablet / Mobile" can leave them out. */
+
+.imagint-hfx-shine-yes::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 45%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--ihfx-shine, rgba(255, 255, 255, 0.45)) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(calc(var(--ihfx-shine-tilt, 20deg) * -1));
+}
+
+@keyframes imagint-hfx-shine {
+  0%   { transform: translateX(-160%) skewX(calc(var(--ihfx-shine-tilt, 20deg) * -1)); opacity: 1; }
+  100% { transform: translateX(360%) skewX(calc(var(--ihfx-shine-tilt, 20deg) * -1)); opacity: 1; }
+}
+
+/* Reduced motion: no moving or sweeping; the glow (a colour change) stays. */
+@media (prefers-reduced-motion: reduce) {
+  .imagint-hfx-shine-yes::after {
+    display: none;
+  }
+  [class*="imagint-hfx-"][class*="-yes"] {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Spotlight: spotlight.js adds the .imagint-spot layer and tells it where the mouse is. */
+.imagint-spot {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  margin: 0;
+  border-radius: var(--ihfx-spot-radius, inherit);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--ihfx-dur, 300ms) ease;
+  background: radial-gradient(circle var(--ihfx-spot-size, 220px) at var(--ihfx-x, 50%) var(--ihfx-y, 50%), var(--ihfx-spot, rgba(99, 102, 241, 0.25)), transparent 100%);
+}
+
+.imagint-spot.is-on {
+  opacity: 1;
+}
+
+/* Behind the content: above the element's own background, below what is inside it. */
+.imagint-hfx-spot-yes.imagint-hfx-spot-under {
+  isolation: isolate;
+}
+
+.imagint-hfx-spot-under > .imagint-spot {
+  z-index: -1;
+}
+
+@media (forced-colors: active), print {
+  .imagint-spot {
+    display: none;
+  }
+}

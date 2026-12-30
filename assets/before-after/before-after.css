@@ -1,0 +1,241 @@
+/* ===== Before/After Slider (range-input version) ===== */
+
+.ba-container {
+	--position: 50%;
+	position: relative;
+	display: block;
+	width: 100%;
+	height: var(--ba-height, 400px);
+	overflow: hidden;
+	border-radius: var(--ba-radius, 16px);
+	background: #e0e0e0;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.ba-container *,
+.ba-container *::before,
+.ba-container *::after {
+	box-sizing: border-box;
+}
+
+/* Both images are full size; the "before" one is clipped, never resized (no zoom bug) */
+.ba-container .ba-image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.ba-container .ba-before {
+	clip-path: inset(0 calc(100% - var(--position)) 0 0);
+	-webkit-clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+
+.ba-container .ba-slider-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+/* Labels */
+.ba-container .ba-label {
+	position: absolute;
+	top: 12px;
+	padding: 8px 12px;
+	font-size: var(--ba-label-size, 14px);
+	font-weight: 600;
+	line-height: 1.2;
+	background-color: var(--ba-label-bg, rgba(0, 0, 0, 0.5));
+	color: var(--ba-label-text, #ffffff);
+	border-radius: 4px;
+	pointer-events: none;
+}
+
+.ba-container .ba-label-before {
+	left: 12px;
+}
+
+.ba-container .ba-label-after {
+	right: 12px;
+}
+
+/* Invisible native range input covering the whole widget */
+.ba-container .ba-slider {
+	-webkit-appearance: none;
+	appearance: none;
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	opacity: 0;
+	cursor: ew-resize;
+	/* allow normal vertical page scroll on touch devices */
+	touch-action: pan-y;
+}
+
+/* Tiny thumb so the handle lines up with the pointer at 0% and 100% */
+.ba-container .ba-slider::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 1px;
+	height: 1px;
+	border: 0;
+	background: transparent;
+}
+
+.ba-container .ba-slider::-moz-range-thumb {
+	width: 1px;
+	height: 1px;
+	border: 0;
+	background: transparent;
+}
+
+.ba-container .ba-slider::-webkit-slider-runnable-track {
+	-webkit-appearance: none;
+	background: transparent;
+	border: 0;
+}
+
+.ba-container .ba-slider::-moz-range-track {
+	background: transparent;
+	border: 0;
+}
+
+/* Vertical line */
+.ba-container .ba-slider-line {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--position);
+	z-index: 2;
+	width: var(--ba-handle-width, 4px);
+	background-color: var(--ba-handle-color, #ffffff);
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+	transform: translateX(-50%);
+	pointer-events: none;
+}
+
+/* Round button with arrows */
+.ba-container .ba-slider-button {
+	position: absolute;
+	top: 50%;
+	left: var(--position);
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	padding: 8px;
+	background-color: var(--ba-handle-color, #ffffff);
+	color: #000;
+	border-radius: 100vw;
+	box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.35);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.ba-container .ba-slider-button svg {
+	display: block;
+	width: var(--ba-icon-size, 24px);
+	height: var(--ba-icon-size, 24px);
+	fill: currentColor;
+}
+
+/* Font icons (Font Awesome etc.) picked from the Elementor icon library */
+.ba-container .ba-slider-button i {
+	display: block;
+	font-size: var(--ba-icon-size, 24px);
+	line-height: 1;
+	width: auto;
+	height: auto;
+}
+
+/* Keyboard focus */
+.ba-container .ba-slider:focus-visible ~ .ba-slider-button {
+	outline: 3px solid #000;
+	outline-offset: 3px;
+}
+
+/* ===== Vertical direction (top / bottom) ===== */
+
+.ba-container.ba-vertical {
+	/* gives us cqw / cqh units so the range input can be rotated to fit */
+	container-type: size;
+}
+
+/* Before image is the TOP part */
+.ba-container.ba-vertical .ba-before {
+	clip-path: inset(0 0 calc(100% - var(--position)) 0);
+	-webkit-clip-path: inset(0 0 calc(100% - var(--position)) 0);
+}
+
+/* Labels: before = top left, after = bottom left */
+.ba-container.ba-vertical .ba-label-before {
+	top: 12px;
+	left: 12px;
+}
+
+.ba-container.ba-vertical .ba-label-after {
+	top: auto;
+	right: auto;
+	bottom: 12px;
+	left: 12px;
+}
+
+/* Rotated range input: value 0 = top, 100 = bottom */
+.ba-container.ba-vertical .ba-slider {
+	inset: auto;
+	top: 0;
+	left: 0;
+	width: 100cqh;
+	height: 100cqw;
+	transform-origin: 0 0;
+	transform: translateX(100cqw) rotate(90deg);
+	cursor: ns-resize;
+	/* dragging up/down moves the slider, not the page */
+	touch-action: pan-x;
+}
+
+/* Horizontal line */
+.ba-container.ba-vertical .ba-slider-line {
+	top: var(--position);
+	bottom: auto;
+	left: 0;
+	right: 0;
+	width: auto;
+	height: var(--ba-handle-width, 4px);
+	transform: translateY(-50%);
+}
+
+/* Button */
+.ba-container.ba-vertical .ba-slider-button {
+	top: var(--position);
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+/* Default arrows point up / down in vertical mode (custom icons are left as picked) */
+.ba-container.ba-vertical .ba-slider-button .ba-default-icon {
+	transform: rotate(90deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.ba-container .ba-label {
+		padding: 6px 10px;
+		font-size: calc(var(--ba-label-size, 14px) - 2px);
+	}
+}

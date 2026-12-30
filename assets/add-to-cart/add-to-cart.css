@@ -1,0 +1,266 @@
+/* Imagint WooCommerce Add to Cart */
+.imagint-atc {
+	--imagint-atc-align: flex-start;
+	display: flex;
+	flex-direction: column;
+	align-items: var(--imagint-atc-align);
+	gap: 8px;
+}
+
+/* Quantity box + button on one line (or stacked, see --qty-col). */
+.imagint-atc__row { display: flex; align-items: stretch; gap: 10px; max-width: 100%; }
+.imagint-atc--qty-col .imagint-atc__row { flex-direction: column; align-items: var(--imagint-atc-align); }
+.imagint-atc__action { display: flex; }
+
+/* Button. Resets stop the theme's own button / hover colours leaking in. */
+.imagint-atc .imagint-atc__btn,
+.imagint-atc .imagint-atc__btn:hover,
+.imagint-atc .imagint-atc__btn:focus,
+.imagint-atc .imagint-atc__btn:active {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	flex: 1 1 auto;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 12px 24px;
+	border: 1px solid transparent;
+	border-radius: var(--imagint-radius, 6px);
+	background-color: var(--imagint-primary, #6a4df0);
+	box-shadow: none;
+	color: var(--imagint-on-primary, #fff);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: filter .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.imagint-atc .imagint-atc__btn:hover,
+.imagint-atc .imagint-atc__btn:focus-visible { filter: brightness(.92); }
+.imagint-atc .imagint-atc__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.imagint-atc__icon { display: inline-flex; line-height: 1; }
+.imagint-atc__icon svg, .imagint-atc__icon i { width: 1em; height: 1em; fill: currentColor; }
+
+/* Buy now: an outline button next to (or under) Add to cart. Colours can be set in the widget's Style tab. */
+.imagint-atc--has-buy .imagint-atc__action { gap: 10px; }
+.imagint-atc--buy-below .imagint-atc__action { flex-direction: column; }
+.imagint-atc .imagint-atc__btn.imagint-atc__btn--buy,
+.imagint-atc .imagint-atc__btn.imagint-atc__btn--buy:focus,
+.imagint-atc .imagint-atc__btn.imagint-atc__btn--buy:active {
+	background-color: transparent;
+	border-color: var(--imagint-primary, #6a4df0);
+	color: var(--imagint-primary, #6a4df0);
+}
+.imagint-atc .imagint-atc__btn.imagint-atc__btn--buy:hover,
+.imagint-atc .imagint-atc__btn.imagint-atc__btn--buy:focus-visible {
+	background-color: var(--imagint-primary, #6a4df0);
+	border-color: var(--imagint-primary, #6a4df0);
+	color: var(--imagint-on-primary, #fff);
+}
+/* The options form: WooCommerce switches its button off until an option is chosen; the Buy now button follows. */
+.imagint-atc .imagint-atc__btn.disabled,
+.imagint-atc .imagint-atc__btn.wc-variation-selection-needed {
+	opacity: .55;
+	filter: none;
+	cursor: not-allowed;
+}
+
+/* Out of stock */
+.imagint-atc .imagint-atc__btn.is-disabled,
+.imagint-atc .imagint-atc__btn:disabled {
+	opacity: .55;
+	filter: none;
+	cursor: not-allowed;
+}
+
+/* WooCommerce adds "loading" while it adds the product, then "added". */
+.imagint-atc .imagint-atc__btn.loading { opacity: .75; pointer-events: none; }
+.imagint-atc .imagint-atc__btn.loading::after {
+	content: "";
+	flex: 0 0 auto;
+	width: 1em;
+	height: 1em;
+	box-sizing: border-box;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: imagint-atc-spin .7s linear infinite;
+}
+@keyframes imagint-atc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+	.imagint-atc .imagint-atc__btn.loading::after { animation-duration: 2s; }
+}
+
+/* "View cart" link WooCommerce adds under the button (moved out of the row by the script). */
+.imagint-atc .added_to_cart {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	font-size: .9em;
+	text-decoration: underline;
+}
+.imagint-atc--no-viewcart .added_to_cart { display: none; }
+
+/* Quantity box: one pill holding the - button, the number and the + button. */
+.imagint-atc__qty {
+	display: inline-flex;
+	align-items: stretch;
+	box-sizing: border-box;
+	min-height: 46px;
+	border: 1px solid #d0d5dd;
+	border-radius: 6px;
+	background: #fff;
+	color: #1d2327;
+	overflow: hidden;
+}
+.imagint-atc .imagint-atc__qty-input,
+.imagint-atc .imagint-atc__qty-input:focus {
+	flex: 0 1 auto;
+	width: 52px;
+	min-width: 0;
+	margin: 0;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-align: center;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+.imagint-atc .imagint-atc__qty-input:focus-visible { outline: 2px solid #6a4df0; outline-offset: -2px; }
+.imagint-atc__qty-input::-webkit-outer-spin-button,
+.imagint-atc__qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.imagint-atc .imagint-atc__qty-btn,
+.imagint-atc .imagint-atc__qty-btn:hover,
+.imagint-atc .imagint-atc__qty-btn:focus,
+.imagint-atc .imagint-atc__qty-btn:active {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 38px;
+	margin: 0;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+.imagint-atc .imagint-atc__qty-btn:hover { background: rgba(0, 0, 0, .06); }
+.imagint-atc .imagint-atc__qty-btn:focus-visible { outline: 2px solid #6a4df0; outline-offset: -2px; }
+
+/* Full width */
+.imagint-atc-stretch-yes .imagint-atc { align-items: stretch; }
+.imagint-atc-stretch-yes .imagint-atc__row { width: 100%; }
+.imagint-atc-stretch-yes .imagint-atc--qty-col .imagint-atc__row { align-items: stretch; }
+.imagint-atc-stretch-yes .imagint-atc__action { flex: 1 1 auto; }
+.imagint-atc-stretch-yes .imagint-atc__qty { justify-content: space-between; }
+.imagint-atc-stretch-yes .imagint-atc--qty-col .imagint-atc__qty { display: flex; }
+.imagint-atc-stretch-yes .imagint-atc--qty-col .imagint-atc__qty-input { flex: 1 1 auto; }
+
+/* WooCommerce's own options form (variable / grouped products). */
+.imagint-atc--form { display: block; }
+.imagint-atc--form .variations { margin-bottom: 1em; }
+.imagint-atc--form .woocommerce-variation-add-to-cart,
+.imagint-atc--form form.cart:not(.variations_form):not(.grouped_form) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 10px;
+}
+.imagint-atc--form .single_add_to_cart_button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 12px 24px;
+	border: 1px solid transparent;
+	border-radius: var(--imagint-radius, 6px);
+	background-color: var(--imagint-primary, #6a4df0);
+	box-shadow: none;
+	color: var(--imagint-on-primary, #fff);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+}
+.imagint-atc--form .single_add_to_cart_button:hover { filter: brightness(.92); }
+.imagint-atc--form .single_add_to_cart_button.disabled,
+.imagint-atc--form .single_add_to_cart_button:disabled { opacity: .55; cursor: not-allowed; filter: none; }
+
+/* Editor only */
+.imagint-atc-notice {
+	margin-top: 8px;
+	padding: 8px 12px;
+	border: 1px dashed #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* ---------------- Sticky bar ---------------- */
+.imagint-atc-sticky-holder { display: contents; }
+.imagint-atc-sticky {
+	position: fixed;
+	left: 0;
+	right: 0;
+	z-index: 9990;
+	background-color: #fff;
+	color: #1f2937;
+	box-shadow: 0 -2px 12px rgba(0, 0, 0, .12);
+	visibility: hidden;
+	opacity: 0;
+	transition: transform .25s ease, opacity .25s ease, visibility .25s;
+}
+.imagint-atc-sticky--bottom { bottom: 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom, 0); }
+.imagint-atc-sticky--top { top: 0; transform: translateY(-100%); box-shadow: 0 2px 12px rgba(0, 0, 0, .12); }
+.imagint-atc-sticky.is-visible { visibility: visible; opacity: 1; transform: none; }
+.imagint-atc-sticky.is-static { position: relative; visibility: visible; opacity: 1; transform: none; margin-top: 12px; }
+.imagint-atc-sticky__inner {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 10px 16px;
+}
+.imagint-atc-sticky__img img { display: block; width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.imagint-atc-sticky__info { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; gap: 2px; }
+.imagint-atc-sticky__title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.imagint-atc-sticky__price { font-size: .9em; }
+.imagint-atc-sticky .imagint-atc-sticky__btn,
+.imagint-atc-sticky .imagint-atc-sticky__btn:hover,
+.imagint-atc-sticky .imagint-atc-sticky__btn:focus {
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 12px 24px;
+	border: 0;
+	border-radius: var(--imagint-radius, 6px);
+	background-color: var(--imagint-primary, #6a4df0);
+	box-shadow: none;
+	color: var(--imagint-on-primary, #fff);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+}
+.imagint-atc-sticky .imagint-atc-sticky__btn:hover { filter: brightness(.92); }
+.imagint-atc-sticky .imagint-atc-sticky__btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (min-width: 1025px) { .imagint-atc-sticky--mobile:not(.is-static) { display: none; } }
+@media (max-width: 480px) { .imagint-atc-sticky__img { display: none; } }
+@media (prefers-reduced-motion: reduce) { .imagint-atc-sticky { transition: none; } }

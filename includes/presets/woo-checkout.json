@@ -1,0 +1,144 @@
+{
+ "plugin": "imagint-addons",
+ "kind": "templates",
+ "format": 1,
+ "site": "",
+ "templates": [
+  {
+   "title": "Checkout (starter)",
+   "type": "checkout",
+   "status": "draft",
+   "priority": 10,
+   "conditions": [],
+   "header": {
+    "sticky": false,
+    "scroll": false,
+    "scroll_at": 50,
+    "scroll_bg": "",
+    "scroll_shadow": false
+   },
+   "preview": {
+    "width": 400,
+    "post_type": ""
+   },
+   "popup": null,
+   "elementor": {
+    "version": "",
+    "page_settings": {},
+    "data": [
+     {
+      "id": "ab6c040",
+      "elType": "container",
+      "settings": {
+       "content_width": "boxed",
+       "boxed_width": {
+        "unit": "px",
+        "size": 1140,
+        "sizes": []
+       },
+       "flex_direction": "column",
+       "flex_gap": {
+        "column": "28",
+        "row": "28",
+        "isLinked": true,
+        "unit": "px"
+       },
+       "padding": {
+        "unit": "px",
+        "top": "56",
+        "right": "20",
+        "bottom": "80",
+        "left": "20",
+        "isLinked": false
+       },
+       "padding_mobile": {
+        "unit": "px",
+        "top": "28",
+        "right": "16",
+        "bottom": "28",
+        "left": "16",
+        "isLinked": false
+       },
+       "background_background": "classic",
+       "background_color": "#f5f6fb"
+      },
+      "elements": [
+       {
+        "id": "b52d8f3",
+        "elType": "container",
+        "settings": {
+         "content_width": "full",
+         "flex_direction": "row",
+         "flex_justify_content": "space-between",
+         "flex_align_items": "flex-end",
+         "flex_wrap": "wrap",
+         "flex_direction_mobile": "column",
+         "flex_align_items_mobile": "flex-start",
+         "flex_gap": {
+          "column": "16",
+          "row": "16",
+          "isLinked": true,
+          "unit": "px"
+         }
+        },
+        "elements": [
+         {
+          "id": "1c3967f",
+          "elType": "widget",
+          "widgetType": "heading",
+          "settings": {
+           "title": "Checkout",
+           "header_size": "h1",
+           "align": "left",
+           "title_color": "#0f172a",
+           "typography_typography": "custom",
+           "typography_font_size": {
+            "unit": "px",
+            "size": 38,
+            "sizes": []
+           },
+           "typography_font_weight": "800",
+           "typography_font_size_mobile": {
+            "unit": "px",
+            "size": 26,
+            "sizes": []
+           },
+           "typography_letter_spacing": {
+            "unit": "px",
+            "size": -0.6,
+            "sizes": []
+           }
+          },
+          "elements": []
+         },
+         {
+          "id": "76d4332",
+          "elType": "widget",
+          "widgetType": "html",
+          "settings": {
+           "html": "<ol class=\"imagint-steps\"><li>1 &nbsp;Cart</li><li class=\"is-on\">2 &nbsp;Details and payment</li><li>3 &nbsp;Order complete</li></ol>"
+          },
+          "elements": []
+         }
+        ],
+        "isInner": true
+       },
+       {
+        "id": "84f1f86",
+        "elType": "widget",
+        "widgetType": "imagint_woo_page",
+        "settings": {
+         "preview_as": "auto",
+         "shop_style": "modern",
+         "account_accent": "#4338ca"
+        },
+        "elements": []
+       }
+      ],
+      "isInner": false
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+/* Base styles */
+.side-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.side-slider {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+.side-slide {
+    flex: 0 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    height: 400px;
+}
+
+.slide-image {
+    width: 80%;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide-text {
+    width: 20%;
+    padding: 2rem;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* Navigation */
+.side-slider-nav {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 0.5rem;
+    border-radius: 6px;
+    flex-wrap: wrap;
+}
+
+.side-slider-nav .thumb {
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.side-slider-nav .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.side-slider-nav .thumb:hover,
+.side-slider-nav .thumb.active {
+    opacity: 1;
+}
+
+.side-slider-nav button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Hover effects */
+.image-hover-hover-opacity .slide-image:hover {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.image-hover-hover-scale .slide-image {
+    transition: transform 0.3s ease;
+}
+
+.image-hover-hover-scale .slide-image:hover {
+    transform: scale(1.05);
+}
+
+/* Position classes */
+.nav-position-bottom-right .side-slider-nav { bottom: 10px; right: 10px; left: auto; top: auto; }
+.nav-position-bottom-left  .side-slider-nav { bottom: 10px; left: 10px; right: auto; top: auto; }
+.nav-position-top-right    .side-slider-nav { top: 10px; right: 10px; bottom: auto; left: auto; }
+.nav-position-top-left     .side-slider-nav { top: 10px; left: 10px; bottom: auto; right: auto; }
+
+/* === Responsive Styles === */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .side-slide {
+    flex-direction: column-reverse;
+  }
+
+    .slide-image,
+    .slide-text {
+        width: 100%;
+    }
+
+    .slide-image{
+        height:400px;
+    }
+
+
+    .slide-text {
+        font-size: 1rem;
+        padding: 1.5rem;
+    }
+
+    .side-slider-nav {
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        padding: 0.4rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+    .slide-text {
+        font-size: 0.95rem;
+        padding: 1rem;
+    }
+
+    .slide-image {
+        height: 300px;
+    }
+
+    .side-slider-nav .thumb {
+        width: 30px;
+        height: 30px;
+    }
+
+    .side-slider-nav button {
+        font-size: 1rem;
+    }
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .side-slider-wrapper,
+    .side-slider-wrapper * {
+        transition: none !important;
+    }
+}
+
+.side-slider-nav .thumb:focus-visible,
+.side-slider-nav button:focus-visible {
+    outline: 3px solid #2684ff;
+    outline-offset: 2px;
+}
+
+/* ---- Theme button reset ----
+   Themes such as Hello Elementor style button:hover / :focus / :active (red
+   #c36 background + white text). These rules (button.class + state) outrank
+   the theme but stay below Elementor's style controls, so user colours still win. */
+.side-slider-nav button,
+.side-slider-nav button:hover,
+.side-slider-nav button:focus,
+.side-slider-nav button:active {
+	background: none;
+	color: inherit;
+	box-shadow: none;
+}

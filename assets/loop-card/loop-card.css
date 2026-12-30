@@ -1,0 +1,148 @@
+/* Built-in card shared by Loop Grid and Loop Carousel */
+.ilc-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	box-sizing: border-box;
+	border-radius: 10px;
+	background: transparent;
+	border: 1px solid rgba(128, 128, 128, .28);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+.ilc-card *,
+.ilc-card *::before,
+.ilc-card *::after { box-sizing: border-box; }
+
+.ilc-lift-yes .ilc-card:hover,
+.ilc-lift-yes .ilc-card:focus-within { transform: translateY(-4px); }
+
+.ilc-card__media {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 3 / 2;
+	flex: 0 0 auto;
+	background: rgba(128, 128, 128, .15);
+}
+.ilc-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .5s ease;
+}
+.ilc-zoom-yes .ilc-card:hover .ilc-card__media img { transform: scale(1.06); }
+
+.ilc-card__body {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 10px;
+	flex: 1 1 auto;
+	padding: 20px;
+	text-align: start;
+}
+
+.ilc-card__badge {
+	position: absolute;
+	top: 12px;
+	inset-inline-start: 12px;
+	z-index: 2;
+	pointer-events: none;
+}
+.ilc-card__pd { line-height: 1.4; }
+.ilc-card__pd--rating { font-size: 14px; }
+.ilc-card__pd--price { font-weight: 600; }
+.ilc-card__pd--stock,
+.ilc-card__pd--sku { font-size: 13px; }
+
+.ilc-card__terms { display: flex; flex-wrap: wrap; justify-content: var(--ilc-self, flex-start); gap: 6px; }
+.ilc-card__term {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1.5;
+	font-weight: 600;
+	letter-spacing: .02em;
+	background: rgba(128, 128, 128, .18);
+}
+
+.ilc-card__title { margin: 0; font-size: 1.25em; line-height: 1.3; }
+.ilc-card__title a { color: inherit; text-decoration: none; }
+.ilc-card__title a:hover,
+.ilc-card__title a:focus-visible { text-decoration: underline; }
+
+.ilc-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: var(--ilc-self, flex-start);
+	gap: 4px 14px;
+	font-size: 13px;
+	opacity: .75;
+}
+.ilc-card__meta > * + *::before { content: "\2022"; margin-right: 14px; opacity: .6; }
+
+.ilc-card__excerpt { margin: 0; line-height: 1.6; }
+
+.ilc-card__more {
+	display: inline-block;
+	align-self: var(--ilc-self, flex-start);
+	margin-top: auto;
+	padding: 9px 18px;
+	border-radius: 6px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	color: #fff;
+	background: #333;
+	transition: background-color .2s ease, color .2s ease;
+}
+.ilc-card__more:hover,
+.ilc-card__more:focus-visible,
+.ilc-card:hover .ilc-card__more { background: #000; color: #fff; }
+
+/* Whole card is a link: the title link is stretched over the card. */
+.ilc-card--link .ilc-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+.ilc-card--link .ilc-card__title a:focus-visible { outline: none; text-decoration: underline; }
+.ilc-card--link:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.ilc-empty { margin: 0; padding: 24px; text-align: center; opacity: .7; }
+.ilc-empty-tpl { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+	.ilc-card,
+	.ilc-card__media img,
+	.ilc-card__more { transition: none; }
+	.ilc-lift-yes .ilc-card:hover,
+	.ilc-lift-yes .ilc-card:focus-within { transform: none; }
+	.ilc-zoom-yes .ilc-card:hover .ilc-card__media img { transform: none; }
+}
+
+/* Loop Item templates: Elementor's "Hide Title" page setting (and some themes)
+   hide every .elementor-page-title on the page. That also hides the Post Title
+   widgets inside the loop items, so show them again here. */
+.ilg-item .elementor-widget-theme-post-title,
+.ilg-item .elementor-page-title,
+.ilg-item .elementor-widget-theme-post-content,
+.ilcr-slide .elementor-widget-theme-post-title,
+.ilcr-slide .elementor-page-title,
+.ilcr-slide .elementor-widget-theme-post-content {
+	display: block !important;
+}
+
+/* Keep the link colour on click / focus (themes recolour a:active). */
+a.ilc-card__more:focus,
+a.ilc-card__more:active {
+	background: #000;
+	color: #fff;
+	text-decoration: none;
+}

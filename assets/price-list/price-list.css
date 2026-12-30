@@ -1,0 +1,150 @@
+/*
+ * Price List / Menu widget.
+ * A grid of rows (1 to 3 columns, set per screen size). Each row is: name, a line, price,
+ * and an optional description under it. The line is a flexible empty element with a
+ * bottom border; the row is aligned on the text baseline, so the dots sit on the base of
+ * the letters. A "heading" row spans every column and starts a new section.
+ * No script.
+ */
+.ipl {
+	--ipl-cols: 1;
+	--ipl-col-gap: 48px;
+	--ipl-row-gap: 22px;
+	--ipl-leader-color: #94a3b8;
+	--ipl-leader-w: 2px;
+	--ipl-leader-style: dotted;
+	--ipl-leader-gap: 10px;
+	--ipl-leader-offset: 0px;
+	--ipl-img: 72px;
+	--ipl-img-gap: 16px;
+	width: 100%;
+}
+
+.ipl-list {
+	display: grid;
+	grid-template-columns: repeat(var(--ipl-cols), minmax(0, 1fr));
+	column-gap: var(--ipl-col-gap);
+	row-gap: var(--ipl-row-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ipl-item {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--ipl-img-gap);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.ipl-item--heading {
+	display: block;
+	grid-column: 1 / -1;
+}
+
+.ipl-heading {
+	margin: 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e2e8f0;
+	line-height: 1.3;
+}
+
+.ipl-img {
+	flex: 0 0 var(--ipl-img);
+	width: var(--ipl-img);
+	height: var(--ipl-img);
+	overflow: hidden;
+	border-radius: 10px;
+}
+
+.ipl-img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ipl-main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.ipl-row {
+	display: flex;
+	align-items: baseline;
+	min-width: 0;
+}
+
+.ipl-name {
+	display: flex;
+	flex: 0 1 auto;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 8px;
+	min-width: 0;
+}
+
+.ipl-title {
+	margin: 0;
+	line-height: 1.3;
+}
+
+.ipl-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ipl-title a:hover,
+.ipl-title a:focus-visible {
+	text-decoration: underline;
+}
+
+.ipl-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background-color: #fef3c7;
+	color: #92400e;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* The line between the name and the price. */
+.ipl-leader {
+	position: relative;
+	top: var(--ipl-leader-offset);
+	flex: 1 1 auto;
+	min-width: 12px;
+	height: 0;
+	margin: 0 var(--ipl-leader-gap);
+	border-bottom: var(--ipl-leader-w) var(--ipl-leader-style) var(--ipl-leader-color);
+}
+
+.ipl-price {
+	flex: 0 0 auto;
+	margin-left: auto;
+	white-space: nowrap;
+}
+
+.ipl-now {
+	font-weight: 700;
+}
+
+.ipl-old {
+	margin-right: 6px;
+	font-weight: 400;
+	opacity: 0.6;
+	text-decoration: line-through;
+}
+
+.ipl-desc {
+	margin-top: 4px;
+	font-size: 0.9em;
+	opacity: 0.75;
+}

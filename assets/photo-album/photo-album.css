@@ -1,0 +1,158 @@
+/* Photo Album Stack */
+.pa-wrap {
+    --pa-width: 340px;
+    --pa-ratio: 4 / 3;
+    --pa-frame: 10px;
+    --pa-paper: #ffffff;
+    --pa-radius: 6px;
+    --pa-photo-radius: 2px;
+    --pa-angle: 8deg;
+    --pa-spread: 12px;
+    --pa-tidy: 6px;
+    --pa-room: 30px;
+    --pa-speed: 500ms;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    /* Room around the album so the scattered sheets are never cut off by the column */
+    padding: var(--pa-room);
+}
+
+.pa-album {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: var(--pa-width);
+    max-width: 100%;
+    isolation: isolate;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pa-album:focus {
+    outline: none;
+}
+
+.pa-album:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 6px;
+    border-radius: var(--pa-radius);
+}
+
+/* Cover photo with its white frame */
+.pa-wrap .pa-card {
+    position: relative;
+    z-index: 20;
+    display: block;
+    box-sizing: border-box;
+    padding: var(--pa-frame);
+    background-color: var(--pa-paper);
+    border-radius: var(--pa-radius);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.pa-wrap .pa-photo {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: var(--pa-ratio);
+    object-fit: cover;
+    margin: 0;
+    border: 0;
+    border-radius: var(--pa-photo-radius);
+}
+
+/* Blank sheets behind the cover. Each carries its own scattered (--pa-sc) and
+   neat-stack (--pa-td) pose, set inline by the widget. */
+.pa-wrap .pa-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: calc(10 - var(--pa-i, 1));
+    display: block;
+    background-color: var(--pa-paper);
+    border-radius: var(--pa-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    /* Never grab the pointer: the pile reacts to the cover only, so a sheet moving
+       away from under the mouse cannot make the effect flicker on and off */
+    pointer-events: none;
+    transform-origin: center;
+    transform: var(--pa-sc);
+    transition: transform var(--pa-speed) cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.pa-wrap .pa-album:hover .pa-sheet,
+.pa-wrap .pa-album:focus-visible .pa-sheet {
+    transform: var(--pa-td);
+}
+
+/* Reverse: neat stack at rest, scattered on hover */
+.pa-wrap.pa-mode-scatter .pa-sheet {
+    transform: var(--pa-td);
+}
+
+.pa-wrap.pa-mode-scatter .pa-album:hover .pa-sheet,
+.pa-wrap.pa-mode-scatter .pa-album:focus-visible .pa-sheet {
+    transform: var(--pa-sc);
+}
+
+/* Touch screens: no hover, so react to a press and to the album being near the middle of
+   the screen (photo-album.js adds .is-inview) */
+@media (hover: none) {
+    .pa-wrap .pa-album:active .pa-sheet,
+    .pa-wrap .pa-album.is-inview .pa-sheet {
+        transform: var(--pa-td);
+    }
+
+    .pa-wrap.pa-mode-scatter .pa-album:active .pa-sheet,
+    .pa-wrap.pa-mode-scatter .pa-album.is-inview .pa-sheet {
+        transform: var(--pa-sc);
+    }
+}
+
+/* Title and count under the album */
+.pa-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    width: var(--pa-width);
+    max-width: 100%;
+    /* Clears the scattered sheets that stick out below the cover */
+    margin-top: calc(var(--pa-spread) + 22px);
+    text-align: center;
+    position: relative;
+    z-index: 30;
+}
+
+.pa-wrap .pa-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.pa-wrap .pa-count {
+    font-size: 14px;
+    line-height: 1.3;
+    opacity: 0.7;
+}
+
+/* Editor placeholder when no images are chosen yet */
+.pa-empty {
+    padding: 24px;
+    border: 1px dashed #9ca3af;
+    border-radius: 8px;
+    color: #6b7280;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pa-wrap .pa-sheet {
+        transition-duration: 0.01ms;
+    }
+}

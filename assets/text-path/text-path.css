@@ -1,0 +1,104 @@
+/*
+ * Text Path widget.
+ * One inline SVG: the curve sits in <defs> and the <textPath> follows it. The drawing scales
+ * with the widget width, so font sizes are in drawing units and the text always fits its curve.
+ * A circle can turn slowly (whole drawing, CSS animation); reduced motion switches that off.
+ * No script.
+ */
+.itp {
+	--itp-dur: 20s;
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+.itp-svg {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.itp-text {
+	fill: #111827;
+	white-space: pre;
+	font-size: 28px;
+}
+
+.itp-link {
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.itp-link:focus {
+	outline: none;
+}
+
+.itp-link:focus-visible .itp-text {
+	text-decoration: underline;
+}
+
+.itp-text,
+.itp-link .itp-text {
+	transition: fill 0.2s ease;
+}
+
+/* The curve itself, when it is drawn */
+.itp-guide {
+	stroke: #cbd5e1;
+	stroke-width: 2px;
+	stroke-linecap: round;
+	fill: none;
+}
+
+.itp--guide-dashed .itp-guide {
+	stroke-dasharray: 8 6;
+}
+
+.itp--guide-dotted .itp-guide {
+	stroke-dasharray: 0.1 7;
+}
+
+/* Turning slowly */
+.itp--spin-cw .itp-svg {
+	animation: itp-spin var(--itp-dur) linear infinite;
+}
+
+.itp--spin-ccw .itp-svg {
+	animation: itp-spin var(--itp-dur) linear infinite reverse;
+}
+
+.itp--pause:hover .itp-svg {
+	animation-play-state: paused;
+}
+
+@keyframes itp-spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Note for editors when a custom curve is still empty */
+.itp-note {
+	padding: 12px 14px;
+	border: 1px dashed #9ca3af;
+	border-radius: 8px;
+	font-size: 13px;
+	color: #6b7280;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.itp .itp-svg {
+		animation: none;
+	}
+
+	.itp-text,
+	.itp-link .itp-text {
+		transition: none;
+	}
+}

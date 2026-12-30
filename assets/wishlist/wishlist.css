@@ -1,0 +1,395 @@
+/**
+ * Imagint Wishlist: the Wishlist Button and the Wishlist Counter.
+ *
+ * Colours, sizes and spacing come from the widget's Style tab. The rules below
+ * are the defaults, and they reset the theme's own button colours (many themes
+ * paint every button red or pink on hover): hover keeps the normal colour, only a
+ * saved heart is red. The selectors start with .imagint-wl so they beat the
+ * theme but still lose to the Style tab.
+ */
+
+.imagint-wl {
+	display: flex;
+	justify-content: var(--imagint-wl-align, flex-start);
+}
+
+/* ---------------- Button ---------------- */
+
+.imagint-wl .imagint-wl-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--imagint-wl-gap, 8px);
+	margin: 0;
+	padding: 10px;
+	border: 0 solid currentColor;
+	border-radius: 999px;
+	background-color: transparent;
+	box-shadow: none;
+	color: #1f2937;
+	font: inherit;
+	font-size: 15px;
+	line-height: 1;
+	text-transform: none;
+	text-decoration: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.imagint-wl .imagint-wl-btn:hover,
+.imagint-wl .imagint-wl-btn:focus,
+.imagint-wl .imagint-wl-btn:active {
+	background-color: transparent;
+	color: #1f2937;
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.imagint-wl .imagint-wl-btn.is-active,
+.imagint-wl .imagint-wl-btn.is-active:hover,
+.imagint-wl .imagint-wl-btn.is-active:focus,
+.imagint-wl .imagint-wl-btn.is-active:active {
+	color: var(--imagint-accent, #e11d48);
+	background-color: transparent;
+}
+
+.imagint-wl .imagint-wl-btn:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.imagint-wl-btn--text-after {
+	flex-direction: row-reverse;
+}
+
+.imagint-wl-btn__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--imagint-wl-icon, 22px);
+	line-height: 1;
+}
+
+.imagint-wl-btn__icon svg,
+.imagint-wl-counter__icon > svg {
+	display: block;
+	width: 1em;
+	height: 1em;
+}
+
+.imagint-wl-btn__icon i {
+	display: block;
+	line-height: 1;
+}
+
+/* Built-in heart: an outline when not saved, filled when saved. */
+.imagint-wl-heart {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.imagint-wl-btn__icon--on .imagint-wl-heart {
+	fill: currentColor;
+}
+
+/* Only one of the two icons shows. */
+.imagint-wl-btn__icon--on {
+	display: none;
+}
+
+.imagint-wl-btn.is-active .imagint-wl-btn__icon--on {
+	display: inline-flex;
+}
+
+.imagint-wl-btn.is-active .imagint-wl-btn__icon--off {
+	display: none;
+}
+
+.imagint-wl-btn__text {
+	white-space: nowrap;
+}
+
+/* Small "pop" when something is saved. */
+.imagint-wl-btn.is-pop .imagint-wl-btn__icon {
+	animation: imagint-wl-pop 0.38s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes imagint-wl-pop {
+	0% {
+		transform: scale(1);
+	}
+	45% {
+		transform: scale(1.35);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* ---------------- Counter ---------------- */
+
+.imagint-wl .imagint-wl-counter {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--imagint-wl-gap, 8px);
+	color: #1f2937;
+	font: inherit;
+	line-height: 1;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.imagint-wl a.imagint-wl-counter:hover,
+.imagint-wl a.imagint-wl-counter:focus,
+.imagint-wl a.imagint-wl-counter:active {
+	background-color: transparent;
+	color: #1f2937;
+	text-decoration: none;
+}
+
+.imagint-wl a.imagint-wl-counter:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.imagint-wl-counter__icon {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--imagint-wl-icon, 24px);
+	line-height: 1;
+}
+
+.imagint-wl-counter__icon i {
+	display: block;
+	line-height: 1;
+}
+
+.imagint-wl-counter__count {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Count as a small badge on the corner of the icon. */
+.imagint-wl-counter--badge .imagint-wl-counter__count {
+	position: absolute;
+	top: 0;
+	right: 0;
+	transform: translate(40%, -40%);
+	box-sizing: border-box;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background-color: #e11d48;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-align: center;
+}
+
+.imagint-wl-counter--hide-zero.is-empty .imagint-wl-counter__count {
+	display: none;
+}
+
+.imagint-wl-counter--bump.is-bump .imagint-wl-counter__icon {
+	animation: imagint-wl-bump 0.4s ease;
+}
+
+@keyframes imagint-wl-bump {
+	0% {
+		transform: scale(1);
+	}
+	40% {
+		transform: scale(1.25);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+/* ---------------- Wishlist loop and helpers ---------------- */
+
+/* An item that was just taken out of the wishlist page fades away. */
+.imagint-wl-removing {
+	opacity: 0;
+	transform: scale(0.96);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+	pointer-events: none;
+}
+
+.imagint-wl-empty {
+	margin: 0;
+}
+
+/* Read out by screen readers only. */
+.imagint-wl-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------------- Back In Stock form under a Wishlist Button ---------------- */
+
+.imagint-wl--button {
+	flex-wrap: wrap;
+}
+
+.imagint-wl .imagint-wl-bis {
+	flex: 0 0 100%;
+	max-width: 100%;
+	margin-top: 8px;
+}
+
+.imagint-wl .imagint-wl-bis[hidden] {
+	display: none;
+}
+
+/* ---------------- Share button and shared list banner ---------------- */
+
+.imagint-wl--share {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.imagint-wl .imagint-wl-share__btn,
+.imagint-wl .imagint-wl-share__saveall {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	padding: 10px 18px;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background-color: transparent;
+	box-shadow: none;
+	color: var(--imagint-text, #1f2937);
+	font: inherit;
+	font-size: 15px;
+	line-height: 1.2;
+	text-transform: none;
+	text-decoration: none;
+	letter-spacing: normal;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Many themes paint every button red or pink on hover: keep the normal colours. */
+.imagint-wl .imagint-wl-share__btn:hover,
+.imagint-wl .imagint-wl-share__btn:focus,
+.imagint-wl .imagint-wl-share__btn:active,
+.imagint-wl .imagint-wl-share__saveall:hover,
+.imagint-wl .imagint-wl-share__saveall:focus,
+.imagint-wl .imagint-wl-share__saveall:active {
+	background-color: transparent;
+	color: var(--imagint-text, #1f2937);
+	box-shadow: none;
+	text-decoration: none;
+}
+
+.imagint-wl .imagint-wl-share__btn:hover,
+.imagint-wl .imagint-wl-share__saveall:hover {
+	background-color: var(--imagint-primary, #1f2937);
+	color: var(--imagint-on-primary, #fff);
+}
+
+.imagint-wl .imagint-wl-share__btn:focus-visible,
+.imagint-wl .imagint-wl-share__saveall:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.imagint-wl-share__icon {
+	display: inline-flex;
+	align-items: center;
+	font-size: 18px;
+	line-height: 1;
+}
+
+.imagint-wl-share__icon svg {
+	display: block;
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.imagint-wl-share__icon i {
+	display: block;
+	line-height: 1;
+}
+
+.imagint-wl-share__msg {
+	font-size: 14px;
+	line-height: 1.4;
+	color: #166534;
+}
+
+.imagint-wl-share__msg:empty {
+	display: none;
+}
+
+.imagint-wl-share__msg.is-error {
+	color: #b91c1c;
+}
+
+.imagint-wl-share__banner {
+	display: flex;
+	flex: 0 0 100%;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	padding: 12px 16px;
+	border-radius: var(--imagint-radius, 8px);
+	background-color: var(--imagint-surface, #f3f4f6);
+	color: var(--imagint-text, #1f2937);
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.imagint-wl-share__banner[hidden],
+.imagint-wl-share__saveall[hidden] {
+	display: none;
+}
+
+/* Editor only: why nothing shows. */
+.imagint-wl-notice {
+	margin-top: 8px;
+	padding: 8px 10px;
+	border: 1px dashed #8c8f94;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-wl .imagint-wl-btn,
+	.imagint-wl .imagint-wl-counter,
+	.imagint-wl-removing {
+		transition: none;
+	}
+
+	.imagint-wl-btn.is-pop .imagint-wl-btn__icon,
+	.imagint-wl-counter--bump.is-bump .imagint-wl-counter__icon {
+		animation: none;
+	}
+}

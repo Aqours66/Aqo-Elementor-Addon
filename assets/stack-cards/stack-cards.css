@@ -1,0 +1,161 @@
+/*
+ * Stack Cards widget.
+ * Every card is position: sticky, so the next card slides over the one before it. Card i stops
+ * i x --isc-offset lower than the first, which leaves the edge of the cards underneath visible.
+ * The script sets --isc-p (0 to 1) on a card while the next one covers it; the shrink and darken
+ * effects follow that number.
+ */
+.isc {
+	--isc-top: 100px;
+	--isc-offset: 24px;
+	--isc-gap: 60px;
+	--isc-min: 360px;
+	--isc-shrink: 0.06;
+	--isc-dim: 0.12;
+	--isc-img-w: 45%;
+	--isc-img-h: 240px;
+	width: 100%;
+}
+
+.isc-card {
+	position: sticky;
+	top: calc(var(--isc-top) + var(--isc-i, 0) * var(--isc-offset));
+	display: flex;
+	box-sizing: border-box;
+	min-height: var(--isc-min);
+	margin-bottom: var(--isc-gap);
+	background-color: #fff;
+	border-radius: 24px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+	transform-origin: 50% 0;
+}
+
+.isc-card:last-child {
+	margin-bottom: 0;
+}
+
+.isc--shrink .isc-card {
+	transform: scale(calc(1 - var(--isc-p, 0) * var(--isc-shrink)));
+	will-change: transform;
+}
+
+/* Darkening layer that grows as the next card covers this one. */
+.isc--dim .isc-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: #000;
+	border-radius: inherit;
+	opacity: calc(var(--isc-p, 0) * var(--isc-dim));
+	pointer-events: none;
+}
+
+.isc-inner {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: stretch;
+	width: 100%;
+	min-width: 0;
+}
+
+.isc-card--img-right .isc-inner {
+	flex-direction: row-reverse;
+}
+
+.isc-card--img-top .isc-inner {
+	flex-direction: column;
+}
+
+.isc-media {
+	position: relative;
+	flex: 0 0 var(--isc-img-w);
+	min-width: 0;
+	overflow: hidden;
+}
+
+.isc-card--img-top .isc-media {
+	flex: 0 0 var(--isc-img-h);
+}
+
+.isc-media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.isc-body {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	justify-content: center;
+	gap: 14px;
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 40px;
+}
+
+.isc-label {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.isc-title {
+	margin: 0;
+	line-height: 1.2;
+}
+
+.isc-desc > :first-child {
+	margin-top: 0;
+}
+
+.isc-desc > :last-child {
+	margin-bottom: 0;
+}
+
+.isc-btn {
+	align-self: flex-start;
+	display: inline-block;
+	padding: 12px 22px;
+	border-radius: 999px;
+	background-color: #111827;
+	color: #fff;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Phones: the image goes on top, full width. */
+@media (max-width: 767px) {
+	.isc-card--img-left .isc-inner,
+	.isc-card--img-right .isc-inner {
+		flex-direction: column;
+	}
+
+	.isc-card--img-left .isc-media,
+	.isc-card--img-right .isc-media {
+		flex: 0 0 var(--isc-img-h);
+	}
+
+	.isc-body {
+		padding: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.isc--shrink .isc-card {
+		transform: none;
+	}
+
+	.isc--dim .isc-card::after {
+		opacity: 0;
+	}
+}

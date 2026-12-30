@@ -1,0 +1,540 @@
+/* WooCommerce Quick View */
+
+/* ---------- Button (in the page) ---------- */
+.iqv-wrap {
+	display: flex;
+}
+
+.iqv-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 6px;
+	background: #111;
+	color: #fff;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.iqv-btn:hover,
+.iqv-btn:focus-visible {
+	background: #333;
+	color: #fff;
+}
+
+.iqv-btn:focus-visible {
+	outline: 2px solid #6a4df0;
+	outline-offset: 2px;
+}
+
+.iqv-btn--icon {
+	padding: 10px;
+	border-radius: 50%;
+}
+
+.iqv-btn__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.iqv-btn__icon svg {
+	width: 1em;
+	height: 1em;
+}
+
+.iqv-notice {
+	margin-top: 8px;
+	padding: 10px 12px;
+	border-radius: 6px;
+	background: #f4f4f6;
+	color: #444;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.iqv-notice--error {
+	background: #fdecec;
+	color: #8a1f1f;
+}
+
+/* ---------- Popup ---------- */
+html.iqv-lock {
+	overflow: hidden;
+}
+
+.iqv-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 16px;
+}
+
+.iqv-modal.is-open {
+	display: flex;
+}
+
+.iqv-overlay {
+	position: absolute;
+	inset: 0;
+	background: var(--iqv-overlay, rgba(0, 0, 0, 0.6));
+	animation: iqv-fade 0.2s ease;
+}
+
+.iqv-dialog {
+	position: relative;
+	box-sizing: border-box;
+	width: min(var(--iqv-width, 900px), 100%);
+	max-height: calc(100vh - 32px);
+	max-height: calc(100dvh - 32px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--iqv-bg, var(--imagint-surface, #fff));
+	color: var(--iqv-text, var(--imagint-text, #333));
+	border-radius: var(--iqv-radius, var(--imagint-radius, 12px));
+	box-shadow: var(--imagint-shadow, 0 20px 60px rgba(0, 0, 0, 0.3));
+	font-size: 15px;
+	line-height: 1.55;
+	text-align: left;
+	animation: iqv-pop 0.22s ease;
+}
+
+.iqv-dialog:focus {
+	outline: none;
+}
+
+.iqv-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 5;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.06);
+	color: inherit;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color 0.2s ease;
+}
+
+.iqv-close:hover,
+.iqv-close:focus-visible {
+	background: rgba(0, 0, 0, 0.14);
+	color: inherit;
+}
+
+.iqv-close:focus-visible {
+	outline: 2px solid var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	outline-offset: 2px;
+}
+
+.iqv-close svg {
+	width: 16px;
+	height: 16px;
+}
+
+.iqv-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	min-height: 220px;
+	padding: 40px 24px;
+	color: inherit;
+}
+
+.iqv-spinner {
+	width: 26px;
+	height: 26px;
+	border: 3px solid rgba(0, 0, 0, 0.12);
+	border-top-color: var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	border-radius: 50%;
+	animation: iqv-spin 0.8s linear infinite;
+}
+
+.iqv-error {
+	padding: 48px 28px;
+	text-align: center;
+}
+
+@keyframes iqv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes iqv-pop  { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes iqv-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Content ---------- */
+.iqv-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 28px;
+	padding: 28px;
+}
+
+.iqv-main {
+	position: relative;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #f4f4f6;
+	line-height: 0;
+}
+
+.iqv-main-img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.iqv-badge {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	z-index: 2;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	color: var(--iqv-accent-text, var(--imagint-on-primary, #fff));
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.iqv-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+.iqv-thumb {
+	width: 64px;
+	height: 64px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 2px solid transparent;
+	border-radius: 6px;
+	background: #f4f4f6;
+	line-height: 0;
+	opacity: 0.7;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+/* Themes paint every button on hover and focus. */
+.iqv-thumb[type]:where(:hover, :focus) {
+	background: #f4f4f6;
+	color: inherit;
+}
+
+.iqv-thumb:hover,
+.iqv-thumb.is-active {
+	border-color: var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	background: #f4f4f6;
+	opacity: 1;
+}
+
+.iqv-thumb:focus-visible {
+	outline: 2px solid var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	outline-offset: 2px;
+}
+
+.iqv-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.iqv-summary {
+	min-width: 0;
+}
+
+.iqv-title {
+	margin: 0 0 8px;
+	padding-right: 32px;
+	color: var(--iqv-title, inherit);
+	font-size: var(--iqv-title-size, 24px);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.iqv-rating {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+	font-size: 13px;
+}
+
+.iqv-rating .star-rating {
+	margin: 0;
+}
+
+.iqv-price {
+	margin-bottom: 14px;
+	color: var(--iqv-price, inherit);
+	font-size: var(--iqv-price-size, 20px);
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.iqv-price del {
+	opacity: 0.55;
+	font-weight: 400;
+}
+
+.iqv-price ins {
+	background: none;
+	text-decoration: none;
+}
+
+.iqv-excerpt > :first-child { margin-top: 0; }
+.iqv-excerpt > :last-child  { margin-bottom: 0; }
+
+/* ---------- WooCommerce form ---------- */
+.iqv-cart {
+	margin-top: 18px;
+}
+
+.iqv-cart form.cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.iqv-cart form.variations_form,
+.iqv-cart form.grouped_form {
+	display: block;
+}
+
+.iqv-cart table.variations {
+	width: 100%;
+	margin: 0 0 12px;
+	border: 0;
+	border-collapse: collapse;
+}
+
+.iqv-cart table.variations th,
+.iqv-cart table.variations td {
+	display: block;
+	padding: 0 0 6px;
+	border: 0;
+	background: none;
+	text-align: left;
+}
+
+.iqv-cart table.variations th label {
+	font-weight: 600;
+}
+
+.iqv-cart select {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #d6d6dc;
+	border-radius: 6px;
+	background-color: #fff;
+	color: #333;
+	font: inherit;
+}
+
+.iqv-cart .reset_variations {
+	display: inline-block;
+	margin-top: 6px;
+	font-size: 13px;
+}
+
+.iqv-cart .woocommerce-variation-add-to-cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.iqv-cart .woocommerce-variation {
+	margin-bottom: 10px;
+}
+
+.iqv-cart .woocommerce-variation-price .price {
+	font-weight: 700;
+}
+
+.iqv-cart .quantity {
+	margin: 0;
+}
+
+.iqv-cart .quantity .qty {
+	box-sizing: border-box;
+	width: 76px;
+	padding: 10px 8px;
+	border: 1px solid #d6d6dc;
+	border-radius: 6px;
+	background: #fff;
+	color: #333;
+	font: inherit;
+	text-align: center;
+}
+
+.iqv-cart .single_add_to_cart_button {
+	margin: 0;
+	padding: 12px 24px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	color: var(--iqv-accent-text, var(--imagint-on-primary, #fff));
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+}
+
+.iqv-cart .single_add_to_cart_button:hover {
+	opacity: 0.9;
+}
+
+.iqv-cart .single_add_to_cart_button.disabled,
+.iqv-cart .single_add_to_cart_button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.iqv-cart .single_add_to_cart_button.is-loading {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.iqv-cart table.group_table {
+	width: 100%;
+	margin: 0 0 12px;
+	border-collapse: collapse;
+}
+
+.iqv-cart table.group_table td {
+	padding: 8px 8px 8px 0;
+	border: 0;
+	border-bottom: 1px solid #ececf0;
+	vertical-align: middle;
+}
+
+.iqv-cart .stock {
+	margin: 0;
+	font-weight: 600;
+}
+
+.iqv-cart .stock.out-of-stock {
+	color: #b3261e;
+}
+
+/* The message after adding, and any problem. */
+.iqv-msg {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	margin-top: 14px;
+	padding: 10px 14px;
+	border-radius: 6px;
+	background: #e9f6ec;
+	color: #1d5a2c;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.iqv-msg--error {
+	background: #fdecec;
+	color: #8a1f1f;
+}
+
+.iqv-msg a {
+	font-weight: 700;
+	color: inherit;
+	text-decoration: underline;
+}
+
+.iqv-meta {
+	margin-top: 18px;
+	padding-top: 14px;
+	border-top: 1px solid #ececf0;
+	font-size: 13px;
+	opacity: 0.85;
+}
+
+.iqv-meta-label {
+	font-weight: 600;
+}
+
+.iqv-details {
+	display: inline-block;
+	margin-top: 14px;
+	color: var(--iqv-accent, var(--imagint-primary, #6a4df0));
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+	.iqv-modal {
+		padding: 8px;
+	}
+	.iqv-content {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+		padding: 18px;
+	}
+	.iqv-close {
+		top: 8px;
+		right: 8px;
+		background: rgba(255, 255, 255, 0.9);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.iqv-overlay,
+	.iqv-dialog {
+		animation: none;
+	}
+	.iqv-spinner {
+		animation-duration: 2s;
+	}
+	.iqv-btn,
+	.iqv-close,
+	.iqv-thumb,
+	.iqv-cart .single_add_to_cart_button {
+		transition: none;
+	}
+}
+
+/* Font Awesome icons drawn as inline SVG take the button colour. */
+.iqv-btn__icon svg.e-font-icon-svg {
+	fill: currentColor;
+}

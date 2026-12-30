@@ -1,0 +1,1494 @@
+/* Form widget */
+
+.imagint-form {
+	--imagint-form-col-gap: 16px;
+	--imagint-form-row-gap: 18px;
+	width: 100%;
+}
+
+.imagint-form *,
+.imagint-form *::before,
+.imagint-form *::after {
+	box-sizing: border-box;
+}
+
+.imagint-form-notice {
+	padding: 12px 16px;
+	border: 1px dashed #c3c4c7;
+	color: #50575e;
+	font-size: 13px;
+}
+
+/* ---------- Layout: 12 column grid ---------- */
+
+.imagint-form__fields {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--imagint-form-row-gap) var(--imagint-form-col-gap);
+}
+
+.imagint-form__field {
+	grid-column: span 12;
+	min-width: 0;
+}
+
+.imagint-form__w-75 { grid-column: span 9; }
+.imagint-form__w-66 { grid-column: span 8; }
+.imagint-form__w-50 { grid-column: span 6; }
+.imagint-form__w-33 { grid-column: span 4; }
+.imagint-form__w-25 { grid-column: span 3; }
+
+@media (max-width: 767px) {
+	.imagint-form__field {
+		grid-column: span 12;
+	}
+
+	.imagint-form__input {
+		font-size: 16px;
+	}
+}
+
+/* ---------- Labels ---------- */
+
+.imagint-form__label,
+.imagint-form__legend {
+	display: block;
+	margin: 0 0 6px;
+	padding: 0;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.imagint-form__group {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.imagint-form__req {
+	color: #d1344f;
+}
+
+/* ---------- Help text ---------- */
+
+.imagint-form__help {
+	margin-top: 6px;
+	color: #646970;
+	font-size: 0.875em;
+	line-height: 1.4;
+}
+
+.imagint-form__help a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+/* Visible to screen readers only. */
+.imagint-form__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---------- Inputs ---------- */
+
+.imagint-form__input {
+	display: block;
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 14px;
+	border: 1px solid #dcd8ee;
+	border-radius: 10px;
+	background-color: #fff;
+	color: inherit;
+	font: inherit;
+	line-height: 1.4;
+	box-shadow: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+textarea.imagint-form__input {
+	min-height: 130px;
+	resize: vertical;
+}
+
+.imagint-form__input:focus {
+	outline: none;
+	border-color: #6a4df0;
+	box-shadow: 0 0 0 3px rgba(106, 77, 240, 0.18);
+}
+
+.imagint-form__input:focus-visible,
+.imagint-form__submit:focus-visible {
+	outline: 2px solid #6a4df0;
+	outline-offset: 2px;
+}
+
+.imagint-form__input:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.imagint-form__select {
+	position: relative;
+	display: block;
+}
+
+.imagint-form__select select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 40px;
+	cursor: pointer;
+}
+
+.imagint-form__select::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: 16px;
+	width: 7px;
+	height: 7px;
+	margin-top: -6px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+.imagint-form__options {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.imagint-form__options--inline {
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 8px 22px;
+}
+
+.imagint-form__option {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	cursor: pointer;
+	line-height: 1.4;
+}
+
+.imagint-form__option input {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	margin: 2px 0 0;
+	cursor: pointer;
+}
+
+.imagint-form__field.has-error .imagint-form__input {
+	border-color: #d1344f;
+}
+
+.imagint-form__error {
+	margin-top: 6px;
+	color: #d1344f;
+	font-size: 0.875em;
+	line-height: 1.35;
+}
+
+.imagint-form__error[hidden],
+.imagint-form__message[hidden] {
+	display: none;
+}
+
+/* ---------- Honeypot ---------- */
+
+.imagint-form__hp {
+	position: absolute !important;
+	left: -9999px !important;
+	top: auto !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+/* ---------- Button ---------- */
+
+.imagint-form__actions {
+	display: flex;
+	justify-content: flex-start;
+	gap: 10px;
+	margin-top: var(--imagint-form-row-gap);
+}
+
+.imagint-form__submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 14px 28px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	background-color: #6a4df0;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	box-shadow: none;
+	text-decoration: none;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.imagint-form__submit:hover,
+.imagint-form__submit:focus {
+	box-shadow: none;
+}
+
+.imagint-form__submit-icon {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1;
+}
+
+.imagint-form__submit-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.imagint-form.is-loading .imagint-form__submit,
+.imagint-form__submit[aria-disabled="true"] {
+	opacity: 0.75;
+	cursor: progress;
+}
+
+.imagint-form.is-loading button[type="submit"].imagint-form__submit::after {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: imagint-form-spin 0.7s linear infinite;
+}
+
+@keyframes imagint-form-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* ---------- Result message ---------- */
+
+.imagint-form__message {
+	margin-top: 16px;
+	padding: 12px 16px;
+	border-radius: 6px;
+	line-height: 1.45;
+}
+
+/* ---------- File upload ---------- */
+
+.imagint-form__dropzone {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px 20px;
+	border: 2px dashed #cfc9ec;
+	border-radius: 16px;
+	background-color: #f6f5fd;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.imagint-form__dropzone:hover,
+.imagint-form__dropzone:focus-within,
+.imagint-form__dropzone.is-dragover {
+	border-color: #6a4df0;
+	background-color: rgba(106, 77, 240, 0.04);
+}
+
+/* The real input covers the whole box (invisible), so click, keyboard and drop all work natively. */
+.imagint-form__file {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	opacity: 0;
+	cursor: pointer;
+	font-size: 0;
+}
+
+.imagint-form__dropzone-ui {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	pointer-events: none;
+}
+
+.imagint-form__dropzone-icon {
+	width: 38px;
+	height: 38px;
+	color: #7a808a;
+}
+
+.imagint-form__dropzone-title {
+	font-size: 0.95em;
+	font-weight: 600;
+}
+
+.imagint-form__dropzone-hint {
+	color: #6b7280;
+	font-size: 0.8em;
+}
+
+.imagint-form__field.has-error .imagint-form__dropzone {
+	border-color: #d1344f;
+}
+
+.imagint-form__filelist {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.imagint-form__filelist:empty {
+	display: none;
+}
+
+.imagint-form__filelist li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.9em;
+}
+
+.imagint-form__file-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.imagint-form__file-size {
+	color: #6b7280;
+	font-size: 0.85em;
+	white-space: nowrap;
+}
+
+.imagint-form__file-remove {
+	margin-left: auto;
+	padding: 2px 8px;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	color: inherit;
+	font-size: 1.3em;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.imagint-form__file-remove:hover,
+.imagint-form__file-remove:focus-visible {
+	background: rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- reCAPTCHA / editor notice ---------- */
+
+.imagint-form__captcha {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.imagint-form-notice {
+	margin-bottom: 12px;
+	padding: 10px 14px;
+	border: 1px solid #f0d58a;
+	border-radius: 6px;
+	background: #fff8e5;
+	color: #6b4e00;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.imagint-form__message:focus {
+	outline: none;
+}
+
+/* "Hide Form After Success": only the message stays. */
+.imagint-form.is-sent .imagint-form__fields,
+.imagint-form.is-sent .imagint-form__step,
+.imagint-form.is-sent .imagint-form__progress,
+.imagint-form.is-sent .imagint-form__actions {
+	display: none;
+}
+
+.imagint-form.is-sent .imagint-form__message {
+	margin-top: 0;
+}
+
+.imagint-form__message.is-success {
+	background-color: #e7f6ec;
+	color: #1a6b36;
+}
+
+.imagint-form__message.is-error {
+	background-color: #fcebeb;
+	color: #b32d2e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-form__input,
+	.imagint-form__submit,
+	.imagint-form__progress-fill,
+	.imagint-form__stepper-dot,
+	.imagint-form__stepper-item::before {
+		transition: none;
+	}
+	.imagint-form__step {
+		animation: none !important;
+	}
+	.imagint-form.is-loading button[type="submit"].imagint-form__submit::after {
+		animation-duration: 2s;
+	}
+}
+
+/* "Continue on WhatsApp" link under the success message */
+.imagint-form__wa {
+	display: block;
+	width: fit-content;
+	margin-top: 12px;
+	padding: 10px 18px;
+	border-radius: 999px;
+	background: #25d366;
+	color: #0b2e13;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.imagint-form__wa:hover,
+.imagint-form__wa:focus-visible {
+	background: #1ebe5a;
+	color: #0b2e13;
+}
+
+/* ---------- Conditional logic ---------- */
+
+/* Hidden by a rule: out of the layout, the tab order and the screen reader tree. */
+.imagint-form__field.is-cond-hidden {
+	display: none !important;
+}
+
+.imagint-form__field.is-cond-shown {
+	animation: imagint-form-cond-in 0.22s ease both;
+}
+
+@keyframes imagint-form-cond-in {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-form__field.is-cond-shown {
+		animation: none;
+	}
+}
+
+/* In the Elementor editor every field stays visible; the ones with rules get a small tag. */
+.elementor-editor-active .imagint-form__field--conditional {
+	position: relative;
+	outline: 1px dashed #93003c;
+	outline-offset: 4px;
+}
+
+.elementor-editor-active .imagint-form__field--conditional::before {
+	content: attr(data-logic-label);
+	position: absolute;
+	top: -9px;
+	right: 0;
+	z-index: 1;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #93003c;
+	color: #fff;
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0.02em;
+	pointer-events: none;
+}
+
+/* ---------- Multi-step ---------- */
+
+/* Colours and sizes are variables so the Style tab can change them. */
+.imagint-form--multistep {
+	scroll-margin-top: 24px;
+}
+
+.imagint-form__step {
+	min-width: 0;
+}
+
+.imagint-form__step[hidden],
+.imagint-form__actions [hidden],
+.imagint-form__stepper [hidden] {
+	display: none !important;
+}
+
+.imagint-form__step:focus {
+	outline: none;
+}
+
+.imagint-form__step-head {
+	margin: 0 0 var(--imagint-form-row-gap);
+}
+
+.imagint-form__step-title {
+	margin: 0;
+	font-size: 1.15em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.imagint-form__step-desc {
+	margin: 4px 0 0;
+	line-height: 1.45;
+	opacity: 0.8;
+}
+
+/* Step change animation (class set by form.js) */
+@keyframes imagint-form-step-next {
+	from { opacity: 0; transform: translateX(16px); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes imagint-form-step-prev {
+	from { opacity: 0; transform: translateX(-16px); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes imagint-form-step-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.imagint-form[data-ms-animation="slide"] .imagint-form__step.is-enter-next {
+	animation: imagint-form-step-next 0.3s ease both;
+}
+
+.imagint-form[data-ms-animation="slide"] .imagint-form__step.is-enter-prev {
+	animation: imagint-form-step-prev 0.3s ease both;
+}
+
+.imagint-form[data-ms-animation="fade"] .imagint-form__step.is-enter-next,
+.imagint-form[data-ms-animation="fade"] .imagint-form__step.is-enter-prev {
+	animation: imagint-form-step-fade 0.25s ease both;
+}
+
+/* ----- Progress (above the fields) ----- */
+
+.imagint-form__progress {
+	margin-bottom: var(--imagint-ms-gap, 24px);
+}
+
+.imagint-form__progress-meta {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	margin-bottom: 8px;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.imagint-form__progress--steps .imagint-form__progress-meta {
+	justify-content: center;
+}
+
+.imagint-form__progress-track {
+	height: var(--imagint-ms-bar-h, 8px);
+	border-radius: var(--imagint-ms-radius, 999px);
+	background-color: var(--imagint-ms-track, #e9e6f8);
+	overflow: hidden;
+}
+
+.imagint-form__progress-fill {
+	height: 100%;
+	width: 0;
+	border-radius: inherit;
+	background-color: var(--imagint-ms-accent, #6a4df0);
+	transition: width 0.35s ease;
+}
+
+/* ----- Numbered steps ----- */
+
+.imagint-form__stepper {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.imagint-form__stepper-item {
+	position: relative;
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+}
+
+.imagint-form__stepper-item.is-skipped {
+	display: none;
+}
+
+/* Line that joins this step to the one before it. */
+.imagint-form__stepper-item::before {
+	content: "";
+	position: absolute;
+	top: calc(var(--imagint-ms-dot, 34px) / 2 - 1px);
+	left: calc(-50% + var(--imagint-ms-dot, 34px) / 2 + 8px);
+	right: calc(50% + var(--imagint-ms-dot, 34px) / 2 + 8px);
+	height: 2px;
+	background-color: var(--imagint-ms-track, #e9e6f8);
+	transition: background-color 0.25s ease;
+}
+
+.imagint-form__stepper-item.is-first::before {
+	display: none;
+}
+
+.imagint-form__stepper-item.is-active::before,
+.imagint-form__stepper-item.is-done::before {
+	background-color: var(--imagint-ms-done, var(--imagint-ms-accent, #6a4df0));
+}
+
+/* Reset the button so the theme's own button colours never leak in. */
+.imagint-form .imagint-form__stepper-btn,
+.imagint-form .imagint-form__stepper-btn:hover,
+.imagint-form .imagint-form__stepper-btn:focus,
+.imagint-form .imagint-form__stepper-btn:active {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.imagint-form .imagint-form__stepper-btn:focus-visible {
+	outline: 2px solid var(--imagint-ms-accent, #6a4df0);
+	outline-offset: 4px;
+	border-radius: 4px;
+}
+
+.imagint-form__stepper-dot {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--imagint-ms-dot, 34px);
+	height: var(--imagint-ms-dot, 34px);
+	border-radius: 50%;
+	background-color: var(--imagint-ms-track, #e9e6f8);
+	color: var(--imagint-ms-idle-text, #50575e);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.imagint-form__stepper-item.is-active .imagint-form__stepper-dot {
+	background-color: var(--imagint-ms-accent, #6a4df0);
+	color: var(--imagint-ms-on-accent, #fff);
+}
+
+.imagint-form__stepper-item.is-done .imagint-form__stepper-dot {
+	background-color: var(--imagint-ms-done, var(--imagint-ms-accent, #6a4df0));
+	color: var(--imagint-ms-on-accent, #fff);
+}
+
+/* A finished step shows a tick instead of its number. */
+.imagint-form__stepper-item.is-done .imagint-form__stepper-num {
+	display: none;
+}
+
+.imagint-form__stepper-item.is-done .imagint-form__stepper-dot::after {
+	content: "";
+	width: 0.32em;
+	height: 0.6em;
+	margin-top: -0.12em;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.imagint-form__stepper-label {
+	max-width: 100%;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--imagint-ms-idle-text, #50575e);
+	overflow-wrap: anywhere;
+}
+
+.imagint-form__stepper-item.is-active .imagint-form__stepper-label,
+.imagint-form__stepper-item.is-done .imagint-form__stepper-label {
+	color: var(--imagint-ms-label-active, #1d1a36);
+}
+
+/* Narrow screens: just the circles (the counter and step title say where you are). */
+@media (max-width: 767px) {
+	.imagint-form__stepper-label {
+		display: none;
+	}
+}
+
+/* ----- Back button (Next and Send share the Submit Button styling) ----- */
+
+.imagint-form .imagint-form__actions .imagint-form__prev {
+	width: auto;
+	flex: 0 0 auto;
+}
+
+.imagint-form button.imagint-form__prev {
+	background-color: transparent;
+	color: #1d1a36;
+	border-color: #c3c4c7;
+}
+
+.imagint-form button.imagint-form__prev:hover,
+.imagint-form button.imagint-form__prev:focus-visible {
+	background-color: rgba(0, 0, 0, 0.05);
+	color: #1d1a36;
+	border-color: #8c8f94;
+}
+
+.imagint-form.is-loading .imagint-form__prev,
+.imagint-form.is-loading .imagint-form__stepper-btn {
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+/* ---------- Special fields: rating, range, time, password, signature, image choice, country / phone ----------
+   Accent colour: --imagint-form-accent (Style > Special Fields). Each use has its own fallback, so
+   nothing changes until it is set. */
+
+/* Rating */
+.imagint-form__rating {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.imagint-form__star {
+	position: relative;
+	display: inline-flex;
+	line-height: 0;
+	cursor: pointer;
+	color: var(--imagint-rating-off, #dcd8ee);
+	transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.imagint-form__star:hover {
+	transform: scale(1.12);
+}
+
+.imagint-form__star.is-on {
+	color: var(--imagint-form-accent, #f5a623);
+}
+
+.imagint-form__star svg {
+	display: block;
+	width: 28px;
+	height: 28px;
+	border-radius: 4px;
+}
+
+.imagint-form__star-input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.imagint-form__star-input:focus-visible + svg {
+	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+	outline-offset: 2px;
+}
+
+/* Range slider */
+.imagint-form__range-wrap {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+}
+
+.imagint-form__range {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 6px;
+	margin: 12px 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	outline: none;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	background: linear-gradient(to right, var(--imagint-form-accent, #6a4df0) 0, var(--imagint-form-accent, #6a4df0) var(--imagint-range-pct, 50%), #dcdfe4 var(--imagint-range-pct, 50%), #dcdfe4 100%);
+}
+
+.imagint-form__range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	width: 22px;
+	height: 22px;
+	border: 2px solid var(--imagint-form-accent, #6a4df0);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+	transition: transform 0.15s ease;
+}
+
+.imagint-form__range::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--imagint-form-accent, #6a4df0);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.imagint-form__range::-moz-range-track {
+	background: transparent;
+}
+
+.imagint-form__range:active::-webkit-slider-thumb {
+	transform: scale(1.12);
+}
+
+.imagint-form__range:focus-visible {
+	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+	outline-offset: 6px;
+}
+
+.imagint-form__range-out {
+	flex: 0 0 auto;
+	min-width: 3.5em;
+	text-align: right;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.imagint-form__range-ends {
+	display: flex;
+	justify-content: space-between;
+	margin-top: -4px;
+	font-size: 0.8em;
+	opacity: 0.65;
+}
+
+/* Password */
+.imagint-form__pw {
+	position: relative;
+}
+
+.imagint-form__pw .imagint-form__input {
+	padding-right: 48px;
+}
+
+.imagint-form__pw--confirm {
+	margin-top: 10px;
+}
+
+.imagint-form__pw-toggle {
+	position: absolute;
+	top: 50%;
+	right: 6px;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	opacity: 0.6;
+	cursor: pointer;
+	transform: translateY(-50%);
+	box-shadow: none;
+}
+
+.imagint-form__pw-toggle:hover,
+.imagint-form__pw-toggle:focus-visible,
+.imagint-form__pw-toggle[aria-pressed="true"] {
+	opacity: 1;
+	background: transparent;
+	color: inherit;
+}
+
+.imagint-form__pw-toggle:focus-visible {
+	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+	outline-offset: 0;
+}
+
+/* Signature pad */
+.imagint-form__sign {
+	position: relative;
+	width: 100%;
+	height: var(--imagint-sign-h, 180px);
+	overflow: hidden;
+	border: 1px solid #dcd8ee;
+	border-radius: 6px;
+	background: #fff;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.imagint-form__sign:hover,
+.imagint-form__sign:focus-within {
+	border-color: var(--imagint-form-accent, #6a4df0);
+}
+
+.imagint-form__sign::after {
+	content: "";
+	position: absolute;
+	right: 6%;
+	bottom: 28%;
+	left: 6%;
+	border-bottom: 1px dashed #d5d9df;
+	pointer-events: none;
+}
+
+.imagint-form__sign-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: crosshair;
+	touch-action: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.imagint-form__sign-hint {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #6b7280;
+	font-size: 0.95em;
+	pointer-events: none;
+}
+
+.imagint-form__sign-hint[hidden],
+.imagint-form__sign-clear[hidden] {
+	display: none;
+}
+
+.imagint-form__sign-clear {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 1;
+	padding: 4px 10px;
+	border: 1px solid #dcd8ee;
+	border-radius: 5px;
+	background: #fff;
+	color: #50575e;
+	font: inherit;
+	font-size: 0.8em;
+	line-height: 1.4;
+	cursor: pointer;
+	box-shadow: none;
+}
+
+.imagint-form__sign-clear:hover,
+.imagint-form__sign-clear:focus-visible {
+	border-color: #8c8f94;
+	background: #f6f7f7;
+	color: #1d1a36;
+}
+
+.imagint-form__field.has-error .imagint-form__sign {
+	border-color: #d1344f;
+}
+
+/* Image choice */
+.imagint-form__images {
+	display: grid;
+	grid-template-columns: repeat(var(--imagint-img-cols, 3), minmax(0, 1fr));
+	gap: 12px;
+}
+
+@media (max-width: 600px) {
+	.imagint-form__images:not(.imagint-form__images--c1) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.imagint-form__image {
+	position: relative;
+	display: block;
+	cursor: pointer;
+}
+
+.imagint-form__image-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+}
+
+.imagint-form__image-card {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border: 2px solid #dcdfe4;
+	border-radius: 8px;
+	background: #fff;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.imagint-form__image-card img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.imagint-form__image-label {
+	display: block;
+	padding: 8px 10px;
+	color: #1d1a36;
+	font-size: 0.92em;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.imagint-form__image:hover .imagint-form__image-card {
+	border-color: #8c8f94;
+}
+
+.imagint-form__image-input:checked + .imagint-form__image-card {
+	border-color: var(--imagint-form-accent, #6a4df0);
+	box-shadow: 0 0 0 1px var(--imagint-form-accent, #6a4df0);
+}
+
+.imagint-form__image-input:focus-visible + .imagint-form__image-card {
+	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+	outline-offset: 2px;
+}
+
+.imagint-form__image-check {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--imagint-form-accent, #6a4df0);
+	opacity: 0;
+	transform: scale(0.6);
+	transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.imagint-form__image-check::after {
+	content: "";
+	position: absolute;
+	top: 5px;
+	left: 9px;
+	width: 5px;
+	height: 10px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.imagint-form__image-input:checked + .imagint-form__image-card .imagint-form__image-check {
+	opacity: 1;
+	transform: scale(1);
+}
+
+.imagint-form__field.has-error .imagint-form__image-input:not(:checked) + .imagint-form__image-card {
+	border-color: #d1344f;
+}
+
+/* Country / phone with flag */
+.imagint-form__cc {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.imagint-form__cc-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 46px;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #dcd8ee;
+	border-radius: 6px;
+	background-color: #fff;
+	color: inherit;
+	font: inherit;
+	line-height: 1.4;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	box-shadow: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.imagint-form__cc--phone .imagint-form__cc-btn {
+	flex: 0 0 auto;
+}
+
+.imagint-form__cc--country .imagint-form__cc-btn {
+	width: 100%;
+}
+
+.imagint-form__cc-btn:hover,
+.imagint-form__cc-btn[aria-expanded="true"] {
+	border-color: #8c8f94;
+}
+
+.imagint-form__cc-btn:focus {
+	outline: none;
+	border-color: var(--imagint-form-accent, #6a4df0);
+	box-shadow: 0 0 0 3px rgba(106, 77, 240, 0.18);
+}
+
+.imagint-form__cc-btn:focus-visible {
+	outline: 2px solid var(--imagint-form-accent, #6a4df0);
+	outline-offset: 2px;
+}
+
+.imagint-form__field.has-error .imagint-form__cc-btn {
+	border-color: #d1344f;
+}
+
+.imagint-form__cc-flag {
+	flex: none;
+	width: 24px;
+	height: 16px;
+	border-radius: 2px;
+	object-fit: cover;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.imagint-form__cc-flag[hidden] {
+	display: none;
+}
+
+.imagint-form__cc-text {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.imagint-form__cc--country .imagint-form__cc-text {
+	flex: 1 1 auto;
+}
+
+.imagint-form__cc-caret {
+	flex: none;
+	width: 7px;
+	height: 7px;
+	margin: -3px 2px 0 4px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	opacity: 0.6;
+	transform: rotate(45deg);
+}
+
+.imagint-form__cc-number {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.imagint-form__cc-pop {
+	position: absolute;
+	top: calc(100% + 6px);
+	left: 0;
+	z-index: 30;
+	width: min(360px, calc(100vw - 32px));
+	min-width: 260px;
+	overflow: hidden;
+	border: 1px solid #dcd8ee;
+	border-radius: 8px;
+	background: #fff;
+	color: #1d1a36;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.imagint-form__cc--country .imagint-form__cc-pop {
+	width: 100%;
+	min-width: 0;
+}
+
+.imagint-form__cc-pop[hidden] {
+	display: none;
+}
+
+.imagint-form__cc-search {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 11px 14px;
+	border: 0;
+	border-bottom: 1px solid #e3e6ea;
+	border-radius: 0;
+	outline: none;
+	background: #fff;
+	color: #1d1a36;
+	font: inherit;
+	box-shadow: none;
+}
+
+.imagint-form__cc-list {
+	max-height: 260px;
+	margin: 0;
+	padding: 4px 0;
+	overflow-y: auto;
+	list-style: none;
+	overscroll-behavior: contain;
+}
+
+.imagint-form__cc-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 8px 14px;
+	color: #1d1a36;
+	line-height: 1.3;
+	cursor: pointer;
+}
+
+.imagint-form__cc-item.is-active {
+	background: rgba(106, 77, 240, 0.12);
+	background: color-mix(in srgb, var(--imagint-form-accent, #6a4df0) 14%, transparent);
+}
+
+.imagint-form__cc-item[aria-selected="true"] {
+	font-weight: 600;
+}
+
+.imagint-form__cc-item.is-last-top {
+	margin-bottom: 4px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #e3e6ea;
+}
+
+.imagint-form__cc-item img {
+	flex: none;
+	width: 22px;
+	height: 15px;
+	border-radius: 2px;
+	object-fit: cover;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.imagint-form__cc-name {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.imagint-form__cc-dialcode {
+	flex: none;
+	opacity: 0.65;
+	font-variant-numeric: tabular-nums;
+}
+
+.imagint-form__cc-none {
+	padding: 12px 14px;
+	opacity: 0.7;
+}
+
+@media (max-width: 480px) {
+	.imagint-form__cc--phone .imagint-form__cc-pop {
+		min-width: 0;
+		width: calc(100vw - 32px);
+		max-width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-form__star,
+	.imagint-form__image-card,
+	.imagint-form__image-check {
+		transition: none;
+	}
+}
+
+
+/* ====================================================================== */
+/* Frost redesign (defaults only: anything set in the Elementor Style tab  */
+/* still wins, because those rules are more specific).                     */
+/* ====================================================================== */
+
+.imagint-form {
+	--imagint-ms-accent: #6a4df0;
+	--imagint-ms-done: #16825d;
+	--imagint-ms-track: #e9e6f8;
+	--imagint-ms-idle-text: #6a6688;
+	--imagint-form-row-gap: 18px;
+}
+
+.imagint-form__label,
+.imagint-form__legend {
+	margin-bottom: 7px;
+	font-size: 0.9em;
+	font-weight: 600;
+	color: #1d1a36;
+}
+
+.imagint-form__input::placeholder {
+	color: #8d89a8;
+}
+
+.imagint-form__input:focus {
+	box-shadow: 0 0 0 4px rgba(106, 77, 240, 0.18);
+}
+
+.imagint-form__help {
+	color: #6a6688;
+}
+
+/* Errors: icon-free but clear, with a soft red field. */
+.imagint-form__field.has-error .imagint-form__input {
+	background-color: #fff6f8;
+}
+
+.imagint-form__error {
+	font-weight: 500;
+}
+
+/* Radio and checkbox lists become tappable cards. */
+.imagint-form__options .imagint-form__option {
+	align-items: center;
+	padding: 12px 14px;
+	border: 1px solid #dcd8ee;
+	border-radius: 10px;
+	background-color: #fff;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.imagint-form__options .imagint-form__option:hover {
+	border-color: #6a4df0;
+}
+
+.imagint-form__options .imagint-form__option input {
+	margin: 0;
+	accent-color: #6a4df0;
+}
+
+.imagint-form__options .imagint-form__option:has(input:checked) {
+	border-color: #6a4df0;
+	background-color: #ece8ff;
+	box-shadow: 0 0 0 1px #6a4df0;
+}
+
+.imagint-form__options .imagint-form__option:has(input:focus-visible) {
+	outline: 2px solid #6a4df0;
+	outline-offset: 2px;
+}
+
+.imagint-form__options--inline .imagint-form__option {
+	gap: 8px;
+}
+
+/* Submit button: filled violet with a soft lift. */
+.imagint-form__submit {
+	padding: 14px 28px;
+	box-shadow: 0 6px 16px rgba(106, 77, 240, 0.28);
+}
+
+.imagint-form__submit:hover,
+.imagint-form__submit:focus {
+	background-color: #5538d6;
+	box-shadow: 0 8px 20px rgba(106, 77, 240, 0.34);
+}
+
+.imagint-form__submit:active {
+	transform: translateY(1px);
+}
+
+/* Multi-step: step title reads as a heading, stepper labels stay quiet. */
+.imagint-form__step-title {
+	letter-spacing: -0.01em;
+}
+
+.imagint-form__stepper-label {
+	color: #6a6688;
+}
+
+/* Success and error messages. */
+.imagint-form__message {
+	border-radius: 14px;
+}
+
+.imagint-form__dropzone-title {
+	color: #1d1a36;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-form__submit:active {
+		transform: none;
+	}
+}
+
+/* ---- Theme button reset ----
+   Themes such as Hello Elementor style button:hover / :focus / :active (red
+   #c36 background + white text). These rules (button.class + state) outrank
+   the theme but stay below Elementor's style controls, so user colours still win. */
+button.imagint-form__cc-btn,
+button.imagint-form__cc-btn:hover,
+button.imagint-form__cc-btn:focus,
+button.imagint-form__cc-btn:active {
+	background-color: #fff;
+	color: inherit;
+}

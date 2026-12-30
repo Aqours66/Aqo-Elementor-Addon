@@ -1,0 +1,127 @@
+/* Reading Progress Bar widget */
+
+.imagint-rpw {
+	--rpw-h: 4px;
+	--rpw-bar: #6a4df0;
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	width: 100%;
+}
+
+.imagint-rpw__track {
+	flex: 1 1 auto;
+	height: var(--rpw-h);
+	overflow: hidden;
+	border-radius: var(--rpw-radius, 0);
+	background: var(--rpw-track, transparent);
+}
+
+.imagint-rpw__bar {
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--rpw-bar);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	will-change: transform;
+}
+
+[dir="rtl"] .imagint-rpw__bar {
+	transform-origin: 100% 50%;
+}
+
+.imagint-rpw__label {
+	flex: 0 0 auto;
+	min-width: 3ch;
+	font-size: 0.875em;
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+/* Inline: a light track so the unfilled part is visible, rounded ends. */
+.imagint-rpw--inline .imagint-rpw__track {
+	background: var(--rpw-track, rgba(0, 0, 0, 0.12));
+	border-radius: var(--rpw-radius, 999px);
+}
+
+/* Fixed to the screen (the script moves these to <body> on the live site). */
+.imagint-rpw--top,
+.imagint-rpw--bottom {
+	position: fixed;
+	left: 0;
+	right: 0;
+	z-index: var(--rpw-z, 99990);
+	display: block;
+	width: auto;
+	pointer-events: none;
+}
+
+.imagint-rpw--top {
+	top: var(--rpw-offset, 0px);
+}
+
+.imagint-rpw--bottom {
+	bottom: 0;
+}
+
+/* Sit under the WordPress admin bar for logged-in users. */
+body.admin-bar .imagint-rpw--top {
+	top: calc(32px + var(--rpw-offset, 0px));
+}
+
+@media (max-width: 782px) {
+	body.admin-bar .imagint-rpw--top {
+		top: calc(46px + var(--rpw-offset, 0px));
+	}
+}
+
+@media (max-width: 600px) {
+	/* The admin bar scrolls away on small screens. */
+	body.admin-bar .imagint-rpw--top {
+		top: var(--rpw-offset, 0px);
+	}
+}
+
+.imagint-rpw--reveal {
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.imagint-rpw--reveal.is-visible {
+	opacity: 1;
+}
+
+/* In the Elementor editor a fixed bar would cover the panel and the toolbar:
+   show it in place, half full, so it can be styled. */
+.imagint-rpw.is-editor {
+	position: relative;
+	top: auto;
+	bottom: auto;
+	left: auto;
+	right: auto;
+	opacity: 1;
+	display: flex;
+	pointer-events: auto;
+}
+
+body.admin-bar .imagint-rpw.is-editor {
+	top: auto;
+}
+
+.imagint-rpw.is-editor .imagint-rpw__track {
+	background: var(--rpw-track, rgba(0, 0, 0, 0.12));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.imagint-rpw--reveal {
+		transition: none;
+	}
+}
+
+@media print {
+	.imagint-rpw--top,
+	.imagint-rpw--bottom {
+		display: none;
+	}
+}

@@ -1,0 +1,266 @@
+/* Filterable Gallery */
+.lfg-wrap {
+	width: 100%;
+}
+
+/* ---- Filter buttons ----
+   "button.lfg-filter" (not just the class) so theme rules such as
+   [type=button]:focus lose, while Elementor's style controls still win. */
+.lfg-wrap .lfg-filters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin-bottom: 28px;
+}
+
+.lfg-wrap button.lfg-filter {
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.9rem;
+	line-height: 1.2;
+	padding: 0.55em 1.1em;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 999px;
+	background-color: transparent;
+	color: inherit;
+	box-shadow: none;
+	text-transform: none;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lfg-wrap button.lfg-filter:hover {
+	border-color: currentColor;
+	background-color: transparent;
+	color: inherit;
+}
+
+.lfg-wrap button.lfg-filter.is-active,
+.lfg-wrap button.lfg-filter.is-active:hover {
+	background-color: #1c1f24;
+	border-color: #1c1f24;
+	color: #fff;
+}
+
+.lfg-wrap button.lfg-filter:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* ---- Grid ---- */
+.lfg-wrap .lfg-grid {
+	--lfg-cols: 3;
+	--lfg-gap: 16px;
+	--lfg-ratio: 4 / 3;
+	--lfg-overlay: rgba(12, 14, 18, 0.72);
+	display: grid;
+	grid-template-columns: repeat(var(--lfg-cols), minmax(0, 1fr));
+	gap: var(--lfg-gap);
+}
+
+.lfg-wrap .lfg-item {
+	position: relative;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.lfg-wrap .lfg-item.lfg-is-hidden {
+	display: none !important;
+}
+
+.lfg-wrap .lfg-link {
+	display: block;
+	position: relative;
+	color: inherit;
+	text-decoration: none;
+}
+
+.lfg-wrap .lfg-thumb {
+	display: block;
+	aspect-ratio: var(--lfg-ratio);
+	overflow: hidden;
+}
+
+/* Two classes so Elementor's "img { height:auto; max-width:100% }" reset loses. */
+.lfg-wrap .lfg-thumb img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.lfg-wrap a.lfg-link:hover .lfg-thumb img,
+.lfg-wrap a.lfg-link:focus-visible .lfg-thumb img {
+	transform: scale(1.04);
+}
+
+.lfg-wrap a.lfg-link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -4px;
+}
+
+/* ---- Title ---- */
+.lfg-wrap .lfg-caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 2.5em 1em 1em;
+	background: linear-gradient(to top, var(--lfg-overlay), transparent);
+	color: #fff;
+	font-size: 1rem;
+	line-height: 1.3;
+	pointer-events: none;
+}
+
+.lfg-wrap.lfg-caption-hover .lfg-caption {
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.lfg-wrap.lfg-caption-hover .lfg-link:hover .lfg-caption,
+.lfg-wrap.lfg-caption-hover .lfg-link:focus-visible .lfg-caption {
+	opacity: 1;
+}
+
+/* No hover on touch screens: show the title. */
+@media (hover: none) {
+	.lfg-wrap.lfg-caption-hover .lfg-caption {
+		opacity: 1;
+	}
+}
+
+/* ---- Filtering without GSAP Flip: short fade-in for items that reappear ---- */
+.lfg-wrap.lfg-simple.lfg-interacted .lfg-item {
+	animation: lfg-in 0.3s ease both;
+}
+
+@keyframes lfg-in {
+	from { opacity: 0; transform: scale(0.96); }
+	to   { opacity: 1; transform: scale(1); }
+}
+
+/* Visually hidden, still read by screen readers. */
+.lfg-wrap .lfg-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lfg-wrap .lfg-thumb img,
+	.lfg-wrap.lfg-caption-hover .lfg-caption,
+	.lfg-wrap button.lfg-filter {
+		transition: none;
+	}
+	.lfg-wrap.lfg-simple.lfg-interacted .lfg-item {
+		animation: none;
+	}
+}
+
+/* ---- Loop Item layout (Elementor Loop Item template as the card) ---- */
+.lfg-wrap .lfg-item.lfg-item--loop {
+	overflow: visible;
+}
+
+.lfg-wrap .lfg-item--loop > .elementor {
+	height: 100%;
+}
+
+/* ---- Pagination ---- */
+.lfg-wrap .lfg-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 28px;
+}
+
+.lfg-wrap .lfg-pagination[hidden] {
+	display: none;
+}
+
+.lfg-wrap button.lfg-page {
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+	font: inherit;
+	font-size: 0.9rem;
+	line-height: 1.2;
+	min-width: 2.4em;
+	padding: 0.55em 1.1em;
+	border: 1px solid rgba(0, 0, 0, 0.2);
+	border-radius: 999px;
+	background-color: transparent;
+	color: inherit;
+	box-shadow: none;
+	text-transform: none;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lfg-wrap button.lfg-page:hover:not(:disabled) {
+	border-color: currentColor;
+	background-color: transparent;
+	color: inherit;
+}
+
+.lfg-wrap button.lfg-page.is-active,
+.lfg-wrap button.lfg-page.is-active:hover {
+	background-color: #1c1f24;
+	border-color: #1c1f24;
+	color: #fff;
+}
+
+.lfg-wrap button.lfg-page:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.lfg-wrap button.lfg-page:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+.lfg-wrap .lfg-page-gap {
+	padding: 0 0.25em;
+	opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lfg-wrap button.lfg-page {
+		transition: none;
+	}
+}
+
+/* Masonry: CSS columns, each photo at its own height. */
+.lfg-wrap .lfg-grid.lfg-grid--masonry {
+	display: block;
+	column-count: var(--lfg-cols);
+	column-gap: var(--lfg-gap);
+}
+
+.lfg-wrap .lfg-grid--masonry .lfg-item {
+	break-inside: avoid;
+	margin-bottom: var(--lfg-gap);
+}
+
+.lfg-wrap .lfg-grid--masonry .lfg-thumb {
+	aspect-ratio: auto;
+}
+
+.lfg-wrap .lfg-grid--masonry .lfg-thumb img {
+	position: static;
+	width: 100%;
+	height: auto;
+}
